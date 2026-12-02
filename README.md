@@ -1,0 +1,92 @@
+# Wormstr
+
+Artillería por turnos entre bichos (lombriz, hormiga, caracol, escarabajo, rana) en three.js, con partidas online sobre Nostr.
+
+Es un solo `index.html` estático: three.js y nostr-tools se cargan desde CDN.
+
+## Deploy
+
+Cualquier hosting estático sirve. Con Vercel:
+
+```bash
+npx vercel --prod
+```
+
+o subilo a un repo y conectalo desde el panel de Vercel. Para probar local:
+
+```bash
+npx serve .
+```
+
+> Dentro de Claude el modo online no anda: el visor bloquea WebSockets a otros dominios. Necesita estar publicado en un dominio propio.
+
+## Modos
+
+- **Mismo celu:** dos jugadores se pasan el dispositivo.
+- **Contra la compu:** en "Jugador 2 es" elegí *Compu fácil* o *Compu difícil*. La IA simula cientos de tiros (bazuca, granada, escopeta) con el viento del turno y elige el mejor; la fácil le agrega error.
+- **Online · Nostr:** uno crea la partida y comparte el link (`?g=<id>`) o el otro la elige en "Partidas abiertas". El primero que se une juega.
+
+Identidad: si hay extensión NIP-07 (Alby, nos2x…) se usa esa y se lee el nombre y la foto del kind 0. Si no, se genera una clave de invitado guardada en `localStorage`.
+
+## Armas
+
+Q (o el botón del arma) abre el menú; 1-9 eligen directo. Las armas con munición limitada muestran `×N`.
+
+| Arma | Cómo se usa |
+|---|---|
+| Bazuca | Se carga con Espacio, la afecta el viento, explota al tocar algo. |
+| Granada | Se carga, rebota y explota a los 3 s. |
+| Escopeta | Tiro directo, dos disparos por turno. |
+| Bellota racimo | Como la granada, pero se parte en 5 fragmentos. |
+| Dinamita | Se suelta a los pies; 4 s y explosión grande. |
+| Cachetazo | Golpe cuerpo a cuerpo que tira lejos. |
+| Bombardeo | Elegís un punto (flechas o tocando el mapa) y caen 5 bombas. No anda en la Cueva. |
+| Teletransporte | Elegís un lugar libre y aparecés ahí. |
+| Ramita | Pone una viga de madera donde apuntás. |
+
+Cada bicho tiene además un **arma especial**: Túnel (lombriz), Enjambre de hormigas que caminan hasta el enemigo (hormiga), Caparazón que rueda (caracol), Embestida (escarabajo) y Lengua que tira al rival hacia vos (rana).
+
+Desde el turno 3 pueden caer **cajas** en paracaídas: vida (+30) o munición de un arma. Desde el turno 21 hay **muerte súbita** y el agua sube en cada turno.
+
+## Mapas
+
+Huerta, Hormiguero (túneles), Montaña, Cueva (con techo), Archipiélago, Basural (latas y tablones) o al azar. En modo local también podés subir una imagen: lo transparente (o lo claro, si no tiene transparencia) es aire y el resto es tierra.
+
+## Rendimiento
+
+- Si el navegador dibuja por software (sin placa de video) el juego lo detecta, avisa en el menú y arranca con menos resolución. Se puede forzar con `?soft=1`.
+- La resolución se ajusta sola según los FPS.
+- El terreno está partido en tiles de 500×500: una explosión solo vuelve a subir a la GPU el pedazo que tocó.
+- Las partículas son un único `Points` y cada bicho, proyectil o decoración es una sola malla.
+- `?debug=1` expone `wdbg()` en la consola con el estado de la partida.
+
+## Protocolo
+
+Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
+
+| Kind | `t` | Quién | Qué lleva |
+|---|---|---|---|
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 2), nombre, bicho, bichos por equipo, mapa |
+| 7171 + tag `t=wormstr-open` | `close` | host | saca la partida del lobby |
+| 7171 | `join` | invitado | nombre, bicho |
+| 7171 | `start` | host | `cfg`: seed, mapa, jugadores con pubkey, quién arranca |
+| 7171 | `shot` | jugador de turno | n° de turno, `k` (n° de tiro dentro del turno), arma, potencia, punto elegido (`tx`,`ty`), snapshot |
+| 7171 | `end` | jugador de turno | n° de turno, snapshot final (`u` bichos, `c` cajas, `a` munición) |
+| 7171 | `quit` | cualquiera | abandono |
+| 27171 (efímero) | `mv` | jugador de turno | posición, puntería, arma y punto elegido en vivo, 4 por segundo |
+
+**Cómo se mantiene sincronizado:**
+- El terreno, la decoración, la posición inicial de los bichos, los nombres, el viento y las cajas salen de un RNG con la `seed` del `start`. Los dos clientes generan lo mismo. Durante la simulación no se usa el RNG, solo al empezar cada turno.
+- La física corre con paso fijo (1/120 s). Con el mismo disparo y el mismo estado inicial, la simulación da lo mismo en los dos lados.
+- El que juega es la autoridad. Al terminar su turno publica `end` con vida y posición de todos, y el otro se corrige con eso antes de pasar al siguiente turno. Así, si un navegador redondea distinto, el error no se acumula.
+- Solo se aceptan eventos de las dos pubkeys de la partida. Las firmas las verifica nostr-tools.
+- Si el rival no manda nada 30 s después de que se le terminó el tiempo (o no manda el `end`), se le da la partida por perdida.
+- El lobby solo muestra partidas con la misma versión de protocolo.
+
+## Pendiente
+
+- Que la seed salga de las dos partes (commit-reveal) para que el host no pueda elegir el mapa.
+- Reconexión: rearmar la partida leyendo el historial de eventos.
+- Apuestas en sats con zaps o NWC y un ranking público.
+- Más de dos equipos.
+- Mapa desde imagen en modo online (habría que mandar la máscara comprimida).
