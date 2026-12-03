@@ -4,6 +4,8 @@
 
 Turn-based artillery between bugs (worm, ant, snail, beetle, frog) in three.js, with online games over Nostr.
 
+**Play:** https://wormstr.vercel.app
+
 It is a single static `index.html`: three.js and nostr-tools load from a CDN.
 
 *[Leer en español](README.md)*

@@ -4,6 +4,8 @@
 
 Artillería por turnos entre bichos (lombriz, hormiga, caracol, escarabajo, rana) en three.js, con partidas online sobre Nostr.
 
+**Jugar:** https://wormstr.vercel.app
+
 Es un solo `index.html` estático: three.js y nostr-tools se cargan desde CDN.
 
 *[Read in English](README.en.md)*
