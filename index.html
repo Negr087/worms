@@ -112,6 +112,15 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .idbox{display:flex;align-items:center;gap:10px;background:var(--earth);border-radius:14px;padding:10px;margin-bottom:12px}
 .idbox img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#4a2e1b}
 .idbox div{flex:1}.idbox b{display:block;font:400 18px 'Lilita One',sans-serif}.idbox small{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.idbtns{display:flex;flex-direction:column;gap:6px;flex:0 0 auto!important}.idbtns [hidden]{display:none}
+#remote{background:var(--earth);border:2px solid var(--org);border-radius:14px;padding:14px;margin-bottom:12px;text-align:center}
+#remote[hidden]{display:none}#remote p{margin:0 0 10px;font-size:14px;color:var(--muted)}
+#qr{background:#fff;border-radius:10px;width:min(240px,70vw);margin:0 auto 10px;line-height:0}#qr:empty{display:none}#qr svg{width:100%;height:auto}
+#remote .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}#remote .btns [hidden]{display:none}
+#remote a.mini{display:inline-flex;align-items:center;text-decoration:none;color:inherit;background:var(--org);color:#24150d}
+#remote label{display:block;text-align:left;font-size:14px;color:var(--muted);margin-top:8px}
+#remote input{display:block;width:100%;margin-top:4px;font:600 14px ui-monospace,monospace;padding:9px 10px;border-radius:10px;border:2px solid #4a2e1b;background:#3a2416;color:var(--cream)}
+#rmStat{color:var(--muted)}#rmAuth{color:var(--org)}
 .mini{background:#4a2e1b;border-radius:10px;padding:8px 12px;font:800 14px Nunito,sans-serif;min-height:40px}
 .solo{border:2px solid var(--org);margin-bottom:4px}.solo label{color:var(--org)}
 .pl.solo{--tc:#f7931a}
@@ -186,7 +195,15 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <button id="go" class="big" data-i18n="play">¡A jugar!</button>
     </div>
     <div id="paneO" class="pane" hidden>
-      <div class="idbox"><img id="avatar" alt=""><div><b id="whoName">Invitado</b><small id="whoNpub">Generando clave…</small></div><button id="nip07" class="mini" data-i18n="useExt">Usar extensión</button></div>
+      <div class="idbox"><img id="avatar" alt=""><div><b id="whoName">Invitado</b><small id="whoNpub">Generando clave…</small></div><div class="idbtns"><button id="nip07" class="mini" data-i18n="useExt">Usar extensión</button><button id="remoteBtn" class="mini" data-i18n="remote">Firmador remoto</button></div></div>
+      <div id="remote" hidden>
+        <p data-i18n="rmHelp">Escaneá el código con Amber, Primal, nsec.app u otro firmador NIP-46. Si el firmador está en este celular, tocá «Abrir app firmadora».</p>
+        <div id="qr"></div>
+        <div class="btns"><a id="rmOpen" class="mini" href="#" data-i18n="rmOpen">Abrir app firmadora</a><button id="rmCopy" class="mini" data-i18n="rmCopy">Copiar código</button></div>
+        <label><span data-i18n="rmBunker">…o pegá un bunker:// (o nombre@dominio)</span><input id="bunkerIn" spellcheck="false" autocomplete="off" placeholder="bunker://…"></label>
+        <div class="btns"><button id="rmGo" class="mini" data-i18n="rmConnect">Conectar</button><button id="rmRetry" class="mini" hidden data-i18n="rmRetry">Reintentar</button><button id="rmCancel" class="mini" data-i18n="cancel">Cancelar</button></div>
+        <small id="rmStat"></small> <a id="rmAuth" target="_blank" rel="noopener" hidden data-i18n="rmAuthGo">Autorizar</a>
+      </div>
       <div id="resume" hidden><b id="resumeTxt"></b><div class="btns"><button id="resumeGo" class="mini" data-i18n="resumeGo">Volver a la partida</button><button id="resumeDrop" class="mini" data-i18n="resumeDrop">Abandonar</button></div></div>
       <section class="pl solo"><label><span data-i18n="yourName">Tu nombre</span><input id="onName" maxlength="12" value="Seba"></label><div class="pick" id="pickO"></div></section>
       <div class="row"><span data-i18n="perTeam">Bichos por equipo</span><div class="seg" id="segO"><button>2</button><button class="on">3</button><button>4</button></div></div>
@@ -226,12 +243,14 @@ const LANGS={
     useExt:'Usar extensión',yourName:'Tu nombre',create:'Crear partida',waiting:'Esperando rival',copy:'Copiar link',copied:'¡Copiado!',copyHand:'Copialo a mano',cancel:'Cancelar',
     openGames:'Partidas abiertas',searching:'Buscando en los relays',saveRelays:'Guardar y reconectar',again:'Revancha',changeBugs:'Cambiar bichos',backLobby:'Volver al lobby',
     err:'No se pudo cargar el motor 3D. Revisá la conexión y recargá.',
-    glub:'¡Glub!',noFit:'No entra',special:'especial',turnOf:n=>'Turno de '+n,windDir:d=>'viento '+(d===0?'calmo':d>0?'→':'←'),thinking:'pensando…',waitMove:'esperando su jugada…',sudden:'¡muerte súbita!',
+    glub:'¡Glub!',bye:'¡Chau!',cheers:['¡Toma!','¡Golazo!','¡Al agua!','¡Adiós!','¡Je je!','¡Qué puntería!'],noFit:'No entra',special:'especial',turnOf:n=>'Turno de '+n,windDir:d=>'viento '+(d===0?'calmo':d>0?'→':'←'),thinking:'pensando…',waitMove:'esperando su jugada…',sudden:'¡muerte súbita!',
     draw:'¡Empate!',won:n=>'¡Ganó '+n+'!',noneLeft:'No quedó ningún bicho en pie.',rule:p=>`Sus ${p} dominan la isla.`,
     noResp:'Tu rival no responde',yours:'la partida es tuya',disc:'Tu rival se desconectó.',rivalLeft:'Tu rival se fue',gameEnded:'la partida terminó',
     player:i=>'Jugador '+i,anon:'Anónimo',rival:'Rival',cpu:'Compu',random:'Al azar',yourImg:'Tu imagen ✓',fromImg:'Desde imagen…',usingImg:'Usando tu imagen.',pickOther:'Elegir otra',
     imgNoRoom:'La imagen no tenía lugar para todos los bichos: usamos la Huerta.',imgRead:'No pude leer esa imagen.',imgEmpty:'La imagen casi no tiene tierra. Usá una con fondo transparente o blanco y formas oscuras.',
     imgAlpha:'Lo transparente es aire.',imgLight:'Lo claro es aire y lo oscuro, tierra.',
+    remote:'Firmador remoto',rmHelp:'Escaneá el código con Amber, Primal, nsec.app u otro firmador NIP-46. Si el firmador está en este celular, tocá «Abrir app firmadora».',rmOpen:'Abrir app firmadora',rmCopy:'Copiar código',rmCopied:'¡Copiado!',rmBunker:'…o pegá un bunker:// (o nombre@dominio)',rmConnect:'Conectar',rmRetry:'Reintentar',rmAuthGo:'Autorizar',
+    rmLoading:'Preparando…',rmWait:'Esperando que aceptes en el firmador…',rmProof:'Conectado. Aprobá la firma de la clave de juego en tu firmador…',rmFail:'No se pudo conectar con el firmador.',rmBad:'Eso no parece un bunker:// válido.',rmAuth:'El firmador pide que autorices en su página:',viaRemote:' · firmador remoto',proofTxt:'Wormstr: esta clave de sesión juega en mi nombre',
     guest:'Invitado',genKey:'Generando clave…',localKey:' · clave local',connected:'Conectado',
     noExt:'No encontré una extensión NIP-07 (Alby, nos2x, Nostash…). Seguís como invitado.',extRejected:'La extensión rechazó la conexión.',pubFail:'No pude publicar en ningún relay. Revisá la lista de relays.',
     noLib:'No cargó la librería de Nostr: el modo online no está disponible acá.',invited:'Te invitaron a una partida: elegí tu bicho y tocá “Unirme” cuando aparezca abajo.',
@@ -251,12 +270,14 @@ const LANGS={
     useExt:'Use extension',yourName:'Your name',create:'Create game',waiting:'Waiting for an opponent',copy:'Copy link',copied:'Copied!',copyHand:'Copy it manually',cancel:'Cancel',
     openGames:'Open games',searching:'Searching the relays',saveRelays:'Save and reconnect',again:'Rematch',changeBugs:'Change bugs',backLobby:'Back to lobby',
     err:'Could not load the 3D engine. Check your connection and reload.',
-    glub:'Glub!',noFit:"Doesn't fit",special:'special',turnOf:n=>n+"'s turn",windDir:d=>d===0?'no wind':'wind '+(d>0?'→':'←'),thinking:'thinking…',waitMove:'waiting for their move…',sudden:'sudden death!',
+    glub:'Glub!',bye:'Bye!',cheers:['Take that!','Gotcha!','Bullseye!','So long!','Hehe!','What a shot!'],noFit:"Doesn't fit",special:'special',turnOf:n=>n+"'s turn",windDir:d=>d===0?'no wind':'wind '+(d>0?'→':'←'),thinking:'thinking…',waitMove:'waiting for their move…',sudden:'sudden death!',
     draw:'Draw!',won:n=>n+' wins!',noneLeft:'No bugs left standing.',rule:p=>`Their ${p} rule the island.`,
     noResp:'Your opponent is not responding',yours:'the game is yours',disc:'Your opponent disconnected.',rivalLeft:'Your opponent left',gameEnded:'the game is over',
     player:i=>'Player '+i,anon:'Anonymous',rival:'Rival',cpu:'CPU',random:'Random',yourImg:'Your image ✓',fromImg:'From image…',usingImg:'Using your image.',pickOther:'Pick another',
     imgNoRoom:'The image had no room for every bug, so we used the Garden.',imgRead:'Could not read that image.',imgEmpty:'The image has almost no ground. Use one with a transparent or white background and dark shapes.',
     imgAlpha:'Transparent areas are air.',imgLight:'Light areas are air and dark areas are ground.',
+    remote:'Remote signer',rmHelp:'Scan the code with Amber, Primal, nsec.app or another NIP-46 signer. If the signer is on this phone, tap “Open signer app”.',rmOpen:'Open signer app',rmCopy:'Copy code',rmCopied:'Copied!',rmBunker:'…or paste a bunker:// (or name@domain)',rmConnect:'Connect',rmRetry:'Retry',rmAuthGo:'Authorize',
+    rmLoading:'Getting ready…',rmWait:'Waiting for you to accept in the signer…',rmProof:'Connected. Approve signing the game key in your signer…',rmFail:'Could not connect to the signer.',rmBad:"That doesn't look like a valid bunker://.",rmAuth:'The signer asks you to authorize on its page:',viaRemote:' · remote signer',proofTxt:'Wormstr: this session key plays on my behalf',
     guest:'Guest',genKey:'Generating key…',localKey:' · local key',connected:'Connected',
     noExt:'No NIP-07 extension found (Alby, nos2x, Nostash…). You stay as a guest.',extRejected:'The extension rejected the connection.',pubFail:'Could not publish to any relay. Check the relay list.',
     noLib:'The Nostr library did not load: online mode is not available here.',invited:'You were invited to a game: pick your bug and tap “Join” when it shows up below.',
@@ -532,6 +553,8 @@ function propGeo(k){if(PRG[k])return PRG[k];const L=[],a=p=>L.push(p),gr=M(0x4f9
 /* ---------- estado ---------- */
 let acc=0,state='setup',teams=[],units=[],projs=[],floats=[],graves=[],crates=[],props=[],active=null,turnTeam=0,wind=0,timer=0,power=0,charging=false,settleT=0,wi=0,perTeam=3,TT=0,shake=0,zoom=1,curVH=700;
 let theme=MAPS[0],turnNo=0,shotsLeft=0,shotK=0,crateId=0,ai=null,menuOpen=false,rival=0;
+// muertes en cámara: holdT frena el fin de turno (tiempo de simulación, igual en los dos clientes)
+let holdT=0,pend=null,focusU=null,turnKills=0,cheered=false;
 const tgt={x:W/2,y:300};
 const choice=['lombriz','hormiga'];
 const keys={l:0,r:0,u:0,d:0,f:0};const pan={x:0,y:0};let camX=W/2,camY=H/2;
@@ -561,6 +584,7 @@ let ac=null,noise=null;
 const NZ={boom:['lowpass',650,1,.7],splash:['bandpass',1200,.4,.4],shotgun:['highpass',700,.7,.2]};
 const OS={shoot:['square',320,70,.14,.18],jump:['sine',280,620,.12,.15],tick:['triangle',900,700,.04,.08],pick:['sine',600,1250,.14,.16],hit:['square',200,60,.1,.16],tele:['sine',1300,250,.3,.14],dig:['sawtooth',120,60,.3,.1]};
 function sfx(type){if(!ac||replaying)return;const t=ac.currentTime,out=ac.destination,n=NZ[type];
+  if(type==='cheer'){[523,659,784,1047].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(.16,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.09+.28);o.connect(g).connect(out);o.start(t+i*.09);o.stop(t+i*.09+.3)});return}
   if(n){const s=ac.createBufferSource();s.buffer=noise;const f=ac.createBiquadFilter();f.type=n[0];f.frequency.value=n[1];const g=ac.createGain();g.gain.setValueAtTime(n[2],t);g.gain.exponentialRampToValueAtTime(.001,t+n[3]);s.connect(f).connect(g).connect(out);s.start(t);s.stop(t+n[3]+.1);return}
   const c=OS[type];if(!c)return;const o=ac.createOscillator(),g=ac.createGain();o.type=c[0];o.frequency.setValueAtTime(c[1],t);o.frequency.exponentialRampToValueAtTime(c[2],t+c[3]);g.gain.setValueAtTime(c[4],t);g.gain.exponentialRampToValueAtTime(.001,t+c[3]+.05);o.connect(g).connect(out);o.start(t);o.stop(t+c[3]+.1)}
 
@@ -568,7 +592,8 @@ function sfx(type){if(!ac||replaying)return;const t=ac.currentTime,out=ac.destin
 function hurt(u,dm){u.hp=Math.max(0,u.hp-dm);floatText(u.x,u.y-55,'-'+dm,'#ffd23f');setLabel(u);hud()}
 function land(u){if(u.vy>520){const dm=Math.round((u.vy-520)/9);if(dm>0)hurt(u,dm)}u.vx=0;u.vy=0;u.grounded=true;let c=0;while(solid(u.x,u.y)&&c<20){u.y--;c++}}
 function splash(x,n=10){for(let k=0;k<n;k++)puff(x,WATER-12,{c:0xbfe9ff,s:2+Math.random()*2,l:.8,vx:rnd()*90,vy:120+Math.random()*160,g:600,z:34})}
-function drown(u){u.dead=true;u.hp=0;u.obj.visible=false;splash(u.x,14);floatText(u.x,WATER-60,tr('glub'),'#9fe0ff');sfx('splash');hud()}
+function drown(u){u.dead=true;u.hp=0;setLabel(u);u.sinkT=0;u.sinkY=WATER;splash(u.x,18);floatText(u.x,WATER-60,tr('glub'),'#9fe0ff');sfx('splash');
+  if(u.team!==turnTeam)turnKills++;focusU=u;holdT=Math.max(holdT,2.4);hud()}
 function updateUnit(u,dt){
   if(u.dead)return;
   if(u.grounded&&!solid(u.x,u.y+1)&&!solid(u.x,u.y+2))u.grounded=false;
@@ -595,7 +620,15 @@ function blast(x,y,R,dmg){
   for(const p of props)if(!p.gone&&Math.hypot(p.x-x,p.y-y)<R+8){p.gone=1;scene.remove(p.m)}
   props=props.filter(p=>!p.gone);
 }
-function kill(u){u.dead=true;u.obj.visible=false;const g=new THREE.Mesh(projGeo('grave'),MATV);scene.add(g);graves.push({g,x:u.x,y:u.y});blast(u.x,u.y-10,26,16);hud()}
+function kill(u){u.dead=true;u.obj.visible=false;u.doom=0;if(u.team!==turnTeam)turnKills++;const g=new THREE.Mesh(projGeo('grave'),MATV);scene.add(g);graves.push({g,x:u.x,y:u.y});blast(u.x,u.y-10,26,16);hud()}
+// ahogo: sólo visual (la simulación ya lo dio por muerto). Patalea en la superficie y se hunde
+function sinkAnim(u,dt){const t=u.sinkT+=dt;if(t>2.6){u.obj.visible=false;u.sinkT=null;return}
+  const y=t<1?WATER-10+Math.sin(t*14)*3:WATER-10+(t-1)*(t-1)*30;
+  u.obj.position.set(u.x+Math.sin(t*9)*3*(1-t/2.6),H-y,0);u.bod.rotation.z=Math.sin(t*12)*.35*(1-t/2.6)+(t>1?(t-1)*.5:0);u.bod.scale.set(u.facing*1.3,1.3,1.3);u.gun.visible=false;
+  if(Math.random()<dt*(t<1?10:6))puff(u.x+rnd()*12,WATER-8,{c:0xdff6ff,a:.85,s:2+Math.random()*2.5,l:.7,vy:60+Math.random()*40,vx:rnd()*20,z:34});
+  if(t<1&&Math.random()<dt*6)splash(u.x,2)}
+function cheer(u){u.cheerT=2;floatText(u.x,u.y-70,pick(tr('cheers')),'#ffe066');sfx('cheer');
+  for(let i=0;i<40;i++)puff(u.x+rnd()*10,u.y-30,{c:pick([0xff4d6d,0xffd23f,0x7dff7a,0x4dc3ff,0xc77dff]),s:2+Math.random()*2,l:1.4+Math.random(),vx:rnd()*220,vy:220+Math.random()*260,g:420,fade:false,z:36})}
 function addProj(w,owner,x,y,vx,vy,delay=0){const p={w,owner,x,y,vx,vy,t:0,delay,dir:vx<0?-1:1,gr:false,jumps:0,tr:0,mesh:new THREE.Mesh(projGeo(w.id),MATV)};p.mesh.visible=!delay;scene.add(p.mesh);projs.push(p);return p}
 const hitUnit=(p,x,y)=>units.some(u=>!u.dead&&(u!==p.owner||p.t>.25)&&Math.hypot(u.x-x,u.y-12-y)<13);
 // un subpaso de un proyectil que vuela: sin efectos, así la IA lo puede usar para simular
@@ -659,7 +692,8 @@ function doWeapon(u,w){
 }
 function fire(){const u=active,w=WEAP[wi],t=teams[u.team];
   if(isMine()&&w.kind==='target'&&!targetOk(w)){floatText(tgt.x,tgt.y-24,tr('noFit'),'#ff5a4e');charging=false;power=0;$('#powerWrap').classList.remove('on');return}
-  if(net&&isMine())send({t:'shot',n:net.turn,k:shotK,w:wi,p:+power.toFixed(4),tx:+tgt.x.toFixed(1),ty:+tgt.y.toFixed(1),snap:snap()});
+  // el que dispara simula con los mismos valores redondeados que manda, así los dos lados calculan igual
+  if(net&&isMine()){const m={t:'shot',n:net.turn,k:shotK,w:wi,p:+power.toFixed(4),tx:+tgt.x.toFixed(1),ty:+tgt.y.toFixed(1),snap:snap()};send(m);applySnap(m.snap);power=m.p;tgt.x=m.tx;tgt.y=m.ty}
   if(t.ammo[wi]>0)t.ammo[wi]--;t.wi=wi;
   if(shotK===0)shotsLeft=w.shots||1;shotsLeft--;shotK++;
   doWeapon(u,w);
@@ -723,7 +757,7 @@ function startTurn(){
   active=list[t.idx];turnNo++;wind=Math.round((R()*2-1)*10)/10;
   if(turnNo>SUDDEN){WATER=Math.max(360,WATER-18);placeWater()}
   if(turnNo>2&&R()<.45)spawnCrate();
-  timer=TURN;power=0;charging=false;pan.x=pan.y=0;state='aim';shotsLeft=0;shotK=0;openWMenu(false);
+  timer=TURN;power=0;charging=false;pan.x=pan.y=0;state='aim';shotsLeft=0;shotK=0;openWMenu(false);holdT=0;pend=null;focusU=null;turnKills=0;cheered=false;
   wi=avail(t,t.wi)?t.wi:(t.wi=0);tgt.x=clamp(active.x+active.facing*120,15,W-15);tgt.y=active.y-140;
   const c=ctrl();ai=c==='ai'?newAI(null):null;
   arrow.material.color.set(t.color);
@@ -738,7 +772,7 @@ function nextTurn(){
 }
 function finishTurn(){
   if(!net){nextTurn();return}
-  if(isMine()){send({t:'end',n:net.turn,snap:snap()});net.turn++;nextTurn();return}
+  if(isMine()){const sn=snap();send({t:'end',n:net.turn,snap:sn});applySnap(sn);net.turn++;nextTurn();return}
   const e=net.ends.get(net.turn);if(e){net.ends.delete(net.turn);applySnap(e.snap);net.turn++;nextTurn()}
   else if(settleT>60&&!replaying)rivalGone();
 }
@@ -851,14 +885,69 @@ function guestKey(){let sk=null;try{sk=localStorage.getItem('wormstr_sk')}catch(
   const b=NT.utils.hexToBytes(sk);myPk=NT.getPublicKey(b);signer=t=>Promise.resolve(NT.finalizeEvent(t,b));
   who={local:true,name:null};renderWho();$('#avatar').removeAttribute('src')}
 let who=null;
-function renderWho(){$('#nip07').textContent=tr(who&&!who.local?'useGuest':'useExt');$('#whoName').textContent=!who?tr('guest'):who.name||(who.local?tr('guest'):tr('connected'));$('#whoNpub').textContent=myPk?short(myPk)+(who&&who.local?tr('localKey'):''):tr('genKey')}
+function renderWho(){const on=!!who&&!who.local;$('#nip07').textContent=tr(on?'useGuest':'useExt');$('#nip07').hidden=!on&&!window.nostr;$('#remoteBtn').hidden=on;
+  $('#whoName').textContent=!who?tr('guest'):who.name||(who.local?tr('guest'):tr('connected'));$('#whoNpub').textContent=myPk?short(who&&who.id||myPk)+(who&&who.local?tr('localKey'):who&&who.id?tr('viaRemote'):''):tr('genKey')}
+setTimeout(renderWho,1500); // las extensiones a veces inyectan window.nostr tarde
+async function loadProfile(pk){if(!pool)return;try{
+  const p=await pool.get(relays,{kinds:[0],authors:[pk]},{maxWait:3000});const m=p&&parse(p);if(!m||!who||(who.id||myPk)!==pk)return;
+  const nm=m.display_name||m.name;if(nm){who.name=String(nm);renderWho();$('#onName').value=String(nm).slice(0,12)}if(typeof m.picture==='string'&&/^https:\/\//.test(m.picture))$('#avatar').src=m.picture}catch(e){}}
 async function useExt(){
   if(!window.nostr){nstat(tr('noExt'));return false}
-  try{myPk=await window.nostr.getPublicKey();signer=t=>window.nostr.signEvent(t);who={local:false,name:null};renderWho();nstat('');store.set('wormstr_ext',1);
-    if(!pool)return true;
-    const p=await pool.get(relays,{kinds:[0],authors:[myPk]},{maxWait:3000});const m=p&&parse(p);
-    if(m){const nm=m.display_name||m.name;if(nm){who.name=String(nm);renderWho();$('#onName').value=String(nm).slice(0,12)}if(typeof m.picture==='string'&&/^https:\/\//.test(m.picture))$('#avatar').src=m.picture}
-    return true}catch(e){nstat(tr('extRejected'));return false}}
+  try{myPk=await window.nostr.getPublicKey();signer=t=>window.nostr.signEvent(t);who={local:false,name:null};renderWho();nstat('');store.set('wormstr_ext',1);store.set('wormstr_remote',null);
+    await loadProfile(myPk);return true}catch(e){nstat(tr('extRejected'));return false}}
+/* Firmador remoto (NIP-46: Amber, Primal, nsec.app, bunker://…). El firmador se usa una sola vez:
+   firma una "prueba" que dice que una clave de sesión local juega en nombre de tu npub. Los eventos
+   de la partida los firma esa clave, así el celular no pide aprobar cada disparo. */
+const PROOF_KIND=27172,hex=NT?NT.utils.bytesToHex:null,unhex=NT?NT.utils.hexToBytes:null;
+const R46=qs.get('relay')?[qs.get('relay')]:['wss://relay.nsec.app','wss://relay.damus.io','wss://relay.primal.net'];
+// devuelve la npub (hex) dueña de la clave pk si la prueba es válida
+const proofId=(p,pk)=>{try{if(p&&p.kind===PROOF_KIND&&Array.isArray(p.tags)&&p.tags.some(t=>t[0]==='p'&&t[1]===pk)&&NT.verifyEvent(p))return p.pubkey}catch(e){}return null};
+function useRemote(sv){const b=unhex(sv.sk),pk=NT.getPublicKey(b);if(proofId(sv.proof,pk)!==sv.id){store.set('wormstr_remote',null);return false}
+  myPk=pk;signer=t=>Promise.resolve(NT.finalizeEvent(t,b));who={local:false,id:sv.id,proof:sv.proof,name:null};renderWho();nstat('');$('#avatar').removeAttribute('src');loadProfile(sv.id);return true}
+let n46=null,rmSub=null,rmUri='';
+const n46lib=async()=>n46||(n46=await import('https://cdn.jsdelivr.net/npm/nostr-tools@2.26.1/nip46/+esm'));
+const loadScript=src=>new Promise((ok,ko)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=ko;document.head.appendChild(e)});
+function rmStat(t,retry){$('#rmStat').textContent=t;$('#rmRetry').hidden=!retry;if(!/^rmAuth/.test(t))$('#rmAuth').hidden=true}
+function rmAuth(url){if(!/^https:\/\//.test(url))return;$('#rmStat').textContent=tr('rmAuth');const a=$('#rmAuth');a.href=url;a.hidden=false}
+function rmClose(){rmSub&&rmSub.close();rmSub=null;store.set('wormstr_rmpend',null);$('#remote').hidden=true}
+// muestra el QR / link nostrconnect:// y espera la respuesta del firmador.
+// Lo pendiente queda guardado: si el celular recarga la página al volver del firmador, sigue esperando.
+async function remoteStart(){initOnline();if(!pool||net)return;$('#remote').hidden=false;
+  let p=store.get('wormstr_rmpend');if(!p||now()-p.at>600||!/^[0-9a-f]{64}$/.test(p.sk||'')){p={sk:hex(NT.generateSecretKey()),secret:hex(NT.generateSecretKey()).slice(0,16),at:now()};store.set('wormstr_rmpend',p)}
+  if(p.bp)return rmFinish(p);
+  rmStat(tr('rmLoading'));let m;try{m=await n46lib()}catch(e){rmStat(tr('rmFail'),true);return}
+  const img=location.origin+'/icons/favicon-192.png';
+  rmUri=m.createNostrConnectURI({clientPubkey:NT.getPublicKey(unhex(p.sk)),relays:R46,secret:p.secret,perms:['get_public_key','sign_event:'+PROOF_KIND],name:'Wormstr',url:location.origin,image:img});
+  $('#rmOpen').href=rmUri;
+  try{if(!window.qrcode)await loadScript('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js');const q=qrcode(0,'L');q.addData(rmUri);q.make();$('#qr').innerHTML=q.createSvgTag({cellSize:4,margin:3,scalable:true})}catch(e){$('#qr').innerHTML=''}
+  rmStat(tr('rmWait'));rmListen(p)}
+function rmListen(p){rmSub&&rmSub.close();const sk=unhex(p.sk),cpk=NT.getPublicKey(sk);
+  rmSub=pool.subscribe(R46,{kinds:[24133],'#p':[cpk],since:p.at-30},{onevent:ev=>{
+    try{const r=JSON.parse(NT.nip44.decrypt(ev.content,NT.nip44.getConversationKey(sk,ev.pubkey)));if(r.result!==p.secret)return}catch(e){return}
+    rmSub&&rmSub.close();rmSub=null;p.bp={pubkey:ev.pubkey,relays:R46,secret:p.secret};store.set('wormstr_rmpend',p);rmFinish(p)}})}
+async function bunkerGo(){const v=$('#bunkerIn').value.trim();if(!v)return;initOnline();if(!pool||net)return;rmStat(tr('rmLoading'));
+  let m,bp=null;try{m=await n46lib();bp=await m.parseBunkerInput(v)}catch(e){}
+  if(!bp||!bp.pubkey||!bp.relays||!bp.relays.length){rmStat(tr('rmBad'));return}
+  rmSub&&rmSub.close();rmSub=null;const p={sk:hex(NT.generateSecretKey()),at:now(),bp,fresh:true};store.set('wormstr_rmpend',p);rmFinish(p)}
+// pide la npub y la firma de la prueba
+async function rmFinish(p){let m;try{m=await n46lib()}catch(e){rmStat(tr('rmFail'),true);return}
+  const sk=unhex(p.sk),spk=NT.getPublicKey(sk);let s=null;
+  try{s=m.BunkerSigner.fromBunker(sk,p.bp,{pool,timeout:120000,onauth:rmAuth});
+    if(p.fresh){rmStat(tr('rmWait'));await s.connect();p.fresh=false;store.set('wormstr_rmpend',p)}
+    rmStat(tr('rmProof'));const id=await s.getPublicKey();
+    const proof=await s.signEvent({kind:PROOF_KIND,created_at:now(),tags:[['p',spk],['client','wormstr']],content:tr('proofTxt')});
+    if(proofId(proof,spk)!==id)throw new Error('prueba inválida');
+    const sv={sk:p.sk,id,proof};store.set('wormstr_remote',sv);store.set('wormstr_ext',null);rmClose();useRemote(sv);renderOpens();checkResume()}
+  catch(e){console.warn('nip46',e);if(store.get('wormstr_rmpend'))rmStat(tr('rmFail'),true)}
+  finally{try{s&&s.close()}catch(e){}}}
+$('#remoteBtn').addEventListener('click',remoteStart);
+$('#rmGo').addEventListener('click',bunkerGo);
+$('#bunkerIn').addEventListener('keydown',e=>{if(e.key==='Enter')bunkerGo()});
+$('#rmRetry').addEventListener('click',()=>{const p=store.get('wormstr_rmpend');if(p&&p.bp)rmFinish(p);else{store.set('wormstr_rmpend',null);remoteStart()}});
+$('#rmCancel').addEventListener('click',rmClose);
+$('#rmCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(rmUri);$('#rmCopy').textContent=tr('rmCopied');setTimeout(()=>$('#rmCopy').textContent=tr('rmCopy'),1600)}catch(e){}});
+// al volver de la app firmadora el navegador pudo haber cortado la conexión: escuchar de nuevo
+document.addEventListener('visibilitychange',()=>{const p=store.get('wormstr_rmpend');if(!document.hidden&&p&&!p.bp&&pool&&!$('#remote').hidden)rmListen(p)});
 async function pub(ev){try{await Promise.any(pool.publish(relays,ev))}catch(e){nstat(tr('pubFail'))}}
 async function sign(kind,tags,c){return signer({kind,created_at:now(),tags,content:JSON.stringify(c)})}
 async function send(c,eph){if(!net)return;pub(await sign(eph?EKIND:KIND,[['g',net.gid],['t','wormstr']],c))}
@@ -871,7 +960,7 @@ function initOnline(){
 }
 function subLobby(){if(lobbySub)lobbySub.close();opens.clear();renderOpens();
   lobbySub=pool.subscribe(relays,{kinds:[KIND],'#t':['wormstr-open'],since:now()-300},{onevent:ev=>{const c=parse(ev);if(!c||typeof c.g!=='string')return;
-    if(c.t==='open'){if(!(closed.get(c.g)>=ev.created_at)&&c.v===PROTO&&!(opens.get(c.g)?.at>ev.created_at))opens.set(c.g,{pk:ev.pubkey,name:String(c.name||tr('anon')).slice(0,12),animal:c.animal,per:c.per|0,map:c.map,at:ev.created_at})}
+    if(c.t==='open'){if(!(closed.get(c.g)>=ev.created_at)&&c.v===PROTO&&!(opens.get(c.g)?.at>ev.created_at))opens.set(c.g,{pk:ev.pubkey,id:proofId(c.proof,ev.pubkey),name:String(c.name||tr('anon')).slice(0,12),animal:c.animal,per:c.per|0,map:c.map,at:ev.created_at})}
     else if(c.t==='close'&&opens.get(c.g)?.pk===ev.pubkey){closed.set(c.g,ev.created_at);opens.delete(c.g)}
     renderOpens()}});
   setTimeout(()=>{if(!opens.size)renderOpens(true);let ok=false;try{ok=[...pool.listConnectionStatus().values()].some(Boolean)}catch(e){ok=true}
@@ -880,10 +969,10 @@ function renderOpens(done){
   const list=[...opens.entries()].filter(([g,o])=>o.pk!==myPk&&now()-o.at<150).sort((a,b)=>(b[0]===inviteG)-(a[0]===inviteG)||b[1].at-a[1].at);
   if(!list.length){$('#openList').innerHTML=done?'<p class="empty">'+esc(tr('noGames'))+'</p>':'<p class="empty dots">'+esc(tr('searching'))+'</p>';return}
   $('#openList').innerHTML=list.map(([g,o])=>{const a=ANIMALS.find(x=>x.id===o.animal)||ANIMALS[0],mp=MAPS.find(m=>m.id===o.map)||MAPS[0],mins=Math.max(0,Math.round((now()-o.at)/60));
-    return `<div class="og"><img src="${PREV[0][a.id]||''}" alt=""><div><b>${esc(o.name)}${g===inviteG?esc(tr('invitedYou')):''}</b><small>${esc(a.n)} · ${clamp(o.per,1,4)} ${esc(tr('bugs'))} · ${esc(mp.n)} · ${esc(tr('ago',mins))} · ${esc(short(o.pk))}</small></div><button data-g="${esc(g)}">${esc(tr('join'))}</button></div>`}).join('')}
+    return `<div class="og"><img src="${PREV[0][a.id]||''}" alt=""><div><b>${esc(o.name)}${g===inviteG?esc(tr('invitedYou')):''}</b><small>${esc(a.n)} · ${clamp(o.per,1,4)} ${esc(tr('bugs'))} · ${esc(mp.n)} · ${esc(tr('ago',mins))} · ${esc(short(o.id||o.pk))}${o.id?' ✓':''}</small></div><button data-g="${esc(g)}">${esc(tr('join'))}</button></div>`}).join('')}
 function subGame(gid){if(gameSub)gameSub.close();
   gameSub=pool.subscribe(relays,{kinds:[KIND,EKIND],'#g':[gid],since:now()-60},{onevent:onGame})}
-function myInfo(){return{name:($('#onName').value.trim()||tr('anon')).slice(0,12),animal:oChoice}}
+function myInfo(){const i={name:($('#onName').value.trim()||tr('anon')).slice(0,12),animal:oChoice};if(who&&who.proof)i.proof=who.proof;return i}
 const newNet=o=>({started:false,turn:0,queue:[],ends:new Map(),tgt:null,mvT:0,last:'',idle:0,...o});
 async function createGame(sv){
   initOnline();if(!pool)return;if(net)leaveNet(false);sv=sv&&sv.waiting?sv:null;
@@ -921,7 +1010,7 @@ function leaveNet(notify){if(!net)return;clearInterval(net.hb);clearTimeout(net.
   gameSub&&gameSub.close();gameSub=null;net=null;$('#waiting').hidden=true;$('#create').hidden=false;$('#hud').classList.remove('remote');nstat('')}
 function tab(o){store.set('wormstr_tab',o?'o':null);$('#tabL').classList.toggle('on',!o);$('#tabO').classList.toggle('on',o);$('#paneL').hidden=o;$('#paneO').hidden=!o;if(o)initOnline()}
 $('#tabL').addEventListener('click',()=>tab(false));$('#tabO').addEventListener('click',()=>tab(true));
-$('#nip07').addEventListener('click',()=>{initOnline();if(!pool||net)return;if(who&&!who.local){store.set('wormstr_ext',null);guestKey();renderOpens();checkResume()}else useExt().then(ok=>{if(ok){renderOpens();checkResume()}})});
+$('#nip07').addEventListener('click',()=>{initOnline();if(!pool||net)return;if(who&&!who.local){store.set('wormstr_ext',null);store.set('wormstr_remote',null);guestKey();renderOpens();checkResume()}else useExt().then(ok=>{if(ok){renderOpens();checkResume()}})});
 $('#create').addEventListener('click',createGame);
 $('#cancel').addEventListener('click',()=>leaveNet(false));
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#link').textContent);$('#copy').textContent=tr('copied')}catch(e){$('#copy').textContent=tr('copyHand')}setTimeout(()=>$('#copy').textContent=tr('copy'),1600)});
@@ -944,7 +1033,7 @@ async function resumeGame(){const sv=store.get('wormstr_game');$('#resume').hidd
   for(let i=0;i<120*60*40&&replaying&&state!=='over';i++){step(1/120);
     if(state==='aim'&&!net.ends.has(net.turn)&&!net.queue.some(c=>c.n===net.turn&&(c.k|0)===shotK))break;
     if(state==='settle'&&settleT>1&&!net.ends.has(net.turn))break}
-  replaying=false;pc=0;shake=0;for(const f of floats){scene.remove(f.s);f.s.material.map.dispose()}floats=[];
+  replaying=false;pc=0;shake=0;for(const u of units){u.cheerT=0;if(u.dead){u.sinkT=null;u.obj.visible=false}}for(const f of floats){scene.remove(f.s);f.s.material.map.dispose()}floats=[];
   if(state==='over'){store.set('wormstr_game',null);return}
   nstat('');send({t:'back',n:net.turn});
   if(state==='aim'){const t=teams[turnTeam];timer=TURN;$('#hud').classList.toggle('remote',!isMine());banner(tr('turnOf',t.name),isMine()?active.name+' · '+tr('windDir',wind):tr('waitMove'))}hud()}
@@ -952,9 +1041,10 @@ $('#resumeGo').addEventListener('click',resumeGame);
 $('#resumeDrop').addEventListener('click',()=>{const sv=store.get('wormstr_game');$('#resume').hidden=true;if(sv&&pool){net=newNet({gid:sv.gid,started:true});send({t:'quit'});net=null}store.set('wormstr_game',null)});
 addEventListener('pagehide',()=>{if(net&&net.host&&!net.started)sendLobby({t:'close',g:net.gid})});
 setInterval(()=>{if(pool&&!$('#paneO').hidden)renderOpens()},30000);
-(async()=>{const sv=store.get('wormstr_game');if(!(inviteG||store.get('wormstr_tab')==='o'||sv||store.get('wormstr_ext')))return;
+(async()=>{const sv=store.get('wormstr_game'),rm=store.get('wormstr_remote'),rp=store.get('wormstr_rmpend');if(!(inviteG||store.get('wormstr_tab')==='o'||sv||store.get('wormstr_ext')||rm||rp))return;
   tab(true);if(!pool)return;
-  if(store.get('wormstr_ext')){for(let i=0;i<30&&!window.nostr;i++)await new Promise(r=>setTimeout(r,100));await useExt()}
+  if(rp&&now()-rp.at<600)remoteStart();
+  if(!(rm&&useRemote(rm))&&store.get('wormstr_ext')){for(let i=0;i<30&&!window.nostr;i++)await new Promise(r=>setTimeout(r,100));await useExt()}
   renderOpens();checkResume()})();
 function setLang(l){if(l===LANG||!LANGS[l])return;LANG=l;try{localStorage.setItem('wormstr_lang',l)}catch(e){}applyStatic();localize();renderPick();renderMaps();renderWho();if(pool)renderOpens();
   const n=$('#n1');if(rival&&['Compu','CPU'].includes(n.value))n.value=tr('cpu');if(customMask&&mapSel.L==='imagen')$('#mapNote').innerHTML=esc(tr('usingImg'))+pickOther();if(teams.length)hud()}
@@ -962,7 +1052,8 @@ $('#lang').addEventListener('click',e=>{const b=e.target.closest('button[data-la
 renderWho();
 
 renderPick();renderMaps();buildWorld(MAPS[0]);prewarm();
-if(qs.get('debug'))window.wdbg=()=>({state,turnNo,turnTeam,wi,turn:net&&net.turn,mine:isMine(),pk:myPk,mh:(()=>{let h=0;for(let i=0;i<mask.length;i+=7)h=(h*31+mask[i]*(i%1009))|0;return h})(),water:WATER,pr,soft,crates:crates.length,units:units.map(u=>({team:u.team,hp:u.hp,dead:u.dead,x:Math.round(u.x),y:Math.round(u.y)})),ai:ai&&{phase:ai.phase,best:ai.best,bs:ai.bs}});
+if(qs.get('debug'))window.wkick=(i,vx,vy,hp)=>{const u=units[i];if(!u)return;u.vx=vx;u.vy=vy;u.grounded=false;u.y-=2;if(hp!=null){u.hp=hp;setLabel(u)}};
+if(qs.get('debug'))window.wdbg=()=>({state,turnNo,turnTeam,wi,turn:net&&net.turn,mine:isMine(),pk:myPk,mh:(()=>{let h=0;for(let i=0;i<mask.length;i+=7)h=(h*31+mask[i]*(i%1009))|0;return h})(),water:WATER,pr,soft,crates:crates.length,units:units.map(u=>({team:u.team,hp:u.hp,dead:u.dead,x:Math.round(u.x),y:Math.round(u.y)})),ai:ai&&{phase:ai.phase,best:ai.best,bs:ai.bs},hold:holdT,pend:!!pend,focus:focusU&&units.indexOf(focusU),kills:turnKills,cam:[Math.round(camX),Math.round(camY)]});
 
 /* ---------- loop ---------- */
 function humanAim(u,dt){const w=WEAP[wi],lock=shotK>0;
@@ -994,17 +1085,26 @@ function step(dt){
   projs=projs.filter(p=>{if(p.done)scene.remove(p.mesh);return!p.done});
   updateCrates(dt);
   if(state==='flying'&&!projs.length){if(shotsLeft>0&&!active.dead&&timer>0){state='aim';if(ctrl()==='ai')ai=newAI(wi);hud()}else toSettle()}
+  if(holdT>0)holdT=Math.max(0,holdT-dt);
   if(state==='settle'){settleT+=dt;const moving=units.some(u=>!u.dead&&!u.grounded);
-    if((!moving&&settleT>.7)||settleT>6){const dying=units.find(u=>!u.dead&&u.hp<=0);if(dying){kill(dying);settleT=0}else finishTurn()}}
+    if(pend){pend.t-=dt;if(pend.u.dead)pend=null;else if(pend.t<=0){kill(pend.u);pend=null;settleT=0;holdT=Math.max(holdT,.8)}}
+    else if(holdT<=0&&((!moving&&settleT>.7)||settleT>6)){const dying=units.find(u=>!u.dead&&u.hp<=0);
+      // primero se ve al que muere, después explota
+      if(dying){pend={u:dying,t:1.2};focusU=dying;dying.doom=1;floatText(dying.x,dying.y-70,tr('bye'),'#ff9b8a')}
+      // y al final festeja el que mató
+      else if(turnKills>0&&!cheered&&active&&!active.dead){cheered=true;focusU=active;holdT=2;settleT=0;cheer(active)}
+      else finishTurn()}}
   for(const g of graves){if(!solid(g.x,g.y+1)){g.y+=170*dt;if(g.y>WATER+30){scene.remove(g.g);g.gone=1}}}
   graves=graves.filter(g=>!g.gone);
 }
 function camUpdate(dt){
   let tx=camX,ty=camY;const fp=projs.find(p=>p.t>=p.delay),w=WEAP[wi];
-  if(fp){tx=fp.x;ty=fp.y}else if(state==='aim'&&w.kind==='target'&&active){tx=tgt.x;ty=tgt.y}else if(active&&!active.dead){tx=active.x;ty=active.y-60}
+  const air=state==='settle'&&!focusU&&units.filter(u=>!u.dead&&!u.grounded).sort((a,b)=>Math.hypot(b.vx,b.vy)-Math.hypot(a.vx,a.vy))[0];
+  if(focusU&&(pend||holdT>0)){tx=clamp(focusU.x,-1500,W+1500);ty=(focusU.sinkT!=null?WATER:focusU.y)-50}
+  else if(fp){tx=fp.x;ty=fp.y}else if(air){tx=air.x;ty=air.y-40}else if(state==='aim'&&w.kind==='target'&&active){tx=tgt.x;ty=tgt.y}else if(active&&!active.dead){tx=active.x;ty=active.y-60}
   tx+=pan.x;ty+=pan.y;const k=1-Math.exp(-dt*4);camX+=(tx-camX)*k;camY+=(ty-camY)*k;
   const base=Math.min(950,Math.max(600,700/camera.aspect));const vh=curVH=base*zoom,vw=vh*camera.aspect;
-  camX=clamp(camX,Math.min(W/2,vw/2-200),Math.max(W/2,W-vw/2+200));
+  const fx=focusU&&(pend||holdT>0)?clamp(focusU.x,-1500,W+1500):W/2;camX=clamp(camX,Math.min(W/2,vw/2-200,fx),Math.max(W/2,W-vw/2+200,fx));
   let y3=H-camY;const lo=vh/2-110;y3=clamp(y3,lo,Math.max(lo,H+200-vh/2));camY=H-y3;
   const dist=vh/2/Math.tan(camera.fov*Math.PI/360),sx=rnd()*shake,sy=rnd()*shake;shake*=Math.pow(.02,dt);
   camera.position.set(camX+sx,y3+sy+vh*.1,dist);camera.lookAt(camX+sx,y3+sy,0);
@@ -1015,7 +1115,13 @@ function loop(now){requestAnimationFrame(loop);
   const dt=Math.min(.05,(now-last)/1000);last=now;TT+=dt;
   if(state!=='setup'){if(!document.hidden)adapt(dt);acc+=dt;let k=0;while(acc>=1/120&&k<12){step(1/120);acc-=1/120;k++}if(k>=12)acc=0}
   aiThink();
-  for(const u of units){if(u.dead)continue;u.obj.position.set(u.x,H-u.y,0);const b=1+Math.sin(TT*3+u.x*.1)*.03;u.bod.scale.set(u.facing*1.3,1.3*b,1.3);u.gun.visible=u===active&&state==='aim';u.gun.rotation.z=u.aim}
+  for(const u of units){
+    if(u.dead){if(u.sinkT!=null)sinkAnim(u,dt);continue}
+    u.obj.position.set(u.x,H-u.y,0);const b=1+Math.sin(TT*3+u.x*.1)*.03;u.bod.scale.set(u.facing*1.3,1.3*b,1.3);
+    if(u.doom){u.obj.position.x+=Math.sin(TT*60)*1.6;u.bod.scale.y*=1-.08*Math.abs(Math.sin(TT*14))}
+    if(u.cheerT>0){u.cheerT-=dt;const k=u.cheerT;u.obj.position.y+=Math.abs(Math.sin(k*9))*22*Math.min(1,k);u.bod.rotation.y=k>.5?(2-k)*Math.PI*2.67:0;
+      if(Math.random()<dt*14)puff(u.x+rnd()*20,u.y-40,{c:pick([0xff4d6d,0xffd23f,0x7dff7a,0x4dc3ff]),s:2,l:1,vx:rnd()*120,vy:150+Math.random()*120,g:420,fade:false,z:36})}
+    else if(u.bod.rotation.y)u.bod.rotation.y=0;u.gun.visible=u===active&&state==='aim';u.gun.rotation.z=u.aim}
   const w=WEAP[wi],showAim=state==='aim'&&active&&!active.dead,showT=showAim&&w.kind==='target';
   arrow.visible=!!showAim;ret.visible=!!showAim&&!showT&&w.kind!=='melee'&&w.kind!=='drop'&&w.kind!=='walk';tmark.visible=!!showT;beamG.visible=!!showT&&w.sub==='beam';
   if(showAim){arrow.position.set(active.x,H-active.y+84+Math.sin(TT*5)*4,0);arrow.rotation.y+=dt*2;ret.position.set(active.x+Math.cos(active.aim)*active.facing*62,H-(active.y-14)+Math.sin(active.aim)*62,8)}

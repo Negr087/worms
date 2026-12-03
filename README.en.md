@@ -36,7 +36,10 @@ npx serve .
 - **Against the computer:** under "Player 2 is", pick *Easy CPU* or *Hard CPU*. The AI simulates hundreds of shots (bazooka, grenade, shotgun) with the turn's wind and picks the best one; the easy one adds some error.
 - **Online · Nostr:** one player creates the game and shares the link (`?g=<id>`), or the other picks it from "Open games". The first one to join plays.
 
-Identity: if there is a NIP-07 extension (Alby, nos2x…) it is used, and the name and picture are read from kind 0. Otherwise a guest key is generated and kept in `localStorage`. The choice is remembered: on reload it reconnects with the extension.
+Identity (the choice is remembered on reload):
+- **NIP-07 extension** (Alby, nos2x…): the name and picture are read from kind 0.
+- **NIP-46 remote signer**, meant for phones: the "Remote signer" button shows a `nostrconnect://` QR to scan with Amber, Primal, nsec.app or another signer, plus an "Open signer app" button when the signer is on the same phone. You can also paste a `bunker://…` or a NIP-05 `name@domain`. The signer is used only once: it signs a proof (kind 27172, `p` tag with a local session key) saying that key plays on behalf of your npub. Game events are signed by the session key, so the phone does not ask you to approve every shot. The opponent verifies the proof and sees your npub with ✓ in the lobby.
+- **Guest:** otherwise a key is generated and kept in `localStorage`.
 
 **Accidental reload or close:** the game in progress is saved (3 hours). When you come back, "Back to the game" shows up: the game downloads the game history from the relays and re-simulates every shot to rebuild the terrain. If you were waiting for an opponent, the same game is published again.
 
@@ -57,6 +60,8 @@ Q (or the weapon button) opens the menu; 1-9 pick directly. Limited weapons show
 | Twig | Places a wooden beam where you aim. |
 
 Each bug also has a **special weapon**: Tunnel (worm), Swarm of ants that walk to the enemy (ant), rolling Shell (snail), Charge (beetle) and Tongue that pulls the opponent toward you (frog).
+
+**Deaths on camera:** when a bug dies the camera stays with it. If it falls in the water you see it splash about and sink; if it runs out of health it shakes for a second before it blows up. Then the camera goes back to the shooter, who celebrates if they killed someone on the other team.
 
 From turn 3, **crates** may parachute in: health (+30) or ammo for a weapon. From turn 21 there is **sudden death** and the water rises every turn.
 
@@ -80,7 +85,7 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 |---|---|---|---|
 | 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 2), name, bug, bugs per team, map |
 | 7171 + tag `t=wormstr-open` | `close` | host | removes the game from the lobby |
-| 7171 | `join` | guest | name, bug |
+| 7171 | `join` | guest | name, bug, optional `proof` (also sent in `open`) |
 | 7171 | `start` | host | `cfg`: seed, map, players with pubkey, who goes first |
 | 7171 | `shot` | player on turn | turn number, `k` (shot number within the turn), weapon, power, chosen point (`tx`,`ty`), snapshot |
 | 7171 | `end` | player on turn | turn number, final snapshot (`u` bugs, `c` crates, `a` ammo) |
@@ -92,7 +97,9 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 - Terrain, decorations, starting positions, names, wind and crates come from an RNG seeded with the `start` seed. Both clients generate the same thing. The RNG is not used during the simulation, only at the start of each turn.
 - Physics runs at a fixed step (1/120 s). Given the same shot and the same starting state, the simulation gives the same result on both sides.
 - The player on turn is the authority. When their turn ends they publish `end` with everyone's health and position, and the other side corrects itself before the next turn. That way, if a browser rounds differently, the error does not build up.
+- The shooter applies to its own state the same rounded snapshot it publishes, so both sides simulate from exactly the same numbers.
 - Only events from the game's two pubkeys are accepted. nostr-tools verifies the signatures.
+- With a remote signer, the game pubkey is the session key; `proof` is the event signed by the npub that authorizes it. Older clients ignore it and see the session key.
 - If the opponent sends nothing 60 s after their time runs out (or never sends the `end`), they forfeit. That is enough time to reload and resume.
 - The lobby only shows games with the same protocol version. The host re-publishes `open` every 60 s while waiting, and the lobby hides games not renewed in 2.5 min. An `open` newer than a `close` reopens the game.
 - If the host does not answer a `join` within 15 s, the guest sees a notice and can pick another game.

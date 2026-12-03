@@ -36,7 +36,10 @@ npx serve .
 - **Contra la compu:** en "Jugador 2 es" elegí *Compu fácil* o *Compu difícil*. La IA simula cientos de tiros (bazuca, granada, escopeta) con el viento del turno y elige el mejor; la fácil le agrega error.
 - **Online · Nostr:** uno crea la partida y comparte el link (`?g=<id>`) o el otro la elige en "Partidas abiertas". El primero que se une juega.
 
-Identidad: si hay extensión NIP-07 (Alby, nos2x…) se usa esa y se lee el nombre y la foto del kind 0. Si no, se genera una clave de invitado guardada en `localStorage`. La elección queda guardada: al recargar se vuelve a conectar con la extensión.
+Identidad (la elección queda guardada al recargar):
+- **Extensión NIP-07** (Alby, nos2x…): se lee el nombre y la foto del kind 0.
+- **Firmador remoto NIP-46**, pensado para el celular: el botón "Firmador remoto" muestra un QR `nostrconnect://` para escanear con Amber, Primal, nsec.app u otro firmador, y un botón "Abrir app firmadora" si el firmador está en el mismo celular. También se puede pegar un `bunker://…` o un `nombre@dominio` con NIP-05. El firmador se usa una sola vez: firma una prueba (kind 27172, tag `p` con una clave de sesión local) que dice que esa clave juega en nombre de tu npub. Los eventos de la partida los firma la clave de sesión, así el celular no pide aprobar cada disparo. El rival verifica la prueba y en el lobby ve tu npub con ✓.
+- **Invitado:** si no, se genera una clave guardada en `localStorage`.
 
 **Recargar o cerrar sin querer:** la partida en curso queda guardada (3 horas). Al volver aparece "Volver a la partida": el juego baja el historial de la partida de los relays y vuelve a simular todos los disparos para reconstruir el terreno. Si estabas esperando rival, se vuelve a publicar la misma partida.
 
@@ -57,6 +60,8 @@ Q (o el botón del arma) abre el menú; 1-9 eligen directo. Las armas con munici
 | Ramita | Pone una viga de madera donde apuntás. |
 
 Cada bicho tiene además un **arma especial**: Túnel (lombriz), Enjambre de hormigas que caminan hasta el enemigo (hormiga), Caparazón que rueda (caracol), Embestida (escarabajo) y Lengua que tira al rival hacia vos (rana).
+
+**Muertes en cámara:** cuando un bicho muere la cámara se queda con él. Si cae al agua se lo ve patalear y hundirse; si se queda sin vida, tiembla un segundo antes de explotar. Al final la cámara vuelve con el que disparó, que festeja si mató a alguien del otro equipo.
 
 Desde el turno 3 pueden caer **cajas** en paracaídas: vida (+30) o munición de un arma. Desde el turno 21 hay **muerte súbita** y el agua sube en cada turno.
 
@@ -80,7 +85,7 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 |---|---|---|---|
 | 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 2), nombre, bicho, bichos por equipo, mapa |
 | 7171 + tag `t=wormstr-open` | `close` | host | saca la partida del lobby |
-| 7171 | `join` | invitado | nombre, bicho |
+| 7171 | `join` | invitado | nombre, bicho, `proof` opcional (también va en `open`) |
 | 7171 | `start` | host | `cfg`: seed, mapa, jugadores con pubkey, quién arranca |
 | 7171 | `shot` | jugador de turno | n° de turno, `k` (n° de tiro dentro del turno), arma, potencia, punto elegido (`tx`,`ty`), snapshot |
 | 7171 | `end` | jugador de turno | n° de turno, snapshot final (`u` bichos, `c` cajas, `a` munición) |
@@ -92,7 +97,9 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 - El terreno, la decoración, la posición inicial de los bichos, los nombres, el viento y las cajas salen de un RNG con la `seed` del `start`. Los dos clientes generan lo mismo. Durante la simulación no se usa el RNG, solo al empezar cada turno.
 - La física corre con paso fijo (1/120 s). Con el mismo disparo y el mismo estado inicial, la simulación da lo mismo en los dos lados.
 - El que juega es la autoridad. Al terminar su turno publica `end` con vida y posición de todos, y el otro se corrige con eso antes de pasar al siguiente turno. Así, si un navegador redondea distinto, el error no se acumula.
+- El que dispara aplica a su propio estado el mismo snapshot redondeado que publica, así los dos lados simulan exactamente desde los mismos números.
 - Solo se aceptan eventos de las dos pubkeys de la partida. Las firmas las verifica nostr-tools.
+- Con firmador remoto, la pubkey de la partida es la clave de sesión; `proof` es el evento firmado por la npub que la autoriza. Clientes viejos lo ignoran y ven la clave de sesión.
 - Si el rival no manda nada 60 s después de que se le terminó el tiempo (o no manda el `end`), se le da la partida por perdida. El margen alcanza para recargar y retomar.
 - El lobby solo muestra partidas con la misma versión de protocolo. El anfitrión vuelve a publicar el `open` cada 60 s mientras espera, y el lobby esconde las que no se renovaron en 2,5 min. Un `open` posterior a un `close` reabre la partida.
 - Si el anfitrión no contesta un `join` en 15 s, el invitado ve un aviso y puede elegir otra.
