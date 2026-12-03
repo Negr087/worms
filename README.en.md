@@ -32,7 +32,7 @@ npx serve .
 
 ## Modes
 
-- **Same device:** 2 to 4 teams pass the device around. Each team can be a person or the computer.
+- **Same device:** 2 to 4 teams of 2 to 6 bugs pass the device around. Each team can be a person or the computer.
 - **Against the computer:** under "Player 2 is" (or in each extra team), pick *Easy CPU* or *Hard CPU*. The AI simulates hundreds of shots (bazooka, grenade, shotgun) with the turn's wind and picks the best one; the easy one adds some error.
 - **Online · Nostr:** one player creates the game and shares the link (`?g=<id>`), or the other picks it from "Open games". The first one to join plays. When it ends, **Rematch** offers the opponent another game (private, with a new map).
 - **Spectators:** "Live now" lists games being played. "Watch" downloads the history from the relays, re-simulates it and keeps following live.
@@ -43,13 +43,17 @@ During a game, the 😀 button sends emotes and quick phrases (online, the oppon
 Identity (the choice is remembered on reload):
 - **NIP-07 extension** (Alby, nos2x…): the name and picture are read from kind 0.
 - **NIP-46 remote signer**, meant for phones: the "Remote signer" button shows a `nostrconnect://` QR to scan with Amber, Primal, nsec.app or another signer, plus an "Open signer app" button when the signer is on the same phone. You can also paste a `bunker://…` or a NIP-05 `name@domain`. The signer is used only once: it signs a proof (kind 27172, `p` tag with a local session key) saying that key plays on behalf of your npub. Game events are signed by the session key, so the phone does not ask you to approve every shot. The opponent verifies the proof and sees your npub with ✓ in the lobby.
-- **Guest:** otherwise a key is generated and kept in `localStorage`.
+- **Guest:** otherwise a key is generated and kept in `localStorage`. "Log out" goes back to guest.
+
+**Post on Nostr:** once you create a game you can post the invitation (with the link), and at the end the result. You can edit the text before posting. It is a public note (kind 1, tag `t=wormstr`) signed with your real identity (extension or remote signer; not offered to guests). It goes to your write relays (kind 10002) and the game relays. The opponent is mentioned (`nostr:npub…` + `p` tag) only if they have a profile, so a guest key is never mentioned.
 
 **Accidental reload or close:** the game in progress is saved (3 hours). When you come back, "Back to the game" shows up: the game downloads the game history from the relays and re-simulates every shot to rebuild the terrain. If you were waiting for an opponent, the same game is published again.
 
 ## Weapons
 
 Q (or the weapon button) opens the menu; 1-9 pick directly. Limited weapons show `×N`. After firing you can keep walking or jumping until your shot explodes.
+
+**Controls:** ← → walk · ↑ ↓ aim · Space fire (hold to charge) · Enter jump · Backspace backflip (higher and almost vertical) · Escape pause. **With a mouse:** moving aims (or moves the marker of point weapons), click fires and holding charges, right-drag moves the camera and the wheel zooms. On phones there are on-screen buttons, including "Flip".
 
 | Weapon | How it works |
 |---|---|
@@ -62,6 +66,7 @@ Q (or the weapon button) opens the menu; 1-9 pick directly. Limited weapons show
 | Air strike | Pick a spot (arrow keys or tap the map) and 5 bombs fall. Not available in the Cave. |
 | Teleport | Pick a free spot and appear there. |
 | Twig | Places a wooden beam where you aim. |
+| Ninja rope | Fire shoots it and it hooks on; ← → swing, ↑ ↓ shorten or lengthen it. Fire again lets go, and in the air you can shoot it again. It does not use up your turn: once down you can pick another weapon. |
 
 Each bug also has a **special weapon**:
 
@@ -107,7 +112,7 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 
 | Kind | `t` | Who | What it carries |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 3), name, bug, bugs per team, map |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 4), name, bug, bugs per team, map |
 | 7171 + tag `t=wormstr-open` | `close` | host | removes the game from the lobby |
 | 7171 | `join` | guest | name, bug, optional `proof` (also sent in `open`) |
 | 7171 | `start` | host | `cfg`: seed, map, players with pubkey, who goes first |
@@ -119,7 +124,7 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 | 7171 + tag `t=wormstr-open` | `live` / `done` | host | the game is being played (players, map; repeated every 2 min) / it ended |
 | 7171 + tag `t=wormstr-result` | `result` | the loser | winner and loser (pubkey, name, `proof`), turns |
 | 27171 (ephemeral) | `emo` | player | index of an emote or quick phrase |
-| 27171 (ephemeral) | `mv` | player on turn | live position, aim, weapon and chosen point, 4 times per second (also while escaping after firing) |
+| 27171 (ephemeral) | `mv` | player on turn | live position, aim, weapon and chosen point, 4 times per second (also while escaping after firing; ~8 per second in the air or on the rope). On the rope it carries the anchor point (`rx`,`ry`), and `fl` marks a backflip |
 
 **How it stays in sync:**
 - Terrain, decorations, starting positions, names, wind and crates come from an RNG seeded with the `start` seed. Both clients generate the same thing. The RNG is not used during the simulation, only at the start of each turn.

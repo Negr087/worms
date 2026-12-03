@@ -32,7 +32,7 @@ npx serve .
 
 ## Modos
 
-- **Mismo celu:** de 2 a 4 equipos que se pasan el dispositivo. Cada equipo puede ser una persona o la compu.
+- **Mismo celu:** de 2 a 4 equipos de 2 a 6 bichos que se pasan el dispositivo. Cada equipo puede ser una persona o la compu.
 - **Contra la compu:** en "Jugador 2 es" (o en cada equipo extra) elegí *Compu fácil* o *Compu difícil*. La IA simula cientos de tiros (bazuca, granada, escopeta) con el viento del turno y elige el mejor; la fácil le agrega error.
 - **Online · Nostr:** uno crea la partida y comparte el link (`?g=<id>`) o el otro la elige en "Partidas abiertas". El primero que se une juega. Al terminar, **Revancha** le ofrece al rival otra partida (privada, con mapa nuevo).
 - **Espectadores:** en "En juego" aparecen las partidas que se están jugando. "Mirar" baja la historia de los relays, la vuelve a simular y sigue en vivo.
@@ -43,13 +43,17 @@ Durante la partida: el botón 😀 manda emotes y frases rápidas (online le lle
 Identidad (la elección queda guardada al recargar):
 - **Extensión NIP-07** (Alby, nos2x…): se lee el nombre y la foto del kind 0.
 - **Firmador remoto NIP-46**, pensado para el celular: el botón "Firmador remoto" muestra un QR `nostrconnect://` para escanear con Amber, Primal, nsec.app u otro firmador, y un botón "Abrir app firmadora" si el firmador está en el mismo celular. También se puede pegar un `bunker://…` o un `nombre@dominio` con NIP-05. El firmador se usa una sola vez: firma una prueba (kind 27172, tag `p` con una clave de sesión local) que dice que esa clave juega en nombre de tu npub. Los eventos de la partida los firma la clave de sesión, así el celular no pide aprobar cada disparo. El rival verifica la prueba y en el lobby ve tu npub con ✓.
-- **Invitado:** si no, se genera una clave guardada en `localStorage`.
+- **Invitado:** si no, se genera una clave guardada en `localStorage`. "Cerrar sesión" vuelve a invitado.
+
+**Publicar en Nostr:** con la partida creada se puede publicar la invitación (con el link), y al terminar el resultado. Antes de publicar se puede editar el texto. Es una nota pública (kind 1, tag `t=wormstr`) firmada con tu identidad real (extensión o firmador remoto; no se ofrece a invitados). Se publica en tus relays de escritura (kind 10002) y en los del juego. El rival se menciona (`nostr:npub…` + tag `p`) solo si tiene perfil, así no se menciona una clave de invitado.
 
 **Recargar o cerrar sin querer:** la partida en curso queda guardada (3 horas). Al volver aparece "Volver a la partida": el juego baja el historial de la partida de los relays y vuelve a simular todos los disparos para reconstruir el terreno. Si estabas esperando rival, se vuelve a publicar la misma partida.
 
 ## Armas
 
 Q (o el botón del arma) abre el menú; 1-9 eligen directo. Las armas con munición limitada muestran `×N`. Después de disparar podés seguir caminando o saltar hasta que explote lo que tiraste.
+
+**Controles:** ← → caminar · ↑ ↓ apuntar · Espacio disparar (mantener carga) · Enter saltar · Borrar mortal hacia atrás (salta más alto y casi vertical) · Escape pausa. **Con mouse:** mover apunta (o mueve la mira de las armas de punto), clic dispara y mantenerlo carga, clic derecho arrastrando mueve la cámara y la rueda hace zoom. En el celular hay botones en pantalla, incluido "Mortal".
 
 | Arma | Cómo se usa |
 |---|---|
@@ -62,6 +66,7 @@ Q (o el botón del arma) abre el menú; 1-9 eligen directo. Las armas con munici
 | Bombardeo | Elegís un punto (flechas o tocando el mapa) y caen 5 bombas. No anda en la Cueva. |
 | Teletransporte | Elegís un lugar libre y aparecés ahí. |
 | Ramita | Pone una viga de madera donde apuntás. |
+| Soga | Fuego la tira y se engancha; ← → te balancean, ↑ ↓ la acortan o alargan. Fuego de nuevo la suelta, y en el aire la podés volver a tirar. No gasta el turno: al bajar podés elegir otra arma. |
 
 Cada bicho tiene además un **arma especial**:
 
@@ -107,7 +112,7 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 
 | Kind | `t` | Quién | Qué lleva |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 3), nombre, bicho, bichos por equipo, mapa |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 4), nombre, bicho, bichos por equipo, mapa |
 | 7171 + tag `t=wormstr-open` | `close` | host | saca la partida del lobby |
 | 7171 | `join` | invitado | nombre, bicho, `proof` opcional (también va en `open`) |
 | 7171 | `start` | host | `cfg`: seed, mapa, jugadores con pubkey, quién arranca |
@@ -119,7 +124,7 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 | 7171 + tag `t=wormstr-open` | `live` / `done` | host | la partida está en juego (jugadores, mapa; se repite cada 2 min) / terminó |
 | 7171 + tag `t=wormstr-result` | `result` | el que perdió | ganador y perdedor (pubkey, nombre, `proof`), turnos |
 | 27171 (efímero) | `emo` | jugador | índice de emote o frase rápida |
-| 27171 (efímero) | `mv` | jugador de turno | posición, puntería, arma y punto elegido en vivo, 4 por segundo (también mientras escapa después de disparar) |
+| 27171 (efímero) | `mv` | jugador de turno | posición, puntería, arma y punto elegido en vivo, 4 por segundo (también mientras escapa después de disparar; ~8 por segundo en el aire o con la soga). Con la soga lleva el punto de enganche (`rx`,`ry`), y `fl` marca una mortal |
 
 **Cómo se mantiene sincronizado:**
 - El terreno, la decoración, la posición inicial de los bichos, los nombres, el viento y las cajas salen de un RNG con la `seed` del `start`. Los dos clientes generan lo mismo. Durante la simulación no se usa el RNG, solo al empezar cada turno.
