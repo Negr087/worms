@@ -97,6 +97,10 @@ When an explosion or a hit sends a bug flying hard, it **slides** along the grou
 
 From turn 3, **crates** may parachute in: health (+30, white with a cross), ammo for a weapon (wooden) or tools (blue: +15 s of turn time or double damage on the next shot). If an explosion hits a wooden or blue crate, the crate blows up too. From turn 21 there is **sudden death** and the water rises every turn.
 
+## Sound
+
+All audio is generated with Web Audio, with no recorded files. Each map has its own music theme (bass, chords, melody and drums) that speeds up in sudden death, and its own ambience: wind that follows the turn's wind, birds, seagulls and waves, echoing drips in the cave or flies in the junkyard. Bugs have voices ("ouch!", "yay!", "bye!"), each species with its own pitch, and there are sounds for steps, rope, crates, fuses and the countdown in the last 5 seconds.
+
 ## Maps
 
 Garden, Anthill (tunnels), Mountain, Cave (with a ceiling), Archipelago, Junkyard (cans and planks) or random. In local mode you can also upload an image: transparent areas (or light areas, if it has no transparency) are air and the rest is ground.

@@ -97,6 +97,10 @@ Cuando una explosión o un golpe tira a un bicho con fuerza, al caer **se desliz
 
 Desde el turno 3 pueden caer **cajas** en paracaídas: vida (+30, blanca con cruz), munición de un arma (de madera) o herramientas (azules: +15 s de turno o doble daño en el próximo tiro). Si una explosión le pega a una caja de madera o azul, la caja explota también. Desde el turno 21 hay **muerte súbita** y el agua sube en cada turno.
 
+## Sonido
+
+Todo el audio se genera con Web Audio, sin archivos grabados. Cada mapa tiene su propio tema musical (con bajo, acordes, melodía y batería) que se acelera en la muerte súbita, y su ambiente: viento que sigue al viento del turno, pájaros, gaviotas y olas, gotas con eco en la cueva o moscas en el basural. Los bichos tienen voz ("¡ay!", "¡yupi!", "¡chau!"), cada especie con su tono, y hay sonidos para pasos, soga, cajas, mecha y la cuenta regresiva de los últimos 5 segundos.
+
 ## Mapas
 
 Huerta, Hormiguero (túneles), Montaña, Cueva (con techo), Archipiélago, Basural (latas y tablones) o al azar. En modo local también podés subir una imagen: lo transparente (o lo claro, si no tiene transparencia) es aire y el resto es tierra.
