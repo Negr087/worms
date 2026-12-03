@@ -33,6 +33,7 @@ npx serve .
 ## Modes
 
 - **Same device:** 2 to 4 teams of 2 to 6 bugs pass the device around. Each team can be a person or the computer.
+- **Health:** each bug starts with 100, 150 or 200 (picked when setting up the game, online too).
 - **Against the computer:** under "Player 2 is" (or in each extra team), pick *Easy CPU* or *Hard CPU*. The AI simulates hundreds of shots (bazooka, grenade, shotgun) with the turn's wind and picks the best one; the easy one adds some error.
 - **Online · Nostr:** one player creates the game and shares the link (`?g=<id>`), or the other picks it from "Open games". The first one to join plays. When it ends, **Rematch** offers the opponent another game (private, with a new map).
 - **Spectators:** "Live now" lists games being played. "Watch" downloads the history from the relays, re-simulates it and keeps following live.
@@ -92,6 +93,8 @@ The characters are transparent PNG sprites: the originals are in `sprites/` and 
 
 **Deaths on camera:** when a bug dies the camera stays with it. If it falls in the water you see it splash about and sink; if it runs out of health it shakes for a second before it blows up. Then the camera goes back to the shooter, who celebrates if they killed someone on the other team.
 
+When an explosion or a hit sends a bug flying hard, it **slides** along the ground after landing until it stops (further downhill, less uphill) and may end up in the water.
+
 From turn 3, **crates** may parachute in: health (+30) or ammo for a weapon. From turn 21 there is **sudden death** and the water rises every turn.
 
 ## Maps
@@ -112,7 +115,7 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 
 | Kind | `t` | Who | What it carries |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 4), name, bug, bugs per team, map |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 5), name, bug, bugs per team, health (`hp`), map |
 | 7171 + tag `t=wormstr-open` | `close` | host | removes the game from the lobby |
 | 7171 | `join` | guest | name, bug, optional `proof` (also sent in `open`) |
 | 7171 | `start` | host | `cfg`: seed, map, players with pubkey, who goes first |
