@@ -2,7 +2,7 @@
 
 # Wormstr
 
-Turn-based artillery between bugs (worm, ant, snail, beetle, frog) in three.js, with online games over Nostr.
+Turn-based artillery between 15 bugs (worm, ant, snail, beetle, ostrich, ladybug, bee, fly, mosquito, grasshopper, mantis, spider, scorpion, caterpillar and butterfly) in three.js, with online games over Nostr.
 
 **Play:** https://wormstr.vercel.app
 
@@ -32,9 +32,13 @@ npx serve .
 
 ## Modes
 
-- **Same device:** two players pass the device around.
-- **Against the computer:** under "Player 2 is", pick *Easy CPU* or *Hard CPU*. The AI simulates hundreds of shots (bazooka, grenade, shotgun) with the turn's wind and picks the best one; the easy one adds some error.
-- **Online · Nostr:** one player creates the game and shares the link (`?g=<id>`), or the other picks it from "Open games". The first one to join plays.
+- **Same device:** 2 to 4 teams pass the device around. Each team can be a person or the computer.
+- **Against the computer:** under "Player 2 is" (or in each extra team), pick *Easy CPU* or *Hard CPU*. The AI simulates hundreds of shots (bazooka, grenade, shotgun) with the turn's wind and picks the best one; the easy one adds some error.
+- **Online · Nostr:** one player creates the game and shares the link (`?g=<id>`), or the other picks it from "Open games". The first one to join plays. When it ends, **Rematch** offers the opponent another game (private, with a new map).
+- **Spectators:** "Live now" lists games being played. "Watch" downloads the history from the relays, re-simulates it and keeps following live.
+- **Leaderboard:** when an online game ends, the loser publishes the signed result. The leaderboard (in the Online tab) only counts those, so nobody can claim wins the other side did not sign. Leaving counts as a loss.
+
+During a game, the 😀 button sends emotes and quick phrases (online, the opponent gets them in their own language) and ♪ turns the music on or off.
 
 Identity (the choice is remembered on reload):
 - **NIP-07 extension** (Alby, nos2x…): the name and picture are read from kind 0.
@@ -59,7 +63,27 @@ Q (or the weapon button) opens the menu; 1-9 pick directly. Limited weapons show
 | Teleport | Pick a free spot and appear there. |
 | Twig | Places a wooden beam where you aim. |
 
-Each bug also has a **special weapon**: Tunnel (worm), Swarm of ants that walk to the enemy (ant), rolling Shell (snail), Charge (beetle) and Tongue that pulls the opponent toward you (frog).
+Each bug also has a **special weapon**:
+
+| Bug | Special |
+|---|---|
+| Worm | Tunnel: digs where you aim. |
+| Ant | Swarm: 5 ants that walk to the enemy. |
+| Snail | Shell that rolls and explodes. |
+| Beetle | Charge: rushes forward and flings them. |
+| Ostrich | Zap: a lightning bolt strikes where you pick. |
+| Ladybug | Spots: like the acorn, but splits into 7. |
+| Bee | Stinger: a long, strong direct shot. |
+| Fly | Flies: 3 fast flies that walk and explode. |
+| Mosquito | Bite: a hit that gives you back the health it takes. |
+| Grasshopper | Kick: sends them flying very far. |
+| Mantis | Scythe: the strongest melee hit. |
+| Spider | Web: pulls the opponent toward you. |
+| Scorpion | Pincers: steps forward and hits. |
+| Caterpillar | Cocoon: a heavy bomb that does not bounce. |
+| Butterfly | Flight: appear where you pick. |
+
+The characters are transparent PNG sprites: the originals are in `sprites/` and the 40% versions the game uses are in `sprites/game/`. Each bug has an outline in its team color.
 
 **Deaths on camera:** when a bug dies the camera stays with it. If it falls in the water you see it splash about and sink; if it runs out of health it shakes for a second before it blows up. Then the camera goes back to the shooter, who celebrates if they killed someone on the other team.
 
@@ -83,7 +107,7 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 
 | Kind | `t` | Who | What it carries |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 2), name, bug, bugs per team, map |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 3), name, bug, bugs per team, map |
 | 7171 + tag `t=wormstr-open` | `close` | host | removes the game from the lobby |
 | 7171 | `join` | guest | name, bug, optional `proof` (also sent in `open`) |
 | 7171 | `start` | host | `cfg`: seed, map, players with pubkey, who goes first |
@@ -91,6 +115,10 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 | 7171 | `end` | player on turn | turn number, final snapshot (`u` bugs, `c` crates, `a` ammo) |
 | 7171 | `quit` | either | forfeit |
 | 7171 | `back` | the one who resumed | turn number; the other side gives back time if it was their turn |
+| 7171 | `rematch` | either, at the end | id of the new game; the other side joins with `join` |
+| 7171 + tag `t=wormstr-open` | `live` / `done` | host | the game is being played (players, map; repeated every 2 min) / it ended |
+| 7171 + tag `t=wormstr-result` | `result` | the loser | winner and loser (pubkey, name, `proof`), turns |
+| 27171 (ephemeral) | `emo` | player | index of an emote or quick phrase |
 | 27171 (ephemeral) | `mv` | player on turn | live position, aim, weapon and chosen point, 4 times per second (also while escaping after firing) |
 
 **How it stays in sync:**
@@ -108,6 +136,6 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 ## To do
 
 - Have both sides contribute to the seed (commit-reveal) so the host cannot choose the map.
-- Sats wagers with zaps or NWC, and a public leaderboard.
-- More than two teams.
+- Sats wagers with zaps or NWC.
+- More than two teams in online mode.
 - Image maps in online mode (the mask would need to be sent compressed).

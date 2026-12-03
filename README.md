@@ -2,7 +2,7 @@
 
 # Wormstr
 
-Artillería por turnos entre bichos (lombriz, hormiga, caracol, escarabajo, rana) en three.js, con partidas online sobre Nostr.
+Artillería por turnos entre 15 bichos (lombriz, hormiga, caracol, escarabajo, avestruz, vaquita, abeja, mosca, mosquito, saltamontes, mantis, araña, escorpión, oruga y mariposa) en three.js, con partidas online sobre Nostr.
 
 **Jugar:** https://wormstr.vercel.app
 
@@ -32,9 +32,13 @@ npx serve .
 
 ## Modos
 
-- **Mismo celu:** dos jugadores se pasan el dispositivo.
-- **Contra la compu:** en "Jugador 2 es" elegí *Compu fácil* o *Compu difícil*. La IA simula cientos de tiros (bazuca, granada, escopeta) con el viento del turno y elige el mejor; la fácil le agrega error.
-- **Online · Nostr:** uno crea la partida y comparte el link (`?g=<id>`) o el otro la elige en "Partidas abiertas". El primero que se une juega.
+- **Mismo celu:** de 2 a 4 equipos que se pasan el dispositivo. Cada equipo puede ser una persona o la compu.
+- **Contra la compu:** en "Jugador 2 es" (o en cada equipo extra) elegí *Compu fácil* o *Compu difícil*. La IA simula cientos de tiros (bazuca, granada, escopeta) con el viento del turno y elige el mejor; la fácil le agrega error.
+- **Online · Nostr:** uno crea la partida y comparte el link (`?g=<id>`) o el otro la elige en "Partidas abiertas". El primero que se une juega. Al terminar, **Revancha** le ofrece al rival otra partida (privada, con mapa nuevo).
+- **Espectadores:** en "En juego" aparecen las partidas que se están jugando. "Mirar" baja la historia de los relays, la vuelve a simular y sigue en vivo.
+- **Ranking:** cuando termina una partida online, el que perdió publica el resultado firmado. El ranking (en la pestaña Online) solo cuenta esos resultados, así nadie se puede anotar victorias que el otro no firmó. Abandonar cuenta como derrota.
+
+Durante la partida: el botón 😀 manda emotes y frases rápidas (online le llegan al rival en su idioma) y ♪ prende o apaga la música.
 
 Identidad (la elección queda guardada al recargar):
 - **Extensión NIP-07** (Alby, nos2x…): se lee el nombre y la foto del kind 0.
@@ -59,7 +63,27 @@ Q (o el botón del arma) abre el menú; 1-9 eligen directo. Las armas con munici
 | Teletransporte | Elegís un lugar libre y aparecés ahí. |
 | Ramita | Pone una viga de madera donde apuntás. |
 
-Cada bicho tiene además un **arma especial**: Túnel (lombriz), Enjambre de hormigas que caminan hasta el enemigo (hormiga), Caparazón que rueda (caracol), Embestida (escarabajo) y Lengua que tira al rival hacia vos (rana).
+Cada bicho tiene además un **arma especial**:
+
+| Bicho | Especial |
+|---|---|
+| Lombriz | Túnel: cava en la dirección que apuntás. |
+| Hormiga | Enjambre: 5 hormigas que caminan hasta el enemigo. |
+| Caracol | Caparazón que rueda y explota. |
+| Escarabajo | Embestida: carga hacia adelante y lo revolea. |
+| Avestruz | Zap: un rayo cae donde elegís. |
+| Vaquita | Lunares: como la bellota, pero se parte en 7. |
+| Abeja | Aguijón: tiro directo largo y fuerte. |
+| Mosca | Moscas: 3 moscas rápidas que caminan y explotan. |
+| Mosquito | Picadura: golpe que te devuelve la vida que saca. |
+| Saltamontes | Patada: manda volando lejísimos. |
+| Mantis | Guadaña: el golpe cuerpo a cuerpo más fuerte. |
+| Araña | Telaraña: tira al rival hacia vos. |
+| Escorpión | Pinzas: avanza y golpea. |
+| Oruga | Capullo: bomba pesada que no rebota. |
+| Mariposa | Vuelo: aparecés donde elegís. |
+
+Los personajes son sprites PNG transparentes: los originales están en `sprites/` y las versiones al 40% que usa el juego en `sprites/game/`. Cada bicho lleva un contorno del color de su equipo.
 
 **Muertes en cámara:** cuando un bicho muere la cámara se queda con él. Si cae al agua se lo ve patalear y hundirse; si se queda sin vida, tiembla un segundo antes de explotar. Al final la cámara vuelve con el que disparó, que festeja si mató a alguien del otro equipo.
 
@@ -83,7 +107,7 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 
 | Kind | `t` | Quién | Qué lleva |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 2), nombre, bicho, bichos por equipo, mapa |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 3), nombre, bicho, bichos por equipo, mapa |
 | 7171 + tag `t=wormstr-open` | `close` | host | saca la partida del lobby |
 | 7171 | `join` | invitado | nombre, bicho, `proof` opcional (también va en `open`) |
 | 7171 | `start` | host | `cfg`: seed, mapa, jugadores con pubkey, quién arranca |
@@ -91,6 +115,10 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 | 7171 | `end` | jugador de turno | n° de turno, snapshot final (`u` bichos, `c` cajas, `a` munición) |
 | 7171 | `quit` | cualquiera | abandono |
 | 7171 | `back` | el que retomó | n° de turno; el otro le devuelve tiempo si era su turno |
+| 7171 | `rematch` | cualquiera, al terminar | id de la partida nueva; el otro se une con `join` |
+| 7171 + tag `t=wormstr-open` | `live` / `done` | host | la partida está en juego (jugadores, mapa; se repite cada 2 min) / terminó |
+| 7171 + tag `t=wormstr-result` | `result` | el que perdió | ganador y perdedor (pubkey, nombre, `proof`), turnos |
+| 27171 (efímero) | `emo` | jugador | índice de emote o frase rápida |
 | 27171 (efímero) | `mv` | jugador de turno | posición, puntería, arma y punto elegido en vivo, 4 por segundo (también mientras escapa después de disparar) |
 
 **Cómo se mantiene sincronizado:**
@@ -108,6 +136,6 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 ## Pendiente
 
 - Que la seed salga de las dos partes (commit-reveal) para que el host no pueda elegir el mapa.
-- Apuestas en sats con zaps o NWC y un ranking público.
-- Más de dos equipos.
+- Apuestas en sats con zaps o NWC.
+- Más de dos equipos en modo online.
 - Mapa desde imagen en modo online (habría que mandar la máscara comprimida).
