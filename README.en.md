@@ -95,7 +95,7 @@ The characters are transparent PNG sprites: the originals are in `sprites/` and 
 
 When an explosion or a hit sends a bug flying hard, it **slides** along the ground after landing until it stops (further downhill, less uphill) and may end up in the water.
 
-From turn 3, **crates** may parachute in: health (+30) or ammo for a weapon. From turn 21 there is **sudden death** and the water rises every turn.
+From turn 3, **crates** may parachute in: health (+30, white with a cross), ammo for a weapon (wooden) or tools (blue: +15 s of turn time or double damage on the next shot). If an explosion hits a wooden or blue crate, the crate blows up too. From turn 21 there is **sudden death** and the water rises every turn.
 
 ## Maps
 
@@ -115,7 +115,7 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 
 | Kind | `t` | Who | What it carries |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 5), name, bug, bugs per team, health (`hp`), map |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 6), name, bug, bugs per team, health (`hp`), map |
 | 7171 + tag `t=wormstr-open` | `close` | host | removes the game from the lobby |
 | 7171 | `join` | guest | name, bug, optional `proof` (also sent in `open`) |
 | 7171 | `start` | host | `cfg`: seed, map, players with pubkey, who goes first |

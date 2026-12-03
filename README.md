@@ -95,7 +95,7 @@ Los personajes son sprites PNG transparentes: los originales están en `sprites/
 
 Cuando una explosión o un golpe tira a un bicho con fuerza, al caer **se desliza** por el suelo hasta frenar (más en bajada, menos en subida) y puede terminar en el agua.
 
-Desde el turno 3 pueden caer **cajas** en paracaídas: vida (+30) o munición de un arma. Desde el turno 21 hay **muerte súbita** y el agua sube en cada turno.
+Desde el turno 3 pueden caer **cajas** en paracaídas: vida (+30, blanca con cruz), munición de un arma (de madera) o herramientas (azules: +15 s de turno o doble daño en el próximo tiro). Si una explosión le pega a una caja de madera o azul, la caja explota también. Desde el turno 21 hay **muerte súbita** y el agua sube en cada turno.
 
 ## Mapas
 
@@ -115,7 +115,7 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 
 | Kind | `t` | Quién | Qué lleva |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 5), nombre, bicho, bichos por equipo, energía (`hp`), mapa |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 6), nombre, bicho, bichos por equipo, energía (`hp`), mapa |
 | 7171 + tag `t=wormstr-open` | `close` | host | saca la partida del lobby |
 | 7171 | `join` | invitado | nombre, bicho, `proof` opcional (también va en `open`) |
 | 7171 | `start` | host | `cfg`: seed, mapa, jugadores con pubkey, quién arranca |
