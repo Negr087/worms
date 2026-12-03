@@ -231,6 +231,14 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
   </div>
 </div>
 
+<div id="pause" class="screen">
+  <div class="card" style="max-width:400px;text-align:center">
+    <h2 data-i18n="paused">Pausa</h2>
+    <p id="pauseSub" class="sub"></p>
+    <button id="resumePlay" class="big" data-i18n="keepPlaying">Seguir jugando</button>
+    <button id="leaveGame" class="ghost" data-i18n="leaveGame">Abandonar partida</button>
+  </div>
+</div>
 <div id="over" class="screen">
   <div class="card" style="max-width:440px;text-align:center">
     <img class="winlogo" src="icons/logo-256.png" alt="" width="96" height="96">
@@ -269,6 +277,7 @@ const LANGS={
     liveGames:'En juego',noLive:'Nadie está jugando ahora.',watch:'Mirar',watching:'Mirando',spectTitle:'Modo espectador',inactive:'La partida quedó inactiva.',loadingGame:'Bajando la partida…',
     ranking:'Ranking',rankLoading:'Buscando resultados…',rankEmpty:'Todavía no hay partidas terminadas.',rankNote:'Cuenta las derrotas firmadas por el que perdió.',wl:(w,l)=>w+' G · '+l+' P',
     rmSent:'Revancha ofrecida, esperando respuesta…',rmOffer:n=>n+' quiere la revancha',rmAccept:'Aceptar revancha',rmJoining:'Uniéndote a la revancha…',rmNo:'El rival no respondió.',
+    paused:'Pausa',keepPlaying:'Seguir jugando',leaveGame:'Abandonar partida',stopWatching:'Dejar de mirar',pausedLocal:'El juego está frenado.',pausedNet:'Online el juego sigue corriendo. Si abandonás, perdés la partida.',pausedSpect:'La partida sigue mientras tanto.',
     emotes:'Emotes',music:'Música',said:['¡GG!','¡Buena!','¡Uy!','¡Apurate!'],
     guest:'Invitado',genKey:'Generando clave…',localKey:' · clave local',connected:'Conectado',
     noExt:'No encontré una extensión NIP-07 (Alby, nos2x, Nostash…). Seguís como invitado.',extRejected:'La extensión rechazó la conexión.',pubFail:'No pude publicar en ningún relay. Revisá la lista de relays.',
@@ -300,6 +309,7 @@ const LANGS={
     liveGames:'Live now',noLive:'Nobody is playing right now.',watch:'Watch',watching:'Watching',spectTitle:'Spectator mode',inactive:'The game went idle.',loadingGame:'Downloading the game…',
     ranking:'Leaderboard',rankLoading:'Looking for results…',rankEmpty:'No finished games yet.',rankNote:'Counts losses signed by the player who lost.',wl:(w,l)=>w+' W · '+l+' L',
     rmSent:'Rematch offered, waiting for an answer…',rmOffer:n=>n+' wants a rematch',rmAccept:'Accept rematch',rmJoining:'Joining the rematch…',rmNo:'The opponent did not answer.',
+    paused:'Paused',keepPlaying:'Keep playing',leaveGame:'Leave game',stopWatching:'Stop watching',pausedLocal:'The game is paused.',pausedNet:'Online, the game keeps running. If you leave, you lose.',pausedSpect:'The game goes on meanwhile.',
     emotes:'Emotes',music:'Music',said:['GG!','Nice one!','Oops!','Hurry up!'],
     guest:'Guest',genKey:'Generating key…',localKey:' · local key',connected:'Connected',
     noExt:'No NIP-07 extension found (Alby, nos2x, Nostash…). You stay as a guest.',extRejected:'The extension rejected the connection.',pubFail:'Could not publish to any relay. Check the relay list.',
@@ -905,14 +915,14 @@ function startGame(cfg){
 function prewarm(){const pv=pc;if(!pc)puff(0,-999,{c:0,s:1,l:.01});try{renderer.compile(scene,camera)}catch(e){}pc=pv}
 
 /* ---------- entrada ---------- */
-function press(k){if(keys[k])return;if(state!=='setup'&&!isMine())return;keys[k]=1;if(k!=='f')pan.x=pan.y=0;
+function press(k){if(keys[k]||paused)return;if(state!=='setup'&&!isMine())return;keys[k]=1;if(k!=='f')pan.x=pan.y=0;
   if(k==='f'&&state==='aim'){if(menuOpen){openWMenu(false);return}if(WEAP[wi].charge){charging=true;power=0;$('#powerWrap').classList.add('on')}else fire()}}
 function release(k){if(!keys[k])return;keys[k]=0;if(k==='f'&&charging&&state==='aim'&&isMine())fire()}
 const KM={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',' ':'f'};
 addEventListener('keydown',e=>{if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;const k=KM[e.key],ingame=$('#hud').classList.contains('on');
   if(k){e.preventDefault();press(k)}else if(e.key==='Enter')jump();
   else if(ingame&&(e.key==='q'||e.key==='Q'||e.key==='Tab')){e.preventDefault();openWMenu(!menuOpen)}
-  else if(e.key==='Escape')openWMenu(false);
+  else if(e.key==='Escape'){if($('#pause').classList.contains('on'))closePause();else if(menuOpen)openWMenu(false);else if(ingame)openPause()}
   else if(ingame&&/^[1-9]$/.test(e.key)){const i=visW()[+e.key-1];if(i!=null)selectW(i)}});
 addEventListener('keyup',e=>{const k=KM[e.key];if(k)release(k)});
 for(const b of document.querySelectorAll('#pad [data-k]')){const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}press(k)});const up=()=>release(k);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up)}
@@ -922,7 +932,15 @@ $('#wmenu').addEventListener('click',e=>{const b=e.target.closest('button[data-w
 $('#emoBtn').addEventListener('click',()=>{renderEmo();$('#emoBar').classList.toggle('on')});
 $('#emoBar').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(b)sendEmo(+b.dataset.e)});
 $('#mus').addEventListener('click',()=>setMusic(!musOn));$('#mus').classList.toggle('off',!musOn);
-$('#quit').addEventListener('click',()=>{if(net&&net.started&&!net.spect&&state!=='over'&&!replaying){const me=teams.findIndex(t=>t.pk===myPk);if(me>=0)publishResult(1-me,me)}leaveNet(true);state='setup';active=null;ai=null;openWMenu(false);$('#hud').classList.remove('on');$('#setup').classList.add('on')});
+// Menú: primero pausa (en local se frena el juego; online sigue corriendo, porque el rival no espera)
+let paused=false;
+function openPause(){if(state==='setup'||state==='over')return;openWMenu(false);$('#emoBar').classList.remove('on');for(const k in keys)keys[k]=0;charging=false;power=0;$('#powerWrap').classList.remove('on');
+  paused=!net;$('#pauseSub').textContent=tr(!net?'pausedLocal':net.spect?'pausedSpect':'pausedNet');$('#leaveGame').textContent=tr(net&&net.spect?'stopWatching':'leaveGame');$('#pause').classList.add('on')}
+function closePause(){paused=false;last=performance.now();$('#pause').classList.remove('on')}
+function quitGame(){if(net&&net.started&&!net.spect&&state!=='over'&&!replaying){const me=teams.findIndex(t=>t.pk===myPk);if(me>=0)publishResult(1-me,me)}leaveNet(true);state='setup';active=null;ai=null;openWMenu(false);$('#hud').classList.remove('on');$('#setup').classList.add('on')}
+$('#quit').addEventListener('click',openPause);
+$('#resumePlay').addEventListener('click',closePause);
+$('#leaveGame').addEventListener('click',()=>{closePause();quitGame()});
 const cv=renderer.domElement;let drag=null;const _v=new THREE.Vector3();
 function screenToWorld(cx,cy){_v.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1,.5).unproject(camera).sub(camera.position).normalize();const k=-camera.position.z/_v.z;return{x:camera.position.x+_v.x*k,y:H-(camera.position.y+_v.y*k)}}
 cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,px:pan.x,py:pan.y,moved:0};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
@@ -1259,6 +1277,7 @@ let last=performance.now(),lastTxt='',lastPow=-1,lastLow=null;
 function loop(now){requestAnimationFrame(loop);
   if(state==='setup'&&now-last<32)return; // en el menú alcanza con ~30 fps
   const dt=Math.min(.05,(now-last)/1000);last=now;TT+=dt;
+  if(paused){renderer.render(scene,camera);return}
   if(state!=='setup'){if(!document.hidden)adapt(dt);acc+=dt;let k=0;while(acc>=1/120&&k<12){step(1/120);acc-=1/120;k++}if(k>=12)acc=0}
   aiThink();
   for(const u of units){
