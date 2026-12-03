@@ -39,14 +39,14 @@ npx serve .
 - **Espectadores:** en "En juego" aparecen las partidas que se están jugando. "Mirar" baja la historia de los relays, la vuelve a simular y sigue en vivo.
 - **Ranking:** cuando termina una partida online, el que perdió publica el resultado firmado. El ranking (en la pestaña Online) solo cuenta esos resultados, así nadie se puede anotar victorias que el otro no firmó. Abandonar cuenta como derrota.
 
-Durante la partida: el botón 😀 manda emotes y frases rápidas (online le llegan al rival en su idioma) y ♪ prende o apaga la música.
+Durante la partida: el botón 😀 manda emotes y frases rápidas (online le llegan al rival en su idioma) y ♪ prende o apaga la música. En partidas online, 💬 (o la tecla T) abre el **chat**, que comparten los jugadores y los espectadores. Los jugadores con perfil de Nostr aparecen con su **avatar y nombre** (kind 0) en el marcador, en las partidas abiertas, en "En vivo" y en el chat.
 
 Identidad (la elección queda guardada al recargar):
 - **Extensión NIP-07** (Alby, nos2x…): se lee el nombre y la foto del kind 0.
 - **Firmador remoto NIP-46**, pensado para el celular: el botón "Firmador remoto" muestra un QR `nostrconnect://` para escanear con Amber, Primal, nsec.app u otro firmador, y un botón "Abrir app firmadora" si el firmador está en el mismo celular. También se puede pegar un `bunker://…` o un `nombre@dominio` con NIP-05. El firmador se usa una sola vez: firma una prueba (kind 27172, tag `p` con una clave de sesión local) que dice que esa clave juega en nombre de tu npub. Los eventos de la partida los firma la clave de sesión, así el celular no pide aprobar cada disparo. El rival verifica la prueba y en el lobby ve tu npub con ✓.
 - **Invitado:** si no, se genera una clave guardada en `localStorage`. "Cerrar sesión" vuelve a invitado.
 
-**Publicar en Nostr:** con la partida creada se puede publicar la invitación (con el link), y al terminar el resultado. Antes de publicar se puede editar el texto. Es una nota pública (kind 1, tag `t=wormstr`) firmada con tu identidad real (extensión o firmador remoto; no se ofrece a invitados). Se publica en tus relays de escritura (kind 10002) y en los del juego. El rival se menciona (`nostr:npub…` + tag `p`) solo si tiene perfil, así no se menciona una clave de invitado.
+**Publicar en Nostr:** con la partida creada se puede publicar la invitación (con el link), y al terminar el resultado. Antes de publicar se puede editar el texto. Es una nota pública (kind 1, tag `t=wormstr`) firmada con tu identidad real (extensión o firmador remoto; no se ofrece a invitados). Se publica en tus relays de escritura (kind 10002) y en los del juego. El rival se menciona (`nostr:npub…` + tag `p`, con su npub real si entró con firmador remoto) para que le llegue la notificación.
 
 **Recargar o cerrar sin querer:** la partida en curso queda guardada (3 horas). Al volver aparece "Volver a la partida": el juego baja el historial de la partida de los relays y vuelve a simular todos los disparos para reconstruir el terreno. Si estabas esperando rival, se vuelve a publicar la misma partida.
 
@@ -54,7 +54,9 @@ Identidad (la elección queda guardada al recargar):
 
 Q (o el botón del arma) abre el menú; 1-9 eligen directo. Las armas con munición limitada muestran `×N`. Después de disparar podés seguir caminando o saltar hasta que explote lo que tiraste.
 
-**Controles:** ← → caminar · ↑ ↓ apuntar · Espacio disparar (mantener carga) · Enter saltar · Borrar mortal hacia atrás (salta más alto y casi vertical) · Escape pausa. **Con mouse:** mover apunta (o mueve la mira de las armas de punto), clic dispara y mantenerlo carga, clic derecho arrastrando mueve la cámara y la rueda hace zoom. En el celular hay botones en pantalla, incluido "Mortal".
+**Controles:** ← → caminar · ↑ ↓ apuntar · Espacio disparar (mantener carga) · Enter saltar · Enter dos veces seguidas: mortal hacia atrás (salta más alto y casi vertical; también con Borrar) · Escape pausa. **Con mouse:** mover apunta (o mueve la mira de las armas de punto), clic dispara y mantenerlo carga, clic derecho arrastrando mueve la cámara y la rueda hace zoom. En el celular hay botones en pantalla; tocar "Saltar" dos veces hace la mortal.
+
+**Caídas:** si el bicho que está jugando se lastima al caer, pierde el turno.
 
 | Arma | Cómo se usa |
 |---|---|
@@ -131,6 +133,7 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 | 7171 + tag `t=wormstr-open` | `live` / `done` | host | la partida está en juego (jugadores, mapa; se repite cada 2 min) / terminó |
 | 7171 + tag `t=wormstr-result` | `result` | el que perdió | ganador y perdedor (pubkey, nombre, `proof`), turnos |
 | 27171 (efímero) | `emo` | jugador | índice de emote o frase rápida |
+| 27171 (efímero) | `chat` | jugador o espectador | texto (hasta 140), nombre y `proof` opcional |
 | 27171 (efímero) | `mv` | jugador de turno | posición, puntería, arma y punto elegido en vivo, 4 por segundo (también mientras escapa después de disparar; ~8 por segundo en el aire o con la soga). Con la soga lleva el punto de enganche (`rx`,`ry`), y `fl` marca una mortal |
 
 **Cómo se mantiene sincronizado:**

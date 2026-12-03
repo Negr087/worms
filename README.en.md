@@ -39,14 +39,14 @@ npx serve .
 - **Spectators:** "Live now" lists games being played. "Watch" downloads the history from the relays, re-simulates it and keeps following live.
 - **Leaderboard:** when an online game ends, the loser publishes the signed result. The leaderboard (in the Online tab) only counts those, so nobody can claim wins the other side did not sign. Leaving counts as a loss.
 
-During a game, the 😀 button sends emotes and quick phrases (online, the opponent gets them in their own language) and ♪ turns the music on or off.
+During a game, the 😀 button sends emotes and quick phrases (online, the opponent gets them in their own language) and ♪ turns the music on or off. In online games, 💬 (or the T key) opens the **chat**, shared by players and spectators. Players with a Nostr profile show their **avatar and name** (kind 0) in the scoreboard, open games, "Live now" and the chat.
 
 Identity (the choice is remembered on reload):
 - **NIP-07 extension** (Alby, nos2x…): the name and picture are read from kind 0.
 - **NIP-46 remote signer**, meant for phones: the "Remote signer" button shows a `nostrconnect://` QR to scan with Amber, Primal, nsec.app or another signer, plus an "Open signer app" button when the signer is on the same phone. You can also paste a `bunker://…` or a NIP-05 `name@domain`. The signer is used only once: it signs a proof (kind 27172, `p` tag with a local session key) saying that key plays on behalf of your npub. Game events are signed by the session key, so the phone does not ask you to approve every shot. The opponent verifies the proof and sees your npub with ✓ in the lobby.
 - **Guest:** otherwise a key is generated and kept in `localStorage`. "Log out" goes back to guest.
 
-**Post on Nostr:** once you create a game you can post the invitation (with the link), and at the end the result. You can edit the text before posting. It is a public note (kind 1, tag `t=wormstr`) signed with your real identity (extension or remote signer; not offered to guests). It goes to your write relays (kind 10002) and the game relays. The opponent is mentioned (`nostr:npub…` + `p` tag) only if they have a profile, so a guest key is never mentioned.
+**Post on Nostr:** once you create a game you can post the invitation (with the link), and at the end the result. You can edit the text before posting. It is a public note (kind 1, tag `t=wormstr`) signed with your real identity (extension or remote signer; not offered to guests). It goes to your write relays (kind 10002) and the game relays. The opponent is mentioned (`nostr:npub…` + `p` tag, with their real npub if they joined with a remote signer) so they get the notification.
 
 **Accidental reload or close:** the game in progress is saved (3 hours). When you come back, "Back to the game" shows up: the game downloads the game history from the relays and re-simulates every shot to rebuild the terrain. If you were waiting for an opponent, the same game is published again.
 
@@ -54,7 +54,9 @@ Identity (the choice is remembered on reload):
 
 Q (or the weapon button) opens the menu; 1-9 pick directly. Limited weapons show `×N`. After firing you can keep walking or jumping until your shot explodes.
 
-**Controls:** ← → walk · ↑ ↓ aim · Space fire (hold to charge) · Enter jump · Backspace backflip (higher and almost vertical) · Escape pause. **With a mouse:** moving aims (or moves the marker of point weapons), click fires and holding charges, right-drag moves the camera and the wheel zooms. On phones there are on-screen buttons, including "Flip".
+**Controls:** ← → walk · ↑ ↓ aim · Space fire (hold to charge) · Enter jump · Enter twice quickly: backflip (higher and almost vertical; Backspace also works) · Escape pause. **With a mouse:** moving aims (or moves the marker of point weapons), click fires and holding charges, right-drag moves the camera and the wheel zooms. On phones there are on-screen buttons; tapping "Jump" twice does a backflip.
+
+**Falls:** if the bug on turn gets hurt by a fall, it loses the turn.
 
 | Weapon | How it works |
 |---|---|
@@ -131,6 +133,7 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 | 7171 + tag `t=wormstr-open` | `live` / `done` | host | the game is being played (players, map; repeated every 2 min) / it ended |
 | 7171 + tag `t=wormstr-result` | `result` | the loser | winner and loser (pubkey, name, `proof`), turns |
 | 27171 (ephemeral) | `emo` | player | index of an emote or quick phrase |
+| 27171 (ephemeral) | `chat` | player or spectator | text (up to 140), name and optional `proof` |
 | 27171 (ephemeral) | `mv` | player on turn | live position, aim, weapon and chosen point, 4 times per second (also while escaping after firing; ~8 per second in the air or on the rope). On the rope it carries the anchor point (`rx`,`ry`), and `fl` marks a backflip |
 
 **How it stays in sync:**
