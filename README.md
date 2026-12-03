@@ -4,6 +4,12 @@ Artillería por turnos entre bichos (lombriz, hormiga, caracol, escarabajo, rana
 
 Es un solo `index.html` estático: three.js y nostr-tools se cargan desde CDN.
 
+*[Read in English](README.en.md)*
+
+## Idioma
+
+El juego está en castellano e inglés. Toma el idioma del navegador y se cambia con el selector ES/EN del menú (queda guardado). También se puede forzar con `?lang=en` o `?lang=es`, útil para compartir links.
+
 ## Deploy
 
 Cualquier hosting estático sirve. Con Vercel:
@@ -82,6 +88,7 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 - Solo se aceptan eventos de las dos pubkeys de la partida. Las firmas las verifica nostr-tools.
 - Si el rival no manda nada 30 s después de que se le terminó el tiempo (o no manda el `end`), se le da la partida por perdida.
 - El lobby solo muestra partidas con la misma versión de protocolo.
+- Cada jugador ve la interfaz y los nombres de los bichos en su idioma; por la red no viaja nada que dependa del idioma.
 
 ## Pendiente
 
