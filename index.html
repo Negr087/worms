@@ -146,7 +146,8 @@ h3{font:400 22px 'Lilita One',sans-serif;margin:20px 0 8px}
 #resume{background:var(--earth);border:2px solid var(--org);border-radius:14px;padding:14px;margin-bottom:12px;text-align:center}
 #resume[hidden]{display:none}
 #resume .btns{display:flex;gap:8px;justify-content:center;margin-top:8px}
-.rk{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:6px 4px;border-bottom:1px solid #4a2e1b;font-size:14px}.rk b{font:400 16px 'Lilita One',sans-serif}.rk small{display:block;color:var(--muted);font-size:12px}.rk.me{background:#4a2e1b;border-radius:8px}
+.rk .rav{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#3a2416}.rk .rav.bug{border-radius:0;background:none}
+.rk{display:grid;grid-template-columns:28px 32px 1fr auto;gap:8px;align-items:center;padding:6px 4px;border-bottom:1px solid #4a2e1b;font-size:14px}.rk b{font:400 16px 'Lilita One',sans-serif}.rk small{display:block;color:var(--muted);font-size:12px}.rk.me{background:#4a2e1b;border-radius:8px}
 #rankList{max-height:360px;overflow:auto;margin-top:6px}
 #waiting{background:var(--earth);border:2px dashed var(--org);border-radius:14px;padding:14px;margin-top:12px;text-align:center}
 #waiting[hidden]{display:none}
@@ -1296,7 +1297,7 @@ async function fetchProfs(){profT=null;const ids=[...profQ];profQ.clear();if(!id
   try{const evs=await pool.querySync(relays,{kinds:[0],authors:ids},{maxWait:2500}),best=new Map();
     for(const e of evs)if(ids.includes(e.pubkey)&&(!best.has(e.pubkey)||best.get(e.pubkey).created_at<e.created_at))best.set(e.pubkey,e);
     for(const[id,e]of best){const m=parse(e);if(!m)continue;const pic=typeof m.picture==='string'&&/^https:\/\/\S+$/.test(m.picture)?m.picture:null,nm=String(m.display_name||m.name||'').trim().slice(0,20)||null;if(pic||nm)PROF.set(id,{pic,nm})}}catch(e){}
-  if(state!=='setup')hud();renderOpens();renderChat()}
+  if(state!=='setup')hud();renderOpens();renderChat();renderRank()}
 const avImg=(id,cls='av')=>{const p=PROF.get(id);return p&&p.pic?`<img class="${cls}" src="${esc(p.pic)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''};
 const profName=(id,fb)=>{const p=PROF.get(id);return p&&p.nm||fb};
 function guestKey(){let sk=null;try{sk=localStorage.getItem('wormstr_sk')}catch(e){}
@@ -1462,8 +1463,12 @@ async function loadRank(){if(!pool||rankBusy)return;rankBusy=true;$('#rankList')
     const W=who_(c.w),L=who_(c.l);if(!W||!L)continue;
     for(const[id,o,k]of[[W,c.w,'w'],[L,c.l,'l']]){const r=st.get(id)||{w:0,l:0,name:'',animal:o.animal};r[k]++;if(o.name)r.name=String(o.name).slice(0,12);if(o.animal)r.animal=o.animal;st.set(id,r)}}
   const me=who&&who.id||myPk,list=[...st.entries()].sort((a,b)=>b[1].w-a[1].w||(b[1].w/(b[1].w+b[1].l))-(a[1].w/(a[1].w+a[1].l))).slice(0,25);
-  $('#rankList').innerHTML=list.length?list.map(([id,r],i)=>`<div class="rk${id===me?' me':''}"><b>${i+1}</b><div>${esc(r.name||tr('anon'))}<small>${esc(short(id))}</small></div><span>${esc(tr('wl',r.w,r.l))}</span></div>`).join('')+`<p class="foot">${esc(tr('rankNote'))}</p>`:'<p class="empty">'+esc(tr('rankEmpty'))+'</p>';
-  rankBusy=false}
+  rankData={list,me};wantProf(list.map(([id])=>id));renderRank();rankBusy=false}
+let rankData=null;
+// el avatar de Nostr si tiene perfil; si no, el bicho con el que más jugó
+function renderRank(){if(!rankData)return;const{list,me}=rankData;
+  $('#rankList').innerHTML=list.length?list.map(([id,r],i)=>{const pr=PROF.get(id),pic=pr&&pr.pic;
+    return `<div class="rk${id===me?' me':''}"><b>${i+1}</b>${pic?`<img class="rav" src="${esc(pic)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.className='rav bug';this.src='${PREV[0][r.animal]||PREV[0].lombriz}'">`:`<img class="rav bug" src="${PREV[0][r.animal]||PREV[0].lombriz}" alt="">`}<div>${esc(profName(id,r.name||tr('anon')))}<small>${esc(short(id))}</small></div><span>${esc(tr('wl',r.w,r.l))}</span></div>`}).join('')+`<p class="foot">${esc(tr('rankNote'))}</p>`:'<p class="empty">'+esc(tr('rankEmpty'))+'</p>'}
 $('#rankBox').addEventListener('toggle',()=>{if($('#rankBox').open){initOnline();loadRank()}});
 /* ---------- espectadores ---------- */
 const lives=new Map();
