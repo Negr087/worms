@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Wormstr</title>
+<meta name="description" content="Turn-based artillery between bugs. Play on one device, against the computer, or online over Nostr.">
+<meta name="theme-color" content="#24150d">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wormstr">
+<meta property="og:description" content="Turn-based artillery between bugs. Play online over Nostr.">
+<meta property="og:image" content="icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -106,6 +118,9 @@ h3{font:400 22px 'Lilita One',sans-serif;margin:20px 0 8px}
 .og img{width:40px;height:40px}.og div{flex:1}.og b{display:block}.og small{color:var(--muted);font-size:13px}
 .og button{background:var(--org);color:#2a1606;border-radius:10px;padding:8px 14px;font:400 17px 'Lilita One',sans-serif;min-height:42px}
 .empty{color:var(--muted);font-size:14px;padding:6px 2px}
+#resume{background:var(--earth);border:2px solid var(--org);border-radius:14px;padding:14px;margin-bottom:12px;text-align:center}
+#resume[hidden]{display:none}
+#resume .btns{display:flex;gap:8px;justify-content:center;margin-top:8px}
 #waiting{background:var(--earth);border:2px dashed var(--org);border-radius:14px;padding:14px;margin-top:12px;text-align:center}
 #waiting[hidden]{display:none}
 #waiting code{display:block;background:#3a2416;border-radius:8px;padding:8px;margin:8px 0;font-size:13px;overflow-wrap:anywhere;user-select:text}
@@ -115,8 +130,11 @@ details{margin-top:16px;color:var(--muted);font-size:14px}summary{cursor:pointer
 textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px solid #4a2e1b;background:#3a2416;color:var(--cream);font:600 14px/1.4 ui-monospace,monospace;padding:8px}
 #hud.remote #pad{opacity:.35;pointer-events:none}#hud.remote #pad button{pointer-events:none}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.brand{display:flex;align-items:center;gap:clamp(8px,2vw,14px)}
+.brand img{width:clamp(56px,11vw,92px);height:auto;filter:drop-shadow(0 5px 0 #1a0f08)}
+.winlogo{width:96px;height:auto;margin:0 auto 10px;display:block}
 #lang button{width:44px;height:34px;font-size:16px}
-@media (max-width:420px){h1{font-size:44px}#lang button{width:36px;height:30px;font-size:14px}}
+@media (max-width:420px){h1{font-size:38px}.brand img{width:44px}#lang button{width:36px;height:30px;font-size:14px}}
 #err{position:fixed;inset:auto 0 0;padding:12px;background:#b3261e;color:#fff;text-align:center;display:none;z-index:30}
 </style>
 </head>
@@ -149,7 +167,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
 
 <div id="setup" class="screen on">
   <div class="card">
-    <div class="head"><h1>Wormstr</h1><div class="seg" id="lang" role="group" aria-label="Idioma / Language"><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div>
+    <div class="head"><div class="brand"><img src="icons/logo-256.png" alt="" width="92" height="92"><h1>Wormstr</h1></div><div class="seg" id="lang" role="group" aria-label="Idioma / Language"><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div>
     <p class="sub" data-i18n="sub">Artillería por turnos entre bichos. Jugá en el mismo celu, contra la compu o desafiá a alguien por Nostr.</p>
     <p id="gpuWarn" class="warn" hidden data-i18n="gpuWarn">Tu navegador está dibujando sin la placa de video, así que el juego puede ir lento. En Chrome: Configuración → Sistema → activá «Usar aceleración de gráficos cuando esté disponible» y reiniciá el navegador. Mientras tanto bajamos la calidad solos.</p>
     <div class="tabs" role="tablist"><button id="tabL" class="on" role="tab" data-i18n="tabLocal">Mismo celu</button><button id="tabO" role="tab">Online · Nostr</button></div>
@@ -166,6 +184,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
     </div>
     <div id="paneO" class="pane" hidden>
       <div class="idbox"><img id="avatar" alt=""><div><b id="whoName">Invitado</b><small id="whoNpub">Generando clave…</small></div><button id="nip07" class="mini" data-i18n="useExt">Usar extensión</button></div>
+      <div id="resume" hidden><b id="resumeTxt"></b><div class="btns"><button id="resumeGo" class="mini" data-i18n="resumeGo">Volver a la partida</button><button id="resumeDrop" class="mini" data-i18n="resumeDrop">Abandonar</button></div></div>
       <section class="pl solo"><label><span data-i18n="yourName">Tu nombre</span><input id="onName" maxlength="12" value="Seba"></label><div class="pick" id="pickO"></div></section>
       <div class="row"><span data-i18n="perTeam">Bichos por equipo</span><div class="seg" id="segO"><button>2</button><button class="on">3</button><button>4</button></div></div>
       <div class="mrow"><span data-i18n="map">Mapa</span><div class="maps" id="mapsO"></div></div>
@@ -181,6 +200,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
 
 <div id="over" class="screen">
   <div class="card" style="max-width:440px;text-align:center">
+    <img class="winlogo" src="icons/logo-256.png" alt="" width="96" height="96">
     <h2 id="winTxt"></h2>
     <p id="winSub" class="sub"></p>
     <button id="again" class="big" data-i18n="again">Revancha</button>
@@ -196,7 +216,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
 /* ---------- idioma ---------- */
 const LANGS={
   es:{wind:'Viento',water:'Muerte súbita: sube el agua',menu:'Menú',left:'Izquierda',right:'Derecha',aimUp:'Apuntar arriba',aimDown:'Apuntar abajo',jump:'Saltar',fire:'Fuego',
-    hint:'← → caminar · ↑ ↓ apuntar · Espacio disparar · Enter saltar · Q armas (1-9) · arrastrá para mirar',
+    hint:'← → caminar (también después de disparar) · ↑ ↓ apuntar · Espacio disparar · Enter saltar · Q armas (1-9) · arrastrá para mirar',
     sub:'Artillería por turnos entre bichos. Jugá en el mismo celu, contra la compu o desafiá a alguien por Nostr.',
     gpuWarn:'Tu navegador está dibujando sin la placa de video, así que el juego puede ir lento. En Chrome o Brave: Configuración → Sistema → activá «Usar aceleración de gráficos cuando esté disponible» y reiniciá el navegador. Si ya está activado, puede faltar el driver de video. Mientras tanto bajamos la calidad solos.',
     tabLocal:'Mismo celu',p1:'Jugador 1',p2:'Jugador 2',p2is:'Jugador 2 es',human:'Persona',cpuEasy:'Compu fácil',cpuHard:'Compu difícil',perTeam:'Bichos por equipo',map:'Mapa',play:'¡A jugar!',
@@ -214,14 +234,14 @@ const LANGS={
     noLib:'No cargó la librería de Nostr: el modo online no está disponible acá.',invited:'Te invitaron a una partida: elegí tu bicho y tocá “Unirme” cuando aparezca abajo.',
     noRelay:'No me pude conectar a ningún relay. Si lo abriste dentro de Claude, acá las conexiones externas están bloqueadas: usá la versión publicada en tu dominio.',
     noGames:'No hay partidas abiertas. Creá una y pasale el link a alguien.',invitedYou:' · te invitó',bugs:'bichos',ago:m=>'hace '+m+' min',join:'Unirme',
-    published:n=>'Partida publicada en '+n+' relay(s).',askedJoin:n=>'Pediste unirte a la partida de '+n+'…',taken:'Esa partida ya la tomó otra persona.',relaysOk:'Relays actualizados.',
+    published:n=>'Partida publicada en '+n+' relay(s).',askedJoin:n=>'Pediste unirte a la partida de '+n+'…',taken:'Esa partida ya la tomó otra persona.',relaysOk:'Relays actualizados.',resumeTxt:n=>'Tenés una partida en curso contra '+n+'.',resumeGo:'Volver a la partida',resumeDrop:'Abandonar',resuming:'Recuperando la partida…',gameGone:'Esa partida ya terminó.',noHost:'El anfitrión no respondió o la partida ya empezó.',useGuest:'Usar invitado',rivalBack:'Tu rival volvió',
     animals:{lombriz:'Lombriz',hormiga:'Hormiga',caracol:'Caracol',escarabajo:'Escarabajo',rana:'Rana'},
     plur:{lombriz:'lombrices',hormiga:'hormigas',caracol:'caracoles',escarabajo:'escarabajos',rana:'ranas'},
     names:{lombriz:['Lumbri','Fideo','Rosita','Gusi','Tallarín'],hormiga:['Hormi','Pica','Zara','Obrera','Migaja'],caracol:['Baboso','Turbo','Caraco','Tito','Babas'],escarabajo:['Tanque','Brillo','Escara','Cuerno','Bicho'],rana:['Croac','Pepa','Saltarina','Verdu','Sapito']},
     weap:{bazooka:'Bazuca',granada:'Granada',escopeta:'Escopeta',racimo:'Bellota racimo',dinamita:'Dinamita',cachetazo:'Cachetazo',bombardeo:'Bombardeo',tele:'Teletransporte',ramita:'Ramita',tunel:'Túnel',enjambre:'Enjambre',caparazon:'Caparazón',embestida:'Embestida',lengua:'Lengua'},
     maps:{huerta:'Huerta',desierto:'Hormiguero',nieve:'Montaña',cueva:'Cueva',islas:'Archipiélago',basural:'Basural'}},
   en:{wind:'Wind',water:'Sudden death: the water is rising',menu:'Menu',left:'Left',right:'Right',aimUp:'Aim up',aimDown:'Aim down',jump:'Jump',fire:'Fire',
-    hint:'← → walk · ↑ ↓ aim · Space fire · Enter jump · Q weapons (1-9) · drag to look around',
+    hint:'← → walk (also after firing) · ↑ ↓ aim · Space fire · Enter jump · Q weapons (1-9) · drag to look around',
     sub:'Turn-based artillery between bugs. Play on one device, against the computer, or challenge someone over Nostr.',
     gpuWarn:'Your browser is drawing without the graphics card, so the game may run slowly. In Chrome or Brave: Settings → System → turn on “Use graphics acceleration when available” and restart the browser. If it is already on, your video driver may be missing. Meanwhile we lower the quality automatically.',
     tabLocal:'Same device',p1:'Player 1',p2:'Player 2',p2is:'Player 2 is',human:'Human',cpuEasy:'Easy CPU',cpuHard:'Hard CPU',perTeam:'Bugs per team',map:'Map',play:'Play!',
@@ -239,7 +259,7 @@ const LANGS={
     noLib:'The Nostr library did not load: online mode is not available here.',invited:'You were invited to a game: pick your bug and tap “Join” when it shows up below.',
     noRelay:'Could not connect to any relay. If you opened it inside Claude, outside connections are blocked there: use the version published on your own domain.',
     noGames:'No open games. Create one and send the link to someone.',invitedYou:' · invited you',bugs:'bugs',ago:m=>m+' min ago',join:'Join',
-    published:n=>'Game published on '+n+' relay(s).',askedJoin:n=>'You asked to join '+n+"'s game…",taken:'Someone else already took that game.',relaysOk:'Relays updated.',
+    published:n=>'Game published on '+n+' relay(s).',askedJoin:n=>'You asked to join '+n+"'s game…",taken:'Someone else already took that game.',relaysOk:'Relays updated.',resumeTxt:n=>'You have a game in progress against '+n+'.',resumeGo:'Back to the game',resumeDrop:'Forfeit',resuming:'Recovering the game…',gameGone:'That game is already over.',noHost:'The host did not answer or the game already started.',useGuest:'Use guest',rivalBack:'Your opponent is back',
     animals:{lombriz:'Worm',hormiga:'Ant',caracol:'Snail',escarabajo:'Beetle',rana:'Frog'},
     plur:{lombriz:'worms',hormiga:'ants',caracol:'snails',escarabajo:'beetles',rana:'frogs'},
     names:{lombriz:['Wiggles','Noodle','Rosie','Squirm','Spaghetti'],hormiga:['Antsy','Pinch','Zara','Worker','Crumb'],caracol:['Slimy','Turbo','Shelly','Tito','Drool'],escarabajo:['Tank','Shiny','Scarab','Horn','Buggy'],rana:['Croak','Pepa','Hopper','Greenie','Toady']},
@@ -517,7 +537,8 @@ const ret=new THREE.Mesh(new THREE.RingGeometry(4,6.5,20),new THREE.MeshBasicMat
 const tmark=new THREE.Mesh(new THREE.RingGeometry(9,13,24),new THREE.MeshBasicMaterial({color:0x7dff7a,depthTest:false}));tmark.renderOrder=9;scene.add(tmark);
 const beamG=new THREE.Mesh(new THREE.PlaneGeometry(90,10),new THREE.MeshBasicMaterial({color:0xb07a42,transparent:true,opacity:.55,depthTest:false}));beamG.renderOrder=8;scene.add(beamG);
 const gunGeo=new THREE.CylinderGeometry(1.6,1.9,15,10),gunMat=LIT({color:0x3d4a52});
-const ctrl=()=>{const t=teams[turnTeam];if(!t)return'me';if(net)return t.pk===myPk?'me':'remote';return t.ai?'ai':'me'};
+let replaying=false;
+const ctrl=()=>{const t=teams[turnTeam];if(!t)return'me';if(net)return!replaying&&t.pk===myPk?'me':'remote';return t.ai?'ai':'me'};
 const isMine=()=>ctrl()==='me';
 const avail=(t,i)=>!!t&&t.ammo[i]!==0;
 const visW=()=>{const t=teams[turnTeam];return WEAP.map((w,i)=>i).filter(i=>!WEAP[i].animal||(t&&WEAP[i].animal===t.animal))};
@@ -536,7 +557,7 @@ function floatText(x,y,txt,col){const c=document.createElement('canvas');c.width
 let ac=null,noise=null;
 const NZ={boom:['lowpass',650,1,.7],splash:['bandpass',1200,.4,.4],shotgun:['highpass',700,.7,.2]};
 const OS={shoot:['square',320,70,.14,.18],jump:['sine',280,620,.12,.15],tick:['triangle',900,700,.04,.08],pick:['sine',600,1250,.14,.16],hit:['square',200,60,.1,.16],tele:['sine',1300,250,.3,.14],dig:['sawtooth',120,60,.3,.1]};
-function sfx(type){if(!ac)return;const t=ac.currentTime,out=ac.destination,n=NZ[type];
+function sfx(type){if(!ac||replaying)return;const t=ac.currentTime,out=ac.destination,n=NZ[type];
   if(n){const s=ac.createBufferSource();s.buffer=noise;const f=ac.createBiquadFilter();f.type=n[0];f.frequency.value=n[1];const g=ac.createGain();g.gain.setValueAtTime(n[2],t);g.gain.exponentialRampToValueAtTime(.001,t+n[3]);s.connect(f).connect(g).connect(out);s.start(t);s.stop(t+n[3]+.1);return}
   const c=OS[type];if(!c)return;const o=ac.createOscillator(),g=ac.createGain();o.type=c[0];o.frequency.setValueAtTime(c[1],t);o.frequency.exponentialRampToValueAtTime(c[2],t+c[3]);g.gain.setValueAtTime(c[4],t);g.gain.exponentialRampToValueAtTime(.001,t+c[3]+.05);o.connect(g).connect(out);o.start(t);o.stop(t+c[3]+.1)}
 
@@ -558,7 +579,7 @@ function updateUnit(u,dt){
 }
 function walk(u,dir,dt){u.facing=dir;if(!u.grounded)return;const nx=u.x+dir*WALK*dt;let ny=u.y,c=0;while(solid(nx,ny)&&c<8){ny--;c++}
   if(solid(nx,ny)||solid(nx,ny-14)||solid(nx,ny-24))return;u.x=nx;u.y=ny;let d=0;while(!solid(u.x,u.y+1)&&d<8){u.y++;d++}if(!solid(u.x,u.y+1))u.grounded=false}
-function jump(){const u=active;if(state!=='aim'||!u||!u.grounded||!isMine()||shotK>0)return;u.vy=-250;u.vx=u.facing*130;u.grounded=false;u.y-=2;sfx('jump')}
+function jump(){const u=active;if(!(state==='aim'&&shotK===0||state==='flying')||!u||u.dead||!u.grounded||!isMine())return;u.vy=-250;u.vx=u.facing*130;u.grounded=false;u.y-=2;sfx('jump')}
 function blast(x,y,R,dmg){
   carve(x,y,R);
   puff(x,y,{c:0xfff2b0,s:R*.9,l:.12,z:22});
@@ -715,8 +736,8 @@ function nextTurn(){
 function finishTurn(){
   if(!net){nextTurn();return}
   if(isMine()){send({t:'end',n:net.turn,snap:snap()});net.turn++;nextTurn();return}
-  const e=net.endMsg;if(e&&e.n===net.turn){net.endMsg=null;applySnap(e.snap);net.turn++;nextTurn()}
-  else if(settleT>35)rivalGone();
+  const e=net.ends.get(net.turn);if(e){net.ends.delete(net.turn);applySnap(e.snap);net.turn++;nextTurn()}
+  else if(settleT>60&&!replaying)rivalGone();
 }
 function snap(){return{u:units.map(u=>[+u.x.toFixed(2),+u.y.toFixed(2),u.hp,u.dead?1:0,u.facing,+u.aim.toFixed(3)]),c:crates.map(c=>[c.id,+c.x.toFixed(2),+c.y.toFixed(2)]),a:teams.map(t=>t.ammo.slice())}}
 function applySnap(sn){if(!sn)return;const us=Array.isArray(sn)?sn:sn.u;
@@ -725,7 +746,7 @@ function applySnap(sn){if(!sn)return;const us=Array.isArray(sn)?sn:sn.u;
   if(Array.isArray(sn.a))sn.a.forEach((a,i)=>{if(teams[i]&&Array.isArray(a)&&a.length===WEAP.length)teams[i].ammo=a.map(v=>v|0)});
   hud()}
 function toSettle(){state='settle';settleT=0;charging=false;openWMenu(false);$('#powerWrap').classList.remove('on')}
-function gameOver(i,why){state='over';active=null;ai=null;openWMenu(false);hud();
+function gameOver(i,why){if(net&&!replaying)store.set('wormstr_game',null);state='over';active=null;ai=null;openWMenu(false);hud();
   $('#winTxt').textContent=i<0?tr('draw'):tr('won',teams[i].name);
   $('#winSub').textContent=why||(i<0?tr('noneLeft'):tr('rule',PLUR[teams[i].animal]));
   $('#again').hidden=!!net;$('#back').textContent=tr(net?'backLobby':'changeBugs');
@@ -756,7 +777,9 @@ function startGame(cfg){
   xs.forEach(([x,y],i)=>makeUnit(i%2,nm[i%2][(i>>1)%5],x,y-1));
   turnTeam=1-(cfg.first?1:0);acc=0;
   $('#setup').classList.remove('on');$('#over').classList.remove('on');$('#hud').classList.add('on');
-  camX=W/2;camY=H/2;nextTurn();prewarm();
+  camX=W/2;camY=H/2;
+  if(net)store.set('wormstr_game',{gid:net.gid,host:net.host,hostPk:net.host?myPk:net.hostPk,pk:myPk,cfg,at:Math.floor(Date.now()/1000)});
+  nextTurn();prewarm();
 }
 // compila los shaders de una vez para que la primera explosión no trabe
 function prewarm(){const pv=pc;if(!pc)puff(0,-999,{c:0,s:1,l:.01});try{renderer.compile(scene,camera)}catch(e){}pc=pv}
@@ -815,22 +838,24 @@ const qs=new URLSearchParams(location.search);
 let relays=qs.get('relay')?[qs.get('relay')]:DEF_RELAYS;
 try{const r=JSON.parse(localStorage.getItem('wormstr_relays')||'null');if(Array.isArray(r)&&r.length&&!qs.get('relay'))relays=r}catch(e){}
 let pool=null,myPk=null,signer=null,net=null,lobbySub=null,gameSub=null,oChoice='lombriz',oPer=3,inviteG=qs.get('g');
-const seen=new Set(),opens=new Map(),closed=new Set(),now=()=>Math.floor(Date.now()/1000);
+const seen=new Set(),opens=new Map(),closed=new Map(),now=()=>Math.floor(Date.now()/1000);
 const short=pk=>{try{const n=NT.nip19.npubEncode(pk);return n.slice(0,12)+'…'+n.slice(-6)}catch(e){return pk.slice(0,10)}};
 const nstat=t=>{$('#netStatus').textContent=t};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const parse=ev=>{try{const c=JSON.parse(ev.content);return c&&typeof c==='object'?c:null}catch(e){return null}};
 function guestKey(){let sk=null;try{sk=localStorage.getItem('wormstr_sk')}catch(e){}
   if(!sk||!/^[0-9a-f]{64}$/.test(sk)){sk=NT.utils.bytesToHex(NT.generateSecretKey());try{localStorage.setItem('wormstr_sk',sk)}catch(e){}}
   const b=NT.utils.hexToBytes(sk);myPk=NT.getPublicKey(b);signer=t=>Promise.resolve(NT.finalizeEvent(t,b));
   who={local:true,name:null};renderWho();$('#avatar').removeAttribute('src')}
 let who=null;
-function renderWho(){$('#whoName').textContent=!who?tr('guest'):who.name||(who.local?tr('guest'):tr('connected'));$('#whoNpub').textContent=myPk?short(myPk)+(who&&who.local?tr('localKey'):''):tr('genKey')}
+function renderWho(){$('#nip07').textContent=tr(who&&!who.local?'useGuest':'useExt');$('#whoName').textContent=!who?tr('guest'):who.name||(who.local?tr('guest'):tr('connected'));$('#whoNpub').textContent=myPk?short(myPk)+(who&&who.local?tr('localKey'):''):tr('genKey')}
 async function useExt(){
-  if(!window.nostr){nstat(tr('noExt'));return}
-  try{myPk=await window.nostr.getPublicKey();signer=t=>window.nostr.signEvent(t);who={local:false,name:null};renderWho();nstat('');
+  if(!window.nostr){nstat(tr('noExt'));return false}
+  try{myPk=await window.nostr.getPublicKey();signer=t=>window.nostr.signEvent(t);who={local:false,name:null};renderWho();nstat('');store.set('wormstr_ext',1);
+    if(!pool)return true;
     const p=await pool.get(relays,{kinds:[0],authors:[myPk]},{maxWait:3000});const m=p&&parse(p);
     if(m){const nm=m.display_name||m.name;if(nm){who.name=String(nm);renderWho();$('#onName').value=String(nm).slice(0,12)}if(typeof m.picture==='string'&&/^https:\/\//.test(m.picture))$('#avatar').src=m.picture}
-  }catch(e){nstat(tr('extRejected'))}}
+    return true}catch(e){nstat(tr('extRejected'));return false}}
 async function pub(ev){try{await Promise.any(pool.publish(relays,ev))}catch(e){nstat(tr('pubFail'))}}
 async function sign(kind,tags,c){return signer({kind,created_at:now(),tags,content:JSON.stringify(c)})}
 async function send(c,eph){if(!net)return;pub(await sign(eph?EKIND:KIND,[['g',net.gid],['t','wormstr']],c))}
@@ -842,87 +867,125 @@ function initOnline(){
   if(inviteG)nstat(tr('invited'));
 }
 function subLobby(){if(lobbySub)lobbySub.close();opens.clear();renderOpens();
-  lobbySub=pool.subscribe(relays,{kinds:[KIND],'#t':['wormstr-open'],since:now()-1800},{onevent:ev=>{const c=parse(ev);if(!c||typeof c.g!=='string')return;
-    if(c.t==='open'){if(!closed.has(c.g)&&c.v===PROTO)opens.set(c.g,{pk:ev.pubkey,name:String(c.name||tr('anon')).slice(0,12),animal:c.animal,per:c.per|0,map:c.map,at:ev.created_at})}
-    else if(c.t==='close'&&opens.get(c.g)?.pk===ev.pubkey){closed.add(c.g);opens.delete(c.g)}
+  lobbySub=pool.subscribe(relays,{kinds:[KIND],'#t':['wormstr-open'],since:now()-300},{onevent:ev=>{const c=parse(ev);if(!c||typeof c.g!=='string')return;
+    if(c.t==='open'){if(!(closed.get(c.g)>=ev.created_at)&&c.v===PROTO&&!(opens.get(c.g)?.at>ev.created_at))opens.set(c.g,{pk:ev.pubkey,name:String(c.name||tr('anon')).slice(0,12),animal:c.animal,per:c.per|0,map:c.map,at:ev.created_at})}
+    else if(c.t==='close'&&opens.get(c.g)?.pk===ev.pubkey){closed.set(c.g,ev.created_at);opens.delete(c.g)}
     renderOpens()}});
   setTimeout(()=>{if(!opens.size)renderOpens(true);let ok=false;try{ok=[...pool.listConnectionStatus().values()].some(Boolean)}catch(e){ok=true}
     if(!ok)nstat(tr('noRelay'))},5000)}
 function renderOpens(done){
-  const list=[...opens.entries()].filter(([g,o])=>o.pk!==myPk).sort((a,b)=>(b[0]===inviteG)-(a[0]===inviteG)||b[1].at-a[1].at);
+  const list=[...opens.entries()].filter(([g,o])=>o.pk!==myPk&&now()-o.at<150).sort((a,b)=>(b[0]===inviteG)-(a[0]===inviteG)||b[1].at-a[1].at);
   if(!list.length){$('#openList').innerHTML=done?'<p class="empty">'+esc(tr('noGames'))+'</p>':'<p class="empty dots">'+esc(tr('searching'))+'</p>';return}
   $('#openList').innerHTML=list.map(([g,o])=>{const a=ANIMALS.find(x=>x.id===o.animal)||ANIMALS[0],mp=MAPS.find(m=>m.id===o.map)||MAPS[0],mins=Math.max(0,Math.round((now()-o.at)/60));
     return `<div class="og"><img src="${PREV[0][a.id]||''}" alt=""><div><b>${esc(o.name)}${g===inviteG?esc(tr('invitedYou')):''}</b><small>${esc(a.n)} · ${clamp(o.per,1,4)} ${esc(tr('bugs'))} · ${esc(mp.n)} · ${esc(tr('ago',mins))} · ${esc(short(o.pk))}</small></div><button data-g="${esc(g)}">${esc(tr('join'))}</button></div>`}).join('')}
 function subGame(gid){if(gameSub)gameSub.close();
   gameSub=pool.subscribe(relays,{kinds:[KIND,EKIND],'#g':[gid],since:now()-60},{onevent:onGame})}
 function myInfo(){return{name:($('#onName').value.trim()||tr('anon')).slice(0,12),animal:oChoice}}
-async function createGame(){
-  initOnline();if(!pool)return;const gid=NT.utils.bytesToHex(NT.generateSecretKey()).slice(0,16),map=resolveMap(mapSel.O);
-  net={gid,host:true,started:false,turn:0,queue:[],endMsg:null,tgt:null,mvT:0,last:'',idle:0,per:oPer,map,info:myInfo()};
-  subGame(gid);await sendLobby({t:'open',v:PROTO,g:gid,...net.info,per:oPer,map});
+const newNet=o=>({started:false,turn:0,queue:[],ends:new Map(),tgt:null,mvT:0,last:'',idle:0,...o});
+async function createGame(sv){
+  initOnline();if(!pool)return;if(net)leaveNet(false);sv=sv&&sv.waiting?sv:null;
+  const gid=sv?sv.gid:NT.utils.bytesToHex(NT.generateSecretKey()).slice(0,16),map=sv?sv.map:resolveMap(mapSel.O),per=sv?sv.per:oPer,info=sv?sv.info:myInfo();
+  net=newNet({gid,host:true,per,map,info});
+  store.set('wormstr_game',{gid,host:true,waiting:true,per,map,info,pk:myPk,at:now()});
+  subGame(gid);const open=()=>sendLobby({t:'open',v:PROTO,g:gid,...info,per,map});await open();
+  net.hb=setInterval(()=>{if(net&&net.gid===gid&&!net.started)open()},60000);
   const link=location.origin+location.pathname+'?g='+gid+(qs.get('relay')?'&relay='+encodeURIComponent(qs.get('relay')):'');
   $('#link').textContent=link;$('#waiting').hidden=false;$('#create').hidden=true;nstat(tr('published',relays.length))}
 async function joinGame(gid){
   const o=opens.get(gid);if(!o)return;
-  net={gid,host:false,started:false,turn:0,queue:[],endMsg:null,tgt:null,mvT:0,last:'',idle:0,hostPk:o.pk};
-  subGame(gid);await send({t:'join',...myInfo()});nstat(tr('askedJoin',o.name))}
+  if(net)leaveNet(false);net=newNet({gid,host:false,hostPk:o.pk});
+  subGame(gid);await send({t:'join',...myInfo()});nstat(tr('askedJoin',o.name));
+  net.joinT=setTimeout(()=>{if(net&&net.gid===gid&&!net.started){leaveNet(false);closed.set(gid,now());opens.delete(gid);renderOpens();nstat(tr('noHost'))}},15000)}
 function onGame(ev){
   if(!net||seen.has(ev.id)||ev.pubkey===myPk)return;seen.add(ev.id);const c=parse(ev);if(!c)return;
   if(c.t==='join'&&net.host&&!net.started){
-    net.started=true;const cfg={v:PROTO,seed:Math.random()*2**31|0,per:net.per,map:net.map,first:Math.random()<.5?0:1,players:[{...net.info,pk:myPk},{name:String(c.name||tr('rival')).slice(0,12),animal:c.animal,pk:ev.pubkey}]};
+    net.started=true;clearInterval(net.hb);const cfg={v:PROTO,seed:Math.random()*2**31|0,per:net.per,map:net.map,first:Math.random()<.5?0:1,players:[{...net.info,pk:myPk},{name:String(c.name||tr('rival')).slice(0,12),animal:c.animal,pk:ev.pubkey}]};
     send({t:'start',cfg});sendLobby({t:'close',g:net.gid});startGame(cfg);return}
   if(c.t==='start'&&!net.host&&!net.started&&ev.pubkey===net.hostPk){
     const cfg=c.cfg;if(!cfg||!Array.isArray(cfg.players)||cfg.players.length!==2)return;
     if(cfg.players[1].pk!==myPk){nstat(tr('taken'));net=null;gameSub&&gameSub.close();return}
-    net.started=true;startGame(cfg);return}
+    net.started=true;clearTimeout(net.joinT);startGame(cfg);return}
   if(!net.started)return;
-  if(c.t==='quit'){banner(tr('rivalLeft'),tr('gameEnded'));setTimeout(()=>{leaveNet(false);state='setup';active=null;$('#hud').classList.remove('on');$('#setup').classList.add('on')},2200);return}
+  if(c.t==='quit'){store.set('wormstr_game',null);banner(tr('rivalLeft'),tr('gameEnded'));setTimeout(()=>{leaveNet(false);state='setup';active=null;$('#hud').classList.remove('on');$('#setup').classList.add('on')},2200);return}
   if(!teams.some(t=>t.pk===ev.pubkey))return;
   net.idle=0;
+  if(c.t==='back'){banner(tr('rivalBack'));if(state==='aim'&&ctrl()==='remote')timer=Math.max(timer,25);return}
   if(c.t==='shot'&&typeof c.n==='number')net.queue.push(c);
-  else if(c.t==='end'&&typeof c.n==='number')net.endMsg=c;
+  else if(c.t==='end'&&typeof c.n==='number')net.ends.set(c.n,c);
   else if(c.t==='mv'&&c.n===net.turn&&isFinite(c.x)&&isFinite(c.y))net.tgt={x:+c.x,y:+c.y,f:c.f<0?-1:1,a:+c.a||0,w:c.w|0,tx:+c.tx,ty:+c.ty};
 }
-function leaveNet(notify){if(!net)return;if(notify&&net.started)send({t:'quit'});else if(net.host&&!net.started)sendLobby({t:'close',g:net.gid});
+function leaveNet(notify){if(!net)return;clearInterval(net.hb);clearTimeout(net.joinT);store.set('wormstr_game',null);if(notify&&net.started)send({t:'quit'});else if(net.host&&!net.started)sendLobby({t:'close',g:net.gid});
   gameSub&&gameSub.close();gameSub=null;net=null;$('#waiting').hidden=true;$('#create').hidden=false;$('#hud').classList.remove('remote');nstat('')}
-function tab(o){$('#tabL').classList.toggle('on',!o);$('#tabO').classList.toggle('on',o);$('#paneL').hidden=o;$('#paneO').hidden=!o;if(o)initOnline()}
+function tab(o){store.set('wormstr_tab',o?'o':null);$('#tabL').classList.toggle('on',!o);$('#tabO').classList.toggle('on',o);$('#paneL').hidden=o;$('#paneO').hidden=!o;if(o)initOnline()}
 $('#tabL').addEventListener('click',()=>tab(false));$('#tabO').addEventListener('click',()=>tab(true));
-$('#nip07').addEventListener('click',()=>{initOnline();if(pool)useExt()});
+$('#nip07').addEventListener('click',()=>{initOnline();if(!pool||net)return;if(who&&!who.local){store.set('wormstr_ext',null);guestKey();renderOpens();checkResume()}else useExt().then(ok=>{if(ok){renderOpens();checkResume()}})});
 $('#create').addEventListener('click',createGame);
 $('#cancel').addEventListener('click',()=>leaveNet(false));
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#link').textContent);$('#copy').textContent=tr('copied')}catch(e){$('#copy').textContent=tr('copyHand')}setTimeout(()=>$('#copy').textContent=tr('copy'),1600)});
 $('#openList').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(b)joinGame(b.dataset.g)});
 $('#saveRelays').addEventListener('click',()=>{const l=$('#relays').value.split(/\s+/).filter(x=>/^wss?:\/\/\S+$/.test(x));if(!l.length)return;relays=l;try{localStorage.setItem('wormstr_relays',JSON.stringify(l))}catch(e){}if(pool){subLobby();nstat(tr('relaysOk'))}});
 for(const b of document.querySelectorAll('#segO button'))b.addEventListener('click',()=>{oPer=+b.textContent;for(const o of document.querySelectorAll('#segO button'))o.classList.toggle('on',o===b)});
-if(inviteG)tab(true);
+// Retomar: baja el historial de la partida de los relays y lo vuelve a simular al instante
+// (el terreno roto no viaja en los snapshots, así que hay que repetir los disparos).
+function checkResume(){const sv=store.get('wormstr_game'),box=$('#resume');box.hidden=true;
+  if(!sv||sv.pk!==myPk||now()-sv.at>3*3600||(net&&net.gid===sv.gid)){if(sv&&now()-sv.at>3*3600)store.set('wormstr_game',null);return}
+  if(sv.waiting){createGame(sv);return}
+  const rv=(sv.cfg.players||[]).find(p=>p.pk!==myPk);$('#resumeTxt').textContent=tr('resumeTxt',rv?rv.name:'?');box.hidden=false}
+async function resumeGame(){const sv=store.get('wormstr_game');$('#resume').hidden=true;if(!sv||!sv.cfg)return;initOnline();nstat(tr('resuming'));
+  const pks=sv.cfg.players.map(p=>p.pk);let evs=[];try{evs=await pool.querySync(relays,{kinds:[KIND],'#g':[sv.gid]},{maxWait:5000})}catch(e){}
+  net=newNet({gid:sv.gid,host:sv.host,hostPk:sv.hostPk,started:true});
+  for(const ev of evs){if(!pks.includes(ev.pubkey))continue;seen.add(ev.id);const c=parse(ev);if(!c)continue;
+    if(c.t==='quit'){net=null;store.set('wormstr_game',null);nstat(tr('gameGone'));return}
+    if(c.t==='shot'&&typeof c.n==='number')net.queue.push(c);else if(c.t==='end'&&typeof c.n==='number')net.ends.set(c.n,c)}
+  subGame(sv.gid);replaying=true;startGame(sv.cfg);
+  for(let i=0;i<120*60*40&&replaying&&state!=='over';i++){step(1/120);
+    if(state==='aim'&&!net.ends.has(net.turn)&&!net.queue.some(c=>c.n===net.turn&&(c.k|0)===shotK))break;
+    if(state==='settle'&&settleT>1&&!net.ends.has(net.turn))break}
+  replaying=false;pc=0;shake=0;for(const f of floats){scene.remove(f.s);f.s.material.map.dispose()}floats=[];
+  if(state==='over'){store.set('wormstr_game',null);return}
+  nstat('');send({t:'back',n:net.turn});
+  if(state==='aim'){const t=teams[turnTeam];timer=TURN;$('#hud').classList.toggle('remote',!isMine());banner(tr('turnOf',t.name),isMine()?active.name+' · '+tr('windDir',wind):tr('waitMove'))}hud()}
+$('#resumeGo').addEventListener('click',resumeGame);
+$('#resumeDrop').addEventListener('click',()=>{const sv=store.get('wormstr_game');$('#resume').hidden=true;if(sv&&pool){net=newNet({gid:sv.gid,started:true});send({t:'quit'});net=null}store.set('wormstr_game',null)});
+addEventListener('pagehide',()=>{if(net&&net.host&&!net.started)sendLobby({t:'close',g:net.gid})});
+setInterval(()=>{if(pool&&!$('#paneO').hidden)renderOpens()},30000);
+(async()=>{const sv=store.get('wormstr_game');if(!(inviteG||store.get('wormstr_tab')==='o'||sv||store.get('wormstr_ext')))return;
+  tab(true);if(!pool)return;
+  if(store.get('wormstr_ext')){for(let i=0;i<30&&!window.nostr;i++)await new Promise(r=>setTimeout(r,100));await useExt()}
+  renderOpens();checkResume()})();
 function setLang(l){if(l===LANG||!LANGS[l])return;LANG=l;try{localStorage.setItem('wormstr_lang',l)}catch(e){}applyStatic();localize();renderPick();renderMaps();renderWho();if(pool)renderOpens();
   const n=$('#n1');if(rival&&['Compu','CPU'].includes(n.value))n.value=tr('cpu');if(customMask&&mapSel.L==='imagen')$('#mapNote').innerHTML=esc(tr('usingImg'))+pickOther();if(teams.length)hud()}
 $('#lang').addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(b)setLang(b.dataset.lang)});
 renderWho();
 
 renderPick();renderMaps();buildWorld(MAPS[0]);prewarm();
-if(qs.get('debug'))window.wdbg=()=>({state,turnNo,turnTeam,wi,water:WATER,pr,soft,crates:crates.length,units:units.map(u=>({team:u.team,hp:u.hp,dead:u.dead,x:Math.round(u.x),y:Math.round(u.y)})),ai:ai&&{phase:ai.phase,best:ai.best,bs:ai.bs}});
+if(qs.get('debug'))window.wdbg=()=>({state,turnNo,turnTeam,wi,turn:net&&net.turn,mine:isMine(),pk:myPk,mh:(()=>{let h=0;for(let i=0;i<mask.length;i+=7)h=(h*31+mask[i]*(i%1009))|0;return h})(),water:WATER,pr,soft,crates:crates.length,units:units.map(u=>({team:u.team,hp:u.hp,dead:u.dead,x:Math.round(u.x),y:Math.round(u.y)})),ai:ai&&{phase:ai.phase,best:ai.best,bs:ai.bs}});
 
 /* ---------- loop ---------- */
 function humanAim(u,dt){const w=WEAP[wi],lock=shotK>0;
   if(w.kind==='target'){const s=420*dt;if(keys.l)tgt.x-=s;if(keys.r)tgt.x+=s;if(keys.u)tgt.y-=s;if(keys.d)tgt.y+=s;tgt.x=clamp(tgt.x,15,W-15);tgt.y=clamp(tgt.y,-200,WATER-10)}
   else{if(keys.l^keys.r){if(lock)u.facing=keys.r?1:-1;else walk(u,keys.r?1:-1,dt)}if(keys.u)u.aim=Math.min(1.5,u.aim+dt*1.4);if(keys.d)u.aim=Math.max(-1.5,u.aim-dt*1.4)}
   if(charging&&keys.f){power=Math.min(1,power+dt/1.3);if(power>=1)fire()}
-  if(net&&state==='aim'){net.mvT-=dt;const k=[u.x.toFixed(1),u.y.toFixed(1),u.facing,u.aim.toFixed(2),wi,tgt.x|0,tgt.y|0].join();
-    if(net.mvT<=0&&k!==net.last){net.mvT=.25;net.last=k;send({t:'mv',n:net.turn,x:+u.x.toFixed(1),y:+u.y.toFixed(1),f:u.facing,a:+u.aim.toFixed(3),w:wi,tx:tgt.x|0,ty:tgt.y|0},true)}}}
+  if(state==='aim')sendMv(u,dt)}
+function sendMv(u,dt){if(!net)return;net.mvT-=dt;const k=[u.x.toFixed(1),u.y.toFixed(1),u.facing,u.aim.toFixed(2),wi,tgt.x|0,tgt.y|0].join();
+  if(net.mvT<=0&&k!==net.last){net.mvT=.25;net.last=k;send({t:'mv',n:net.turn,x:+u.x.toFixed(1),y:+u.y.toFixed(1),f:u.facing,a:+u.aim.toFixed(3),w:wi,tx:tgt.x|0,ty:tgt.y|0},true)}}
+// mientras vuela lo que disparaste podés escapar caminando o saltando
+function retreat(u,dt){if(keys.l^keys.r)walk(u,keys.r?1:-1,dt);sendMv(u,dt)}
+function follow(u,dt,force){const t=net.tgt;if(!t||(!force&&!u.grounded))return;const k=Math.min(1,dt*10);u.x+=(t.x-u.x)*k;u.y+=(t.y-u.y)*k;u.facing=t.f;u.vx=u.vy=0;u.grounded=true;if(force)u.aim=t.a}
 function remoteAim(u,dt){
-  timer=Math.max(0,timer-dt);if(timer<=0){net.idle+=dt;if(net.idle>30){rivalGone();return}}
+  timer=Math.max(0,timer-dt);if(timer<=0){net.idle+=dt;if(net.idle>60&&!replaying){rivalGone();return}}
   const sh=net.queue.find(c=>c.n===net.turn&&(c.k|0)===shotK);
-  if(sh){net.queue=net.queue.filter(c=>c!==sh);applySnap(sh.snap);wi=clamp(sh.w|0,0,WEAP.length-1);power=clamp(+sh.p||0,0,1);if(isFinite(sh.tx)&&isFinite(sh.ty)){tgt.x=+sh.tx;tgt.y=+sh.ty}hud();fire()}
-  else if(net.endMsg&&net.endMsg.n===net.turn)toSettle();
-  else if(net.tgt){const t=net.tgt,k=Math.min(1,dt*10);u.x+=(t.x-u.x)*k;u.y+=(t.y-u.y)*k;u.facing=t.f;u.aim=t.a;u.vx=u.vy=0;u.grounded=true;
+  if(sh){net.queue=net.queue.filter(c=>c!==sh);net.tgt=null;applySnap(sh.snap);wi=clamp(sh.w|0,0,WEAP.length-1);power=clamp(+sh.p||0,0,1);if(isFinite(sh.tx)&&isFinite(sh.ty)){tgt.x=+sh.tx;tgt.y=+sh.ty}hud();fire()}
+  else if(net.ends.has(net.turn))toSettle();
+  else if(net.tgt){const t=net.tgt;follow(u,dt,true);
     if(t.w!==wi&&t.w>=0&&t.w<WEAP.length){wi=t.w;hud()}if(isFinite(t.tx)&&isFinite(t.ty)){tgt.x=t.tx;tgt.y=t.ty}}}
 function step(dt){
   if(state==='aim'){const u=active,c=ctrl();
-    if(u.dead){if(c!=='remote'||(net.endMsg&&net.endMsg.n===net.turn))toSettle()}
+    if(u.dead){if(c!=='remote'||net.ends.has(net.turn))toSettle()}
     else if(c==='me'){timer-=dt;if(timer<=0)toSettle();else humanAim(u,dt)}
     else if(c==='ai'){timer-=dt;if(timer<=0)toSettle();else aiStep(u,dt)}
     else remoteAim(u,dt)}
+  if(state==='flying'&&active&&!active.dead){const c=ctrl();if(c==='me')retreat(active,dt);else if(c==='remote'&&net&&!replaying)follow(active,dt,false)}
   for(const u of units)updateUnit(u,dt);
   for(const p of projs)updateProj(p,dt);
   projs=projs.filter(p=>{if(p.done)scene.remove(p.mesh);return!p.done});

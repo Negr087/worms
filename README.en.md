@@ -1,3 +1,5 @@
+<p align="center"><img src="icons/logo-256.png" alt="Wormstr" width="160"></p>
+
 # Wormstr
 
 Turn-based artillery between bugs (worm, ant, snail, beetle, frog) in three.js, with online games over Nostr.
@@ -32,11 +34,13 @@ npx serve .
 - **Against the computer:** under "Player 2 is", pick *Easy CPU* or *Hard CPU*. The AI simulates hundreds of shots (bazooka, grenade, shotgun) with the turn's wind and picks the best one; the easy one adds some error.
 - **Online · Nostr:** one player creates the game and shares the link (`?g=<id>`), or the other picks it from "Open games". The first one to join plays.
 
-Identity: if there is a NIP-07 extension (Alby, nos2x…) it is used, and the name and picture are read from kind 0. Otherwise a guest key is generated and kept in `localStorage`.
+Identity: if there is a NIP-07 extension (Alby, nos2x…) it is used, and the name and picture are read from kind 0. Otherwise a guest key is generated and kept in `localStorage`. The choice is remembered: on reload it reconnects with the extension.
+
+**Accidental reload or close:** the game in progress is saved (3 hours). When you come back, "Back to the game" shows up: the game downloads the game history from the relays and re-simulates every shot to rebuild the terrain. If you were waiting for an opponent, the same game is published again.
 
 ## Weapons
 
-Q (or the weapon button) opens the menu; 1-9 pick directly. Limited weapons show `×N`.
+Q (or the weapon button) opens the menu; 1-9 pick directly. Limited weapons show `×N`. After firing you can keep walking or jumping until your shot explodes.
 
 | Weapon | How it works |
 |---|---|
@@ -79,21 +83,22 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 | 7171 | `shot` | player on turn | turn number, `k` (shot number within the turn), weapon, power, chosen point (`tx`,`ty`), snapshot |
 | 7171 | `end` | player on turn | turn number, final snapshot (`u` bugs, `c` crates, `a` ammo) |
 | 7171 | `quit` | either | forfeit |
-| 27171 (ephemeral) | `mv` | player on turn | live position, aim, weapon and chosen point, 4 times per second |
+| 7171 | `back` | the one who resumed | turn number; the other side gives back time if it was their turn |
+| 27171 (ephemeral) | `mv` | player on turn | live position, aim, weapon and chosen point, 4 times per second (also while escaping after firing) |
 
 **How it stays in sync:**
 - Terrain, decorations, starting positions, names, wind and crates come from an RNG seeded with the `start` seed. Both clients generate the same thing. The RNG is not used during the simulation, only at the start of each turn.
 - Physics runs at a fixed step (1/120 s). Given the same shot and the same starting state, the simulation gives the same result on both sides.
 - The player on turn is the authority. When their turn ends they publish `end` with everyone's health and position, and the other side corrects itself before the next turn. That way, if a browser rounds differently, the error does not build up.
 - Only events from the game's two pubkeys are accepted. nostr-tools verifies the signatures.
-- If the opponent sends nothing 30 s after their time runs out (or never sends the `end`), they forfeit.
-- The lobby only shows games with the same protocol version.
+- If the opponent sends nothing 60 s after their time runs out (or never sends the `end`), they forfeit. That is enough time to reload and resume.
+- The lobby only shows games with the same protocol version. The host re-publishes `open` every 60 s while waiting, and the lobby hides games not renewed in 2.5 min. An `open` newer than a `close` reopens the game.
+- If the host does not answer a `join` within 15 s, the guest sees a notice and can pick another game.
 - Each player sees the interface and bug names in their own language; nothing language-dependent is sent over the network.
 
 ## To do
 
 - Have both sides contribute to the seed (commit-reveal) so the host cannot choose the map.
-- Reconnection: rebuild the game from the event history.
 - Sats wagers with zaps or NWC, and a public leaderboard.
 - More than two teams.
 - Image maps in online mode (the mask would need to be sent compressed).

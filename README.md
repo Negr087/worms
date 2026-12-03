@@ -1,3 +1,5 @@
+<p align="center"><img src="icons/logo-256.png" alt="Wormstr" width="160"></p>
+
 # Wormstr
 
 Artillería por turnos entre bichos (lombriz, hormiga, caracol, escarabajo, rana) en three.js, con partidas online sobre Nostr.
@@ -32,11 +34,13 @@ npx serve .
 - **Contra la compu:** en "Jugador 2 es" elegí *Compu fácil* o *Compu difícil*. La IA simula cientos de tiros (bazuca, granada, escopeta) con el viento del turno y elige el mejor; la fácil le agrega error.
 - **Online · Nostr:** uno crea la partida y comparte el link (`?g=<id>`) o el otro la elige en "Partidas abiertas". El primero que se une juega.
 
-Identidad: si hay extensión NIP-07 (Alby, nos2x…) se usa esa y se lee el nombre y la foto del kind 0. Si no, se genera una clave de invitado guardada en `localStorage`.
+Identidad: si hay extensión NIP-07 (Alby, nos2x…) se usa esa y se lee el nombre y la foto del kind 0. Si no, se genera una clave de invitado guardada en `localStorage`. La elección queda guardada: al recargar se vuelve a conectar con la extensión.
+
+**Recargar o cerrar sin querer:** la partida en curso queda guardada (3 horas). Al volver aparece "Volver a la partida": el juego baja el historial de la partida de los relays y vuelve a simular todos los disparos para reconstruir el terreno. Si estabas esperando rival, se vuelve a publicar la misma partida.
 
 ## Armas
 
-Q (o el botón del arma) abre el menú; 1-9 eligen directo. Las armas con munición limitada muestran `×N`.
+Q (o el botón del arma) abre el menú; 1-9 eligen directo. Las armas con munición limitada muestran `×N`. Después de disparar podés seguir caminando o saltar hasta que explote lo que tiraste.
 
 | Arma | Cómo se usa |
 |---|---|
@@ -79,21 +83,22 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 | 7171 | `shot` | jugador de turno | n° de turno, `k` (n° de tiro dentro del turno), arma, potencia, punto elegido (`tx`,`ty`), snapshot |
 | 7171 | `end` | jugador de turno | n° de turno, snapshot final (`u` bichos, `c` cajas, `a` munición) |
 | 7171 | `quit` | cualquiera | abandono |
-| 27171 (efímero) | `mv` | jugador de turno | posición, puntería, arma y punto elegido en vivo, 4 por segundo |
+| 7171 | `back` | el que retomó | n° de turno; el otro le devuelve tiempo si era su turno |
+| 27171 (efímero) | `mv` | jugador de turno | posición, puntería, arma y punto elegido en vivo, 4 por segundo (también mientras escapa después de disparar) |
 
 **Cómo se mantiene sincronizado:**
 - El terreno, la decoración, la posición inicial de los bichos, los nombres, el viento y las cajas salen de un RNG con la `seed` del `start`. Los dos clientes generan lo mismo. Durante la simulación no se usa el RNG, solo al empezar cada turno.
 - La física corre con paso fijo (1/120 s). Con el mismo disparo y el mismo estado inicial, la simulación da lo mismo en los dos lados.
 - El que juega es la autoridad. Al terminar su turno publica `end` con vida y posición de todos, y el otro se corrige con eso antes de pasar al siguiente turno. Así, si un navegador redondea distinto, el error no se acumula.
 - Solo se aceptan eventos de las dos pubkeys de la partida. Las firmas las verifica nostr-tools.
-- Si el rival no manda nada 30 s después de que se le terminó el tiempo (o no manda el `end`), se le da la partida por perdida.
-- El lobby solo muestra partidas con la misma versión de protocolo.
+- Si el rival no manda nada 60 s después de que se le terminó el tiempo (o no manda el `end`), se le da la partida por perdida. El margen alcanza para recargar y retomar.
+- El lobby solo muestra partidas con la misma versión de protocolo. El anfitrión vuelve a publicar el `open` cada 60 s mientras espera, y el lobby esconde las que no se renovaron en 2,5 min. Un `open` posterior a un `close` reabre la partida.
+- Si el anfitrión no contesta un `join` en 15 s, el invitado ve un aviso y puede elegir otra.
 - Cada jugador ve la interfaz y los nombres de los bichos en su idioma; por la red no viaja nada que dependa del idioma.
 
 ## Pendiente
 
 - Que la seed salga de las dos partes (commit-reveal) para que el host no pueda elegir el mapa.
-- Reconexión: rearmar la partida leyendo el historial de eventos.
 - Apuestas en sats con zaps o NWC y un ranking público.
 - Más de dos equipos.
 - Mapa desde imagen en modo online (habría que mandar la máscara comprimida).
