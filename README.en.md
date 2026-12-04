@@ -35,6 +35,8 @@ npx serve .
 - **Same device:** 2 to 4 teams of 2 to 6 bugs pass the device around. Each team can be a person or the computer.
 - **Health:** each bug starts with 100, 150 or 200 (picked when setting up the game, online too).
 - **Against the computer:** under "Player 2 is" (or in each extra team), pick *Easy CPU* or *Hard CPU*. The AI simulates hundreds of shots (bazooka, grenade, shotgun) with the turn's wind and picks the best one; the easy one adds some error.
+  - **Allied CPUs:** with two or more CPUs you can make them allies. They do not attack each other (they show 🤝 on the scoreboard) and win together.
+  - **Aggro:** if you hit a CPU, it remembers and goes after you on its turn ("going after… 😠"). The grudge fades over the turns.
 - **Online · Nostr:** one player creates the game and shares the link (`?g=<id>`), or the other picks it from "Open games". The first one to join plays. When it ends, **Rematch** offers the opponent another game (private, with a new map).
 - **Spectators:** "Live now" lists games being played. "Watch" downloads the history from the relays, re-simulates it and keeps following live.
 - **Leaderboard:** when an online game ends, the loser publishes the signed result. The leaderboard (in the Online tab) only counts those, so nobody can claim wins the other side did not sign. Leaving counts as a loss.
@@ -97,7 +99,7 @@ The characters are transparent PNG sprites: the originals are in `sprites/` and 
 
 When an explosion or a hit sends a bug flying hard, it **slides** along the ground after landing until it stops (further downhill, less uphill) and may end up in the water.
 
-From turn 3, **crates** may parachute in: health (+30, white with a cross), ammo for a weapon (wooden) or tools (blue: +15 s of turn time or double damage on the next shot). If an explosion hits a wooden or blue crate, the crate blows up too. From turn 21 there is **sudden death** and the water rises every turn.
+From turn 3, **crates** may parachute in: health (+30, white with a cross), ammo for a weapon (wooden) or tools (blue: +15 s of turn time or double damage on the next shot). If an explosion hits a wooden or blue crate, the crate blows up too. They only drop where there is ground, never straight into the water. From turn 21 there is **sudden death** and the water rises every turn.
 
 ## Sound
 
@@ -105,7 +107,7 @@ All audio is generated with Web Audio, with no recorded files. Each map has its 
 
 ## Maps
 
-Garden, Anthill (tunnels), Mountain, Cave (with a ceiling), Archipelago, Junkyard (cans and planks) or random. In local mode you can also upload an image: transparent areas (or light areas, if it has no transparency) are air and the rest is ground.
+Garden, Anthill (tunnels), Mountain, Cave (with a ceiling), Archipelago, Junkyard (cans and planks) or random. In local mode you can also upload an image. A preview opens where you pick what is ground (dark, light or non-transparent areas) and move a slider to set the cut-off; brown is ground and light blue is air. "Adjust" lets you change it again later.
 
 ## Performance
 
@@ -121,7 +123,7 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 
 | Kind | `t` | Who | What it carries |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 6), name, bug, bugs per team, health (`hp`), map |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 7), name, bug, bugs per team, health (`hp`), map |
 | 7171 + tag `t=wormstr-open` | `close` | host | removes the game from the lobby |
 | 7171 | `join` | guest | name, bug, optional `proof` (also sent in `open`) |
 | 7171 | `start` | host | `cfg`: seed, map, players with pubkey, who goes first |

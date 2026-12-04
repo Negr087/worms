@@ -35,6 +35,8 @@ npx serve .
 - **Mismo celu:** de 2 a 4 equipos de 2 a 6 bichos que se pasan el dispositivo. Cada equipo puede ser una persona o la compu.
 - **Energía:** cada bicho arranca con 100, 150 o 200 (se elige al armar la partida, también online).
 - **Contra la compu:** en "Jugador 2 es" (o en cada equipo extra) elegí *Compu fácil* o *Compu difícil*. La IA simula cientos de tiros (bazuca, granada, escopeta) con el viento del turno y elige el mejor; la fácil le agrega error.
+  - **Compus aliadas:** con dos o más compus aparece la opción de aliarlas. No se atacan entre sí (llevan 🤝 en el marcador) y ganan juntas.
+  - **Agro:** si le pegás a una compu, se acuerda y en su turno va por vos ("va por… 😠"). El enojo se le va pasando con los turnos.
 - **Online · Nostr:** uno crea la partida y comparte el link (`?g=<id>`) o el otro la elige en "Partidas abiertas". El primero que se une juega. Al terminar, **Revancha** le ofrece al rival otra partida (privada, con mapa nuevo).
 - **Espectadores:** en "En juego" aparecen las partidas que se están jugando. "Mirar" baja la historia de los relays, la vuelve a simular y sigue en vivo.
 - **Ranking:** cuando termina una partida online, el que perdió publica el resultado firmado. El ranking (en la pestaña Online) solo cuenta esos resultados, así nadie se puede anotar victorias que el otro no firmó. Abandonar cuenta como derrota.
@@ -97,7 +99,7 @@ Los personajes son sprites PNG transparentes: los originales están en `sprites/
 
 Cuando una explosión o un golpe tira a un bicho con fuerza, al caer **se desliza** por el suelo hasta frenar (más en bajada, menos en subida) y puede terminar en el agua.
 
-Desde el turno 3 pueden caer **cajas** en paracaídas: vida (+30, blanca con cruz), munición de un arma (de madera) o herramientas (azules: +15 s de turno o doble daño en el próximo tiro). Si una explosión le pega a una caja de madera o azul, la caja explota también. Desde el turno 21 hay **muerte súbita** y el agua sube en cada turno.
+Desde el turno 3 pueden caer **cajas** en paracaídas: vida (+30, blanca con cruz), munición de un arma (de madera) o herramientas (azules: +15 s de turno o doble daño en el próximo tiro). Si una explosión le pega a una caja de madera o azul, la caja explota también. Solo caen donde hay tierra, nunca directo al agua. Desde el turno 21 hay **muerte súbita** y el agua sube en cada turno.
 
 ## Sonido
 
@@ -105,7 +107,7 @@ Todo el audio se genera con Web Audio, sin archivos grabados. Cada mapa tiene su
 
 ## Mapas
 
-Huerta, Hormiguero (túneles), Montaña, Cueva (con techo), Archipiélago, Basural (latas y tablones) o al azar. En modo local también podés subir una imagen: lo transparente (o lo claro, si no tiene transparencia) es aire y el resto es tierra.
+Huerta, Hormiguero (túneles), Montaña, Cueva (con techo), Archipiélago, Basural (latas y tablones) o al azar. En modo local también podés subir una imagen. Se abre una vista previa donde elegís qué es tierra (lo oscuro, lo claro o lo no transparente) y movés una barra para decidir dónde corta; marrón es tierra y celeste es aire. Después se puede volver a ajustar con "Ajustar".
 
 ## Rendimiento
 
@@ -121,7 +123,7 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 
 | Kind | `t` | Quién | Qué lleva |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 6), nombre, bicho, bichos por equipo, energía (`hp`), mapa |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 7), nombre, bicho, bichos por equipo, energía (`hp`), mapa |
 | 7171 + tag `t=wormstr-open` | `close` | host | saca la partida del lobby |
 | 7171 | `join` | invitado | nombre, bicho, `proof` opcional (también va en `open`) |
 | 7171 | `start` | host | `cfg`: seed, mapa, jugadores con pubkey, quién arranca |
