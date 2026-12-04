@@ -42,6 +42,7 @@ h2{font:400 clamp(32px,7vw,48px)/1.05 'Lilita One',sans-serif;margin:0 0 6px;col
 .warn[hidden]{display:none}
 .players{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
 .pl[hidden]{display:none}.aiSeg{margin-top:8px}.aiSeg button{font-size:13px}
+.bn{margin-top:10px}.bn summary{color:var(--muted);font-size:14px}.bnl{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin-top:6px}.pl .bnl input{margin:0;padding:7px 9px;font-size:14px}
 .pl{background:var(--earth);border-radius:16px;padding:14px;border:2px solid var(--tc)}
 .pl label{display:block;font:400 20px 'Lilita One',sans-serif;color:var(--tc)}
 .pl input{display:block;width:100%;margin-top:6px;font:800 16px Nunito,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid #4a2e1b;background:#3a2416;color:var(--cream)}
@@ -183,7 +184,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
     </div>
     <div class="right">
       <button id="wbtn" class="pill">Bazuca</button>
-      <div class="row2"><button id="chatBtn" class="pill q" data-i18n-aria="chat" aria-label="Chat" hidden>💬</button><button id="emoBtn" class="pill q" data-i18n-aria="emotes" aria-label="Emotes">😀</button><button id="mus" class="pill q" data-i18n-aria="music" aria-label="Música">♪</button><button id="quit" class="pill q" data-i18n="menu">Menú</button></div>
+      <div class="row2"><button id="chatBtn" class="pill q" data-i18n-aria="chat" aria-label="Chat" hidden>💬</button><button id="emoBtn" class="pill q" data-i18n-aria="emotes" aria-label="Emotes">😀</button><button id="mus" class="pill q" data-i18n-aria="music" aria-label="Música">♪</button><button id="flag" class="pill q" data-i18n-aria="surrender" aria-label="Rendirse">🏳️</button><button id="quit" class="pill q" data-i18n="menu">Menú</button></div>
     </div>
   </div>
   <div id="wmenu"></div>
@@ -208,10 +209,10 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
     <div class="tabs" role="tablist"><button id="tabL" class="on" role="tab" data-i18n="tabLocal">Mismo celu</button><button id="tabO" role="tab">Online · Nostr</button></div>
     <div id="paneL" class="pane">
       <div class="players">
-        <section class="pl" style="--tc:#ff5a4e"><label><span data-i18n="p1">Jugador 1</span><input id="n0" value="Seba" maxlength="12"></label><div class="pick" id="pick0"></div></section>
-        <section class="pl" style="--tc:#38a9ff"><label><span data-i18n="p2">Jugador 2</span><input id="n1" value="Rival" maxlength="12"></label><div class="pick" id="pick1"></div></section>
-        <section class="pl" id="pl2" style="--tc:#4fd15a" hidden><label><span data-i18n="p3">Jugador 3</span><input id="n2" value="Compu" maxlength="12"></label><div class="seg wide aiSeg" data-p="2"><button data-r="0" data-i18n="human">Persona</button><button data-r="1" class="on" data-i18n="cpuEasy">Compu fácil</button><button data-r="2" data-i18n="cpuHard">Compu difícil</button></div><div class="pick" id="pick2"></div></section>
-        <section class="pl" id="pl3" style="--tc:#ffd23f" hidden><label><span data-i18n="p4">Jugador 4</span><input id="n3" value="Compu" maxlength="12"></label><div class="seg wide aiSeg" data-p="3"><button data-r="0" data-i18n="human">Persona</button><button data-r="1" class="on" data-i18n="cpuEasy">Compu fácil</button><button data-r="2" data-i18n="cpuHard">Compu difícil</button></div><div class="pick" id="pick3"></div></section>
+        <section class="pl" style="--tc:#ff5a4e"><label><span data-i18n="p1">Jugador 1</span><input id="n0" value="Seba" maxlength="12"></label><div class="pick" id="pick0"></div><details class="bn" data-b="L0"><summary data-i18n="bugNames">Nombres de los bichos</summary><div class="bnl"></div></details></section>
+        <section class="pl" style="--tc:#38a9ff"><label><span data-i18n="p2">Jugador 2</span><input id="n1" value="Rival" maxlength="12"></label><div class="pick" id="pick1"></div><details class="bn" data-b="L1"><summary data-i18n="bugNames">Nombres de los bichos</summary><div class="bnl"></div></details></section>
+        <section class="pl" id="pl2" style="--tc:#4fd15a" hidden><label><span data-i18n="p3">Jugador 3</span><input id="n2" value="Compu" maxlength="12"></label><div class="seg wide aiSeg" data-p="2"><button data-r="0" data-i18n="human">Persona</button><button data-r="1" class="on" data-i18n="cpuEasy">Compu fácil</button><button data-r="2" data-i18n="cpuHard">Compu difícil</button></div><div class="pick" id="pick2"></div><details class="bn" data-b="L2"><summary data-i18n="bugNames">Nombres de los bichos</summary><div class="bnl"></div></details></section>
+        <section class="pl" id="pl3" style="--tc:#ffd23f" hidden><label><span data-i18n="p4">Jugador 4</span><input id="n3" value="Compu" maxlength="12"></label><div class="seg wide aiSeg" data-p="3"><button data-r="0" data-i18n="human">Persona</button><button data-r="1" class="on" data-i18n="cpuEasy">Compu fácil</button><button data-r="2" data-i18n="cpuHard">Compu difícil</button></div><div class="pick" id="pick3"></div><details class="bn" data-b="L3"><summary data-i18n="bugNames">Nombres de los bichos</summary><div class="bnl"></div></details></section>
       </div>
       <div class="row"><span data-i18n="nTeams">Equipos</span><div class="seg" id="teamsSeg"><button class="on">2</button><button>3</button><button>4</button></div></div>
       <div class="row" id="allyRow" hidden><span data-i18n="allyLbl">Compus aliadas</span><div class="seg" id="allySeg"><button class="on" data-v="0" data-i18n="no">No</button><button data-v="1" data-i18n="yes">Sí</button></div></div>
@@ -233,7 +234,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
         <small id="rmStat"></small> <a id="rmAuth" target="_blank" rel="noopener" hidden data-i18n="rmAuthGo">Autorizar</a>
       </div>
       <div id="resume" hidden><b id="resumeTxt"></b><div class="btns"><button id="resumeGo" class="mini" data-i18n="resumeGo">Volver a la partida</button><button id="resumeDrop" class="mini" data-i18n="resumeDrop">Abandonar</button></div></div>
-      <section class="pl solo"><label><span data-i18n="yourName">Tu nombre</span><input id="onName" maxlength="12" value="Seba"></label><div class="pick" id="pickO"></div></section>
+      <section class="pl solo"><label><span data-i18n="yourName">Tu nombre</span><input id="onName" maxlength="12" value="Seba"></label><div class="pick" id="pickO"></div><details class="bn" data-b="O"><summary data-i18n="bugNames">Nombres de los bichos</summary><div class="bnl"></div></details></section>
       <div class="row"><span data-i18n="perTeam">Bichos por equipo</span><div class="seg" id="segO"><button>2</button><button class="on">3</button><button>4</button><button>5</button><button>6</button></div></div>
       <div class="row"><span data-i18n="hpLbl">Energía</span><div class="seg" id="segHO"><button>100</button><button class="on">150</button><button>200</button></div></div>
       <div class="mrow"><span data-i18n="map">Mapa</span><div class="mprev"><canvas id="mprevO" width="200" height="100"></canvas><button data-reroll="O" data-i18n-aria="reroll" aria-label="Otro">🎲</button></div><div class="maps" id="mapsO"></div><small id="mapNoteO" style="color:var(--muted)"></small></div>
@@ -250,6 +251,14 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
   </div>
 </div>
 
+<div id="surr" class="screen">
+  <div class="card" style="max-width:400px;text-align:center">
+    <h2 data-i18n="surrTitle">¿Rendirse?</h2>
+    <p id="surrSub" class="sub"></p>
+    <button id="surrGo" class="big" data-i18n="surrGo">🏳️ Sí, me rindo</button>
+    <button id="surrNo" class="ghost" data-i18n="keepPlaying">Seguir jugando</button>
+  </div>
+</div>
 <div id="pause" class="screen">
   <div class="card" style="max-width:400px;text-align:center">
     <h2 data-i18n="paused">Pausa</h2>
@@ -303,7 +312,7 @@ const LANGS={
     hint:'← → caminar · ↑ ↓ apuntar · Espacio disparar · Enter saltar (dos veces: mortal) · Q armas · Mouse: apuntá y hacé clic (mantené para cargar), clic derecho arrastrando para mirar',
     sub:'Artillería por turnos entre bichos. Jugá en el mismo celu, contra la compu o desafiá a alguien por Nostr.',
     gpuWarn:'Tu navegador está dibujando sin la placa de video, así que el juego puede ir lento. En Chrome o Brave: Configuración → Sistema → activá «Usar aceleración de gráficos cuando esté disponible» y reiniciá el navegador. Si ya está activado, puede faltar el driver de video. Mientras tanto bajamos la calidad solos.',
-    tabLocal:'Mismo celu',p1:'Jugador 1',p2:'Jugador 2',p3:'Jugador 3',p4:'Jugador 4',nTeams:'Equipos',p2is:'Jugador 2 es',human:'Persona',cpuEasy:'Compu fácil',cpuHard:'Compu difícil',crateIn:'¡Caja!',imgMapName:'Imagen',imgTooBig:'La imagen es demasiado detallada para jugar online. Probá con otro corte o una imagen más simple.',imgNone:'Primero elegí una imagen.',reroll:'Otro mapa',imgEdTitle:'Tu mapa',imgEdSub:'Marrón es tierra y celeste es aire. Mové la barra hasta que quede como querés.',imgGround:'La tierra es',imgDark:'Lo oscuro',imgLight2:'Lo claro',imgOpaque:'Lo no transparente',imgCut:'Corte',imgUse:'Usar este mapa',imgPct:p=>p+'% de tierra',imgFull:'Casi no queda aire: puede que no entren todos los bichos.',imgAdjust:'Ajustar',allyLbl:'Compus aliadas',yes:'Sí',no:'No',allyWon:'¡Ganan las compus aliadas!',revenge:n=>'va por '+n+' 😠',chat:'Chat',chatSend:'Enviar',chatPh:'Escribí un mensaje…',spectator:'espectador',fallLost:'¡Se golpeó! Pierde el turno',crateTime:'+15 s',crateDbl:'¡Doble daño!',perTeam:'Bichos por equipo',hpLbl:'Energía',hpShort:'energía',map:'Mapa',play:'¡A jugar!',
+    tabLocal:'Mismo celu',p1:'Jugador 1',p2:'Jugador 2',p3:'Jugador 3',p4:'Jugador 4',nTeams:'Equipos',p2is:'Jugador 2 es',human:'Persona',cpuEasy:'Compu fácil',cpuHard:'Compu difícil',crateIn:'¡Caja!',bugNames:'Nombres de los bichos',bnRandom:'Al azar',bugN:n=>'Bicho '+n,surrender:'Rendirse',surrTitle:'¿Rendirse?',surrGo:'🏳️ Sí, me rindo',surrLocal:n=>n+' levanta la bandera blanca y pierde todos sus bichos.',surrNet:()=>'Perdés la partida y cuenta como derrota en el ranking.',surrBanner:n=>'🏳️ '+n+' se rinde',surrWhy:n=>n+' se rindió.',surrWait:'Te podés rendir en tu turno.',rmGone:'El rival se fue: no hay revancha.',imgMapName:'Imagen',imgTooBig:'La imagen es demasiado detallada para jugar online. Probá con otro corte o una imagen más simple.',imgNone:'Primero elegí una imagen.',reroll:'Otro mapa',imgEdTitle:'Tu mapa',imgEdSub:'Marrón es tierra y celeste es aire. Mové la barra hasta que quede como querés.',imgGround:'La tierra es',imgDark:'Lo oscuro',imgLight2:'Lo claro',imgOpaque:'Lo no transparente',imgCut:'Corte',imgUse:'Usar este mapa',imgPct:p=>p+'% de tierra',imgFull:'Casi no queda aire: puede que no entren todos los bichos.',imgAdjust:'Ajustar',allyLbl:'Compus aliadas',yes:'Sí',no:'No',allyWon:'¡Ganan las compus aliadas!',revenge:n=>'va por '+n+' 😠',chat:'Chat',chatSend:'Enviar',chatPh:'Escribí un mensaje…',spectator:'espectador',fallLost:'¡Se golpeó! Pierde el turno',crateTime:'+15 s',crateDbl:'¡Doble daño!',perTeam:'Bichos por equipo',hpLbl:'Energía',hpShort:'energía',map:'Mapa',play:'¡A jugar!',
     useExt:'Usar extensión',yourName:'Tu nombre',create:'Crear partida',waiting:'Esperando rival',copy:'Copiar link',copied:'¡Copiado!',copyHand:'Copialo a mano',cancel:'Cancelar',
     openGames:'Partidas abiertas',searching:'Buscando en los relays',saveRelays:'Guardar y reconectar',again:'Revancha',changeBugs:'Cambiar bichos',backLobby:'Volver al lobby',
     err:'No se pudo cargar el motor 3D. Revisá la conexión y recargá.',
@@ -339,7 +348,7 @@ const LANGS={
     hint:'← → walk · ↑ ↓ aim · Space fire · Enter jump (twice: backflip) · Q weapons · Mouse: aim and click (hold to charge), right-drag to look around',
     sub:'Turn-based artillery between bugs. Play on one device, against the computer, or challenge someone over Nostr.',
     gpuWarn:'Your browser is drawing without the graphics card, so the game may run slowly. In Chrome or Brave: Settings → System → turn on “Use graphics acceleration when available” and restart the browser. If it is already on, your video driver may be missing. Meanwhile we lower the quality automatically.',
-    tabLocal:'Same device',p1:'Player 1',p2:'Player 2',p3:'Player 3',p4:'Player 4',nTeams:'Teams',p2is:'Player 2 is',human:'Human',cpuEasy:'Easy CPU',cpuHard:'Hard CPU',crateIn:'Crate!',imgMapName:'Image',imgTooBig:'The image is too detailed to play online. Try another cut-off or a simpler image.',imgNone:'Pick an image first.',reroll:'Another map',imgEdTitle:'Your map',imgEdSub:'Brown is ground and light blue is air. Move the slider until it looks right.',imgGround:'Ground is',imgDark:'Dark areas',imgLight2:'Light areas',imgOpaque:'Non-transparent areas',imgCut:'Cut-off',imgUse:'Use this map',imgPct:p=>p+'% ground',imgFull:'Almost no air left: not every bug may fit.',imgAdjust:'Adjust',allyLbl:'Allied CPUs',yes:'Yes',no:'No',allyWon:'The allied CPUs win!',revenge:n=>'going after '+n+' 😠',chat:'Chat',chatSend:'Send',chatPh:'Write a message…',spectator:'spectator',fallLost:'Ouch! Turn lost',crateTime:'+15 s',crateDbl:'Double damage!',perTeam:'Bugs per team',hpLbl:'Health',hpShort:'health',map:'Map',play:'Play!',
+    tabLocal:'Same device',p1:'Player 1',p2:'Player 2',p3:'Player 3',p4:'Player 4',nTeams:'Teams',p2is:'Player 2 is',human:'Human',cpuEasy:'Easy CPU',cpuHard:'Hard CPU',crateIn:'Crate!',bugNames:'Bug names',bnRandom:'Random',bugN:n=>'Bug '+n,surrender:'Surrender',surrTitle:'Surrender?',surrGo:'🏳️ Yes, I give up',surrLocal:n=>n+' raises the white flag and loses all their bugs.',surrNet:()=>'You lose the game and it counts as a loss on the leaderboard.',surrBanner:n=>'🏳️ '+n+' surrenders',surrWhy:n=>n+' surrendered.',surrWait:'You can surrender on your turn.',rmGone:'The opponent left: no rematch.',imgMapName:'Image',imgTooBig:'The image is too detailed to play online. Try another cut-off or a simpler image.',imgNone:'Pick an image first.',reroll:'Another map',imgEdTitle:'Your map',imgEdSub:'Brown is ground and light blue is air. Move the slider until it looks right.',imgGround:'Ground is',imgDark:'Dark areas',imgLight2:'Light areas',imgOpaque:'Non-transparent areas',imgCut:'Cut-off',imgUse:'Use this map',imgPct:p=>p+'% ground',imgFull:'Almost no air left: not every bug may fit.',imgAdjust:'Adjust',allyLbl:'Allied CPUs',yes:'Yes',no:'No',allyWon:'The allied CPUs win!',revenge:n=>'going after '+n+' 😠',chat:'Chat',chatSend:'Send',chatPh:'Write a message…',spectator:'spectator',fallLost:'Ouch! Turn lost',crateTime:'+15 s',crateDbl:'Double damage!',perTeam:'Bugs per team',hpLbl:'Health',hpShort:'health',map:'Map',play:'Play!',
     useExt:'Use extension',yourName:'Your name',create:'Create game',waiting:'Waiting for an opponent',copy:'Copy link',copied:'Copied!',copyHand:'Copy it manually',cancel:'Cancel',
     openGames:'Open games',searching:'Searching the relays',saveRelays:'Save and reconnect',again:'Rematch',changeBugs:'Change bugs',backLobby:'Back to lobby',
     err:'Could not load the 3D engine. Check your connection and reload.',
@@ -376,7 +385,7 @@ const tr=(k,...a)=>{const v=LANGS[LANG][k]??LANGS.es[k]??k;return typeof v==='fu
 function applyStatic(){document.documentElement.lang=LANG;for(const el of document.querySelectorAll('[data-i18n]'))el.textContent=tr(el.dataset.i18n);for(const el of document.querySelectorAll('[data-i18n-aria]'))el.setAttribute('aria-label',tr(el.dataset.i18nAria));for(const b of document.querySelectorAll('#lang button'))b.classList.toggle('on',b.dataset.lang===LANG)}
 applyStatic();
 if(!window.THREE){document.getElementById('err').style.display='block';throw new Error('no three')}
-const W=2000,H=1000,G=640,WALK=62,TS=500,TURN=45,SUDDEN=20,PROTO=8;
+const W=2000,H=1000,G=640,WALK=62,TS=500,TURN=45,SUDDEN=20,PROTO=9;
 let MAXHP=100,HPCAP=150;
 const hpOf=c=>[100,150,200].includes(+c.hp)?+c.hp:100;
 let WATER=H-30;
@@ -803,6 +812,9 @@ function sfx(type,k=1){if(!ac||replaying)return;const t=tnow(),r=Math.random;
   case'pop':tone('sine',500,900,t,.08,.12);break
   case'fuse':hiss('highpass',4000,6000,1,t,.5,.06);break
   case'cheer':[523,659,784,1047].forEach((f,i)=>tone('triangle',f,f,t+i*.09,.26,.15,fxG,.02));break
+  case'start':{for(let i=0;i<14;i++)hiss('bandpass',1800,1400,.9,t+i*.045,.05,.12+i*.012);tone('sine',90,45,t+.66,.4,.5);hiss('lowpass',2500,300,.7,t+.66,.5,.35);
+    [[392,.7],[523,.82],[659,.94],[784,1.06],[1047,1.22]].forEach(([f,d],i)=>{const L=i===4?.7:.14;tone('square',f,f,t+d,L,.08,fxG,.01);tone('triangle',f/2,f/2,t+d,L,.14,fxG,.01);tone('sawtooth',f*1.5,f*1.5,t+d,L,.025,fxG,.01)});
+    tone('sine',1900,2300,t+1.22,.12,.06);tone('sine',2300,1900,t+1.36,.14,.06);break}
   case'win':[[523,0],[659,.14],[784,.28],[1047,.42],[784,.62],[1047,.76]].forEach(([f,d],i)=>{tone('square',f,f,t+d,i>4?.7:.16,.07,fxG,.01);tone('triangle',f/2,f/2,t+d,i>4?.7:.16,.12,fxG,.01)});break
   case'lose':[[392,0],[370,.25],[349,.5],[330,.75]].forEach(([f,d],i)=>tone('triangle',f,f*(i===3?.8:1),t+d,i===3?.9:.22,.13,fxG,.01));break}}
 // voces: una sierra a la altura de cada bicho pasa por tres filtros que imitan vocales ("¡ay!", "¡uy!", "¡yupi!", "¡chau!")
@@ -1160,7 +1172,7 @@ function startTurn(){for(const u of units){u.rope=null;u.ropeAir=false}dmgMul=1;
   if(turnNo>2&&R()<.45)spawnCrate();
   timer=TURN;power=0;charging=false;pan.x=pan.y=0;state='aim';shotsLeft=0;shotK=0;openWMenu(false);holdT=0;pend=null;focusU=null;turnKills=0;cheered=false;
   wi=avail(t,t.wi)?t.wi:(t.wi=0);tgt.x=clamp(active.x+active.facing*120,15,W-15);tgt.y=active.y-140;
-  const c=ctrl();ai=c==='ai'?newAI(null):null;sfx('turn');
+  const c=ctrl();ai=c==='ai'?newAI(null):null;if(turnNo>1)sfx('turn');
   let rev='';if(c==='ai'&&t.agg){const k=t.agg.indexOf(Math.max(...t.agg));if(t.agg[k]>=15&&teams[k]&&foe(k,turnTeam)&&units.some(u=>u.team===k&&!u.dead))rev=' · '+tr('revenge',teams[k].name);t.agg=t.agg.map(v=>v*.6)}
   arrow.material.color.set(t.color);
   if(net){net.tgt=null;net.mvT=0;net.last='';net.idle=0}$('#hud').classList.toggle('remote',c!=='me');
@@ -1193,6 +1205,7 @@ function gameOver(i,why){if(net&&!replaying)store.set('wormstr_game',null);state
   $('#winSub').textContent=why||(i<0?tr('noneLeft'):tr('rule',PLUR[teams[i].animal]));
   $('#again').hidden=!!net;$('#back').textContent=tr(net?'backLobby':'changeBugs');
   rmOffer=null;$('#rematch').hidden=!net||net.spect;$('#rematch').disabled=false;$('#rematch').textContent=tr('again');$('#rematchTxt').hidden=true;
+  if(rmEarly&&net&&!net.spect&&teams.some(t=>t.pk===rmEarly.pk)){rmOffer={g:rmEarly.g,pk:rmEarly.pk};$('#rematch').textContent=tr('rmAccept');$('#rematchTxt').textContent=tr('rmOffer',String(rmEarly.name||tr('rival')).slice(0,12));$('#rematchTxt').hidden=false}rmEarly=null;
   if(net&&!replaying&&!net.spect){clearInterval(net.live);if(net.host)sendLobby({t:'done',g:net.gid});const me=teams.findIndex(t=>t.pk===myPk);if(i>=0&&me>=0&&i!==me)publishResult(i,me)}
   setTimeout(()=>$('#over').classList.add('on'),900)}
 function rivalGone(){if(state==='over'||!net)return;if(net.spect){gameOver(-1,tr('inactive'));return}banner(tr('noResp'),tr('yours'));gameOver(teams.findIndex(t=>t.pk===myPk),tr('disc'))}
@@ -1216,8 +1229,17 @@ function buildWorld(Th){theme=Th;applyTheme(Th);genTerrain(Th);placeProps(Th)}
 function spawnSpots(n){let xs=[];for(let gap=Math.min(80,1350/n);gap>=24&&xs.length<n;gap*=.8){xs=[];let tries=0;while(xs.length<n&&tries<4000){tries++;const x=200+R()*(W-400);if(xs.every(v=>Math.abs(v[0]-x)>gap)){const y=surfAt(x);if(y>0&&y<WATER-70)xs.push([x,y])}}}return xs}
 const mapInfo=id=>id==='imagen'?{n:tr('imgMapName')}:MAPS.find(m=>m.id===id)||MAPS[0];
 const resolveMap=id=>id==='azar'?pick(MAPS).id:id;
-function localCfg(){const sd=mapSeed.L;mapSeed.L=Math.random()*2**31|0;setTimeout(()=>drawMapPrev('L'),50);return{v:PROTO,seed:sd,per:perTeam,hp:hpSel,ally:allyOn,map:resolveMap(mapSel.L),first:Math.random()*nTeams|0,players:[...Array(nTeams).keys()].map(i=>({name:($('#n'+i).value.trim()||tr('player',i+1)).slice(0,12),animal:choice[i],ai:i===1?rival:i>1?aiOf[i]:0}))}}
+/* ---------- nombres de los bichos: cada equipo puede ponerle nombre a cada uno (vacío = al azar) ---------- */
+const cleanName=v=>String(v??'').replace(/\s+/g,' ').trim().slice(0,12);
+const cleanNames=a=>Array.isArray(a)?a.slice(0,6).map(cleanName):[];
+let bugNames=(()=>{try{const v=JSON.parse(localStorage.getItem('wormstr_names'));if(v&&typeof v==='object')return v}catch(e){}return{}})();
+function renderBN(){for(const d of document.querySelectorAll('details.bn')){const k=d.dataset.b,n=k==='O'?oPer:perTeam,arr=bugNames[k]||[];
+  d.querySelector('.bnl').innerHTML=Array.from({length:n},(_,j)=>`<input maxlength="12" data-j="${j}" placeholder="${esc(tr('bnRandom'))}" value="${esc(arr[j]||'')}" aria-label="${esc(tr('bugN',j+1))}">`).join('')}}
+document.addEventListener('input',e=>{const d=e.target.closest('details.bn');if(!d)return;const k=d.dataset.b;(bugNames[k]=bugNames[k]||[])[+e.target.dataset.j]=cleanName(e.target.value);try{localStorage.setItem('wormstr_names',JSON.stringify(bugNames))}catch(_){}});
+document.addEventListener('click',e=>{if(e.target.closest('#seg,#segO'))setTimeout(renderBN)});
+function localCfg(){const sd=mapSeed.L;mapSeed.L=Math.random()*2**31|0;setTimeout(()=>drawMapPrev('L'),50);return{v:PROTO,seed:sd,per:perTeam,hp:hpSel,ally:allyOn,map:resolveMap(mapSel.L),first:Math.random()*nTeams|0,players:[...Array(nTeams).keys()].map(i=>({names:cleanNames(bugNames['L'+i]).slice(0,perTeam),name:($('#n'+i).value.trim()||tr('player',i+1)).slice(0,12),animal:choice[i],ai:i===1?rival:i>1?aiOf[i]:0}))}}
 function startGame(cfg){
+  rmEarly=null;$('#surr').classList.remove('on');
   audioInit();chatMsgs=[];chatUnread=0;openChat(false);$('#chatToast').innerHTML='';delete $('#chatBtn').dataset.n;$('#chatBtn').hidden=!net;
   seedRng(cfg.seed);
   let Th=MAPS.find(m=>m.id===cfg.map)||MAPS[0];playMask=cfg.map!=='imagen'?null:typeof cfg.img==='string'?decodeMask(cfg.img):net?null:customMask;if(playMask)Th={...MAPS[0],id:'imagen',gen:'imagen'};
@@ -1231,13 +1253,14 @@ function startGame(cfg){
   if(xs.length<n){$('#mapNote').textContent=tr('imgNoRoom');clearWorld();buildWorld(MAPS[0]);xs=spawnSpots(n)}
   shuf(xs);
   const nm=teams.map(t=>shuf([...NAMES[t.animal]]));
-  xs.forEach(([x,y],i)=>{const k=Math.floor(i/T),l=nm[i%T];makeUnit(i%T,l[k%l.length]+(k>=l.length?' '+(Math.floor(k/l.length)+1):''),x,y-1)});
+  const own=teams.map((t,i)=>cleanNames(cfg.players[i]&&cfg.players[i].names));
+  xs.forEach(([x,y],i)=>{const k=Math.floor(i/T),l=nm[i%T];makeUnit(i%T,own[i%T][k]||l[k%l.length]+(k>=l.length?' '+(Math.floor(k/l.length)+1):''),x,y-1)});
   turnTeam=((cfg.first|0)%T+T-1)%T;acc=0;
   $('#setup').classList.remove('on');$('#over').classList.remove('on');$('#hud').classList.add('on');
   camX=W/2;camY=H/2;
   if(net)net.cfg=cfg;
   if(net&&!net.spect)store.set('wormstr_game',{gid:net.gid,host:net.host,hostPk:net.host?myPk:net.hostPk,pk:myPk,cfg,at:Math.floor(Date.now()/1000)});
-  nextTurn();prewarm();
+  sfx('start');nextTurn();prewarm();
 }
 // compila los shaders de una vez para que la primera explosión no trabe
 function prewarm(){const pv=pc;if(!pc)puff(0,-999,{c:0,s:1,l:.01});try{renderer.compile(scene,camera)}catch(e){}pc=pv}
@@ -1266,8 +1289,22 @@ let paused=false;
 function openPause(){if(state==='setup'||state==='over')return;openWMenu(false);$('#emoBar').classList.remove('on');for(const k in keys)keys[k]=0;charging=false;power=0;$('#powerWrap').classList.remove('on');
   paused=!net;$('#pauseSub').textContent=tr(!net?'pausedLocal':net.spect?'pausedSpect':'pausedNet');$('#leaveGame').textContent=tr(net&&net.spect?'stopWatching':'leaveGame');$('#pause').classList.add('on')}
 function closePause(){paused=false;last=performance.now();$('#pause').classList.remove('on')}
-function quitGame(){if(net&&net.started&&!net.spect&&state!=='over'&&!replaying){const me=teams.findIndex(t=>t.pk===myPk);if(me>=0)publishResult(1-me,me)}leaveNet(true);state='setup';active=null;ai=null;openWMenu(false);$('#hud').classList.remove('on');$('#setup').classList.add('on')}
+function quitGame(){if(net&&net.started&&!net.spect&&state!=='over'&&!replaying){const me=teams.findIndex(t=>t.pk===myPk);if(me>=0)publishResult(1-me,me);if(net.host){clearInterval(net.live);sendLobby({t:'done',g:net.gid})}}leaveNet(true);state='setup';active=null;ai=null;openWMenu(false);$('#hud').classList.remove('on');$('#setup').classList.add('on')}
 $('#quit').addEventListener('click',openPause);
+/* ---------- bandera blanca: rendirse ----------
+   local: se rinde el equipo que tiene el turno (si lo maneja una persona); online: el tuyo, en cualquier momento.
+   Online viaja como 'surr' y el que se rinde publica la derrota para el ranking */
+function surrTeam(){if(state==='setup'||state==='over'||!teams.length)return -1;if(net)return net.spect?-1:teams.findIndex(t=>t.pk===myPk);return ctrl()==='me'?turnTeam:-1}
+$('#flag').addEventListener('click',()=>{const t=surrTeam();if(t<0){banner(tr('surrWait'));return}paused=!net;$('#surrSub').textContent=tr(net?'surrNet':'surrLocal',teams[t].name);$('#surr').classList.add('on')});
+$('#surrNo').addEventListener('click',()=>{paused=false;last=performance.now();$('#surr').classList.remove('on')});
+$('#surrGo').addEventListener('click',()=>{$('#surr').classList.remove('on');paused=false;last=performance.now();const t=surrTeam();if(t<0)return;if(net)send({t:'surr'});surrender(t)});
+function surrender(t){if(state==='over'||!teams[t])return;const name=teams[t].name;
+  for(const u of units)if(u.team===t&&!u.dead){floatText(u.x,u.y-60,'🏳️','#ffffff');for(let i=0;i<10;i++)puff(u.x,u.y-20,{c:0xffffff,s:2.5,l:.8,vx:rnd()*80,vy:40+Math.random()*80,z:20});u.dead=true;u.hp=0;u.obj.visible=false;setLabel(u)}
+  banner(tr('surrBanner',name));sfx('lose');
+  const alive=teams.map((x,i)=>units.some(u=>u.team===i&&!u.dead)),sides=new Set(teams.filter((x,i)=>alive[i]).map(x=>x.side));
+  if(sides.size<=1){gameOver(alive.indexOf(true),tr('surrWhy',name));return}
+  if(t===turnTeam&&(state==='aim'||state==='flying')){projs.length=0;toSettle()}
+  hud()}
 $('#resumePlay').addEventListener('click',closePause);
 $('#leaveGame').addEventListener('click',()=>{closePause();quitGame()});
 const cv=renderer.domElement;let drag=null;const _v=new THREE.Vector3();
@@ -1349,7 +1386,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#rivalSeg,#teamsSeg,.
 for(const b of document.querySelectorAll('#teamsSeg button'))b.addEventListener('click',()=>{nTeams=+b.textContent;for(const o of document.querySelectorAll('#teamsSeg button'))o.classList.toggle('on',o===b);$('#pl2').hidden=nTeams<3;$('#pl3').hidden=nTeams<4});
 for(const sg of document.querySelectorAll('.aiSeg'))sg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+sg.dataset.p;aiOf[i]=+b.dataset.r;for(const o of sg.querySelectorAll('button'))o.classList.toggle('on',o===b);
   const n=$('#n'+i),dflt=['Compu','CPU','',tr('player',i+1)].includes(n.value.trim());if(dflt)n.value=aiOf[i]?tr('cpu'):tr('player',i+1)});$('#again').addEventListener('click',()=>startGame(localCfg()));
-$('#back').addEventListener('click',()=>{leaveNet(false);$('#over').classList.remove('on');$('#hud').classList.remove('on');$('#setup').classList.add('on');state='setup'});
+$('#back').addEventListener('click',()=>{if(net&&!net.spect&&state==='over'&&net.cfg)send({t:'bye'},true);rmEarly=null;leaveNet(false);$('#over').classList.remove('on');$('#hud').classList.remove('on');$('#setup').classList.add('on');state='setup'});
 $('#gpuWarn').hidden=!soft;
 /* ---------- online (Nostr) ---------- */
 const NT=window.NostrTools,KIND=7171,EKIND=27171,DEF_RELAYS=['wss://relay.damus.io','wss://nos.lol','wss://relay.primal.net'];
@@ -1467,7 +1504,7 @@ function renderOpens(done){renderLives();
     return `<div class="og"><span class="ogpic"><img src="${PREV[0][a.id]||''}" alt="">${avImg(o.id||o.pk)}</span><div><b>${esc(profName(o.id||o.pk,o.name))}${g===inviteG?esc(tr('invitedYou')):''}</b><small>${esc(a.n)} · ${clamp(o.per,1,6)} ${esc(tr('bugs'))} · ${o.hp} ${esc(tr('hpShort'))} · ${esc(mp.n)} · ${esc(tr('ago',mins))} · ${esc(short(o.id||o.pk))}${o.id?' ✓':''}</small></div><button data-g="${esc(g)}">${esc(tr('join'))}</button></div>`}).join('')}
 function subGame(gid){if(gameSub)gameSub.close();
   gameSub=pool.subscribe(relays,{kinds:[KIND,EKIND],'#g':[gid],since:now()-60},{onevent:onGame})}
-function myInfo(){const i={name:($('#onName').value.trim()||tr('anon')).slice(0,12),animal:oChoice};if(who&&who.proof)i.proof=who.proof;return i}
+function myInfo(){const i={name:($('#onName').value.trim()||tr('anon')).slice(0,12),animal:oChoice,names:cleanNames(bugNames.O).slice(0,oPer)};if(who&&who.proof)i.proof=who.proof;return i}
 const newNet=o=>({started:false,turn:0,queue:[],ends:new Map(),tgt:null,mvT:0,last:'',idle:0,...o});
 async function createGame(sv){
   initOnline();if(!pool)return;if(net)leaveNet(false);sv=sv&&sv.waiting?sv:null;
@@ -1488,20 +1525,23 @@ async function joinGame(gid){
 function onGame(ev){
   if(!net||seen.has(ev.id)||ev.pubkey===myPk)return;seen.add(ev.id);const c=parse(ev);if(!c)return;
   if(c.t==='chat'){onChat(ev,c);return}
+  if(c.t==='rematch'&&typeof c.g==='string'&&/^[0-9a-f]{16}$/.test(c.g)&&state!=='over'&&net.started&&!net.spect&&teams.some(t=>t.pk===ev.pubkey)){rmEarly={g:c.g,pk:ev.pubkey,name:c.name};return}
   if(c.t==='rematch'&&typeof c.g==='string'&&/^[0-9a-f]{16}$/.test(c.g)&&state==='over'&&!net.spect&&teams.some(t=>t.pk===ev.pubkey)){
     // si los dos ofrecieron a la vez, queda de anfitrión el de pubkey menor
     if(net.priv&&!net.started){if(myPk<ev.pubkey)return;acceptRematch({g:c.g,pk:ev.pubkey});return}
     rmOffer={g:c.g,pk:ev.pubkey};$('#rematch').textContent=tr('rmAccept');$('#rematchTxt').textContent=tr('rmOffer',String(c.name||tr('rival')).slice(0,12));$('#rematchTxt').hidden=false;return}
   if(c.t==='join'&&net.host&&!net.started&&(!net.priv||ev.pubkey===net.rv)){
-    net.started=true;clearInterval(net.hb);const cfg={v:PROTO,seed:net.seed??(Math.random()*2**31|0),per:net.per,hp:net.hp||100,map:net.map,...(net.img?{img:net.img}:{}),first:Math.random()<.5?0:1,players:[{...net.info,pk:myPk},{name:String(c.name||tr('rival')).slice(0,12),animal:c.animal,pk:ev.pubkey,...(proofId(c.proof,ev.pubkey)?{proof:c.proof}:{})}]};
+    net.started=true;clearInterval(net.hb);const cfg={v:PROTO,seed:net.seed??(Math.random()*2**31|0),per:net.per,hp:net.hp||100,map:net.map,...(net.img?{img:net.img}:{}),first:Math.random()<.5?0:1,players:[{...net.info,pk:myPk},{name:String(c.name||tr('rival')).slice(0,12),animal:c.animal,names:cleanNames(c.names),pk:ev.pubkey,...(proofId(c.proof,ev.pubkey)?{proof:c.proof}:{})}]};
     send({t:'start',cfg});if(!net.priv)sendLobby({t:'close',g:net.gid});liveBeat(cfg);startGame(cfg);return}
   if(c.t==='start'&&!net.host&&!net.started&&ev.pubkey===net.hostPk){
     const cfg=c.cfg;if(!cfg||!Array.isArray(cfg.players)||cfg.players.length!==2)return;
     if(cfg.players[1].pk!==myPk){nstat(tr('taken'));net=null;gameSub&&gameSub.close();return}
     net.started=true;clearTimeout(net.joinT);startGame(cfg);return}
   if(!net.started)return;
-  if(c.t==='quit'){store.set('wormstr_game',null);banner(tr('rivalLeft'),tr('gameEnded'));setTimeout(()=>{leaveNet(false);state='setup';active=null;$('#hud').classList.remove('on');$('#setup').classList.add('on')},2200);return}
+  if(c.t==='quit'){store.set('wormstr_game',null);if(net.spect){closed.set('L'+net.gid,now());lives.delete(net.gid)}if(net.host&&!net.spect){clearInterval(net.live);sendLobby({t:'done',g:net.gid})}banner(tr('rivalLeft'),tr('gameEnded'));setTimeout(()=>{leaveNet(false);state='setup';active=null;$('#hud').classList.remove('on');$('#setup').classList.add('on')},2200);return}
   if(!teams.some(t=>t.pk===ev.pubkey))return;
+  if(c.t==='surr'){const ti=teams.findIndex(t=>t.pk===ev.pubkey);if(ti>=0&&state!=='over')surrender(ti);return}
+  if(c.t==='bye'){if(state==='over'&&!net.spect){rmOffer=null;$('#rematch').disabled=true;$('#rematchTxt').textContent=tr('rmGone');$('#rematchTxt').hidden=false}return}
   if(c.t==='emo'){const ti=teams.findIndex(t=>t.pk===ev.pubkey),i=c.e|0;if(ti>=0&&i>=0&&i<EMO.length+4)showEmo(ti,i);return}
   net.idle=0;
   if(c.t==='back'){banner(tr('rivalBack'));if(state==='aim'&&ctrl()==='remote')timer=Math.max(timer,25);return}
@@ -1512,7 +1552,7 @@ function onGame(ev){
 function leaveNet(notify){if(!net)return;clearInterval(net.hb);clearInterval(net.live);clearTimeout(net.joinT);if(!net.spect)store.set('wormstr_game',null);if(notify&&net.started&&state!=='over')send({t:'quit'});else if(net.host&&!net.started&&!net.priv)sendLobby({t:'close',g:net.gid});
   gameSub&&gameSub.close();gameSub=null;net=null;$('#waiting').hidden=true;$('#create').hidden=false;$('#hud').classList.remove('remote');nstat('')}
 /* ---------- revancha ---------- */
-let rmOffer=null;
+let rmOffer=null,rmEarly=null;
 function offerRematch(){if(!net||net.spect||state!=='over')return;if(rmOffer){acceptRematch(rmOffer);return}
   const old=net,cfg=old.cfg||{},rv=teams.find(t=>t.pk!==myPk),ng=hex(NT.generateSecretKey()).slice(0,16),info=myInfo();
   send({t:'rematch',g:ng,name:info.name});
@@ -1553,15 +1593,18 @@ function renderLives(){const list=[...lives.entries()].filter(([g,o])=>now()-o.a
   $('#liveList').innerHTML=list.length?list.map(([g,o])=>{const mp=mapInfo(o.map);
     return `<div class="og"><img src="${PREV[0][(o.players[0]||{}).animal]||PREV[0].lombriz}" alt=""><div><b>${o.players.map(p=>esc(profName(p.pk,String(p.name||'?').slice(0,12)))).join(' vs ')}</b><small>${esc(mp.n)} · ${clamp(o.per,1,6)} ${esc(tr('bugs'))}</small></div><button data-w="${esc(g)}">${esc(tr('watch'))}</button></div>`}).join(''):'<p class="empty">'+esc(tr('noLive'))+'</p>'}
 $('#liveList').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(b)spectate(b.dataset.w)});
+// la partida de "En vivo" ya terminó: se saca de la lista para que no siga apareciendo como en juego
+function liveGone(gid){closed.set('L'+gid,now());lives.delete(gid);renderLives();nstat(tr('gameGone'))}
 async function spectate(gid){const o=lives.get(gid);if(!o||net)return;nstat(tr('loadingGame'));
   let evs=[];try{evs=await pool.querySync(relays,{kinds:[KIND],'#g':[gid]},{maxWait:5000})}catch(e){}
   const st=evs.map(ev=>[ev,parse(ev)]).find(([ev,c])=>c&&c.t==='start'&&ev.pubkey===o.pk&&c.cfg&&Array.isArray(c.cfg.players));
-  if(!st){nstat(tr('gameGone'));return}const cfg=st[1].cfg,pks=cfg.players.map(p=>p.pk);
+  if(!st){liveGone(gid);return}const cfg=st[1].cfg,pks=cfg.players.map(p=>p.pk);
   net=newNet({gid,host:false,hostPk:o.pk,started:true,spect:true});
   for(const ev of evs){if(!pks.includes(ev.pubkey))continue;seen.add(ev.id);const c=parse(ev);if(!c)continue;
-    if(c.t==='quit'){net=null;nstat(tr('gameGone'));return}
+    if(c.t==='quit'){net=null;liveGone(gid);return}
+    if(c.t==='surr')net.surr=ev.pubkey;
     if(c.t==='shot'&&typeof c.n==='number')net.queue.push(c);else if(c.t==='end'&&typeof c.n==='number')net.ends.set(c.n,c)}
-  subGame(gid);replaying=true;startGame(cfg);replayAll();nstat('');
+  subGame(gid);replaying=true;startGame(cfg);replayAll();if(net.surr){const ti=teams.findIndex(t=>t.pk===net.surr);replaying=false;if(ti>=0)surrender(ti)}nstat('');
   if(state!=='over')banner(tr('spectTitle'),cfg.players.map(p=>p.name).join(' vs '));hud()}
 /* ---------- publicar en Nostr (nota kind 1 firmada con tu identidad real) ---------- */
 let postCtx=null;
@@ -1619,6 +1662,7 @@ async function resumeGame(){const sv=store.get('wormstr_game');$('#resume').hidd
   net=newNet({gid:sv.gid,host:sv.host,hostPk:sv.hostPk,started:true});
   for(const ev of evs){if(!pks.includes(ev.pubkey))continue;seen.add(ev.id);const c=parse(ev);if(!c)continue;
     if(c.t==='quit'){net=null;store.set('wormstr_game',null);nstat(tr('gameGone'));return}
+    if(c.t==='surr'){net=null;store.set('wormstr_game',null);nstat(tr('gameGone'));return}
     if(c.t==='shot'&&typeof c.n==='number')net.queue.push(c);else if(c.t==='end'&&typeof c.n==='number')net.ends.set(c.n,c)}
   subGame(sv.gid);replaying=true;startGame(sv.cfg);replayAll();
   if(state==='over'){store.set('wormstr_game',null);return}
@@ -1633,10 +1677,10 @@ setInterval(()=>{if(pool&&!$('#paneO').hidden)renderOpens()},30000);
   if(rp&&now()-rp.at<600)remoteStart();
   if(!(rm&&useRemote(rm))&&store.get('wormstr_ext')){for(let i=0;i<30&&!window.nostr;i++)await new Promise(r=>setTimeout(r,100));await useExt()}
   renderOpens();checkResume()})();
-function setLang(l){if(l===LANG||!LANGS[l])return;LANG=l;try{localStorage.setItem('wormstr_lang',l)}catch(e){}applyStatic();localize();renderPick();renderMaps();renderWho();if(pool)renderOpens();
+function setLang(l){if(l===LANG||!LANGS[l])return;LANG=l;try{localStorage.setItem('wormstr_lang',l)}catch(e){}applyStatic();localize();renderPick();renderMaps();renderWho();renderBN();if(pool)renderOpens();
   const n=$('#n1');if(rival&&['Compu','CPU'].includes(n.value))n.value=tr('cpu');for(const i of[2,3]){const m=$('#n'+i);if(aiOf[i]&&['Compu','CPU'].includes(m.value))m.value=tr('cpu')}if(customMask&&mapSel.L==='imagen')$('#mapNote').innerHTML=esc(tr('usingImg'))+pickOther();if(teams.length)hud()}
 $('#lang').addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(b)setLang(b.dataset.lang)});
-renderWho();for(const i of[2,3])$('#n'+i).value=tr('cpu');
+renderWho();renderBN();for(const i of[2,3])$('#n'+i).value=tr('cpu');
 
 renderPick();renderMaps();buildWorld(MAPS[0]);prewarm();
 if(qs.get('debug'))window.wcrate=(kind,x,y)=>{spawnCrate();const c=crates[crates.length-1];c.kind=kind;c.x=x;c.y=y??-30;c.m.remove(c.box);c.box=new THREE.Mesh(projGeo(kind===-1?'crateHp':kind<0?'crateU':'crate'),MATV);c.m.add(c.box);return c.id};
@@ -1644,7 +1688,7 @@ if(qs.get('debug'))window.wboom=(x,y,r)=>blast(x,y,r||40,30);
 if(qs.get('debug')){window.wsfx=(t,k)=>sfx(t,k);window.wvoice=(w,i)=>voice(w,units[i]);window.wlevel=async ms=>{const an=ac.createAnalyser();an.fftSize=2048;master.connect(an);const d=new Float32Array(2048);let pk=0,sum=0,n=0;const t0=performance.now();while(performance.now()-t0<ms){an.getFloatTimeDomainData(d);for(const v of d){pk=Math.max(pk,Math.abs(v));sum+=v*v;n++}await new Promise(r=>setTimeout(r,40))}master.disconnect(an);return{peak:+pk.toFixed(3),rms:+Math.sqrt(sum/n).toFixed(4)}};window.waudio=()=>({ctx:ac&&ac.state,song:musSong&&musSong.bpm,step:musStep,amb:ambG&&+ambG.gain.value.toFixed(3)})}
 if(qs.get('debug')){window.wspawn=()=>spawnCrate();window.wprev=s=>{const m=previewMask(mapSel[s],mapSeed[s]);return m&&Array.from(m).join('')};window.wgame=()=>{const o=[];for(let y=0;y<100;y++)for(let x=0;x<200;x++)o.push(mask[(y*10+5)*W+x*10+5]);return o.join('')};window.wlost=()=>crateLost;window.wwall=(x,y,w,h)=>{fillRect({x,y,w,h});tx.fillStyle='#777';tx.fillRect(x,y,w,h);refreshTiles(x-2,y-2,x+w+2,y+h+2)};window.wsolid=(x,y)=>solid(x,y);window.wteams=()=>teams.map(t=>({side:t.side,agg:t.agg,ai:t.ai}))}
 if(qs.get('debug'))window.wkick=(i,vx,vy,hp)=>{const u=units[i];if(!u)return;u.vx=vx;u.vy=vy;u.grounded=false;u.y-=2;if(hp!=null){u.hp=hp;setLabel(u)}};
-if(qs.get('debug'))window.wdbg=()=>({state,turnNo,turnTeam,wi,turn:net&&net.turn,mine:isMine(),pk:myPk,mh:(()=>{let h=0;for(let i=0;i<mask.length;i+=7)h=(h*31+mask[i]*(i%1009))|0;return h})(),water:WATER,pr,soft,crates:crates.length,units:units.map(u=>({team:u.team,hp:u.hp,dead:u.dead,g:u.grounded,vx:Math.round(u.vx),x:Math.round(u.x),y:Math.round(u.y)})),ai:ai&&{phase:ai.phase,best:ai.best,bs:ai.bs},act:units.indexOf(active),aim:active&&+active.aim.toFixed(2),facing:active&&active.facing,rope:!!(active&&active.rope),vx:active?active.vx:0,shotK,hold:holdT,pend:!!pend,focus:focusU&&units.indexOf(focusU),kills:turnKills,cam:[Math.round(camX),Math.round(camY)]});
+if(qs.get('debug'))window.wdbg=()=>({state,turnNo,turnTeam,wi,turn:net&&net.turn,mine:isMine(),pk:myPk,mh:(()=>{let h=0;for(let i=0;i<mask.length;i+=7)h=(h*31+mask[i]*(i%1009))|0;return h})(),water:WATER,pr,soft,crates:crates.length,units:units.map(u=>({name:u.name,team:u.team,hp:u.hp,dead:u.dead,g:u.grounded,vx:Math.round(u.vx),x:Math.round(u.x),y:Math.round(u.y)})),ai:ai&&{phase:ai.phase,best:ai.best,bs:ai.bs},act:units.indexOf(active),aim:active&&+active.aim.toFixed(2),facing:active&&active.facing,rope:!!(active&&active.rope),vx:active?active.vx:0,shotK,hold:holdT,pend:!!pend,focus:focusU&&units.indexOf(focusU),kills:turnKills,cam:[Math.round(camX),Math.round(camY)]});
 
 /* ---------- loop ---------- */
 function humanAim(u,dt){const w=WEAP[wi],lock=shotK>0;

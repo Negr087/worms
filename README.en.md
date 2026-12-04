@@ -33,6 +33,7 @@ npx serve .
 ## Modes
 
 - **Same device:** 2 to 4 teams of 2 to 6 bugs pass the device around. Each team can be a person or the computer.
+- **Names:** in each team, "Bug names" lets you name every bug (empty = random). They are saved in the browser and travel online in `open`/`join`.
 - **Health:** each bug starts with 100, 150 or 200 (picked when setting up the game, online too).
 - **Against the computer:** under "Player 2 is" (or in each extra team), pick *Easy CPU* or *Hard CPU*. The AI simulates hundreds of shots (bazooka, grenade, shotgun) with the turn's wind and picks the best one; the easy one adds some error.
   - **Allied CPUs:** with two or more CPUs you can make them allies. They do not attack each other (they show 🤝 on the scoreboard) and win together.
@@ -40,6 +41,8 @@ npx serve .
 - **Online · Nostr:** one player creates the game and shares the link (`?g=<id>`), or the other picks it from "Open games". The first one to join plays. When it ends, **Rematch** offers the opponent another game (private, with a new map).
 - **Spectators:** "Live now" lists games being played. "Watch" downloads the history from the relays, re-simulates it and keeps following live.
 - **Leaderboard:** when an online game ends, the loser publishes the signed result. The leaderboard (in the Online tab) only counts those, so nobody can claim wins the other side did not sign. Leaving counts as a loss.
+
+**White flag:** 🏳️ (with a confirmation) surrenders. In local mode the team on turn surrenders, if a person plays it; online you surrender at any time and it counts as a loss on the leaderboard.
 
 During a game, the 😀 button sends emotes and quick phrases (online, the opponent gets them in their own language) and ♪ turns the music on or off. In online games, 💬 (or the T key) opens the **chat**, shared by players and spectators. Players with a Nostr profile show their **avatar and name** (kind 0) in the scoreboard, open games, "Live now" and the chat.
 
@@ -103,7 +106,7 @@ From turn 3, **crates** may parachute in: health (+30, white with a cross), ammo
 
 ## Sound
 
-All audio is generated with Web Audio, with no recorded files. Each map has its own music theme (bass, chords, melody and drums) that speeds up in sudden death, and its own ambience: wind that follows the turn's wind, birds, seagulls and waves, echoing drips in the cave or flies in the junkyard. Bugs have voices ("ouch!", "yay!", "bye!"), each species with its own pitch, and there are sounds for steps, rope, crates, fuses and the countdown in the last 5 seconds.
+All audio is generated with Web Audio, with no recorded files. Every game starts with a drum roll and a fanfare. Each map has its own music theme (bass, chords, melody and drums) that speeds up in sudden death, and its own ambience: wind that follows the turn's wind, birds, seagulls and waves, echoing drips in the cave or flies in the junkyard. Bugs have voices ("ouch!", "yay!", "bye!"), each species with its own pitch, and there are sounds for steps, rope, crates, fuses and the countdown in the last 5 seconds.
 
 ## Maps
 
@@ -123,13 +126,15 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 
 | Kind | `t` | Who | What it carries |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 8), name, bug, bugs per team, health (`hp`), map |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 9), name, bug, bugs per team, health (`hp`), map |
 | 7171 + tag `t=wormstr-open` | `close` | host | removes the game from the lobby |
-| 7171 | `join` | guest | name, bug, optional `proof` (also sent in `open`) |
+| 7171 | `join` | guest | name, bug, `names` (their bug names), optional `proof` (also sent in `open`) |
 | 7171 | `start` | host | `cfg`: seed, map, players with pubkey, who goes first; with an image map, `img` (the mask at half size, as air/ground runs in base64) |
 | 7171 | `shot` | player on turn | turn number, `k` (shot number within the turn), weapon, power, chosen point (`tx`,`ty`), snapshot |
 | 7171 | `end` | player on turn | turn number, final snapshot (`u` bugs, `c` crates, `a` ammo) |
 | 7171 | `quit` | either | forfeit |
+| 7171 | `surr` | player | surrenders (white flag); the one who surrenders publishes the loss |
+| 27171 (ephemeral) | `bye` | player, at the end | went back to the lobby: no rematch |
 | 7171 | `back` | the one who resumed | turn number; the other side gives back time if it was their turn |
 | 7171 | `rematch` | either, at the end | id of the new game; the other side joins with `join` |
 | 7171 + tag `t=wormstr-open` | `live` / `done` | host | the game is being played (players, map; repeated every 2 min) / it ended |

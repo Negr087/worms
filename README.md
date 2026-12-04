@@ -33,6 +33,7 @@ npx serve .
 ## Modos
 
 - **Mismo celu:** de 2 a 4 equipos de 2 a 6 bichos que se pasan el dispositivo. Cada equipo puede ser una persona o la compu.
+- **Nombres:** en cada equipo, "Nombres de los bichos" deja ponerle nombre a cada uno (vacío = al azar). Se guardan en el navegador y online viajan en `open`/`join`.
 - **Energía:** cada bicho arranca con 100, 150 o 200 (se elige al armar la partida, también online).
 - **Contra la compu:** en "Jugador 2 es" (o en cada equipo extra) elegí *Compu fácil* o *Compu difícil*. La IA simula cientos de tiros (bazuca, granada, escopeta) con el viento del turno y elige el mejor; la fácil le agrega error.
   - **Compus aliadas:** con dos o más compus aparece la opción de aliarlas. No se atacan entre sí (llevan 🤝 en el marcador) y ganan juntas.
@@ -40,6 +41,8 @@ npx serve .
 - **Online · Nostr:** uno crea la partida y comparte el link (`?g=<id>`) o el otro la elige en "Partidas abiertas". El primero que se une juega. Al terminar, **Revancha** le ofrece al rival otra partida (privada, con mapa nuevo).
 - **Espectadores:** en "En juego" aparecen las partidas que se están jugando. "Mirar" baja la historia de los relays, la vuelve a simular y sigue en vivo.
 - **Ranking:** cuando termina una partida online, el que perdió publica el resultado firmado. El ranking (en la pestaña Online) solo cuenta esos resultados, así nadie se puede anotar victorias que el otro no firmó. Abandonar cuenta como derrota.
+
+**Bandera blanca:** 🏳️ (con confirmación) te rinde. En el modo local se rinde el equipo que tiene el turno, si lo juega una persona; online te rendís vos en cualquier momento y cuenta como derrota en el ranking.
 
 Durante la partida: el botón 😀 manda emotes y frases rápidas (online le llegan al rival en su idioma) y ♪ prende o apaga la música. En partidas online, 💬 (o la tecla T) abre el **chat**, que comparten los jugadores y los espectadores. Los jugadores con perfil de Nostr aparecen con su **avatar y nombre** (kind 0) en el marcador, en las partidas abiertas, en "En vivo" y en el chat.
 
@@ -103,7 +106,7 @@ Desde el turno 3 pueden caer **cajas** en paracaídas: vida (+30, blanca con cru
 
 ## Sonido
 
-Todo el audio se genera con Web Audio, sin archivos grabados. Cada mapa tiene su propio tema musical (con bajo, acordes, melodía y batería) que se acelera en la muerte súbita, y su ambiente: viento que sigue al viento del turno, pájaros, gaviotas y olas, gotas con eco en la cueva o moscas en el basural. Los bichos tienen voz ("¡ay!", "¡yupi!", "¡chau!"), cada especie con su tono, y hay sonidos para pasos, soga, cajas, mecha y la cuenta regresiva de los últimos 5 segundos.
+Todo el audio se genera con Web Audio, sin archivos grabados. Al arrancar cada partida suena un redoble con fanfarria. Cada mapa tiene su propio tema musical (con bajo, acordes, melodía y batería) que se acelera en la muerte súbita, y su ambiente: viento que sigue al viento del turno, pájaros, gaviotas y olas, gotas con eco en la cueva o moscas en el basural. Los bichos tienen voz ("¡ay!", "¡yupi!", "¡chau!"), cada especie con su tono, y hay sonidos para pasos, soga, cajas, mecha y la cuenta regresiva de los últimos 5 segundos.
 
 ## Mapas
 
@@ -123,13 +126,15 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 
 | Kind | `t` | Quién | Qué lleva |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 8), nombre, bicho, bichos por equipo, energía (`hp`), mapa |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 9), nombre, bicho, bichos por equipo, energía (`hp`), mapa |
 | 7171 + tag `t=wormstr-open` | `close` | host | saca la partida del lobby |
-| 7171 | `join` | invitado | nombre, bicho, `proof` opcional (también va en `open`) |
+| 7171 | `join` | invitado | nombre, bicho, `names` (nombres de sus bichos), `proof` opcional (también va en `open`) |
 | 7171 | `start` | host | `cfg`: seed, mapa, jugadores con pubkey, quién arranca; con mapa de imagen, `img` (la máscara reducida a la mitad, en tramos aire/tierra y base64) |
 | 7171 | `shot` | jugador de turno | n° de turno, `k` (n° de tiro dentro del turno), arma, potencia, punto elegido (`tx`,`ty`), snapshot |
 | 7171 | `end` | jugador de turno | n° de turno, snapshot final (`u` bichos, `c` cajas, `a` munición) |
 | 7171 | `quit` | cualquiera | abandono |
+| 7171 | `surr` | jugador | se rinde (bandera blanca); el que se rinde publica la derrota |
+| 27171 (efímero) | `bye` | jugador, al final | volvió al lobby: no hay revancha |
 | 7171 | `back` | el que retomó | n° de turno; el otro le devuelve tiempo si era su turno |
 | 7171 | `rematch` | cualquiera, al terminar | id de la partida nueva; el otro se une con `join` |
 | 7171 + tag `t=wormstr-open` | `live` / `done` | host | la partida está en juego (jugadores, mapa; se repite cada 2 min) / terminó |
