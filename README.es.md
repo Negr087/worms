@@ -1,0 +1,163 @@
+<p align="center"><img src="icons/logo-256.png" alt="Wormstr" width="160"></p>
+
+# Wormstr
+
+Artillería por turnos entre 15 bichos (lombriz, hormiga, caracol, escarabajo, avestruz, vaquita, abeja, mosca, mosquito, saltamontes, mantis, araña, escorpión, oruga y mariposa) en three.js, con partidas online sobre Nostr.
+
+**Jugar:** https://wormstr.vercel.app
+
+Es un solo `index.html` estático: three.js y nostr-tools se cargan desde CDN.
+
+*[Read in English](README.md)*
+
+## Idioma
+
+El juego está en castellano e inglés. Toma el idioma del navegador y se cambia con el selector ES/EN del menú (queda guardado). También se puede forzar con `?lang=en` o `?lang=es`, útil para compartir links.
+
+## Deploy
+
+Cualquier hosting estático sirve. Con Vercel:
+
+```bash
+npx vercel --prod
+```
+
+o subilo a un repo y conectalo desde el panel de Vercel. Para probar local:
+
+```bash
+npx serve .
+```
+
+> Dentro de Claude el modo online no anda: el visor bloquea WebSockets a otros dominios. Necesita estar publicado en un dominio propio.
+
+## Modos
+
+- **Mismo celu:** de 2 a 4 equipos de 2 a 6 bichos que se pasan el dispositivo. Cada equipo puede ser una persona o la compu.
+- **Nombres:** en cada equipo, "Nombres de los bichos" deja ponerle nombre a cada uno (vacío = al azar). Se guardan en el navegador y online viajan en `open`/`join`.
+- **Energía:** cada bicho arranca con 100, 150 o 200 (se elige al armar la partida, también online).
+- **Contra la compu:** en "Jugador 2 es" (o en cada equipo extra) elegí *Compu fácil* o *Compu difícil*. La IA simula cientos de tiros (bazuca, granada, escopeta) con el viento del turno y elige el mejor; la fácil le agrega error.
+  - **Compus aliadas:** con dos o más compus aparece la opción de aliarlas. No se atacan entre sí (llevan 🤝 en el marcador) y ganan juntas.
+  - **Agro:** si le pegás a una compu, se acuerda y en su turno va por vos ("va por… 😠"). El enojo se le va pasando con los turnos.
+- **Online · Nostr:** uno crea la partida para **2, 3 o 4 jugadores** y comparte el link (`?g=<id>`), o los demás la eligen en "Partidas abiertas" (muestra cuántos entraron, por ejemplo 2/3). Arranca cuando se completa. Con más de dos, el que se rinde, abandona o deja de responder queda afuera al terminar ese turno y los demás siguen. Al terminar, **Revancha** le ofrece a todos otra partida (privada, con mapa nuevo); si varios la ofrecen a la vez, organiza el de pubkey menor.
+- **Espectadores:** en "En juego" aparecen las partidas que se están jugando. "Mirar" baja la historia de los relays, la vuelve a simular y sigue en vivo.
+- **Ranking:** cuando termina una partida online, el que perdió publica el resultado firmado. El ranking (en la pestaña Online) solo cuenta esos resultados, así nadie se puede anotar victorias que el otro no firmó. Abandonar cuenta como derrota.
+
+**Bandera blanca:** 🏳️ (con confirmación) te rinde. En el modo local se rinde el equipo que tiene el turno, si lo juega una persona; online te rendís vos en cualquier momento y cuenta como derrota en el ranking.
+
+Durante la partida: el botón 😀 manda emotes y frases rápidas (online le llegan al rival en su idioma) y ♪ prende o apaga la música. En partidas online, 💬 (o la tecla T) abre el **chat**, que comparten los jugadores y los espectadores. Los jugadores con perfil de Nostr aparecen con su **avatar y nombre** (kind 0) en el marcador, en las partidas abiertas, en "En vivo" y en el chat.
+
+Identidad (la elección queda guardada al recargar):
+- **Extensión NIP-07** (Alby, nos2x…): se lee el nombre y la foto del kind 0.
+- **Firmador remoto NIP-46**, pensado para el celular: el botón "Firmador remoto" muestra un QR `nostrconnect://` para escanear con Amber, Primal, nsec.app u otro firmador, y un botón "Abrir app firmadora" si el firmador está en el mismo celular. También se puede pegar un `bunker://…` o un `nombre@dominio` con NIP-05. El firmador se usa una sola vez: firma una prueba (kind 27172, tag `p` con una clave de sesión local) que dice que esa clave juega en nombre de tu npub. Los eventos de la partida los firma la clave de sesión, así el celular no pide aprobar cada disparo. El rival verifica la prueba y en el lobby ve tu npub con ✓.
+- **Invitado:** si no, se genera una clave guardada en `localStorage`. "Cerrar sesión" vuelve a invitado.
+
+**Publicar en Nostr:** con la partida creada se puede publicar la invitación (con el link), y al terminar el resultado. Antes de publicar se puede editar el texto. Es una nota pública (kind 1, tag `t=wormstr`) firmada con tu identidad real (extensión o firmador remoto; no se ofrece a invitados). Se publica en tus relays de escritura (kind 10002) y en los del juego. El rival se menciona (`nostr:npub…` + tag `p`, con su npub real si entró con firmador remoto) para que le llegue la notificación.
+
+**Recargar o cerrar sin querer:** la partida en curso queda guardada (3 horas). Al volver aparece "Volver a la partida": el juego baja el historial de la partida de los relays y vuelve a simular todos los disparos para reconstruir el terreno. Si estabas esperando rival, se vuelve a publicar la misma partida.
+
+## Armas
+
+Q (o el botón del arma) abre el menú; 1-9 eligen directo. Las armas con munición limitada muestran `×N`. Después de disparar podés seguir caminando o saltar hasta que explote lo que tiraste.
+
+**Controles:** ← → caminar · ↑ ↓ apuntar · Espacio disparar (mantener carga) · Enter saltar · Enter dos veces seguidas: mortal hacia atrás (salta más alto y casi vertical; también con Borrar) · Escape pausa. **Con mouse:** mover apunta (o mueve la mira de las armas de punto), clic dispara y mantenerlo carga, clic derecho arrastrando mueve la cámara y la rueda hace zoom. En el celular hay botones en pantalla; tocar "Saltar" dos veces hace la mortal.
+
+**Caídas:** si el bicho que está jugando se lastima al caer, pierde el turno.
+
+| Arma | Cómo se usa |
+|---|---|
+| Bazuca | Se carga con Espacio, la afecta el viento, explota al tocar algo. |
+| Granada | Se carga, rebota y explota a los 3 s. |
+| Escopeta | Tiro directo, dos disparos por turno. |
+| Bellota racimo | Como la granada, pero se parte en 5 fragmentos. |
+| Dinamita | Se suelta a los pies; 4 s y explosión grande. |
+| Cachetazo | Golpe cuerpo a cuerpo que tira lejos. |
+| Bombardeo | Elegís un punto (flechas o tocando el mapa) y caen 5 bombas. No anda en la Cueva. |
+| Teletransporte | Elegís un lugar libre y aparecés ahí. |
+| Ramita | Pone una viga de madera donde apuntás. |
+| Soga | Fuego la tira y se engancha; ← → te balancean, ↑ ↓ la acortan o alargan. Fuego de nuevo la suelta, y en el aire la podés volver a tirar. No gasta el turno: al bajar podés elegir otra arma. |
+
+Cada bicho tiene además un **arma especial**:
+
+| Bicho | Especial |
+|---|---|
+| Lombriz | Túnel: cava en la dirección que apuntás. |
+| Hormiga | Enjambre: 5 hormigas que caminan hasta el enemigo. |
+| Caracol | Caparazón que rueda y explota. |
+| Escarabajo | Embestida: carga hacia adelante y lo revolea. |
+| Avestruz | Zap: un rayo cae donde elegís. |
+| Vaquita | Lunares: como la bellota, pero se parte en 7. |
+| Abeja | Aguijón: tiro directo largo y fuerte. |
+| Mosca | Moscas: 3 moscas rápidas que caminan y explotan. |
+| Mosquito | Picadura: golpe que te devuelve la vida que saca. |
+| Saltamontes | Patada: manda volando lejísimos. |
+| Mantis | Guadaña: el golpe cuerpo a cuerpo más fuerte. |
+| Araña | Telaraña: tira al rival hacia vos. |
+| Escorpión | Pinzas: avanza y golpea. |
+| Oruga | Capullo: bomba pesada que no rebota. |
+| Mariposa | Vuelo: aparecés donde elegís. |
+
+Los personajes son sprites PNG transparentes: los originales están en `sprites/` y las versiones al 40% que usa el juego en `sprites/game/`. Cada bicho lleva un contorno del color de su equipo.
+
+**Muertes en cámara:** cuando un bicho muere la cámara se queda con él. Si cae al agua se lo ve patalear y hundirse; si se queda sin vida, tiembla un segundo antes de explotar. Al final la cámara vuelve con el que disparó, que festeja si mató a alguien del otro equipo.
+
+Cuando una explosión o un golpe tira a un bicho con fuerza, al caer **se desliza** por el suelo hasta frenar (más en bajada, menos en subida) y puede terminar en el agua.
+
+Desde el turno 3 pueden caer **cajas** en paracaídas: vida (+30, blanca con cruz), munición de un arma (de madera) o herramientas (azules: +15 s de turno o doble daño en el próximo tiro). Si una explosión le pega a una caja de madera o azul, la caja explota también. Solo caen donde hay tierra, nunca directo al agua. Desde el turno 21 hay **muerte súbita** y el agua sube en cada turno.
+
+## Sonido
+
+Todo el audio se genera con Web Audio, sin archivos grabados. Al arrancar cada partida suena un redoble con fanfarria. Cada mapa tiene su propio tema musical (con bajo, acordes, melodía y batería) que se acelera en la muerte súbita, y su ambiente: viento que sigue al viento del turno, pájaros, gaviotas y olas, gotas con eco en la cueva o moscas en el basural. Los bichos tienen voz ("¡ay!", "¡yupi!", "¡chau!"), cada especie con su tono, y hay sonidos para pasos, soga, cajas, mecha y la cuenta regresiva de los últimos 5 segundos.
+
+## Mapas
+
+Huerta, Hormiguero (túneles), Montaña, Cueva (con techo), Archipiélago, Basural (latas y tablones) o al azar. Arriba de los botones hay una **vista previa** del mapa elegido: es exactamente el terreno que va a tocar (la partida usa esa misma semilla), y 🎲 genera otro. También podés subir una imagen, en el modo local y online. Se abre una vista previa donde elegís qué es tierra (lo oscuro, lo claro o lo no transparente) y movés una barra para decidir dónde corta; marrón es tierra y celeste es aire. Después se puede volver a ajustar con "Ajustar".
+
+## Rendimiento
+
+- Si el navegador dibuja por software (sin placa de video) el juego lo detecta, avisa en el menú y arranca con menos resolución. Se puede forzar con `?soft=1`.
+- La resolución se ajusta sola según los FPS.
+- El terreno está partido en tiles de 500×500: una explosión solo vuelve a subir a la GPU el pedazo que tocó.
+- Las partículas son un único `Points` y cada bicho, proyectil o decoración es una sola malla.
+- `?debug=1` expone `wdbg()` en la consola con el estado de la partida.
+
+## Protocolo
+
+Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
+
+| Kind | `t` | Quién | Qué lleva |
+|---|---|---|---|
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 10), nombre, bicho, bichos por equipo, energía (`hp`), mapa, jugadores (`np`), cuántos entraron (`k`, `pl`) |
+| 7171 + tag `t=wormstr-open` | `close` | host | saca la partida del lobby |
+| 7171 | `join` | invitado | nombre, bicho, `names` (nombres de sus bichos), `proof` opcional (también va en `open`) |
+| 7171 | `start` | host | `cfg`: seed, mapa, jugadores con pubkey, quién arranca; con mapa de imagen, `img` (la máscara reducida a la mitad, en tramos aire/tierra y base64) |
+| 7171 | `shot` | jugador de turno | n° de turno, `k` (n° de tiro dentro del turno), arma, potencia, punto elegido (`tx`,`ty`), snapshot |
+| 7171 | `end` | jugador de turno | n° de turno, snapshot final (`u` bichos, `c` cajas, `a` munición) |
+| 7171 | `quit` | cualquiera | abandono (`n` = turno; con más de dos jugadores, queda afuera al final del turno `n`) |
+| 27171 (efímero) | `roster` / `full` | host, antes de arrancar | quiénes entraron hasta ahora / la partida ya está llena |
+| 7171 | `leave` | invitado, antes de arrancar | sale de la sala de espera |
+| 7171 | `surr` | jugador | se rinde (bandera blanca; `n` = turno cuando hay más de dos); el que se rinde publica la derrota |
+| 27171 (efímero) | `bye` | jugador, al final | volvió al lobby: no hay revancha |
+| 7171 | `back` | el que retomó | n° de turno; el otro le devuelve tiempo si era su turno |
+| 7171 | `rematch` | cualquier jugador, al terminar | id de la partida nueva; los demás se unen con `join` |
+| 7171 + tag `t=wormstr-open` | `live` / `done` | host | la partida está en juego (jugadores, mapa; se repite cada 2 min) / terminó |
+| 7171 + tag `t=wormstr-result` | `result` | el que perdió | ganador y perdedor (pubkey, nombre, `proof`), turnos |
+| 27171 (efímero) | `emo` | jugador | índice de emote o frase rápida |
+| 27171 (efímero) | `chat` | jugador o espectador | texto (hasta 140), nombre y `proof` opcional |
+| 27171 (efímero) | `mv` | jugador de turno | posición, puntería, arma y punto elegido en vivo, 4 por segundo (también mientras escapa después de disparar; ~8 por segundo en el aire o con la soga). Con la soga lleva el punto de enganche (`rx`,`ry`), y `fl` marca una mortal |
+
+**Cómo se mantiene sincronizado:**
+- El terreno, la decoración, la posición inicial de los bichos, los nombres, el viento y las cajas salen de un RNG con la `seed` del `start`. Los dos clientes generan lo mismo. Durante la simulación no se usa el RNG, solo al empezar cada turno.
+- La física corre con paso fijo (1/120 s). Con el mismo disparo y el mismo estado inicial, la simulación da lo mismo en los dos lados.
+- El que juega es la autoridad. Al terminar su turno publica `end` con vida y posición de todos, y el otro se corrige con eso antes de pasar al siguiente turno. Así, si un navegador redondea distinto, el error no se acumula.
+- El que dispara aplica a su propio estado el mismo snapshot redondeado que publica, así los dos lados simulan exactamente desde los mismos números.
+- Solo se aceptan eventos de las pubkeys de los jugadores, y los tiros, movimientos y finales de turno solo cuentan si vienen del que tiene el turno. Las firmas las verifica nostr-tools.
+- Con firmador remoto, la pubkey de la partida es la clave de sesión; `proof` es el evento firmado por la npub que la autoriza. Clientes viejos lo ignoran y ven la clave de sesión.
+- Si el rival no manda nada 60 s después de que se le terminó el tiempo (o no manda el `end`), se le da la partida por perdida. El margen alcanza para recargar y retomar.
+- El lobby solo muestra partidas con la misma versión de protocolo. El anfitrión vuelve a publicar el `open` cada 60 s mientras espera, y el lobby esconde las que no se renovaron en 2,5 min. Un `open` posterior a un `close` reabre la partida.
+- Si el anfitrión no contesta un `join` en 15 s, el invitado ve un aviso y puede elegir otra.
+- Cada jugador ve la interfaz y los nombres de los bichos en su idioma; por la red no viaja nada que dependa del idioma.
+
+## Pendiente
+
+- Que la seed salga de las dos partes (commit-reveal) para que el host no pueda elegir el mapa.
+- Apuestas en sats con zaps o NWC.
