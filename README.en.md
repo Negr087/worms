@@ -107,7 +107,7 @@ All audio is generated with Web Audio, with no recorded files. Each map has its 
 
 ## Maps
 
-Garden, Anthill (tunnels), Mountain, Cave (with a ceiling), Archipelago, Junkyard (cans and planks) or random. In local mode you can also upload an image. A preview opens where you pick what is ground (dark, light or non-transparent areas) and move a slider to set the cut-off; brown is ground and light blue is air. "Adjust" lets you change it again later.
+Garden, Anthill (tunnels), Mountain, Cave (with a ceiling), Archipelago, Junkyard (cans and planks) or random. Above the buttons there is a **preview** of the chosen map: it is exactly the terrain you will get (the game uses that same seed), and 🎲 makes another one. You can also upload an image, in local and online mode. A preview opens where you pick what is ground (dark, light or non-transparent areas) and move a slider to set the cut-off; brown is ground and light blue is air. "Adjust" lets you change it again later.
 
 ## Performance
 
@@ -123,10 +123,10 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 
 | Kind | `t` | Who | What it carries |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 7), name, bug, bugs per team, health (`hp`), map |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 8), name, bug, bugs per team, health (`hp`), map |
 | 7171 + tag `t=wormstr-open` | `close` | host | removes the game from the lobby |
 | 7171 | `join` | guest | name, bug, optional `proof` (also sent in `open`) |
-| 7171 | `start` | host | `cfg`: seed, map, players with pubkey, who goes first |
+| 7171 | `start` | host | `cfg`: seed, map, players with pubkey, who goes first; with an image map, `img` (the mask at half size, as air/ground runs in base64) |
 | 7171 | `shot` | player on turn | turn number, `k` (shot number within the turn), weapon, power, chosen point (`tx`,`ty`), snapshot |
 | 7171 | `end` | player on turn | turn number, final snapshot (`u` bugs, `c` crates, `a` ammo) |
 | 7171 | `quit` | either | forfeit |
@@ -155,4 +155,3 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 - Have both sides contribute to the seed (commit-reveal) so the host cannot choose the map.
 - Sats wagers with zaps or NWC.
 - More than two teams in online mode.
-- Image maps in online mode (the mask would need to be sent compressed).

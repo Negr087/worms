@@ -107,7 +107,7 @@ Todo el audio se genera con Web Audio, sin archivos grabados. Cada mapa tiene su
 
 ## Mapas
 
-Huerta, Hormiguero (túneles), Montaña, Cueva (con techo), Archipiélago, Basural (latas y tablones) o al azar. En modo local también podés subir una imagen. Se abre una vista previa donde elegís qué es tierra (lo oscuro, lo claro o lo no transparente) y movés una barra para decidir dónde corta; marrón es tierra y celeste es aire. Después se puede volver a ajustar con "Ajustar".
+Huerta, Hormiguero (túneles), Montaña, Cueva (con techo), Archipiélago, Basural (latas y tablones) o al azar. Arriba de los botones hay una **vista previa** del mapa elegido: es exactamente el terreno que va a tocar (la partida usa esa misma semilla), y 🎲 genera otro. También podés subir una imagen, en el modo local y online. Se abre una vista previa donde elegís qué es tierra (lo oscuro, lo claro o lo no transparente) y movés una barra para decidir dónde corta; marrón es tierra y celeste es aire. Después se puede volver a ajustar con "Ajustar".
 
 ## Rendimiento
 
@@ -123,10 +123,10 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 
 | Kind | `t` | Quién | Qué lleva |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 7), nombre, bicho, bichos por equipo, energía (`hp`), mapa |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 8), nombre, bicho, bichos por equipo, energía (`hp`), mapa |
 | 7171 + tag `t=wormstr-open` | `close` | host | saca la partida del lobby |
 | 7171 | `join` | invitado | nombre, bicho, `proof` opcional (también va en `open`) |
-| 7171 | `start` | host | `cfg`: seed, mapa, jugadores con pubkey, quién arranca |
+| 7171 | `start` | host | `cfg`: seed, mapa, jugadores con pubkey, quién arranca; con mapa de imagen, `img` (la máscara reducida a la mitad, en tramos aire/tierra y base64) |
 | 7171 | `shot` | jugador de turno | n° de turno, `k` (n° de tiro dentro del turno), arma, potencia, punto elegido (`tx`,`ty`), snapshot |
 | 7171 | `end` | jugador de turno | n° de turno, snapshot final (`u` bichos, `c` cajas, `a` munición) |
 | 7171 | `quit` | cualquiera | abandono |
@@ -155,4 +155,3 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 - Que la seed salga de las dos partes (commit-reveal) para que el host no pueda elegir el mapa.
 - Apuestas en sats con zaps o NWC.
 - Más de dos equipos en modo online.
-- Mapa desde imagen en modo online (habría que mandar la máscara comprimida).
