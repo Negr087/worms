@@ -59,7 +59,9 @@ Identity (the choice is remembered on reload):
 
 Q (or the weapon button) opens the menu; 1-9 pick directly. Limited weapons show `×N`. After firing you can keep walking or jumping until your shot explodes.
 
-**Controls:** ← → walk · ↑ ↓ aim · Space fire (hold to charge) · Enter jump · Enter twice quickly: backflip (higher and almost vertical; Backspace also works) · Escape pause. **With a mouse:** moving aims (or moves the marker of point weapons), click fires and holding charges, right-drag moves the camera and the wheel zooms. On phones there are on-screen buttons; tapping "Jump" twice does a backflip.
+**Controls:** ← → or A D walk · ↑ ↓ or W S aim · Space fire (hold to charge) · Enter jump · Enter twice quickly: backflip (higher and almost vertical; Backspace also works) · Q weapons · Tab switch bug · Escape pause. **With a mouse:** moving aims (or moves the marker of point weapons), click fires and holding charges, right-drag moves the camera and the wheel zooms. On phones there are on-screen buttons; tapping "Jump" twice does a backflip.
+
+**Switching bugs:** on your turn, before firing, Tab (or the ⇄ button) moves control to another bug on your team. Each team can do it in **2 turns** per game; within the same turn you can keep cycling without spending another one. The next turn continues from the bug you picked.
 
 **Falls:** if the bug on turn gets hurt by a fall, it loses the turn.
 
@@ -102,7 +104,7 @@ The characters are transparent PNG sprites: the originals are in `sprites/` and 
 
 When an explosion or a hit sends a bug flying hard, it **slides** along the ground after landing until it stops (further downhill, less uphill) and may end up in the water.
 
-From turn 3, **crates** may parachute in: health (+30, white with a cross), ammo for a weapon (wooden) or tools (blue: +15 s of turn time or double damage on the next shot). If an explosion hits a wooden or blue crate, the crate blows up too. They only drop where there is ground, never straight into the water. From turn 21 there is **sudden death** and the water rises every turn.
+From turn 3, **crates** may parachute in: health (+30, white with a cross), ammo for a weapon (wooden) or tools (blue: +15 s of turn time or double damage on the next shot). If an explosion hits a wooden or blue crate, the crate blows up too. They only drop where there is ground, never straight into the water. From turn 21 there is **sudden death** and the water rises at the end of every round, once all teams have played.
 
 ## Sound
 
@@ -126,12 +128,12 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 
 | Kind | `t` | Who | What it carries |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 10), name, bug, bugs per team, health (`hp`), map, players (`np`), joined so far (`k`, `pl`) |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 11), name, bug, bugs per team, health (`hp`), map, players (`np`), joined so far (`k`, `pl`) |
 | 7171 + tag `t=wormstr-open` | `close` | host | removes the game from the lobby |
 | 7171 | `join` | guest | name, bug, `names` (their bug names), optional `proof` (also sent in `open`) |
 | 7171 | `start` | host | `cfg`: seed, map, players with pubkey, who goes first; with an image map, `img` (the mask at half size, as air/ground runs in base64) |
 | 7171 | `shot` | player on turn | turn number, `k` (shot number within the turn), weapon, power, chosen point (`tx`,`ty`), snapshot |
-| 7171 | `end` | player on turn | turn number, final snapshot (`u` bugs, `c` crates, `a` ammo) |
+| 7171 | `end` | player on turn | turn number, final snapshot (`u` bugs, `c` crates, `a` ammo, `i` bug in play, `x` next bug per team, `s` bug switches left) |
 | 7171 | `quit` | either | forfeit (`n` = turn; with more than two players, that player is out at the end of turn `n`) |
 | 27171 (ephemeral) | `roster` / `full` | host, before starting | who has joined so far / the game is already full |
 | 7171 | `leave` | guest, before starting | leaves the waiting room |
@@ -143,7 +145,7 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 | 7171 + tag `t=wormstr-result` | `result` | the loser | winner and loser (pubkey, name, `proof`), turns |
 | 27171 (ephemeral) | `emo` | player | index of an emote or quick phrase |
 | 27171 (ephemeral) | `chat` | player or spectator | text (up to 140), name and optional `proof` |
-| 27171 (ephemeral) | `mv` | player on turn | live position, aim, weapon and chosen point, 4 times per second (also while escaping after firing; ~8 per second in the air or on the rope). On the rope it carries the anchor point (`rx`,`ry`), and `fl` marks a backflip |
+| 27171 (ephemeral) | `mv` | player on turn | live position, aim, weapon and chosen point, 4 times per second (also while escaping after firing; ~8 per second in the air or on the rope). `u` is the bug in play. On the rope it carries the anchor point (`rx`,`ry`), and `fl` marks a backflip |
 
 **How it stays in sync:**
 - Terrain, decorations, starting positions, names, wind and crates come from an RNG seeded with the `start` seed. Both clients generate the same thing. The RNG is not used during the simulation, only at the start of each turn.

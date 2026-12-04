@@ -59,7 +59,9 @@ Identidad (la elección queda guardada al recargar):
 
 Q (o el botón del arma) abre el menú; 1-9 eligen directo. Las armas con munición limitada muestran `×N`. Después de disparar podés seguir caminando o saltar hasta que explote lo que tiraste.
 
-**Controles:** ← → caminar · ↑ ↓ apuntar · Espacio disparar (mantener carga) · Enter saltar · Enter dos veces seguidas: mortal hacia atrás (salta más alto y casi vertical; también con Borrar) · Escape pausa. **Con mouse:** mover apunta (o mueve la mira de las armas de punto), clic dispara y mantenerlo carga, clic derecho arrastrando mueve la cámara y la rueda hace zoom. En el celular hay botones en pantalla; tocar "Saltar" dos veces hace la mortal.
+**Controles:** ← → o A D caminar · ↑ ↓ o W S apuntar · Espacio disparar (mantener carga) · Enter saltar · Enter dos veces seguidas: mortal hacia atrás (salta más alto y casi vertical; también con Borrar) · Q armas · Tab cambiar de bicho · Escape pausa. **Con mouse:** mover apunta (o mueve la mira de las armas de punto), clic dispara y mantenerlo carga, clic derecho arrastrando mueve la cámara y la rueda hace zoom. En el celular hay botones en pantalla; tocar "Saltar" dos veces hace la mortal.
+
+**Cambiar de bicho:** en tu turno, antes de disparar, Tab (o el botón ⇄) pasa el control a otro bicho de tu equipo. Cada equipo lo puede hacer en **2 turnos** por partida; dentro del mismo turno podés seguir rotando sin gastar otro. El turno siguiente sigue desde el bicho que elegiste.
 
 **Caídas:** si el bicho que está jugando se lastima al caer, pierde el turno.
 
@@ -102,7 +104,7 @@ Los personajes son sprites PNG transparentes: los originales están en `sprites/
 
 Cuando una explosión o un golpe tira a un bicho con fuerza, al caer **se desliza** por el suelo hasta frenar (más en bajada, menos en subida) y puede terminar en el agua.
 
-Desde el turno 3 pueden caer **cajas** en paracaídas: vida (+30, blanca con cruz), munición de un arma (de madera) o herramientas (azules: +15 s de turno o doble daño en el próximo tiro). Si una explosión le pega a una caja de madera o azul, la caja explota también. Solo caen donde hay tierra, nunca directo al agua. Desde el turno 21 hay **muerte súbita** y el agua sube en cada turno.
+Desde el turno 3 pueden caer **cajas** en paracaídas: vida (+30, blanca con cruz), munición de un arma (de madera) o herramientas (azules: +15 s de turno o doble daño en el próximo tiro). Si una explosión le pega a una caja de madera o azul, la caja explota también. Solo caen donde hay tierra, nunca directo al agua. Desde el turno 21 hay **muerte súbita** y el agua sube al final de cada ronda, cuando jugaron todos los equipos.
 
 ## Sonido
 
@@ -126,12 +128,12 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 
 | Kind | `t` | Quién | Qué lleva |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 10), nombre, bicho, bichos por equipo, energía (`hp`), mapa, jugadores (`np`), cuántos entraron (`k`, `pl`) |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 11), nombre, bicho, bichos por equipo, energía (`hp`), mapa, jugadores (`np`), cuántos entraron (`k`, `pl`) |
 | 7171 + tag `t=wormstr-open` | `close` | host | saca la partida del lobby |
 | 7171 | `join` | invitado | nombre, bicho, `names` (nombres de sus bichos), `proof` opcional (también va en `open`) |
 | 7171 | `start` | host | `cfg`: seed, mapa, jugadores con pubkey, quién arranca; con mapa de imagen, `img` (la máscara reducida a la mitad, en tramos aire/tierra y base64) |
 | 7171 | `shot` | jugador de turno | n° de turno, `k` (n° de tiro dentro del turno), arma, potencia, punto elegido (`tx`,`ty`), snapshot |
-| 7171 | `end` | jugador de turno | n° de turno, snapshot final (`u` bichos, `c` cajas, `a` munición) |
+| 7171 | `end` | jugador de turno | n° de turno, snapshot final (`u` bichos, `c` cajas, `a` munición, `i` bicho en juego, `x` próximo bicho de cada equipo, `s` cambios de bicho que quedan) |
 | 7171 | `quit` | cualquiera | abandono (`n` = turno; con más de dos jugadores, queda afuera al final del turno `n`) |
 | 27171 (efímero) | `roster` / `full` | host, antes de arrancar | quiénes entraron hasta ahora / la partida ya está llena |
 | 7171 | `leave` | invitado, antes de arrancar | sale de la sala de espera |
@@ -143,7 +145,7 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 | 7171 + tag `t=wormstr-result` | `result` | el que perdió | ganador y perdedor (pubkey, nombre, `proof`), turnos |
 | 27171 (efímero) | `emo` | jugador | índice de emote o frase rápida |
 | 27171 (efímero) | `chat` | jugador o espectador | texto (hasta 140), nombre y `proof` opcional |
-| 27171 (efímero) | `mv` | jugador de turno | posición, puntería, arma y punto elegido en vivo, 4 por segundo (también mientras escapa después de disparar; ~8 por segundo en el aire o con la soga). Con la soga lleva el punto de enganche (`rx`,`ry`), y `fl` marca una mortal |
+| 27171 (efímero) | `mv` | jugador de turno | posición, puntería, arma y punto elegido en vivo, 4 por segundo (también mientras escapa después de disparar; ~8 por segundo en el aire o con la soga). `u` es el bicho en juego. Con la soga lleva el punto de enganche (`rx`,`ry`), y `fl` marca una mortal |
 
 **Cómo se mantiene sincronizado:**
 - El terreno, la decoración, la posición inicial de los bichos, los nombres, el viento y las cajas salen de un RNG con la `seed` del `start`. Los dos clientes generan lo mismo. Durante la simulación no se usa el RNG, solo al empezar cada turno.

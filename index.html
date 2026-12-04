@@ -184,7 +184,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
     </div>
     <div class="right">
       <button id="wbtn" class="pill">Bazuca</button>
-      <div class="row2"><button id="chatBtn" class="pill q" data-i18n-aria="chat" aria-label="Chat" hidden>💬</button><button id="emoBtn" class="pill q" data-i18n-aria="emotes" aria-label="Emotes">😀</button><button id="mus" class="pill q" data-i18n-aria="music" aria-label="Música">♪</button><button id="flag" class="pill q" data-i18n-aria="surrender" aria-label="Rendirse">🏳️</button><button id="quit" class="pill q" data-i18n="menu">Menú</button></div>
+      <div class="row2"><button id="chatBtn" class="pill q" data-i18n-aria="chat" aria-label="Chat" hidden>💬</button><button id="emoBtn" class="pill q" data-i18n-aria="emotes" aria-label="Emotes">😀</button><button id="mus" class="pill q" data-i18n-aria="music" aria-label="Música">♪</button><button id="selBtn" class="pill q" data-i18n-aria="selBug" aria-label="Cambiar bicho" hidden>⇄</button><button id="flag" class="pill q" data-i18n-aria="surrender" aria-label="Rendirse">🏳️</button><button id="quit" class="pill q" data-i18n="menu">Menú</button></div>
     </div>
   </div>
   <div id="wmenu"></div>
@@ -310,14 +310,14 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
 /* ---------- idioma ---------- */
 const LANGS={
   es:{wind:'Viento',water:'Muerte súbita: sube el agua',menu:'Menú',left:'Izquierda',right:'Derecha',aimUp:'Apuntar arriba',aimDown:'Apuntar abajo',jump:'Saltar',flip:'Mortal',fire:'Fuego',
-    hint:'← → caminar · ↑ ↓ apuntar · Espacio disparar · Enter saltar (dos veces: mortal) · Q armas · Mouse: apuntá y hacé clic (mantené para cargar), clic derecho arrastrando para mirar',
+    hint:'← → o A D caminar · ↑ ↓ o W S apuntar · Espacio disparar · Enter saltar (dos veces: mortal) · Q armas · Tab cambiar bicho · Mouse: apuntá y hacé clic (mantené para cargar), clic derecho arrastrando para mirar',
     sub:'Artillería por turnos entre bichos. Jugá en el mismo celu, contra la compu o desafiá a alguien por Nostr.',
     gpuWarn:'Tu navegador está dibujando sin la placa de video, así que el juego puede ir lento. En Chrome o Brave: Configuración → Sistema → activá «Usar aceleración de gráficos cuando esté disponible» y reiniciá el navegador. Si ya está activado, puede faltar el driver de video. Mientras tanto bajamos la calidad solos.',
-    tabLocal:'Mismo celu',p1:'Jugador 1',p2:'Jugador 2',p3:'Jugador 3',p4:'Jugador 4',nTeams:'Equipos',p2is:'Jugador 2 es',human:'Persona',cpuEasy:'Compu fácil',cpuHard:'Compu difícil',crateIn:'¡Caja!',nPlayersLbl:'Jugadores',nPlayers:(k,n)=>k+'/'+n+' jugadores',rosterTxt:(k,n,l)=>'Jugadores '+k+'/'+n+': '+l,missing:n=>n===1?'falta 1':'faltan '+n,inLobby:(h,k,n,l)=>'Estás en la partida de '+h+' ('+k+'/'+n+': '+l+'). Esperando que se complete…',full:'La partida ya se llenó.',leftGame:n=>n+' abandonó la partida',rmLeftOne:n=>n+' se fue.',bugNames:'Nombres de los bichos',bnRandom:'Al azar',bugN:n=>'Bicho '+n,surrender:'Rendirse',surrTitle:'¿Rendirse?',surrGo:'🏳️ Sí, me rindo',surrLocal:n=>n+' levanta la bandera blanca y pierde todos sus bichos.',surrNet:()=>'Perdés la partida y cuenta como derrota en el ranking.',surrBanner:n=>'🏳️ '+n+' se rinde',surrWhy:n=>n+' se rindió.',surrWait:'Te podés rendir en tu turno.',rmGone:'El rival se fue: no hay revancha.',imgMapName:'Imagen',imgTooBig:'La imagen es demasiado detallada para jugar online. Probá con otro corte o una imagen más simple.',imgNone:'Primero elegí una imagen.',reroll:'Otro mapa',imgEdTitle:'Tu mapa',imgEdSub:'Marrón es tierra y celeste es aire. Mové la barra hasta que quede como querés.',imgGround:'La tierra es',imgDark:'Lo oscuro',imgLight2:'Lo claro',imgOpaque:'Lo no transparente',imgCut:'Corte',imgUse:'Usar este mapa',imgPct:p=>p+'% de tierra',imgFull:'Casi no queda aire: puede que no entren todos los bichos.',imgAdjust:'Ajustar',allyLbl:'Compus aliadas',yes:'Sí',no:'No',allyWon:'¡Ganan las compus aliadas!',revenge:n=>'va por '+n+' 😠',chat:'Chat',chatSend:'Enviar',chatPh:'Escribí un mensaje…',spectator:'espectador',fallLost:'¡Se golpeó! Pierde el turno',crateTime:'+15 s',crateDbl:'¡Doble daño!',perTeam:'Bichos por equipo',hpLbl:'Energía',hpShort:'energía',map:'Mapa',play:'¡A jugar!',
+    tabLocal:'Mismo celu',p1:'Jugador 1',p2:'Jugador 2',p3:'Jugador 3',p4:'Jugador 4',nTeams:'Equipos',p2is:'Jugador 2 es',human:'Persona',cpuEasy:'Compu fácil',cpuHard:'Compu difícil',crateIn:'¡Caja!',nPlayersLbl:'Jugadores',nPlayers:(k,n)=>k+'/'+n+' jugadores',rosterTxt:(k,n,l)=>'Jugadores '+k+'/'+n+': '+l,missing:n=>n===1?'falta 1':'faltan '+n,inLobby:(h,k,n,l)=>'Estás en la partida de '+h+' ('+k+'/'+n+': '+l+'). Esperando que se complete…',full:'La partida ya se llenó.',leftGame:n=>n+' abandonó la partida',rmLeftOne:n=>n+' se fue.',bugNames:'Nombres de los bichos',bnRandom:'Al azar',bugN:n=>'Bicho '+n,surrender:'Rendirse',selBug:'Cambiar bicho',surrTitle:'¿Rendirse?',surrGo:'🏳️ Sí, me rindo',surrLocal:n=>n+' levanta la bandera blanca y pierde todos sus bichos.',surrNet:()=>'Perdés la partida y cuenta como derrota en el ranking.',surrBanner:n=>'🏳️ '+n+' se rinde',surrWhy:n=>n+' se rindió.',surrWait:'Te podés rendir en tu turno.',rmGone:'El rival se fue: no hay revancha.',imgMapName:'Imagen',imgTooBig:'La imagen es demasiado detallada para jugar online. Probá con otro corte o una imagen más simple.',imgNone:'Primero elegí una imagen.',reroll:'Otro mapa',imgEdTitle:'Tu mapa',imgEdSub:'Marrón es tierra y celeste es aire. Mové la barra hasta que quede como querés.',imgGround:'La tierra es',imgDark:'Lo oscuro',imgLight2:'Lo claro',imgOpaque:'Lo no transparente',imgCut:'Corte',imgUse:'Usar este mapa',imgPct:p=>p+'% de tierra',imgFull:'Casi no queda aire: puede que no entren todos los bichos.',imgAdjust:'Ajustar',allyLbl:'Compus aliadas',yes:'Sí',no:'No',allyWon:'¡Ganan las compus aliadas!',revenge:n=>'va por '+n+' 😠',chat:'Chat',chatSend:'Enviar',chatPh:'Escribí un mensaje…',spectator:'espectador',fallLost:'¡Se golpeó! Pierde el turno',crateTime:'+15 s',crateDbl:'¡Doble daño!',perTeam:'Bichos por equipo',hpLbl:'Energía',hpShort:'energía',map:'Mapa',play:'¡A jugar!',
     useExt:'Usar extensión',yourName:'Tu nombre',create:'Crear partida',waiting:'Esperando rival',copy:'Copiar link',copied:'¡Copiado!',copyHand:'Copialo a mano',cancel:'Cancelar',
     openGames:'Partidas abiertas',searching:'Buscando en los relays',saveRelays:'Guardar y reconectar',again:'Revancha',changeBugs:'Cambiar bichos',backLobby:'Volver al lobby',
     err:'No se pudo cargar el motor 3D. Revisá la conexión y recargá.',
-    glub:'¡Glub!',bye:'¡Chau!',cheers:['¡Toma!','¡Golazo!','¡Al agua!','¡Adiós!','¡Je je!','¡Qué puntería!'],noFit:'No entra',special:'especial',turnOf:n=>'Turno de '+n,windDir:d=>'viento '+(d===0?'calmo':d>0?'→':'←'),thinking:'pensando…',waitMove:'esperando su jugada…',sudden:'¡muerte súbita!',
+    glub:'¡Glub!',bye:'¡Chau!',cheers:['¡Toma!','¡Golazo!','¡Al agua!','¡Adiós!','¡Je je!','¡Qué puntería!'],noFit:'No entra',special:'especial',turnOf:n=>'Turno de '+n,windDir:d=>'viento '+(d===0?'calmo':d>0?'→':'←'),thinking:'pensando…',waitMove:'esperando su jugada…',sudden:'¡muerte súbita!',waterUp:'¡sube el agua!',
     draw:'¡Empate!',won:n=>'¡Ganó '+n+'!',noneLeft:'No quedó ningún bicho en pie.',rule:p=>`Sus ${p} dominan la isla.`,
     noResp:'Tu rival no responde',yours:'la partida es tuya',disc:'Tu rival se desconectó.',rivalLeft:'Tu rival se fue',gameEnded:'la partida terminó',
     player:i=>'Jugador '+i,anon:'Anónimo',rival:'Rival',cpu:'Compu',random:'Al azar',yourImg:'Tu imagen ✓',fromImg:'Desde imagen…',usingImg:'Usando tu imagen.',pickOther:'Elegir otra',
@@ -346,14 +346,14 @@ const LANGS={
     weap:{bazooka:'Bazuca',granada:'Granada',escopeta:'Escopeta',racimo:'Bellota racimo',dinamita:'Dinamita',cachetazo:'Cachetazo',bombardeo:'Bombardeo',tele:'Teletransporte',ramita:'Ramita',soga:'Soga',tunel:'Túnel',enjambre:'Enjambre',caparazon:'Caparazón',embestida:'Embestida',zap:'Zap',lunares:'Lunares',aguijon:'Aguijón',moscas:'Moscas',picadura:'Picadura',patada:'Patada',guadana:'Guadaña',telarana:'Telaraña',pinzas:'Pinzas',capullo:'Capullo',vuelo:'Vuelo'},
     maps:{huerta:'Huerta',desierto:'Hormiguero',nieve:'Montaña',cueva:'Cueva',islas:'Archipiélago',basural:'Basural'}},
   en:{wind:'Wind',water:'Sudden death: the water is rising',menu:'Menu',left:'Left',right:'Right',aimUp:'Aim up',aimDown:'Aim down',jump:'Jump',flip:'Flip',fire:'Fire',
-    hint:'← → walk · ↑ ↓ aim · Space fire · Enter jump (twice: backflip) · Q weapons · Mouse: aim and click (hold to charge), right-drag to look around',
+    hint:'← → or A D walk · ↑ ↓ or W S aim · Space fire · Enter jump (twice: backflip) · Q weapons · Tab switch bug · Mouse: aim and click (hold to charge), right-drag to look around',
     sub:'Turn-based artillery between bugs. Play on one device, against the computer, or challenge someone over Nostr.',
     gpuWarn:'Your browser is drawing without the graphics card, so the game may run slowly. In Chrome or Brave: Settings → System → turn on “Use graphics acceleration when available” and restart the browser. If it is already on, your video driver may be missing. Meanwhile we lower the quality automatically.',
-    tabLocal:'Same device',p1:'Player 1',p2:'Player 2',p3:'Player 3',p4:'Player 4',nTeams:'Teams',p2is:'Player 2 is',human:'Human',cpuEasy:'Easy CPU',cpuHard:'Hard CPU',crateIn:'Crate!',nPlayersLbl:'Players',nPlayers:(k,n)=>k+'/'+n+' players',rosterTxt:(k,n,l)=>'Players '+k+'/'+n+': '+l,missing:n=>n+' to go',inLobby:(h,k,n,l)=>'You are in '+h+"'s game ("+k+'/'+n+': '+l+'). Waiting for it to fill up…',full:'That game is already full.',leftGame:n=>n+' left the game',rmLeftOne:n=>n+' left.',bugNames:'Bug names',bnRandom:'Random',bugN:n=>'Bug '+n,surrender:'Surrender',surrTitle:'Surrender?',surrGo:'🏳️ Yes, I give up',surrLocal:n=>n+' raises the white flag and loses all their bugs.',surrNet:()=>'You lose the game and it counts as a loss on the leaderboard.',surrBanner:n=>'🏳️ '+n+' surrenders',surrWhy:n=>n+' surrendered.',surrWait:'You can surrender on your turn.',rmGone:'The opponent left: no rematch.',imgMapName:'Image',imgTooBig:'The image is too detailed to play online. Try another cut-off or a simpler image.',imgNone:'Pick an image first.',reroll:'Another map',imgEdTitle:'Your map',imgEdSub:'Brown is ground and light blue is air. Move the slider until it looks right.',imgGround:'Ground is',imgDark:'Dark areas',imgLight2:'Light areas',imgOpaque:'Non-transparent areas',imgCut:'Cut-off',imgUse:'Use this map',imgPct:p=>p+'% ground',imgFull:'Almost no air left: not every bug may fit.',imgAdjust:'Adjust',allyLbl:'Allied CPUs',yes:'Yes',no:'No',allyWon:'The allied CPUs win!',revenge:n=>'going after '+n+' 😠',chat:'Chat',chatSend:'Send',chatPh:'Write a message…',spectator:'spectator',fallLost:'Ouch! Turn lost',crateTime:'+15 s',crateDbl:'Double damage!',perTeam:'Bugs per team',hpLbl:'Health',hpShort:'health',map:'Map',play:'Play!',
+    tabLocal:'Same device',p1:'Player 1',p2:'Player 2',p3:'Player 3',p4:'Player 4',nTeams:'Teams',p2is:'Player 2 is',human:'Human',cpuEasy:'Easy CPU',cpuHard:'Hard CPU',crateIn:'Crate!',nPlayersLbl:'Players',nPlayers:(k,n)=>k+'/'+n+' players',rosterTxt:(k,n,l)=>'Players '+k+'/'+n+': '+l,missing:n=>n+' to go',inLobby:(h,k,n,l)=>'You are in '+h+"'s game ("+k+'/'+n+': '+l+'). Waiting for it to fill up…',full:'That game is already full.',leftGame:n=>n+' left the game',rmLeftOne:n=>n+' left.',bugNames:'Bug names',bnRandom:'Random',bugN:n=>'Bug '+n,surrender:'Surrender',selBug:'Switch bug',surrTitle:'Surrender?',surrGo:'🏳️ Yes, I give up',surrLocal:n=>n+' raises the white flag and loses all their bugs.',surrNet:()=>'You lose the game and it counts as a loss on the leaderboard.',surrBanner:n=>'🏳️ '+n+' surrenders',surrWhy:n=>n+' surrendered.',surrWait:'You can surrender on your turn.',rmGone:'The opponent left: no rematch.',imgMapName:'Image',imgTooBig:'The image is too detailed to play online. Try another cut-off or a simpler image.',imgNone:'Pick an image first.',reroll:'Another map',imgEdTitle:'Your map',imgEdSub:'Brown is ground and light blue is air. Move the slider until it looks right.',imgGround:'Ground is',imgDark:'Dark areas',imgLight2:'Light areas',imgOpaque:'Non-transparent areas',imgCut:'Cut-off',imgUse:'Use this map',imgPct:p=>p+'% ground',imgFull:'Almost no air left: not every bug may fit.',imgAdjust:'Adjust',allyLbl:'Allied CPUs',yes:'Yes',no:'No',allyWon:'The allied CPUs win!',revenge:n=>'going after '+n+' 😠',chat:'Chat',chatSend:'Send',chatPh:'Write a message…',spectator:'spectator',fallLost:'Ouch! Turn lost',crateTime:'+15 s',crateDbl:'Double damage!',perTeam:'Bugs per team',hpLbl:'Health',hpShort:'health',map:'Map',play:'Play!',
     useExt:'Use extension',yourName:'Your name',create:'Create game',waiting:'Waiting for an opponent',copy:'Copy link',copied:'Copied!',copyHand:'Copy it manually',cancel:'Cancel',
     openGames:'Open games',searching:'Searching the relays',saveRelays:'Save and reconnect',again:'Rematch',changeBugs:'Change bugs',backLobby:'Back to lobby',
     err:'Could not load the 3D engine. Check your connection and reload.',
-    glub:'Glub!',bye:'Bye!',cheers:['Take that!','Gotcha!','Bullseye!','So long!','Hehe!','What a shot!'],noFit:"Doesn't fit",special:'special',turnOf:n=>n+"'s turn",windDir:d=>d===0?'no wind':'wind '+(d>0?'→':'←'),thinking:'thinking…',waitMove:'waiting for their move…',sudden:'sudden death!',
+    glub:'Glub!',bye:'Bye!',cheers:['Take that!','Gotcha!','Bullseye!','So long!','Hehe!','What a shot!'],noFit:"Doesn't fit",special:'special',turnOf:n=>n+"'s turn",windDir:d=>d===0?'no wind':'wind '+(d>0?'→':'←'),thinking:'thinking…',waitMove:'waiting for their move…',sudden:'sudden death!',waterUp:'the water rises!',
     draw:'Draw!',won:n=>n+' wins!',noneLeft:'No bugs left standing.',rule:p=>`Their ${p} rule the island.`,
     noResp:'Your opponent is not responding',yours:'the game is yours',disc:'Your opponent disconnected.',rivalLeft:'Your opponent left',gameEnded:'the game is over',
     player:i=>'Player '+i,anon:'Anonymous',rival:'Rival',cpu:'CPU',random:'Random',yourImg:'Your image ✓',fromImg:'From image…',usingImg:'Using your image.',pickOther:'Pick another',
@@ -386,7 +386,7 @@ const tr=(k,...a)=>{const v=LANGS[LANG][k]??LANGS.es[k]??k;return typeof v==='fu
 function applyStatic(){document.documentElement.lang=LANG;for(const el of document.querySelectorAll('[data-i18n]'))el.textContent=tr(el.dataset.i18n);for(const el of document.querySelectorAll('[data-i18n-aria]'))el.setAttribute('aria-label',tr(el.dataset.i18nAria));for(const b of document.querySelectorAll('#lang button'))b.classList.toggle('on',b.dataset.lang===LANG)}
 applyStatic();
 if(!window.THREE){document.getElementById('err').style.display='block';throw new Error('no three')}
-const W=2000,H=1000,G=640,WALK=62,TS=500,TURN=45,SUDDEN=20,PROTO=10;
+const W=2000,H=1000,G=640,WALK=62,TS=500,TURN=45,SUDDEN=20,PROTO=11,SELMAX=2,WRISE=36;
 let MAXHP=100,HPCAP=150;
 const hpOf=c=>[100,150,200].includes(+c.hp)?+c.hp:100;
 let WATER=H-30;
@@ -738,7 +738,7 @@ function propGeo(k){if(PRG[k])return PRG[k];const L=[],a=p=>L.push(p),gr=M(0x4f9
 
 /* ---------- estado ---------- */
 let acc=0,state='setup',teams=[],units=[],projs=[],floats=[],graves=[],crates=[],props=[],active=null,turnTeam=0,wind=0,timer=0,power=0,charging=false,settleT=0,wi=0,perTeam=3,hpSel=150,TT=0,shake=0,zoom=1,curVH=700;
-let theme=MAPS[0],turnNo=0,shotsLeft=0,shotK=0,crateId=0,ai=null,menuOpen=false,rival=0;
+let played=new Set(),selThis=0,theme=MAPS[0],turnNo=0,shotsLeft=0,shotK=0,crateId=0,ai=null,menuOpen=false,rival=0;
 // muertes en cámara: holdT frena el fin de turno (tiempo de simulación, igual en los dos clientes)
 let holdT=0,pend=null,focusU=null,turnKills=0,cheered=false;
 const tgt={x:W/2,y:300};
@@ -960,7 +960,7 @@ function slide(u,dt){const s=Math.sign(u.vx);let d=Math.abs(u.vx)*dt,fr=380;
   const nv=Math.abs(u.vx)-Math.max(120,fr)*dt;u.vx=nv<25?0:s*nv;
   if(u.x<-60||u.x>W+60){u.grounded=false}
   if(Math.random()<dt*25)puff(u.x-s*6,u.y-2,{c:0xc9a27a,s:2,l:.35,vx:-s*40+rnd()*30,vy:30+Math.random()*40,z:20})}
-function walk(u,dir,dt){u.facing=dir;if(!u.grounded)return;u.stT=(u.stT||0)+dt;if(u.stT>.3){u.stT=0;sfx('step')}const nx=u.x+dir*WALK*dt;let ny=u.y,c=0;while(solid(nx,ny)&&c<8){ny--;c++}
+function walk(u,dir,dt){if(u.flipT>0&&!u.grounded)return;u.facing=dir;if(!u.grounded)return;u.stT=(u.stT||0)+dt;if(u.stT>.3){u.stT=0;sfx('step')}const nx=u.x+dir*WALK*dt;let ny=u.y,c=0;while(solid(nx,ny)&&c<8){ny--;c++}
   if(solid(nx,ny)||solid(nx,ny-14)||solid(nx,ny-24))return;u.x=nx;u.y=ny;let d=0;while(!solid(u.x,u.y+1)&&d<8){u.y++;d++}if(!solid(u.x,u.y+1))u.grounded=false}
 /* ---------- soga: la tirás con Fuego, te balanceás con ← →, ↑ ↓ acortan y alargan.
    Fuego de nuevo la suelta, y en el aire la podés volver a tirar. No gasta el turno:
@@ -991,7 +991,7 @@ let jumpPend=0;
 function jumpPress(){if(!canJump(active))return;if(jumpPend>0){jumpPend=0;backflip();return}jumpPend=.24}
 function jump(){const u=active;if(!canJump(u))return;u.vy=-250;u.vx=u.facing*130;u.grounded=false;u.y-=2;sfx('jump')}
 // mortal hacia atrás: más alto y casi vertical, para subir a lugares que el salto normal no alcanza
-function backflip(){const u=active;if(!canJump(u))return;u.vy=-345;u.vx=-u.facing*42;u.grounded=false;u.y-=2;u.flipT=.75;sfx('flip');voice('hup',u);if(net)net.flip=1}
+function backflip(){const u=active;if(!canJump(u))return;u.vy=-345;u.vx=-u.facing*42;u.grounded=false;u.y-=2;u.flipT=.75;u.flipD=u.facing;sfx('flip');voice('hup',u);if(net)net.flip=1}
 function blast(x,y,R,dmg){
   carve(x,y,R);
   puff(x,y,{c:0xfff2b0,s:R*.9,l:.12,z:22});
@@ -1030,7 +1030,7 @@ function animUnit(u,dt){const ph=u.x*.07+u.team,b=u.bod,body=b.children[1];
   if(u.cheerT>0){u.cheerT-=dt;const k=u.cheerT,h=Math.abs(Math.sin(k*7));oy+=h*20*Math.min(1,k);sy*=1+(h-.5)*.16;sx*=1-(h-.5)*.1;rz=Math.sin(k*14)*.22;
     if(k>.6&&Math.sin(k*3.5)<0)face=-face; // mira para los dos lados, nunca muestra la espalda
     if(Math.random()<dt*14)puff(u.x+rnd()*20,u.y-40,{c:pick([0xff4d6d,0xffd23f,0x7dff7a,0x4dc3ff]),s:2,l:1,vx:rnd()*120,vy:150+Math.random()*120,g:420,fade:false,z:36})}
-  if(u.flipT>0){u.flipT=u.grounded&&u.flipT<.6?0:u.flipT-dt;const k=1-Math.max(0,u.flipT)/.75;rz=k*Math.PI*2*u.facing;const hc=17;ox+=-hc*Math.sin(rz);oy+=hc-hc*Math.cos(rz)}
+  if(u.flipT>0){u.flipT=u.grounded&&u.flipT<.6?0:u.flipT-dt;const k=1-Math.max(0,u.flipT)/.75;const d=u.flipD||u.facing;face=d;rz=k*Math.PI*2*d;const hc=17;ox+=hc*Math.sin(rz);oy+=hc-hc*Math.cos(rz)}
   u.obj.position.set(u.x+ox,H-u.y+oy,0);b.scale.set(face*1.3*sx,1.3*sy,1.3);b.rotation.set(0,0,rz);u.gun.visible=false}
 function cheer(u){u.cheerT=2;voice('yay',u);floatText(u.x,u.y-70,pick(tr('cheers')),'#ffe066');sfx('cheer');
   for(let i=0;i<40;i++)puff(u.x+rnd()*10,u.y-30,{c:pick([0xff4d6d,0xffd23f,0x7dff7a,0x4dc3ff,0xc77dff]),s:2+Math.random()*2,l:1.4+Math.random(),vx:rnd()*220,vy:220+Math.random()*260,g:420,fade:false,z:36})}
@@ -1157,6 +1157,7 @@ function hud(){
   $('#wfill').style.cssText=wind>=0?`left:50%;width:${wind*50}%`:`right:50%;width:${-wind*50}%`;
   const t=teams[turnTeam],w=WEAP[wi],am=t?t.ammo[wi]:-1;$('#wbtn').textContent=w.n+(am>=0?' ×'+am:'');
   $('#water').hidden=turnNo<=SUDDEN;
+  const sb=$('#selBtn'),mine=t&&isMine()&&state==='aim'&&units.filter(u=>u.team===turnTeam&&!u.dead).length>1;sb.hidden=!mine;if(mine){sb.textContent='⇄ '+(selThis?'✓':t.sel);sb.disabled=!canSel();sb.title=tr('selBug')+' (Tab)'}
   if(menuOpen)renderWMenu();
 }
 function renderWMenu(){const t=teams[turnTeam];if(!t)return;$('#wmenu').innerHTML=visW().map((i,n)=>{const w=WEAP[i],a=t.ammo[i];
@@ -1165,11 +1166,11 @@ function openWMenu(o){menuOpen=!!o&&state==='aim'&&isMine()&&shotK===0;$('#wmenu
 function selectW(i){const t=teams[turnTeam];if(!t||state!=='aim'||!isMine()||shotK>0||!avail(t,i))return;wi=t.wi=i;
   if(WEAP[i].kind==='target'&&active){tgt.x=clamp(active.x+active.facing*120,15,W-15);tgt.y=active.y-140}
   charging=false;power=0;$('#powerWrap').classList.remove('on');openWMenu(false);hud()}
-function startTurn(){for(const u of units){u.rope=null;u.ropeAir=false}dmgMul=1;turnLost=false;jumpPend=0;
+function startTurn(newRound){for(const u of units){u.rope=null;u.ropeAir=false}dmgMul=1;turnLost=false;jumpPend=0;selThis=0;
   const t=teams[turnTeam],list=units.filter(u=>u.team===turnTeam);
   for(let i=0;i<list.length;i++){t.idx=(t.idx+1)%list.length;if(!list[t.idx].dead)break}
   active=list[t.idx];turnNo++;wind=Math.round((R()*2-1)*10)/10;
-  if(turnNo>SUDDEN){WATER=Math.max(360,WATER-18);placeWater()}
+  const rise=newRound&&turnNo>SUDDEN;if(rise){WATER=Math.max(360,WATER-WRISE);placeWater()}
   if(turnNo>2&&R()<.45)spawnCrate();
   timer=TURN;power=0;charging=false;pan.x=pan.y=0;state='aim';shotsLeft=0;shotK=0;openWMenu(false);holdT=0;pend=null;focusU=null;turnKills=0;cheered=false;
   wi=avail(t,t.wi)?t.wi:(t.wi=0);tgt.x=clamp(active.x+active.facing*120,15,W-15);tgt.y=active.y-140;
@@ -1177,13 +1178,22 @@ function startTurn(){for(const u of units){u.rope=null;u.ropeAir=false}dmgMul=1;
   let rev='';if(c==='ai'&&t.agg){const k=t.agg.indexOf(Math.max(...t.agg));if(t.agg[k]>=15&&teams[k]&&foe(k,turnTeam)&&units.some(u=>u.team===k&&!u.dead))rev=' · '+tr('revenge',teams[k].name);t.agg=t.agg.map(v=>v*.6)}
   arrow.material.color.set(t.color);
   if(net){net.tgt=null;net.mvT=0;net.last='';net.idle=0}$('#hud').classList.toggle('remote',c!=='me');
-  const sd=turnNo===SUDDEN+1?' · '+tr('sudden'):'';
+  const sd=rise?' · '+tr(WATER>=H-30-WRISE?'sudden':'waterUp'):'';
   banner(tr('turnOf',t.name),c==='me'?active.name+' · '+tr('windDir',wind)+sd:c==='ai'?tr('thinking')+rev+sd:tr('waitMove')+sd);hud();
 }
+// cambiar de bicho: SELMAX veces por partida; dentro del mismo turno se puede seguir rotando sin gastar otra, hasta disparar
+function canSel(){const u=active,t=teams[turnTeam];return state==='aim'&&shotK===0&&isMine()&&!!u&&u.grounded&&!u.rope&&!!t&&(selThis||t.sel>0)&&units.some(o=>o.team===turnTeam&&!o.dead&&o!==u)}
+function selectBug(){if(!canSel())return;const t=teams[turnTeam],list=units.filter(u=>u.team===turnTeam);let i=list.indexOf(active);
+  for(let k=0;k<list.length;k++){i=(i+1)%list.length;if(!list[i].dead)break}if(list[i]===active)return;
+  if(!selThis){t.sel--;selThis=1}charging=false;power=0;$('#powerWrap').classList.remove('on');setActive(list[i]);hud()}
+function setActive(u){if(!u||u===active)return;active=u;const t=teams[u.team];t.idx=units.filter(o=>o.team===u.team).indexOf(u);
+  tgt.x=clamp(u.x+u.facing*120,15,W-15);tgt.y=u.y-140;pan.x=pan.y=0;if(!replaying){floatText(u.x,u.y-60,u.name,t.color);sfx('pick')}}
 function nextTurn(){
   const alive=teams.map((t,i)=>units.some(u=>u.team===i&&!u.dead)),n=new Set(teams.filter((t,i)=>alive[i]).map(t=>t.side)).size;
   if(n<=1){gameOver(alive.indexOf(true));return}
-  do{turnTeam=(turnTeam+1)%teams.length}while(!alive[turnTeam]);startTurn();
+  do{turnTeam=(turnTeam+1)%teams.length}while(!alive[turnTeam]);
+  // una ronda termina cuando le vuelve a tocar a un equipo que ya jugó en ella
+  const nr=played.has(turnTeam);if(nr)played.clear();played.add(turnTeam);startTurn(nr);
 }
 function finishTurn(){
   if(!net){nextTurn();return}
@@ -1192,11 +1202,14 @@ function finishTurn(){
   else if(net.gone.has(curPk())){applySurr();net.turn++;nextTurn()}
   else if(settleT>60&&!replaying)rivalGone();
 }
-function snap(){return{u:units.map(u=>[+u.x.toFixed(2),+u.y.toFixed(2),u.hp,u.dead?1:0,u.facing,+u.aim.toFixed(3)]),c:crates.map(c=>[c.id,+c.x.toFixed(2),+c.y.toFixed(2)]),a:teams.map(t=>t.ammo.slice()),d:teams.map(t=>t.dbl|0),m:dmgMul}}
+function snap(){return{i:units.indexOf(active),x:teams.map(t=>t.idx),s:teams.map(t=>t.sel),u:units.map(u=>[+u.x.toFixed(2),+u.y.toFixed(2),u.hp,u.dead?1:0,u.facing,+u.aim.toFixed(3)]),c:crates.map(c=>[c.id,+c.x.toFixed(2),+c.y.toFixed(2)]),a:teams.map(t=>t.ammo.slice()),d:teams.map(t=>t.dbl|0),m:dmgMul}}
 function applySnap(sn){if(!sn)return;const us=Array.isArray(sn)?sn:sn.u;
   if(Array.isArray(us))units.forEach((u,i)=>{const v=us[i];if(!Array.isArray(v))return;u.x=+v[0];u.y=+v[1];u.vx=u.vy=0;u.grounded=false;if(u.hp!==v[2]){u.hp=clamp(+v[2]|0,0,HPCAP);setLabel(u)}u.facing=v[4]<0?-1:1;u.aim=+v[5]||0;if(v[3]&&!u.dead){u.dead=true;u.obj.visible=false}});
   if(Array.isArray(sn.c)){const ids=new Map(sn.c.filter(Array.isArray).map(v=>[v[0],v]));for(const c of crates){const v=ids.get(c.id);if(!v)c.gone=1;else{c.x=+v[1];c.y=+v[2];c.landed=false}}crates=crates.filter(c=>{if(c.gone)scene.remove(c.m);return!c.gone})}
-  if(Array.isArray(sn.d))sn.d.forEach((v,i)=>{if(teams[i])teams[i].dbl=v?1:0});if(sn.m===2||sn.m===1)dmgMul=sn.m;
+  if(Array.isArray(sn.d))sn.d.forEach((v,i)=>{if(teams[i])teams[i].dbl=v?1:0});
+  if(Array.isArray(sn.s))sn.s.forEach((v,i)=>{if(teams[i])teams[i].sel=clamp(v|0,0,SELMAX)});
+  if(typeof sn.i==='number'){const v=units[sn.i];if(v&&v.team===turnTeam&&!v.dead)setActive(v)}
+  if(Array.isArray(sn.x))sn.x.forEach((v,i)=>{if(teams[i]&&typeof v==='number')teams[i].idx=v|0});if(sn.m===2||sn.m===1)dmgMul=sn.m;
   if(Array.isArray(sn.a))sn.a.forEach((a,i)=>{if(teams[i]&&Array.isArray(a)&&a.length===WEAP.length)teams[i].ammo=a.map(v=>v|0)});
   hud()}
 function toSettle(){for(const u of units){u.rope=null;u.ropeAir=false}state='settle';settleT=0;charging=false;openWMenu(false);$('#powerWrap').classList.remove('on')}
@@ -1245,11 +1258,11 @@ function startGame(cfg){
   audioInit();chatMsgs=[];chatUnread=0;openChat(false);$('#chatToast').innerHTML='';delete $('#chatBtn').dataset.n;$('#chatBtn').hidden=!net;
   seedRng(cfg.seed);
   let Th=MAPS.find(m=>m.id===cfg.map)||MAPS[0];playMask=cfg.map!=='imagen'?null:typeof cfg.img==='string'?decodeMask(cfg.img):net?null:customMask;if(playMask)Th={...MAPS[0],id:'imagen',gen:'imagen'};
-  teams=cfg.players.slice(0,4).map((p,i)=>({name:String(p.name||tr('player',i+1)).slice(0,12),animal:ANIMALS.some(a=>a.id===p.animal)?p.animal:'lombriz',pk:p.pk,id:p.pk&&(proofId(p.proof,p.pk)||p.pk),ai:net?0:clamp(p.ai|0,0,2),side:i,agg:[0,0,0,0],color:TEAMCOL[i],idx:-1,wi:0,ammo:null}));
+  teams=cfg.players.slice(0,4).map((p,i)=>({name:String(p.name||tr('player',i+1)).slice(0,12),animal:ANIMALS.some(a=>a.id===p.animal)?p.animal:'lombriz',pk:p.pk,id:p.pk&&(proofId(p.proof,p.pk)||p.pk),ai:net?0:clamp(p.ai|0,0,2),side:i,agg:[0,0,0,0],color:TEAMCOL[i],idx:-1,wi:0,sel:SELMAX,ammo:null}));
   if(net)wantProf(teams.map(t=>t.id));
   if(!net&&cfg.ally&&teams.filter(t=>t.ai).length>1)for(const t of teams)if(t.ai)t.side=9;
   for(const t of teams)t.ammo=WEAP.map(w=>w.animal&&w.animal!==t.animal?0:w.sub==='air'&&Th.noAir?0:w.ammo);
-  clearWorld();WATER=H-30;placeWater();turnNo=0;crateId=0;wi=0;ai=null;
+  clearWorld();WATER=H-30;placeWater();turnNo=0;played=new Set();crateId=0;wi=0;ai=null;
   const T=teams.length,per=clamp(cfg.per|0,1,6),n=per*T;MAXHP=hpOf(cfg);HPCAP=MAXHP+50;
   buildWorld(Th);let xs=spawnSpots(n);
   if(xs.length<n){$('#mapNote').textContent=tr('imgNoRoom');clearWorld();buildWorld(MAPS[0]);xs=spawnSpots(n)}
@@ -1271,17 +1284,19 @@ function prewarm(){const pv=pc;if(!pc)puff(0,-999,{c:0,s:1,l:.01});try{renderer.
 function press(k){if(keys[k]||paused)return;if(state!=='setup'&&!isMine())return;keys[k]=1;if(k!=='f')pan.x=pan.y=0;
   if(k==='f'&&state==='aim'){if(menuOpen){openWMenu(false);return}if(WEAP[wi].kind==='rope'){ropeFire();return}if(WEAP[wi].charge){charging=true;power=0;$('#powerWrap').classList.add('on')}else fire()}}
 function release(k){if(!keys[k])return;keys[k]=0;if(k==='f'&&charging&&state==='aim'&&isMine())fire()}
-const KM={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',' ':'f'};
-addEventListener('keydown',e=>{if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;const k=KM[e.key],ingame=$('#hud').classList.contains('on');
+const KM={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',' ':'f'},KC={KeyA:'l',KeyD:'r',KeyW:'u',KeyS:'d'},keyOf=e=>KM[e.key]||(e.ctrlKey||e.metaKey||e.altKey?null:KC[e.code]);
+addEventListener('keydown',e=>{if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;const k=keyOf(e),ingame=$('#hud').classList.contains('on');
   if(k){e.preventDefault();press(k)}else if(e.key==='Enter'){if(!e.repeat)jumpPress()}else if(e.key==='Backspace'&&ingame){e.preventDefault();backflip()}
   else if(ingame&&net&&(e.key==='t'||e.key==='T')){e.preventDefault();openChat(true)}
-  else if(ingame&&(e.key==='q'||e.key==='Q'||e.key==='Tab')){e.preventDefault();openWMenu(!menuOpen)}
+  else if(ingame&&e.key==='Tab'){e.preventDefault();selectBug()}
+  else if(ingame&&(e.key==='q'||e.key==='Q')){e.preventDefault();openWMenu(!menuOpen)}
   else if(e.key==='Escape'){if($('#pause').classList.contains('on'))closePause();else if(menuOpen)openWMenu(false);else if(ingame)openPause()}
   else if(ingame&&/^[1-9]$/.test(e.key)){const i=visW()[+e.key-1];if(i!=null)selectW(i)}});
-addEventListener('keyup',e=>{const k=KM[e.key];if(k)release(k)});
+addEventListener('keyup',e=>{const k=keyOf(e)||KC[e.code];if(k)release(k)});
 for(const b of document.querySelectorAll('#pad [data-k]')){const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}press(k)});const up=()=>release(k);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up)}
 $('#pad [data-a=jump]').addEventListener('pointerdown',e=>{e.preventDefault();jumpPress()});
 $('#wbtn').addEventListener('click',()=>openWMenu(!menuOpen));
+$('#selBtn').addEventListener('click',selectBug);
 $('#wmenu').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(b)selectW(+b.dataset.w)});
 $('#emoBtn').addEventListener('click',()=>{renderEmo();$('#emoBar').classList.toggle('on')});
 $('#emoBar').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(b)sendEmo(+b.dataset.e)});
@@ -1574,7 +1589,7 @@ function onGame(ev){
   net.idle=0;
   if(c.t==='back'){banner(tr('rivalBack'));if(state==='aim'&&ctrl()==='remote')timer=Math.max(timer,25);return}
   if(c.t==='shot'||c.t==='end')addHist(c,ev.pubkey);
-  else if(c.t==='mv'&&c.n===net.turn&&ev.pubkey===curPk()&&isFinite(c.x)&&isFinite(c.y)){net.tgt={x:+c.x,y:+c.y,f:c.f<0?-1:1,a:+c.a||0,w:c.w|0,tx:+c.tx,ty:+c.ty,rx:isFinite(c.rx)?+c.rx:null,ry:+c.ry};if(c.fl&&active)active.flipT=.75}
+  else if(c.t==='mv'&&c.n===net.turn&&ev.pubkey===curPk()&&isFinite(c.x)&&isFinite(c.y)){net.tgt={x:+c.x,y:+c.y,f:c.f<0?-1:1,a:+c.a||0,w:c.w|0,tx:+c.tx,ty:+c.ty,rx:isFinite(c.rx)?+c.rx:null,ry:+c.ry};if(typeof c.u==='number'){const v=units[c.u];if(v&&v.team===turnTeam&&!v.dead)setActive(v)}if(c.fl&&active){active.flipT=.75;active.flipD=c.f<0?-1:1}}
 }
 // el anfitrión arranca cuando se completa la partida
 function startHosted(){net.started=true;clearInterval(net.hb);clearTimeout(net.joinT);const P=[{...net.info,pk:myPk},...net.joined.slice(0,net.np-1)];
@@ -1722,6 +1737,7 @@ renderWho();renderBN();for(const i of[2,3])$('#n'+i).value=tr('cpu');
 
 renderPick();renderMaps();buildWorld(MAPS[0]);prewarm();
 if(qs.get('debug'))window.wcrate=(kind,x,y)=>{spawnCrate();const c=crates[crates.length-1];c.kind=kind;c.x=x;c.y=y??-30;c.m.remove(c.box);c.box=new THREE.Mesh(projGeo(kind===-1?'crateHp':kind<0?'crateU':'crate'),MATV);c.m.add(c.box);return c.id};
+if(qs.get('debug'))window.wx=src=>eval(src);
 if(qs.get('debug'))window.wboom=(x,y,r)=>blast(x,y,r||40,30);
 if(qs.get('debug')){window.wsfx=(t,k)=>sfx(t,k);window.wvoice=(w,i)=>voice(w,units[i]);window.wlevel=async ms=>{const an=ac.createAnalyser();an.fftSize=2048;master.connect(an);const d=new Float32Array(2048);let pk=0,sum=0,n=0;const t0=performance.now();while(performance.now()-t0<ms){an.getFloatTimeDomainData(d);for(const v of d){pk=Math.max(pk,Math.abs(v));sum+=v*v;n++}await new Promise(r=>setTimeout(r,40))}master.disconnect(an);return{peak:+pk.toFixed(3),rms:+Math.sqrt(sum/n).toFixed(4)}};window.waudio=()=>({ctx:ac&&ac.state,song:musSong&&musSong.bpm,step:musStep,amb:ambG&&+ambG.gain.value.toFixed(3)})}
 if(qs.get('debug')){window.wspawn=()=>spawnCrate();window.wprev=s=>{const m=previewMask(mapSel[s],mapSeed[s]);return m&&Array.from(m).join('')};window.wgame=()=>{const o=[];for(let y=0;y<100;y++)for(let x=0;x<200;x++)o.push(mask[(y*10+5)*W+x*10+5]);return o.join('')};window.wlost=()=>crateLost;window.wwall=(x,y,w,h)=>{fillRect({x,y,w,h});tx.fillStyle='#777';tx.fillRect(x,y,w,h);refreshTiles(x-2,y-2,x+w+2,y+h+2)};window.wsolid=(x,y)=>solid(x,y);window.wteams=()=>teams.map(t=>({side:t.side,agg:t.agg,ai:t.ai}))}
@@ -1735,8 +1751,8 @@ function humanAim(u,dt){const w=WEAP[wi],lock=shotK>0;
   else{if(keys.l^keys.r){if(lock)u.facing=keys.r?1:-1;else walk(u,keys.r?1:-1,dt)}if(keys.u)u.aim=Math.min(1.5,u.aim+dt*1.4);if(keys.d)u.aim=Math.max(-1.5,u.aim-dt*1.4)}
   if(charging&&keys.f){power=Math.min(1,power+dt/1.3);if(power>=1)fire()}
   if(state==='aim')sendMv(u,dt)}
-function sendMv(u,dt){if(!net)return;net.mvT-=dt;const k=[u.x.toFixed(1),u.y.toFixed(1),u.facing,u.aim.toFixed(2),wi,tgt.x|0,tgt.y|0,u.rope?1:0].join();
-  if(net.mvT<=0&&(k!==net.last||net.flip)){net.mvT=u.rope||!u.grounded?.12:.25;net.last=k;const m={t:'mv',n:net.turn,x:+u.x.toFixed(1),y:+u.y.toFixed(1),f:u.facing,a:+u.aim.toFixed(3),w:wi,tx:tgt.x|0,ty:tgt.y|0};
+function sendMv(u,dt){if(!net)return;net.mvT-=dt;const k=[units.indexOf(u),u.x.toFixed(1),u.y.toFixed(1),u.facing,u.aim.toFixed(2),wi,tgt.x|0,tgt.y|0,u.rope?1:0].join();
+  if(net.mvT<=0&&(k!==net.last||net.flip)){net.mvT=u.rope||!u.grounded?.12:.25;net.last=k;const m={t:'mv',n:net.turn,u:units.indexOf(u),x:+u.x.toFixed(1),y:+u.y.toFixed(1),f:u.facing,a:+u.aim.toFixed(3),w:wi,tx:tgt.x|0,ty:tgt.y|0};
     if(u.rope){m.rx=+u.rope.ax.toFixed(1);m.ry=+u.rope.ay.toFixed(1)}if(net.flip){m.fl=1;net.flip=0}send(m,true)}}
 // mientras vuela lo que disparaste podés escapar caminando o saltando
 function retreat(u,dt){if(keys.l^keys.r)walk(u,keys.r?1:-1,dt);sendMv(u,dt)}
