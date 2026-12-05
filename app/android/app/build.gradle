@@ -7,14 +7,22 @@ def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
+// versión: sale de app/package.json ("1.2.3" → versionName 1.2.3, versionCode 10203)
+def pkg = new groovy.json.JsonSlurper().parse(file('../../package.json'))
+def (vMaj, vMin, vPat) = pkg.version.tokenize('.').collect { it as int }
+// firma: la clave vive fuera del repo (~/Android/wormstr-firma/keystore.properties o WORMSTR_KEYSTORE_PROPS)
+def ksProps = new Properties()
+def ksFile = new File(System.getenv('WORMSTR_KEYSTORE_PROPS') ?: "${System.getProperty('user.home')}/Android/wormstr-firma/keystore.properties")
+if (ksFile.exists()) ksFile.withInputStream { ksProps.load(it) }
+
 android {
     namespace = "app.wormstr"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "app.wormstr"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode vMaj * 10000 + vMin * 100 + vPat
+        versionName pkg.version
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -22,9 +30,21 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        release {
+            if (ksProps['storeFile']) {
+                storeFile file(ksProps['storeFile'])
+                storePassword ksProps['storePassword']
+                keyAlias ksProps['keyAlias']
+                keyPassword ksProps['keyPassword']
+            }
+        }
+    }
     buildTypes {
         release {
-            minifyEnabled true
+            if (ksProps['storeFile']) signingConfig signingConfigs.release
+            // sin minificar: el código nativo es mínimo y así no hay sorpresas con los plugins de Capacitor
+            minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
@@ -39,6 +59,12 @@ dependencies {
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+}
+
+// el APK final no se arma sin la clave (el de prueba, assembleDebug, sí)
+gradle.taskGraph.whenReady { g ->
+    if (g.allTasks.any { it.name.contains('Release') } && !ksProps['storeFile'])
+        throw new GradleException("Falta la clave de firma: ${ksFile}")
 }
 
 apply from: 'capacitor.build.gradle'
