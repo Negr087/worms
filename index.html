@@ -145,7 +145,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 h3{font:400 22px 'Lilita One',sans-serif;margin:20px 0 8px}
 #openList{display:grid;gap:8px}
 .og{display:flex;align-items:center;gap:10px;background:var(--earth);border-radius:12px;padding:8px 10px}
-.og img{width:40px;height:40px}.og div{flex:1}.og b{display:block}.og small{color:var(--muted);font-size:13px}
+.og.old{opacity:.8}.og.old small{color:var(--cream)}.og img{width:40px;height:40px}.og div{flex:1}.og b{display:block}.og small{color:var(--muted);font-size:13px}
 .og button{background:var(--org);color:#2a1606;border-radius:10px;padding:8px 14px;font:400 17px 'Lilita One',sans-serif;min-height:42px}
 .empty{color:var(--muted);font-size:14px;padding:6px 2px}
 #resume{background:var(--earth);border:2px solid var(--org);border-radius:14px;padding:14px;margin-bottom:12px;text-align:center}
@@ -371,7 +371,7 @@ const LANGS={
     noExt:'No encontré una extensión NIP-07 (Alby, nos2x, Nostash…). Seguís como invitado.',extRejected:'La extensión rechazó la conexión.',pubFail:'No pude publicar en ningún relay. Revisá la lista de relays.',
     noLib:'No cargó la librería de Nostr: el modo online no está disponible acá.',invited:'Te invitaron a una partida: elegí tu bicho y tocá “Unirme” cuando aparezca abajo.',
     noRelay:'No me pude conectar a ningún relay. Si lo abriste dentro de Claude, acá las conexiones externas están bloqueadas: usá la versión publicada en tu dominio.',
-    noGames:'No hay partidas abiertas. Creá una y pasale el link a alguien.',invitedYou:' · te invitó',bugs:'bichos',ago:m=>'hace '+m+' min',join:'Unirme',
+    noGames:'No hay partidas abiertas. Creá una y pasale el link a alguien.',invitedYou:' · te invitó',verOld:v=>'Tiene una versión vieja del juego (v'+v+'): tiene que recargar la página para poder jugar con vos.',verNew:v=>'Esta partida es de una versión más nueva del juego (v'+v+'): recargá la página para unirte.',reload:'Recargar',bugs:'bichos',ago:m=>'hace '+m+' min',join:'Unirme',
     published:n=>'Partida publicada en '+n+' relay(s).',askedJoin:n=>'Pediste unirte a la partida de '+n+'…',taken:'Esa partida ya la tomó otra persona.',relaysOk:'Relays actualizados.',resumeTxt:n=>'Tenés una partida en curso contra '+n+'.',resumeGo:'Volver a la partida',resumeDrop:'Abandonar',resuming:'Recuperando la partida…',gameGone:'Esa partida ya terminó.',noHost:'El anfitrión no respondió o la partida ya empezó.',useGuest:'Cerrar sesión',rivalBack:'Tu rival volvió',
     animals:{lombriz:'Lombriz',hormiga:'Hormiga',caracol:'Caracol',escarabajo:'Escarabajo',avestruz:'Avestruz',vaquita:'Vaquita',abeja:'Abeja',mosca:'Mosca',mosquito:'Mosquito',saltamontes:'Saltamontes',mantis:'Mantis',arana:'Araña',escorpion:'Escorpión',oruga:'Oruga',mariposa:'Mariposa'},
     plur:{lombriz:'lombrices',hormiga:'hormigas',caracol:'caracoles',escarabajo:'escarabajos',avestruz:'avestruces',vaquita:'vaquitas',abeja:'abejas',mosca:'moscas',mosquito:'mosquitos',saltamontes:'saltamontes',mantis:'mantis',arana:'arañas',escorpion:'escorpiones',oruga:'orugas',mariposa:'mariposas'},
@@ -407,7 +407,7 @@ const LANGS={
     noExt:'No NIP-07 extension found (Alby, nos2x, Nostash…). You stay as a guest.',extRejected:'The extension rejected the connection.',pubFail:'Could not publish to any relay. Check the relay list.',
     noLib:'The Nostr library did not load: online mode is not available here.',invited:'You were invited to a game: pick your bug and tap “Join” when it shows up below.',
     noRelay:'Could not connect to any relay. If you opened it inside Claude, outside connections are blocked there: use the version published on your own domain.',
-    noGames:'No open games. Create one and send the link to someone.',invitedYou:' · invited you',bugs:'bugs',ago:m=>m+' min ago',join:'Join',
+    noGames:'No open games. Create one and send the link to someone.',invitedYou:' · invited you',verOld:v=>'They have an old version of the game (v'+v+'): they need to reload the page to play with you.',verNew:v=>'This game is from a newer version of the game (v'+v+'): reload the page to join.',reload:'Reload',bugs:'bugs',ago:m=>m+' min ago',join:'Join',
     published:n=>'Game published on '+n+' relay(s).',askedJoin:n=>'You asked to join '+n+"'s game…",taken:'Someone else already took that game.',relaysOk:'Relays updated.',resumeTxt:n=>'You have a game in progress against '+n+'.',resumeGo:'Back to the game',resumeDrop:'Forfeit',resuming:'Recovering the game…',gameGone:'That game is already over.',noHost:'The host did not answer or the game already started.',useGuest:'Log out',rivalBack:'Your opponent is back',
     animals:{lombriz:'Worm',hormiga:'Ant',caracol:'Snail',escarabajo:'Beetle',avestruz:'Ostrich',vaquita:'Ladybug',abeja:'Bee',mosca:'Fly',mosquito:'Mosquito',saltamontes:'Grasshopper',mantis:'Mantis',arana:'Spider',escorpion:'Scorpion',oruga:'Caterpillar',mariposa:'Butterfly'},
     plur:{lombriz:'worms',hormiga:'ants',caracol:'snails',escarabajo:'beetles',avestruz:'ostriches',vaquita:'ladybugs',abeja:'bees',mosca:'flies',mosquito:'mosquitoes',saltamontes:'grasshoppers',mantis:'mantises',arana:'spiders',escorpion:'scorpions',oruga:'caterpillars',mariposa:'butterflies'},
@@ -1632,7 +1632,7 @@ const qs=new URLSearchParams(location.search);
 let relays=qs.get('relay')?[qs.get('relay')]:DEF_RELAYS;
 try{const r=JSON.parse(localStorage.getItem('wormstr_relays')||'null');if(Array.isArray(r)&&r.length&&!qs.get('relay'))relays=r}catch(e){}
 let pool=null,myPk=null,signer=null,net=null,lobbySub=null,gameSub=null,oChoice='lombriz',oPer=3,oHp=150,oNp=2,inviteG=qs.get('g');
-const seen=new Set(),opens=new Map(),closed=new Map(),now=()=>Math.floor(Date.now()/1000);
+const seen=new Set(),opens=new Map(),olds=new Map(),closed=new Map(),now=()=>Math.floor(Date.now()/1000);
 const short=pk=>{try{const n=NT.nip19.npubEncode(pk);return n.slice(0,12)+'…'+n.slice(-6)}catch(e){return pk.slice(0,10)}};
 const nstat=t=>{$('#netStatus').textContent=t};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -1725,21 +1725,27 @@ function initOnline(){
   pool=new NT.SimplePool();if(!signer)guestKey();$('#relays').value=relays.join('\n');subLobby();
   if(inviteG)nstat(tr('invited'));
 }
-function subLobby(){if(lobbySub)lobbySub.close();opens.clear();lives.clear();renderOpens();
+function subLobby(){if(lobbySub)lobbySub.close();opens.clear();olds.clear();lives.clear();renderOpens();
   lobbySub=pool.subscribe(relays,{kinds:[KIND],'#t':['wormstr-open'],since:now()-300},{onevent:ev=>{const c=parse(ev);if(!c||typeof c.g!=='string')return;
-    if(c.t==='open'){if(!(closed.get(c.g)>=ev.created_at)&&c.v===PROTO&&!(opens.get(c.g)?.at>ev.created_at))opens.set(c.g,{pk:ev.pubkey,id:proofId(c.proof,ev.pubkey),name:String(c.name||tr('anon')).slice(0,12),animal:c.animal,per:c.per|0,hp:hpOf(c),sz:c.sz===1?1:0,tt:ttOf(c),sd:sdOf(c),map:c.map,np:clamp(c.np|0||2,2,4),k:clamp(c.k|0||1,1,4),at:ev.created_at})}
-    else if(c.t==='close'&&opens.get(c.g)?.pk===ev.pubkey){closed.set(c.g,ev.created_at);opens.delete(c.g)}
+    if(c.t==='open'&&c.v!==PROTO){if(typeof c.v==='number'&&!(closed.get(c.g)>=ev.created_at)&&!(olds.get(c.g)?.at>ev.created_at))olds.set(c.g,{pk:ev.pubkey,id:proofId(c.proof,ev.pubkey),name:String(c.name||tr('anon')).slice(0,12),animal:c.animal,v:c.v,np:clamp(c.np|0||2,2,4),k:clamp(c.k|0||1,1,4),at:ev.created_at})}
+    else if(c.t==='open'){if(!(closed.get(c.g)>=ev.created_at)&&!(opens.get(c.g)?.at>ev.created_at))opens.set(c.g,{pk:ev.pubkey,id:proofId(c.proof,ev.pubkey),name:String(c.name||tr('anon')).slice(0,12),animal:c.animal,per:c.per|0,hp:hpOf(c),sz:c.sz===1?1:0,tt:ttOf(c),sd:sdOf(c),map:c.map,np:clamp(c.np|0||2,2,4),k:clamp(c.k|0||1,1,4),at:ev.created_at})}
+    else if(c.t==='close'&&(opens.get(c.g)||olds.get(c.g))?.pk===ev.pubkey){closed.set(c.g,ev.created_at);opens.delete(c.g);olds.delete(c.g)}
     else if(c.t==='live'&&c.v===PROTO&&Array.isArray(c.players)&&!(closed.get('L'+c.g)>=ev.created_at)&&!(lives.get(c.g)?.at>ev.created_at)){if(c.players.some(p=>p&&p.pk===ev.pubkey))lives.set(c.g,{pk:ev.pubkey,players:c.players.slice(0,4).map(p=>({name:String(p&&p.name||'?'),animal:p&&p.animal,pk:p&&p.pk})),map:c.map,per:c.per|0,at:ev.created_at})}
     else if(c.t==='done'&&lives.get(c.g)?.pk===ev.pubkey){closed.set('L'+c.g,ev.created_at);lives.delete(c.g)}
     renderOpens()}});
-  setTimeout(()=>{if(!opens.size)renderOpens(true);let ok=false;try{ok=[...pool.listConnectionStatus().values()].some(Boolean)}catch(e){ok=true}
+  setTimeout(()=>{if(!opens.size&&!olds.size)renderOpens(true);let ok=false;try{ok=[...pool.listConnectionStatus().values()].some(Boolean)}catch(e){ok=true}
     if(!ok)nstat(tr('noRelay'))},5000)}
 function renderOpens(done){renderLives();
   const list=[...opens.entries()].filter(([g,o])=>o.pk!==myPk&&now()-o.at<150&&o.k<o.np).sort((a,b)=>(b[0]===inviteG)-(a[0]===inviteG)||b[1].at-a[1].at);
-  if(!list.length){$('#openList').innerHTML=done?'<p class="empty">'+esc(tr('noGames'))+'</p>':'<p class="empty dots">'+esc(tr('searching'))+'</p>';return}
+  // partidas de otra versión: no se puede jugar con ellas, pero se muestran para que se sepa por qué
+  const old=[...olds.entries()].filter(([g,o])=>o.pk!==myPk&&now()-o.at<150&&o.k<o.np).sort((a,b)=>(b[0]===inviteG)-(a[0]===inviteG)||b[1].at-a[1].at);
+  const oldHtml=old.map(([g,o])=>{const a=ANIMALS.find(x=>x.id===o.animal)||ANIMALS[0];
+    return `<div class="og old"><span class="ogpic"><img src="${PREV[0][a.id]||''}" alt="">${avImg(o.id||o.pk)}</span><div><b>${esc(profName(o.id||o.pk,o.name))}${g===inviteG?esc(tr('invitedYou')):''}</b><small>${esc(tr(o.v>PROTO?'verNew':'verOld',o.v))}</small></div>${o.v>PROTO?`<button data-reload="1">${esc(tr('reload'))}</button>`:''}</div>`}).join('');
+  const iv=inviteG&&olds.get(inviteG);if(iv&&!opens.has(inviteG))nstat(tr(iv.v>PROTO?'verNew':'verOld',iv.v));
+  if(!list.length){if(old.length){$('#openList').innerHTML=oldHtml;return}$('#openList').innerHTML=done?'<p class="empty">'+esc(tr('noGames'))+'</p>':'<p class="empty dots">'+esc(tr('searching'))+'</p>';return}
   wantProf(list.map(([g,o])=>o.id||o.pk));
   $('#openList').innerHTML=list.map(([g,o])=>{const a=ANIMALS.find(x=>x.id===o.animal)||ANIMALS[0],mp=mapInfo(o.map),mins=Math.max(0,Math.round((now()-o.at)/60));
-    return `<div class="og"><span class="ogpic"><img src="${PREV[0][a.id]||''}" alt="">${avImg(o.id||o.pk)}</span><div><b>${esc(profName(o.id||o.pk,o.name))}${g===inviteG?esc(tr('invitedYou')):''}</b><small>${o.np>2?esc(tr('nPlayers',o.k,o.np))+' · ':''}${esc(a.n)} · ${clamp(o.per,1,6)} ${esc(tr('bugs'))} · ${o.hp} ${esc(tr('hpShort'))} · ${esc(mp.n)}${o.sz?' · '+esc(tr('szBig')):''}${o.tt!==45?' · '+o.tt+' s':''}${o.sd!==20?' · ☠ '+(o.sd||'∞'):''} · ${esc(tr('ago',mins))} · ${esc(short(o.id||o.pk))}${o.id?' ✓':''}</small></div><button data-g="${esc(g)}">${esc(tr('join'))}</button></div>`}).join('')}
+    return `<div class="og"><span class="ogpic"><img src="${PREV[0][a.id]||''}" alt="">${avImg(o.id||o.pk)}</span><div><b>${esc(profName(o.id||o.pk,o.name))}${g===inviteG?esc(tr('invitedYou')):''}</b><small>${o.np>2?esc(tr('nPlayers',o.k,o.np))+' · ':''}${esc(a.n)} · ${clamp(o.per,1,6)} ${esc(tr('bugs'))} · ${o.hp} ${esc(tr('hpShort'))} · ${esc(mp.n)}${o.sz?' · '+esc(tr('szBig')):''}${o.tt!==45?' · '+o.tt+' s':''}${o.sd!==20?' · ☠ '+(o.sd||'∞'):''} · ${esc(tr('ago',mins))} · ${esc(short(o.id||o.pk))}${o.id?' ✓':''}</small></div><button data-g="${esc(g)}">${esc(tr('join'))}</button></div>`}).join('')+oldHtml}
 function subGame(gid){if(gameSub)gameSub.close();
   gameSub=pool.subscribe(relays,{kinds:[KIND,EKIND],'#g':[gid],since:now()-60},{onevent:onGame})}
 function myInfo(){const i={name:($('#onName').value.trim()||tr('anon')).slice(0,12),animal:oChoice,names:cleanNames(bugNames.O).slice(0,oPer)};if(who&&who.proof)i.proof=who.proof;return i}
@@ -1973,7 +1979,7 @@ $('#nip07').addEventListener('click',()=>{initOnline();if(!pool||net)return;if(w
 $('#create').addEventListener('click',createGame);
 $('#cancel').addEventListener('click',()=>leaveNet(false));
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#link').textContent);$('#copy').textContent=tr('copied')}catch(e){$('#copy').textContent=tr('copyHand')}setTimeout(()=>$('#copy').textContent=tr('copy'),1600)});
-$('#openList').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(b)joinGame(b.dataset.g)});
+$('#openList').addEventListener('click',e=>{if(e.target.closest('button[data-reload]'))return location.reload();const b=e.target.closest('button[data-g]');if(b)joinGame(b.dataset.g)});
 $('#saveRelays').addEventListener('click',()=>{const l=$('#relays').value.split(/\s+/).filter(x=>/^wss?:\/\/\S+$/.test(x));if(!l.length)return;relays=l;try{localStorage.setItem('wormstr_relays',JSON.stringify(l))}catch(e){}if(pool){subLobby();nstat(tr('relaysOk'))}});
 for(const b of document.querySelectorAll('#segNp button'))b.addEventListener('click',()=>{oNp=+b.textContent;for(const o of document.querySelectorAll('#segNp button'))o.classList.toggle('on',o===b)});
 for(const b of document.querySelectorAll('#segO button'))b.addEventListener('click',()=>{oPer=+b.textContent;for(const o of document.querySelectorAll('#segO button'))o.classList.toggle('on',o===b)});
