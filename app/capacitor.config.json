@@ -1,0 +1,8 @@
+{
+  "appId": "app.wormstr",
+  "appName": "Wormstr",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#2a1606"
+  }
+}

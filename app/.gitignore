@@ -1,0 +1,6 @@
+node_modules/
+www/
+# la clave de firma nunca va al repo
+*.jks
+*.keystore
+keystore.properties
