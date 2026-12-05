@@ -354,7 +354,7 @@ const LANGS={
     err:'No se pudo cargar el motor 3D. Revisá la conexión y recargá.',
     glub:'¡Glub!',bye:'¡Chau!',cheers:['¡Toma!','¡Golazo!','¡Al agua!','¡Adiós!','¡Je je!','¡Qué puntería!'],noFit:'No entra',special:'especial',turnOf:n=>'Turno de '+n,windDir:d=>'viento '+(d===0?'calmo':d>0?'→':'←'),thinking:'pensando…',waitMove:'esperando su jugada…',sudden:'¡muerte súbita!',waterUp:'¡sube el agua!',
     draw:'¡Empate!',won:n=>'¡Ganó '+n+'!',noneLeft:'No quedó ningún bicho en pie.',rule:p=>`Sus ${p} dominan la isla.`,
-    noResp:'Tu rival no responde',yours:'la partida es tuya',disc:'Tu rival se desconectó.',rivalLeft:'Tu rival se fue',gameEnded:'la partida terminó',
+    waitP:n=>'Esperando a '+n+'…',waitOut:'si no vuelve en 60 s, queda afuera',waitWin:'si no vuelve en 60 s, ganás',noResp:'Tu rival no responde',yours:'la partida es tuya',disc:'Tu rival se desconectó.',rivalLeft:'Tu rival se fue',gameEnded:'la partida terminó',
     player:i=>'Jugador '+i,anon:'Anónimo',rival:'Rival',cpu:'Compu',random:'Al azar',yourImg:'Tu imagen ✓',fromImg:'Desde imagen…',usingImg:'Usando tu imagen.',pickOther:'Elegir otra',
     imgNoRoom:'La imagen no tenía lugar para todos los bichos: usamos la Huerta.',imgRead:'No pude leer esa imagen.',imgEmpty:'La imagen casi no tiene tierra. Usá una con fondo transparente o blanco y formas oscuras.',
     imgAlpha:'Lo transparente es aire.',imgLight:'Lo claro es aire y lo oscuro, tierra.',
@@ -390,7 +390,7 @@ const LANGS={
     err:'Could not load the 3D engine. Check your connection and reload.',
     glub:'Glub!',bye:'Bye!',cheers:['Take that!','Gotcha!','Bullseye!','So long!','Hehe!','What a shot!'],noFit:"Doesn't fit",special:'special',turnOf:n=>n+"'s turn",windDir:d=>d===0?'no wind':'wind '+(d>0?'→':'←'),thinking:'thinking…',waitMove:'waiting for their move…',sudden:'sudden death!',waterUp:'the water rises!',
     draw:'Draw!',won:n=>n+' wins!',noneLeft:'No bugs left standing.',rule:p=>`Their ${p} rule the island.`,
-    noResp:'Your opponent is not responding',yours:'the game is yours',disc:'Your opponent disconnected.',rivalLeft:'Your opponent left',gameEnded:'the game is over',
+    waitP:n=>'Waiting for '+n+'…',waitOut:'if they are not back in 60 s, they are out',waitWin:'if they are not back in 60 s, you win',noResp:'Your opponent is not responding',yours:'the game is yours',disc:'Your opponent disconnected.',rivalLeft:'Your opponent left',gameEnded:'the game is over',
     player:i=>'Player '+i,anon:'Anonymous',rival:'Rival',cpu:'CPU',random:'Random',yourImg:'Your image ✓',fromImg:'From image…',usingImg:'Using your image.',pickOther:'Pick another',
     imgNoRoom:'The image had no room for every bug, so we used the Garden.',imgRead:'Could not read that image.',imgEmpty:'The image has almost no ground. Use one with a transparent or white background and dark shapes.',
     imgAlpha:'Transparent areas are air.',imgLight:'Light areas are air and dark areas are ground.',
@@ -2049,7 +2049,7 @@ function sendMv(u,dt){if(!net)return;net.mvT-=dt;const k=[beamRot,u.jin&&u.jin.u
 function retreat(u,dt){if(u.rope){u.rin={};return}if(keys.l^keys.r)walk(u,keys.r?1:-1,dt);sendMv(u,dt)}
 function follow(u,dt,force){const t=net.tgt;if(!t||(!force&&!u.grounded))return;const k=Math.min(1,dt*10);u.x+=(t.x-u.x)*k;u.y+=(t.y-u.y)*k;u.facing=t.f;u.vx=u.vy=0;u.grounded=true;if(force)u.aim=t.a}
 function remoteAim(u,dt){
-  timer=Math.max(0,timer-dt);if(timer<=0){net.idle+=dt;if(net.idle>60&&!replaying){rivalGone();return}}
+  timer=Math.max(0,timer-dt);if(timer<=0){if(!net.idle&&!replaying)banner(tr('waitP',teams[turnTeam].name),net.spect?'':tr(multi()?'waitOut':'waitWin'));net.idle+=dt;if(net.idle>60&&!replaying){rivalGone();if(!multi()||state==='over')return}}
   const sh=net.queue.find(c=>c.n===net.turn&&(c.k|0)===shotK&&c.pk===curPk());
   if(sh){net.queue=net.queue.filter(c=>c!==sh);net.tgt=null;netRp=Array.isArray(sh.rp)&&sh.rp.length===5&&sh.rp.every(v=>isFinite(v))?sh.rp.map(Number):null;if(isFinite(sh.ro))beamRot=+sh.ro;applySnap(sh.snap);wi=clamp(sh.w|0,0,WEAP.length-1);power=clamp(+sh.p||0,0,1);if(isFinite(sh.tx)&&isFinite(sh.ty)){tgt.x=+sh.tx;tgt.y=+sh.ty}hud();fire()}
   else if(endOf()||net.gone.has(curPk()))toSettle();
@@ -2127,7 +2127,7 @@ function loop(now){requestAnimationFrame(loop);
   for(const c of clouds){c.position.x+=(8+wind*60)*dt;if(c.position.x>W+1400)c.position.x=-1400;if(c.position.x<-1400)c.position.x=W+1400}
   if(state==='setup'){camX=W/2+Math.sin(TT*.15)*500;camY=H*.45;pan.x=pan.y=0}
   camUpdate(dt);
-  if(state==='aim'){const tEl=$('#timer'),txt=String(Math.max(0,Math.ceil(timer))),low=timer<10;if(txt!==lastTxt){tEl.textContent=txt;if(timer<=5&&timer>0)sfx('tick');lastTxt=txt}if(low!==lastLow){tEl.classList.toggle('low',low);lastLow=low}}
+  if(state==='aim'){const tEl=$('#timer'),txt=timer<=0&&net&&!replaying&&ctrl()==='remote'?'⏳'+Math.max(0,Math.ceil(60-net.idle)):String(Math.max(0,Math.ceil(timer))),low=timer<10;if(txt!==lastTxt){tEl.textContent=txt;if(timer<=5&&timer>0)sfx('tick');lastTxt=txt}if(low!==lastLow){tEl.classList.toggle('low',low);lastLow=low}}
   if(power!==lastPow){$('#power').style.width=power*100+'%';lastPow=power}
   pmat.uniforms.uScale.value=renderer.domElement.height/(2*Math.tan(camera.fov*Math.PI/360));
   renderer.render(scene,camera);
