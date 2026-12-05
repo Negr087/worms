@@ -33,6 +33,7 @@ npx serve .
 ## Modos
 
 - **Mismo celu:** de 2 a 4 equipos de 2 a 6 bichos que se pasan el dispositivo. Cada equipo puede ser una persona o la compu.
+- **Turno y muerte súbita:** cada turno dura 30, 45, 60 o 90 s, y la muerte súbita empieza en el turno 10, 20 o 30, o nunca. Se eligen al armar la partida, también online.
 - **Nombres:** en cada equipo, "Nombres de los bichos" deja ponerle nombre a cada uno (vacío = al azar). Se guardan en el navegador y online viajan en `open`/`join`.
 - **Energía:** cada bicho arranca con 100, 150 o 200 (se elige al armar la partida, también online).
 - **Contra la compu:** en "Jugador 2 es" (o en cada equipo extra) elegí *Compu fácil* o *Compu difícil*. La IA simula cientos de tiros (bazuca, granada, escopeta) con el viento del turno y elige el mejor; la fácil le agrega error.
@@ -51,7 +52,9 @@ Identidad (la elección queda guardada al recargar):
 - **Firmador remoto NIP-46**, pensado para el celular: el botón "Firmador remoto" muestra un QR `nostrconnect://` para escanear con Amber, Primal, nsec.app u otro firmador, y un botón "Abrir app firmadora" si el firmador está en el mismo celular. También se puede pegar un `bunker://…` o un `nombre@dominio` con NIP-05. El firmador se usa una sola vez: firma una prueba (kind 27172, tag `p` con una clave de sesión local) que dice que esa clave juega en nombre de tu npub. Los eventos de la partida los firma la clave de sesión, así el celular no pide aprobar cada disparo. El rival verifica la prueba y en el lobby ve tu npub con ✓.
 - **Invitado:** si no, se genera una clave guardada en `localStorage`. "Cerrar sesión" vuelve a invitado.
 
-**Publicar en Nostr:** con la partida creada se puede publicar la invitación (con el link), y al terminar el resultado. Antes de publicar se puede editar el texto. Es una nota pública (kind 1, tag `t=wormstr`) firmada con tu identidad real (extensión o firmador remoto; no se ofrece a invitados). Se publica en tus relays de escritura (kind 10002) y en los del juego. El rival se menciona (`nostr:npub…` + tag `p`, con su npub real si entró con firmador remoto) para que le llegue la notificación.
+**Publicar en Nostr:** con la partida creada se puede publicar la invitación (con el link), y al terminar el resultado. Antes de publicar se puede editar el texto. Es una nota pública (kind 1, tag `t=wormstr`) firmada con tu identidad real (extensión o firmador remoto; no se ofrece a invitados). Se publica en tus relays de escritura (kind 10002) y en los del juego. El rival se menciona (`nostr:npub…` + tag `p`, con su npub real si entró con firmador remoto) para que le llegue la notificación. Abajo del texto, el buscador de menciones encuentra a otras personas por nombre (relays de búsqueda NIP-50 y perfiles ya cargados), `npub`/`nprofile` o NIP-05 `nombre@dominio`; al tocar una se inserta `nostr:npub…` donde está el cursor. Los tags `p` salen del texto final: si borrás una mención, se va su tag.
+
+**Zaps:** en una partida online, ⚡ manda sats a cualquier otro jugador, con un mensaje opcional. Pueden zapear jugadores y espectadores. Hace falta una identidad Nostr real (extensión o firmador remoto) y una billetera conectada con **NWC** (NIP-47): el botón "⚙️ Billetera" al lado de tu identidad abre la configuración, donde pegás tu URI `nostr+walletconnect://…`. Se prueba con `get_balance` y se guarda solo en este navegador (`localStorage`, por identidad). El zap es un zap NIP-57 normal: el pedido (kind 9734, con el tag `g` de la partida) se firma con tu identidad, la factura se pide a la dirección Lightning del que recibe (`lud16`/`lud06` de su kind 0) y se paga con `pay_invoice`. Todos en la partida lo ven en el chat y con un ⚡ arriba del bicho que lo recibe.
 
 **Recargar o cerrar sin querer:** la partida en curso queda guardada (3 horas). Al volver aparece "Volver a la partida": el juego baja el historial de la partida de los relays y vuelve a simular todos los disparos para reconstruir el terreno. Si estabas esperando rival, se vuelve a publicar la misma partida.
 
@@ -59,7 +62,7 @@ Identidad (la elección queda guardada al recargar):
 
 Q (o el botón del arma) abre el menú; 1-9 eligen directo. Las armas con munición limitada muestran `×N`. Después de disparar podés seguir caminando o saltar hasta que explote lo que tiraste.
 
-**Controles:** ← → o A D caminar · ↑ ↓ o W S apuntar · Espacio disparar (mantener carga) · Enter saltar · Enter dos veces seguidas: mortal hacia atrás (salta más alto y casi vertical; también con Borrar) · Q armas · Tab cambiar de bicho · Escape pausa. **Con mouse:** mover apunta (o mueve la mira de las armas de punto), clic dispara y mantenerlo carga, clic derecho arrastrando mueve la cámara y la rueda hace zoom. En el celular hay botones en pantalla; tocar "Saltar" dos veces hace la mortal.
+**Controles:** ← → o A D caminar · ↑ ↓ o W S apuntar · Espacio disparar (mantener carga) · Enter saltar · Enter dos veces seguidas: mortal hacia atrás (salta más alto y casi vertical; también con Borrar) · Q armas · R / Shift+R girar la ramita · Tab cambiar de bicho · Escape pausa. **Con mouse:** mover apunta (o mueve la mira de las armas de punto), clic dispara y mantenerlo carga, clic derecho arrastrando mueve la cámara y la rueda hace zoom. En el celular hay botones en pantalla; tocar "Saltar" dos veces hace la mortal.
 
 **Cambiar de bicho:** en tu turno, antes de disparar, Tab (o el botón ⇄) pasa el control a otro bicho de tu equipo. Cada equipo lo puede hacer en **2 turnos** por partida; dentro del mismo turno podés seguir rotando sin gastar otro. El turno siguiente sigue desde el bicho que elegiste.
 
@@ -75,10 +78,11 @@ Q (o el botón del arma) abre el menú; 1-9 eligen directo. Las armas con munici
 | Cachetazo | Golpe cuerpo a cuerpo que tira lejos. |
 | Bombardeo | Elegís un punto (flechas o tocando el mapa) y caen 5 bombas. No anda en la Cueva. |
 | Teletransporte | Elegís un lugar libre y aparecés ahí. |
-| Ramita | Pone una viga de madera donde apuntás. |
+| Ramita | Pone una viga de madera donde apuntás. R (o ⟳) la gira 15° antes de ponerla; Shift+R para el otro lado. |
 | Naranja | Solo de cajas. Se carga y se tira como la granada, rebota, y a los 3 s explota más fuerte que una granada (radio 64, hasta 70 de daño). Además tira 4 gajos que explotan al tocar algo. |
 | Jetpack | Solo de cajas. Fuego lo prende: ↑ empuja hacia arriba, ← → de costado. El combustible (5 s) solo se gasta mientras empujás y se ve en el botón del arma; si se acaba, caés, y un golpe fuerte saca vida y termina el turno. Fuego de nuevo lo apaga. No gasta el turno: podés volar, aterrizar y después disparar. |
-| Soga | Fuego la tira y se engancha; ← → te balancean, ↑ ↓ la acortan o alargan. Fuego de nuevo la suelta, y en el aire la podés volver a tirar. No gasta el turno: al bajar podés elegir otra arma. |
+| Soga | Fuego la tira y se engancha; ← → te balancean, ↑ ↓ la acortan o alargan. Fuego de nuevo la suelta, y en el aire la podés volver a tirar. Un anillo verde muestra dónde se engancharía. No gasta el turno: al bajar podés elegir otra arma. **Colgado** podés elegir granada, dinamita u otra arma que se suelte, y Fuego la deja caer con la velocidad del balanceo; seguís colgado. |
+| Tejón volador | Uno por partida (más en cajas). Sale como la bazuca, pero vuela solo durante 7 s: ← → lo dirigen y Fuego de nuevo lo hace explotar en el aire (radio 62, hasta 60 de daño). Si se queda sin combustible cae y explota al chocar. |
 
 Cada bicho tiene además un **arma especial**:
 
@@ -106,7 +110,7 @@ Los personajes son sprites PNG transparentes: los originales están en `sprites/
 
 Cuando una explosión o un golpe tira a un bicho con fuerza, al caer **se desliza** por el suelo hasta frenar (más en bajada, menos en subida) y puede terminar en el agua.
 
-Desde el turno 3 pueden caer **cajas** en paracaídas: vida (+30, blanca con cruz), munición de un arma (de madera; la naranja y el jetpack solo salen así, y caen más seguido) o herramientas (azules: +15 s de turno o doble daño en el próximo tiro). Si una explosión le pega a una caja de madera o azul, la caja explota también. Solo caen donde hay tierra, nunca directo al agua. Desde el turno 21 hay **muerte súbita** y el agua sube al final de cada ronda, cuando jugaron todos los equipos.
+Desde el turno 3 pueden caer **cajas** en paracaídas: vida (+30, blanca con cruz), munición de un arma (de madera; la naranja y el jetpack solo salen así, y caen más seguido) o herramientas (azules: +15 s de turno o doble daño en el próximo tiro). Si una explosión le pega a una caja de madera o azul, la caja explota también. Solo caen donde hay tierra, nunca directo al agua. Desde el turno 21 (o el que se haya elegido) hay **muerte súbita** y el agua sube al final de cada ronda, cuando jugaron todos los equipos.
 
 ## Sonido
 
@@ -134,11 +138,13 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 
 | Kind | `t` | Quién | Qué lleva |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 13), nombre, bicho, bichos por equipo, energía (`hp`), mapa, tamaño (`sz`: 0 normal, 1 grande), jugadores (`np`), cuántos entraron (`k`, `pl`) |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 14), nombre, bicho, bichos por equipo, energía (`hp`), mapa, tamaño (`sz`: 0 normal, 1 grande), segundos de turno (`tt`), turno de muerte súbita (`sd`, 0 = nunca), jugadores (`np`), cuántos entraron (`k`, `pl`) |
 | 7171 + tag `t=wormstr-open` | `close` | host | saca la partida del lobby |
 | 7171 | `join` | invitado | nombre, bicho, `names` (nombres de sus bichos), `proof` opcional (también va en `open`) |
 | 7171 | `start` | host | `cfg`: seed, mapa, jugadores con pubkey, quién arranca; con mapa de imagen, `img` (la máscara reducida a la mitad, en tramos aire/tierra y base64) |
-| 7171 | `shot` | jugador de turno | n° de turno, `k` (n° de tiro dentro del turno), arma, potencia, punto elegido (`tx`,`ty`), snapshot |
+| 7171 | `shot` | jugador de turno | n° de turno, `k` (n° de tiro dentro del turno), arma, potencia, punto elegido (`tx`,`ty`), snapshot. `ro` es el giro de la ramita; `rp` (enganche, largo, velocidad) restaura la soga al soltar algo desde ella |
+| 27171 (efímero) | `gm` | jugador de turno | tejón en vuelo: n° de tiro, posición y rumbo, ~12 por segundo |
+| 7171 | `gx` | jugador de turno | dónde explotó el tejón. El dueño simula el vuelo; los demás lo muestran y lo hacen explotar en ese punto, así el manejo no tiene que ser determinista |
 | 7171 | `end` | jugador de turno | n° de turno, snapshot final (`u` bichos, `c` cajas, `a` munición, `i` bicho en juego, `x` próximo bicho de cada equipo, `s` cambios de bicho que quedan) |
 | 7171 | `quit` | cualquiera | abandono (`n` = turno; con más de dos jugadores, queda afuera al final del turno `n`) |
 | 27171 (efímero) | `roster` / `full` | host, antes de arrancar | quiénes entraron hasta ahora / la partida ya está llena |
@@ -151,6 +157,7 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 | 7171 + tag `t=wormstr-result` | `result` | el que perdió | ganador y perdedor (pubkey, nombre, `proof`), turnos |
 | 27171 (efímero) | `emo` | jugador | índice de emote o frase rápida |
 | 27171 (efímero) | `chat` | jugador o espectador | texto (hasta 140), nombre y `proof` opcional |
+| 27171 (efímero) | `zap` | jugador o espectador | se pagó un zap: a quién (`to`), sats (`a`), mensaje (`m`), nombre. Es solo un aviso; el recibo es el de NIP-57 |
 | 27171 (efímero) | `mv` | jugador de turno | posición, puntería, arma y punto elegido en vivo, 4 por segundo (también mientras escapa después de disparar; ~8 por segundo en el aire o con la soga). `u` es el bicho en juego. Con la soga lleva el punto de enganche (`rx`,`ry`), y `fl` marca una mortal |
 
 **Cómo se mantiene sincronizado:**
@@ -168,4 +175,4 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 ## Pendiente
 
 - Que la seed salga de las dos partes (commit-reveal) para que el host no pueda elegir el mapa.
-- Apuestas en sats con zaps o NWC.
+- Apuestas en sats con NWC.

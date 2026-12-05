@@ -35,6 +35,7 @@ npx serve .
 - **Same device:** 2 to 4 teams of 2 to 6 bugs pass the device around. Each team can be a person or the computer.
 - **Names:** in each team, "Bug names" lets you name every bug (empty = random). They are saved in the browser and travel online in `open`/`join`.
 - **Health:** each bug starts with 100, 150 or 200 (picked when setting up the game, online too).
+- **Turn and sudden death:** each turn lasts 30, 45, 60 or 90 s, and sudden death starts at turn 10, 20 or 30, or never. Both are picked when setting up the game, online too.
 - **Against the computer:** under "Player 2 is" (or in each extra team), pick *Easy CPU* or *Hard CPU*. The AI simulates hundreds of shots (bazooka, grenade, shotgun) with the turn's wind and picks the best one; the easy one adds some error.
   - **Allied CPUs:** with two or more CPUs you can make them allies. They do not attack each other (they show 🤝 on the scoreboard) and win together.
   - **Aggro:** if you hit a CPU, it remembers and goes after you on its turn ("going after… 😠"). The grudge fades over the turns.
@@ -51,7 +52,9 @@ Identity (the choice is remembered on reload):
 - **NIP-46 remote signer**, meant for phones: the "Remote signer" button shows a `nostrconnect://` QR to scan with Amber, Primal, nsec.app or another signer, plus an "Open signer app" button when the signer is on the same phone. You can also paste a `bunker://…` or a NIP-05 `name@domain`. The signer is used only once: it signs a proof (kind 27172, `p` tag with a local session key) saying that key plays on behalf of your npub. Game events are signed by the session key, so the phone does not ask you to approve every shot. The opponent verifies the proof and sees your npub with ✓ in the lobby.
 - **Guest:** otherwise a key is generated and kept in `localStorage`. "Log out" goes back to guest.
 
-**Post on Nostr:** once you create a game you can post the invitation (with the link), and at the end the result. You can edit the text before posting. It is a public note (kind 1, tag `t=wormstr`) signed with your real identity (extension or remote signer; not offered to guests). It goes to your write relays (kind 10002) and the game relays. The opponent is mentioned (`nostr:npub…` + `p` tag, with their real npub if they joined with a remote signer) so they get the notification.
+**Post on Nostr:** once you create a game you can post the invitation (with the link), and at the end the result. You can edit the text before posting. It is a public note (kind 1, tag `t=wormstr`) signed with your real identity (extension or remote signer; not offered to guests). It goes to your write relays (kind 10002) and the game relays. The opponent is mentioned (`nostr:npub…` + `p` tag, with their real npub if they joined with a remote signer) so they get the notification. Under the text, the mention box finds other people by name (NIP-50 search relays and profiles already loaded), `npub`/`nprofile` or NIP-05 `name@domain`; clicking one inserts `nostr:npub…` where the cursor is. The `p` tags come from the final text, so deleting a mention also removes its tag.
+
+**Zaps:** during an online game, ⚡ sends sats to any other player, with an optional message. Players and spectators can zap. It needs a real Nostr identity (extension or remote signer) and a wallet connected with **NWC** (NIP-47): the "⚙️ Wallet" button next to your identity opens the settings, where you paste your `nostr+walletconnect://…` URI. It is checked with `get_balance` and saved only in this browser (`localStorage`, per identity). The zap is a normal NIP-57 zap: the zap request (kind 9734, with the game's `g` tag) is signed with your identity, the invoice is requested from the recipient's Lightning address (`lud16`/`lud06` in their kind 0) and paid with `pay_invoice`. Everyone in the game sees it in the chat and as a ⚡ over the recipient's bug.
 
 **Accidental reload or close:** the game in progress is saved (3 hours). When you come back, "Back to the game" shows up: the game downloads the game history from the relays and re-simulates every shot to rebuild the terrain. If you were waiting for an opponent, the same game is published again.
 
@@ -59,7 +62,7 @@ Identity (the choice is remembered on reload):
 
 Q (or the weapon button) opens the menu; 1-9 pick directly. Limited weapons show `×N`. After firing you can keep walking or jumping until your shot explodes.
 
-**Controls:** ← → or A D walk · ↑ ↓ or W S aim · Space fire (hold to charge) · Enter jump · Enter twice quickly: backflip (higher and almost vertical; Backspace also works) · Q weapons · Tab switch bug · Escape pause. **With a mouse:** moving aims (or moves the marker of point weapons), click fires and holding charges, right-drag moves the camera and the wheel zooms. On phones there are on-screen buttons; tapping "Jump" twice does a backflip.
+**Controls:** ← → or A D walk · ↑ ↓ or W S aim · Space fire (hold to charge) · Enter jump · Enter twice quickly: backflip (higher and almost vertical; Backspace also works) · Q weapons · R / Shift+R rotate the twig · Tab switch bug · Escape pause. **With a mouse:** moving aims (or moves the marker of point weapons), click fires and holding charges, right-drag moves the camera and the wheel zooms. On phones there are on-screen buttons; tapping "Jump" twice does a backflip.
 
 **Switching bugs:** on your turn, before firing, Tab (or the ⇄ button) moves control to another bug on your team. Each team can do it in **2 turns** per game; within the same turn you can keep cycling without spending another one. The next turn continues from the bug you picked.
 
@@ -75,10 +78,11 @@ Q (or the weapon button) opens the menu; 1-9 pick directly. Limited weapons show
 | Slap | Melee hit that sends bugs flying. |
 | Air strike | Pick a spot (arrow keys or tap the map) and 5 bombs fall. Not available in the Cave. |
 | Teleport | Pick a free spot and appear there. |
-| Twig | Places a wooden beam where you aim. |
+| Twig | Places a wooden beam where you aim. R (or ⟳) rotates it 15° before placing it; Shift+R turns it the other way. |
 | Orange | Only from crates. It is charged and thrown like the grenade, bounces, and after 3 s blows up harder than a grenade (radius 64, up to 70 damage). It also throws 4 segments that explode on impact. |
 | Jetpack | Only from crates. Fire turns it on: ↑ thrusts up, ← → sideways. Fuel (5 s) is only used while thrusting and is shown on the weapon button; when it runs out you fall, and a hard landing hurts and ends the turn. Fire again turns it off. It does not use up your turn: you can fly, land and then shoot. |
-| Ninja rope | Fire shoots it and it hooks on; ← → swing, ↑ ↓ shorten or lengthen it. Fire again lets go, and in the air you can shoot it again. It does not use up your turn: once down you can pick another weapon. |
+| Ninja rope | Fire shoots it and it hooks on; ← → swing, ↑ ↓ shorten or lengthen it. Fire again lets go, and in the air you can shoot it again. A green ring shows where it would hook. It does not use up your turn: once down you can pick another weapon. **While hanging** you can pick a grenade, dynamite or any other droppable weapon and Fire drops it with the swing's speed; you keep hanging. |
+| Flying honey badger | One per game (more from crates). Launched like the bazooka, but flies on its own for 7 s: ← → steer it and Fire again blows it up in the air (radius 62, up to 60 damage). If it runs out of fuel it falls and explodes on impact. |
 
 Each bug also has a **special weapon**:
 
@@ -106,7 +110,7 @@ The characters are transparent PNG sprites: the originals are in `sprites/` and 
 
 When an explosion or a hit sends a bug flying hard, it **slides** along the ground after landing until it stops (further downhill, less uphill) and may end up in the water.
 
-From turn 3, **crates** may parachute in: health (+30, white with a cross), ammo for a weapon (wooden; the orange and the jetpack only come this way and drop more often) or tools (blue: +15 s of turn time or double damage on the next shot). If an explosion hits a wooden or blue crate, the crate blows up too. They only drop where there is ground, never straight into the water. From turn 21 there is **sudden death** and the water rises at the end of every round, once all teams have played.
+From turn 3, **crates** may parachute in: health (+30, white with a cross), ammo for a weapon (wooden; the orange and the jetpack only come this way and drop more often) or tools (blue: +15 s of turn time or double damage on the next shot). If an explosion hits a wooden or blue crate, the crate blows up too. They only drop where there is ground, never straight into the water. From turn 21 (or whatever was set up) there is **sudden death** and the water rises at the end of every round, once all teams have played.
 
 ## Sound
 
@@ -134,11 +138,13 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 
 | Kind | `t` | Who | What it carries |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 13), name, bug, bugs per team, health (`hp`), map, size (`sz`: 0 normal, 1 large), players (`np`), joined so far (`k`, `pl`) |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 14), name, bug, bugs per team, health (`hp`), map, size (`sz`: 0 normal, 1 large), turn seconds (`tt`), sudden death turn (`sd`, 0 = never), players (`np`), joined so far (`k`, `pl`) |
 | 7171 + tag `t=wormstr-open` | `close` | host | removes the game from the lobby |
 | 7171 | `join` | guest | name, bug, `names` (their bug names), optional `proof` (also sent in `open`) |
 | 7171 | `start` | host | `cfg`: seed, map, players with pubkey, who goes first; with an image map, `img` (the mask at half size, as air/ground runs in base64) |
-| 7171 | `shot` | player on turn | turn number, `k` (shot number within the turn), weapon, power, chosen point (`tx`,`ty`), snapshot |
+| 7171 | `shot` | player on turn | turn number, `k` (shot number within the turn), weapon, power, chosen point (`tx`,`ty`), snapshot. `ro` is the twig's rotation; `rp` (anchor, length, speed) restores the rope when dropping something from it |
+| 27171 (ephemeral) | `gm` | player on turn | badger in flight: shot number, position and heading, ~12 per second |
+| 7171 | `gx` | player on turn | where the badger exploded. The owner simulates the flight; the others show it and blow it up at that point, so steering does not have to be deterministic |
 | 7171 | `end` | player on turn | turn number, final snapshot (`u` bugs, `c` crates, `a` ammo, `i` bug in play, `x` next bug per team, `s` bug switches left) |
 | 7171 | `quit` | either | forfeit (`n` = turn; with more than two players, that player is out at the end of turn `n`) |
 | 27171 (ephemeral) | `roster` / `full` | host, before starting | who has joined so far / the game is already full |
@@ -151,6 +157,7 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 | 7171 + tag `t=wormstr-result` | `result` | the loser | winner and loser (pubkey, name, `proof`), turns |
 | 27171 (ephemeral) | `emo` | player | index of an emote or quick phrase |
 | 27171 (ephemeral) | `chat` | player or spectator | text (up to 140), name and optional `proof` |
+| 27171 (ephemeral) | `zap` | player or spectator | a zap was paid: recipient (`to`), sats (`a`), message (`m`), name. Only a notice; the receipt is the NIP-57 one |
 | 27171 (ephemeral) | `mv` | player on turn | live position, aim, weapon and chosen point, 4 times per second (also while escaping after firing; ~8 per second in the air or on the rope). `u` is the bug in play. On the rope it carries the anchor point (`rx`,`ry`), and `fl` marks a backflip |
 
 **How it stays in sync:**
@@ -168,4 +175,4 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 ## To do
 
 - Have both sides contribute to the seed (commit-reveal) so the host cannot choose the map.
-- Sats wagers with zaps or NWC.
+- Sats wagers with NWC.
