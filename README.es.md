@@ -112,7 +112,11 @@ Todo el audio se genera con Web Audio, sin archivos grabados. Al arrancar cada p
 
 ## Mapas
 
-Huerta, Hormiguero (túneles), Montaña, Cueva (con techo), Archipiélago, Basural (latas y tablones) o al azar. Arriba de los botones hay una **vista previa** del mapa elegido: es exactamente el terreno que va a tocar (la partida usa esa misma semilla), y 🎲 genera otro. También podés subir una imagen, en el modo local y online. Se abre una vista previa donde elegís qué es tierra (lo oscuro, lo claro o lo no transparente) y movés una barra para decidir dónde corta; marrón es tierra y celeste es aire. Después se puede volver a ajustar con "Ajustar".
+Huerta, Hormiguero (túneles), Montaña, Cueva (con techo), Archipiélago, Basural (latas y tablones), Volcán (el agua es lava), Luna (poca gravedad, sin viento y abajo el vacío), Puerto pirata (acantilado con muelle, un barco encallado y una cueva escondida), Cocina (pan, queso y torta para pararse, cubiertos flotando y sopa en vez de agua) o al azar.
+
+**Tamaño:** Normal (2000×1000) o Grande (3000×1300, más lugar para 3-4 equipos o muchos bichos). Se elige al armar la partida, también online. Los mapas de imagen siempre son Normal.
+
+Todo se dibuja con código, sin archivos de imagen: ruido suave y capas onduladas en la tierra, luz desde arriba a la izquierda que redondea los bordes, sombra bajo el pasto y detalles incrustados de cada mapa (vetas de lava, cráteres, monedas, granas…). Arriba de los botones hay una **vista previa** del mapa elegido: es exactamente el terreno que va a tocar (la partida usa esa misma semilla), y 🎲 genera otro. También podés subir una imagen, en el modo local y online. Se abre una vista previa donde elegís qué es tierra (lo oscuro, lo claro o lo no transparente) y movés una barra para decidir dónde corta; marrón es tierra y celeste es aire. Después se puede volver a ajustar con "Ajustar".
 
 ## Rendimiento
 
@@ -128,7 +132,7 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 
 | Kind | `t` | Quién | Qué lleva |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 11), nombre, bicho, bichos por equipo, energía (`hp`), mapa, jugadores (`np`), cuántos entraron (`k`, `pl`) |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 12), nombre, bicho, bichos por equipo, energía (`hp`), mapa, tamaño (`sz`: 0 normal, 1 grande), jugadores (`np`), cuántos entraron (`k`, `pl`) |
 | 7171 + tag `t=wormstr-open` | `close` | host | saca la partida del lobby |
 | 7171 | `join` | invitado | nombre, bicho, `names` (nombres de sus bichos), `proof` opcional (también va en `open`) |
 | 7171 | `start` | host | `cfg`: seed, mapa, jugadores con pubkey, quién arranca; con mapa de imagen, `img` (la máscara reducida a la mitad, en tramos aire/tierra y base64) |

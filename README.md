@@ -112,7 +112,11 @@ All audio is generated with Web Audio, with no recorded files. Every game starts
 
 ## Maps
 
-Garden, Anthill (tunnels), Mountain, Cave (with a ceiling), Archipelago, Junkyard (cans and planks) or random. Above the buttons there is a **preview** of the chosen map: it is exactly the terrain you will get (the game uses that same seed), and 🎲 makes another one. You can also upload an image, in local and online mode. A preview opens where you pick what is ground (dark, light or non-transparent areas) and move a slider to set the cut-off; brown is ground and light blue is air. "Adjust" lets you change it again later.
+Garden, Anthill (tunnels), Mountain, Cave (with a ceiling), Archipelago, Junkyard (cans and planks), Volcano (the water is lava), Moon (low gravity, no wind, and the void below), Pirate Cove (cliff with a pier, a stranded ship and a hidden cave), Kitchen (bread, cheese and cake to stand on, floating cutlery, and soup instead of water) or random.
+
+**Size:** Normal (2000×1000) or Large (3000×1300, more room for 3-4 teams or many bugs). It is chosen when setting up the game, online too. Image maps are always Normal.
+
+Everything is drawn with code, with no image files: soft noise and wavy layers in the ground, light from the upper left that rounds the edges, shading under the grass, and embedded details for each map (lava veins, craters, coins, sprinkles…). Above the buttons there is a **preview** of the chosen map: it is exactly the terrain you will get (the game uses that same seed), and 🎲 makes another one. You can also upload an image, in local and online mode. A preview opens where you pick what is ground (dark, light or non-transparent areas) and move a slider to set the cut-off; brown is ground and light blue is air. "Adjust" lets you change it again later.
 
 ## Performance
 
@@ -128,7 +132,7 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 
 | Kind | `t` | Who | What it carries |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 11), name, bug, bugs per team, health (`hp`), map, players (`np`), joined so far (`k`, `pl`) |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 12), name, bug, bugs per team, health (`hp`), map, size (`sz`: 0 normal, 1 large), players (`np`), joined so far (`k`, `pl`) |
 | 7171 + tag `t=wormstr-open` | `close` | host | removes the game from the lobby |
 | 7171 | `join` | guest | name, bug, `names` (their bug names), optional `proof` (also sent in `open`) |
 | 7171 | `start` | host | `cfg`: seed, map, players with pubkey, who goes first; with an image map, `img` (the mask at half size, as air/ground runs in base64) |
