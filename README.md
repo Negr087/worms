@@ -76,7 +76,7 @@ Q (or the weapon button) opens the menu; 1-9 pick directly. Limited weapons show
 | Air strike | Pick a spot (arrow keys or tap the map) and 5 bombs fall. Not available in the Cave. |
 | Teleport | Pick a free spot and appear there. |
 | Twig | Places a wooden beam where you aim. |
-| Pineapple | Only from crates. It is charged and thrown like the grenade, bounces, and after 3 s blows up harder than a grenade (radius 64, up to 70 damage). It also throws 4 chunks that explode on impact. |
+| Orange | Only from crates. It is charged and thrown like the grenade, bounces, and after 3 s blows up harder than a grenade (radius 64, up to 70 damage). It also throws 4 segments that explode on impact. |
 | Jetpack | Only from crates. Fire turns it on: ↑ thrusts up, ← → sideways. Fuel (5 s) is only used while thrusting and is shown on the weapon button; when it runs out you fall, and a hard landing hurts and ends the turn. Fire again turns it off. It does not use up your turn: you can fly, land and then shoot. |
 | Ninja rope | Fire shoots it and it hooks on; ← → swing, ↑ ↓ shorten or lengthen it. Fire again lets go, and in the air you can shoot it again. It does not use up your turn: once down you can pick another weapon. |
 
@@ -106,7 +106,7 @@ The characters are transparent PNG sprites: the originals are in `sprites/` and 
 
 When an explosion or a hit sends a bug flying hard, it **slides** along the ground after landing until it stops (further downhill, less uphill) and may end up in the water.
 
-From turn 3, **crates** may parachute in: health (+30, white with a cross), ammo for a weapon (wooden; the pineapple and the jetpack only come this way and drop more often) or tools (blue: +15 s of turn time or double damage on the next shot). If an explosion hits a wooden or blue crate, the crate blows up too. They only drop where there is ground, never straight into the water. From turn 21 there is **sudden death** and the water rises at the end of every round, once all teams have played.
+From turn 3, **crates** may parachute in: health (+30, white with a cross), ammo for a weapon (wooden; the orange and the jetpack only come this way and drop more often) or tools (blue: +15 s of turn time or double damage on the next shot). If an explosion hits a wooden or blue crate, the crate blows up too. They only drop where there is ground, never straight into the water. From turn 21 there is **sudden death** and the water rises at the end of every round, once all teams have played.
 
 ## Sound
 
