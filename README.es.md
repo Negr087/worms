@@ -86,7 +86,7 @@ Q (o el botón del arma) abre el menú. Cada arma muestra su tecla: 1-9 y 0 elig
 
 **Controles:** ← → o A D caminar · ↑ ↓ o W S apuntar · Espacio disparar (mantener carga) · Enter saltar · Enter dos veces seguidas: mortal hacia atrás (salta más alto y casi vertical; también con Borrar) · Q armas · R / Shift+R girar la ramita · Tab cambiar de bicho · Escape pausa. **Con mouse:** mover apunta (o mueve la mira de las armas de punto), clic dispara y mantenerlo carga, clic derecho arrastrando mueve la cámara y la rueda hace zoom. En el celular hay botones en pantalla; tocar "Saltar" dos veces hace la mortal.
 
-**Cambiar de bicho:** en tu turno, antes de disparar, Tab (o el botón ⇄) pasa el control a otro bicho de tu equipo. Cada equipo lo puede hacer en **2 turnos** por partida; dentro del mismo turno podés seguir rotando sin gastar otro. El turno siguiente sigue desde el bicho que elegiste.
+**Cambiar de bicho:** en tu turno, antes de disparar, Tab (o el botón ⇄) pasa el control a otro bicho de tu equipo. Cada equipo tiene **2 cambios** por partida. Rotar para elegir a cuál pasar es gratis; el cambio se gasta recién cuando el bicho elegido hace algo (camina, salta, usa la soga o la mochila, o dispara). Si después querés pasar a otro, gastás otro cambio, así que no se puede acomodar a todo el equipo en un turno. El turno siguiente sigue desde el bicho que elegiste. Si el bicho al que le tocaba muere antes de que hagas nada (por ejemplo, se termina de caer al agua), juega el siguiente de tu equipo y no perdés el turno. Cuando un equipo se queda sin bichos, al lado de su barra aparece una 💀.
 
 **Caídas:** si el bicho que está jugando se lastima al caer, pierde el turno.
 

@@ -85,6 +85,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 @keyframes cmIn{from{opacity:0;transform:translateX(-10px)}}
 #chatBtn{position:relative}#chatBtn[data-n]::after{content:attr(data-n);position:absolute;top:-6px;right:-6px;background:#e0332b;color:#fff;font:800 11px Nunito,sans-serif;border-radius:9px;padding:1px 5px}
 .tm b{font:400 14px 'Lilita One',sans-serif;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.barw{display:flex;align-items:center;gap:5px}.barw .rip{font-size:15px;line-height:1}.tm.out{opacity:.75}.tm.out .pic{filter:grayscale(1)}
 .bar{width:clamp(66px,16vw,140px);height:7px;background:#0006;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;transition:width .4s}
 .mid{display:grid;justify-items:center;gap:4px}
 #timer{font:400 30px/1 'Lilita One',sans-serif;background:rgba(36,21,13,.8);border-radius:14px;padding:6px 14px;min-width:62px;text-align:center}
@@ -125,7 +126,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 #pad button{width:58px;height:58px;border-radius:18px;background:rgba(36,21,13,.8);border:2px solid #fff3;font:400 22px 'Lilita One',sans-serif;touch-action:none}
 #pad .txt{font-size:14px}
 #pad .fire{width:82px;height:82px;border-radius:50%;background:var(--org);color:#2a1606;border-color:#ffd9a0;font-size:19px}
-#hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(36,21,13,.75);padding:6px 14px;border-radius:10px;font-size:13px;white-space:nowrap}
+#hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(36,21,13,.75);padding:6px 14px;border-radius:10px;font-size:13px;line-height:1.45;text-align:center;width:max-content;max-width:min(760px,calc(100vw - 240px))}
 @media (pointer:coarse){#pad{display:flex}#hint{display:none}#powerWrap{bottom:calc(150px + env(safe-area-inset-bottom))}}
 @media (max-width:420px){#pad button{width:50px;height:50px;border-radius:15px}#pad .fire{width:70px;height:70px}.wind span{display:none}.wbar{width:60px}.right .row2{gap:4px}.right .row2 .pill.q{padding:5px 8px}}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--earth);padding:5px;border-radius:14px;margin-bottom:14px}
@@ -266,7 +267,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <details><summary>Relays</summary><textarea id="relays" spellcheck="false"></textarea><button id="saveRelays" class="mini" data-i18n="saveRelays">Guardar y reconectar</button></details>
       <p id="netStatus" class="foot"></p>
     </div>
-    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.5</p>
+    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.6</p>
   </div>
 </div>
 
@@ -360,10 +361,10 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
 const IN_APP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const LANGS={
   es:{wind:'Viento',water:'Muerte súbita: sube el agua',menu:'Menú',left:'Izquierda',right:'Derecha',aimUp:'Apuntar arriba',aimDown:'Apuntar abajo',jump:'Saltar',flip:'Mortal',fire:'Fuego',
-    hint:'← → o A D caminar · ↑ ↓ o W S apuntar · Espacio disparar · Enter saltar (dos veces: mortal) · Q armas (cada una con su tecla: números y letras) · Tab cambiar bicho · R girar ramita · Mouse: apuntá y hacé clic (mantené para cargar), clic derecho arrastrando para mirar',
+    hint:'← → / A D caminar · ↑ ↓ / W S apuntar · Espacio disparar · Enter saltar (2 veces: mortal) · Q armas (o su tecla) · Tab cambiar bicho · R girar ramita · Mouse: apuntá y clic (mantené para cargar) · clic derecho y arrastrá para mirar',
     sub:'Artillería por turnos entre bichos. Jugá en el mismo celu, contra la compu o desafiá a alguien por Nostr.',
     gpuWarn:'Tu navegador está dibujando sin la placa de video, así que el juego puede ir lento. En Chrome o Brave: Configuración → Sistema → activá «Usar aceleración de gráficos cuando esté disponible» y reiniciá el navegador. Si ya está activado, puede faltar el driver de video. Mientras tanto bajamos la calidad solos.',
-    tabLocal:'Mismo celu',p1:'Jugador 1',p2:'Jugador 2',p3:'Jugador 3',p4:'Jugador 4',nTeams:'Equipos',p2is:'Jugador 2 es',human:'Persona',cpuEasy:'Compu fácil',cpuHard:'Compu difícil',crateIn:'¡Caja!',nPlayersLbl:'Jugadores',nPlayers:(k,n)=>k+'/'+n+' jugadores',rosterTxt:(k,n,l)=>'Jugadores '+k+'/'+n+': '+l,missing:n=>n===1?'falta 1':'faltan '+n,inLobby:(h,k,n,l)=>'Estás en la partida de '+h+' ('+k+'/'+n+': '+l+'). Esperando que se complete…',full:'La partida ya se llenó.',leftGame:n=>n+' abandonó la partida',rmLeftOne:n=>n+' se fue.',bugNames:'Nombres de los bichos',bnRandom:'Al azar',bugN:n=>'Bicho '+n,surrender:'Rendirse',setTitle:'Configuración',setBtn:'⚙️ Ajustes',nwcConnect:'Conectar billetera',nwcOff:'Desconectar billetera',nwcSub:'Conectá tu billetera Lightning con Nostr Wallet Connect (NWC) para mandar zaps durante las partidas. Lo buscás en tu billetera como "Nostr Wallet Connect" o "conexión NWC".',nwcNeedLogin:'Primero conectate con Nostr (extensión o firmador remoto): los zaps salen a tu nombre.',nwcBad:'Eso no parece una conexión NWC (empieza con nostr+walletconnect://).',nwcChecking:'Probando la conexión…',nwcOk:b=>'✅ Billetera conectada'+(b!=null?' · saldo '+b+' sats':''),nwcSaved:'✅ Guardada (la billetera no respondió a la prueba, pero se va a usar igual).',nwcOn:'✅ Hay una billetera conectada. Se guarda solo en este navegador.',zapTitle:'⚡ Mandar un zap',zapPh:'Mensaje (opcional)',zapOther:'Otro',zapGo:'⚡ Zapear',zapWallet:'⚙️ Billetera',zapNoWallet:'Primero conectá tu billetera en ⚙️ Billetera.',zapPick:'Elegí a quién.',zapNoLn:'No tiene una dirección Lightning en su perfil de Nostr.',zapInvoice:'Pidiendo la factura…',zapPaying:'Pagando con tu billetera…',zapOk:n=>'⚡ ¡Listo! Mandaste '+n+' sats.',zapFail:m=>'No se pudo: '+m,zapSigning:'Firmando el pedido de zap…',zapNone:'No hay a quién zapear.',zapLine:(a,b,n)=>'⚡ '+a+' le mandó '+n+' sats a '+b,mentPh:'@ nombre, npub o nombre@dominio',mentNone:'No encontré a nadie con ese nombre.',mentSearch:'Buscando…',turnLbl:'Turno',sdLbl:'Muerte súbita',never:'Nunca',rotate:'Girar',szLbl:'Tamaño',szNormal:'Normal',szBig:'Grande',selBug:'Cambiar bicho',surrTitle:'¿Rendirse?',surrGo:'🏳️ Sí, me rindo',surrLocal:n=>n+' levanta la bandera blanca y pierde todos sus bichos.',surrNet:()=>'Perdés la partida y cuenta como derrota en el ranking.',surrBanner:n=>'🏳️ '+n+' se rinde',surrWhy:n=>n+' se rindió.',surrWait:'Te podés rendir en tu turno.',rmGone:'El rival se fue: no hay revancha.',imgMapName:'Imagen',imgTooBig:'La imagen es demasiado detallada para jugar online. Probá con otro corte o una imagen más simple.',imgNone:'Primero elegí una imagen.',reroll:'Otro mapa',imgEdTitle:'Tu mapa',imgEdSub:'Marrón es tierra y celeste es aire. Mové la barra hasta que quede como querés.',imgGround:'La tierra es',imgDark:'Lo oscuro',imgLight2:'Lo claro',imgOpaque:'Lo no transparente',imgCut:'Corte',imgUse:'Usar este mapa',imgPct:p=>p+'% de tierra',imgFull:'Casi no queda aire: puede que no entren todos los bichos.',imgAdjust:'Ajustar',allyLbl:'Compus aliadas',yes:'Sí',no:'No',allyWon:'¡Ganan las compus aliadas!',revenge:n=>'va por '+n+' 😠',chat:'Chat',chatSend:'Enviar',chatPh:'Escribí un mensaje…',spectator:'espectador',fallLost:'¡Se golpeó! Pierde el turno',crateTime:'+15 s',crateDbl:'¡Doble daño!',perTeam:'Bichos por equipo',hpLbl:'Energía',hpShort:'energía',map:'Mapa',play:'¡A jugar!',
+    teamOut:'Eliminado',tabLocal:'Mismo celu',p1:'Jugador 1',p2:'Jugador 2',p3:'Jugador 3',p4:'Jugador 4',nTeams:'Equipos',p2is:'Jugador 2 es',human:'Persona',cpuEasy:'Compu fácil',cpuHard:'Compu difícil',crateIn:'¡Caja!',nPlayersLbl:'Jugadores',nPlayers:(k,n)=>k+'/'+n+' jugadores',rosterTxt:(k,n,l)=>'Jugadores '+k+'/'+n+': '+l,missing:n=>n===1?'falta 1':'faltan '+n,inLobby:(h,k,n,l)=>'Estás en la partida de '+h+' ('+k+'/'+n+': '+l+'). Esperando que se complete…',full:'La partida ya se llenó.',leftGame:n=>n+' abandonó la partida',rmLeftOne:n=>n+' se fue.',bugNames:'Nombres de los bichos',bnRandom:'Al azar',bugN:n=>'Bicho '+n,surrender:'Rendirse',setTitle:'Configuración',setBtn:'⚙️ Ajustes',nwcConnect:'Conectar billetera',nwcOff:'Desconectar billetera',nwcSub:'Conectá tu billetera Lightning con Nostr Wallet Connect (NWC) para mandar zaps durante las partidas. Lo buscás en tu billetera como "Nostr Wallet Connect" o "conexión NWC".',nwcNeedLogin:'Primero conectate con Nostr (extensión o firmador remoto): los zaps salen a tu nombre.',nwcBad:'Eso no parece una conexión NWC (empieza con nostr+walletconnect://).',nwcChecking:'Probando la conexión…',nwcOk:b=>'✅ Billetera conectada'+(b!=null?' · saldo '+b+' sats':''),nwcSaved:'✅ Guardada (la billetera no respondió a la prueba, pero se va a usar igual).',nwcOn:'✅ Hay una billetera conectada. Se guarda solo en este navegador.',zapTitle:'⚡ Mandar un zap',zapPh:'Mensaje (opcional)',zapOther:'Otro',zapGo:'⚡ Zapear',zapWallet:'⚙️ Billetera',zapNoWallet:'Primero conectá tu billetera en ⚙️ Billetera.',zapPick:'Elegí a quién.',zapNoLn:'No tiene una dirección Lightning en su perfil de Nostr.',zapInvoice:'Pidiendo la factura…',zapPaying:'Pagando con tu billetera…',zapOk:n=>'⚡ ¡Listo! Mandaste '+n+' sats.',zapFail:m=>'No se pudo: '+m,zapSigning:'Firmando el pedido de zap…',zapNone:'No hay a quién zapear.',zapLine:(a,b,n)=>'⚡ '+a+' le mandó '+n+' sats a '+b,mentPh:'@ nombre, npub o nombre@dominio',mentNone:'No encontré a nadie con ese nombre.',mentSearch:'Buscando…',turnLbl:'Turno',sdLbl:'Muerte súbita',never:'Nunca',rotate:'Girar',szLbl:'Tamaño',szNormal:'Normal',szBig:'Grande',selBug:'Cambiar bicho',surrTitle:'¿Rendirse?',surrGo:'🏳️ Sí, me rindo',surrLocal:n=>n+' levanta la bandera blanca y pierde todos sus bichos.',surrNet:()=>'Perdés la partida y cuenta como derrota en el ranking.',surrBanner:n=>'🏳️ '+n+' se rinde',surrWhy:n=>n+' se rindió.',surrWait:'Te podés rendir en tu turno.',rmGone:'El rival se fue: no hay revancha.',imgMapName:'Imagen',imgTooBig:'La imagen es demasiado detallada para jugar online. Probá con otro corte o una imagen más simple.',imgNone:'Primero elegí una imagen.',reroll:'Otro mapa',imgEdTitle:'Tu mapa',imgEdSub:'Marrón es tierra y celeste es aire. Mové la barra hasta que quede como querés.',imgGround:'La tierra es',imgDark:'Lo oscuro',imgLight2:'Lo claro',imgOpaque:'Lo no transparente',imgCut:'Corte',imgUse:'Usar este mapa',imgPct:p=>p+'% de tierra',imgFull:'Casi no queda aire: puede que no entren todos los bichos.',imgAdjust:'Ajustar',allyLbl:'Compus aliadas',yes:'Sí',no:'No',allyWon:'¡Ganan las compus aliadas!',revenge:n=>'va por '+n+' 😠',chat:'Chat',chatSend:'Enviar',chatPh:'Escribí un mensaje…',spectator:'espectador',fallLost:'¡Se golpeó! Pierde el turno',crateTime:'+15 s',crateDbl:'¡Doble daño!',perTeam:'Bichos por equipo',hpLbl:'Energía',hpShort:'energía',map:'Mapa',play:'¡A jugar!',
     useExt:'Usar extensión',yourName:'Tu nombre',create:'Crear partida',waiting:'Esperando rival',copy:'Copiar link',copied:'¡Copiado!',copyHand:'Copialo a mano',cancel:'Cancelar',
     openGames:'Partidas abiertas',searching:'Buscando en los relays',saveRelays:'Guardar y reconectar',again:'Revancha',changeBugs:'Cambiar bichos',backLobby:'Volver al lobby',
     err:'No se pudo cargar el motor 3D. Revisá la conexión y recargá.',
@@ -396,10 +397,10 @@ const LANGS={
     weap:{bazooka:'Bazuca',granada:'Granada',escopeta:'Escopeta',racimo:'Bellota racimo',dinamita:'Dinamita',cachetazo:'Cachetazo',bombardeo:'Bombardeo',tele:'Teletransporte',ramita:'Ramita',naranja:'Naranja',tejon:'Tejón volador',jetpack:'Jetpack',soga:'Soga',tunel:'Túnel',enjambre:'Enjambre',caparazon:'Caparazón',embestida:'Embestida',zap:'Zap',lunares:'Lunares',aguijon:'Aguijón',moscas:'Moscas',picadura:'Picadura',patada:'Patada',guadana:'Guadaña',telarana:'Telaraña',pinzas:'Pinzas',capullo:'Capullo',vuelo:'Vuelo'},
     maps:{huerta:'Huerta',desierto:'Hormiguero',nieve:'Montaña',cueva:'Cueva',islas:'Archipiélago',basural:'Basural',volcan:'Volcán',luna:'Luna',puerto:'Puerto pirata',cocina:'Cocina'}},
   en:{wind:'Wind',water:'Sudden death: the water is rising',menu:'Menu',left:'Left',right:'Right',aimUp:'Aim up',aimDown:'Aim down',jump:'Jump',flip:'Flip',fire:'Fire',
-    hint:'← → or A D walk · ↑ ↓ or W S aim · Space fire · Enter jump (twice: backflip) · Q weapons (each one has its key: numbers and letters) · Tab switch bug · R rotate twig · Mouse: aim and click (hold to charge), right-drag to look around',
+    hint:'← → / A D walk · ↑ ↓ / W S aim · Space fire · Enter jump (twice: backflip) · Q weapons (or their key) · Tab switch bug · R rotate twig · Mouse: aim and click (hold to charge) · right-drag to look around',
     sub:'Turn-based artillery between bugs. Play on one device, against the computer, or challenge someone over Nostr.',
     gpuWarn:'Your browser is drawing without the graphics card, so the game may run slowly. In Chrome or Brave: Settings → System → turn on “Use graphics acceleration when available” and restart the browser. If it is already on, your video driver may be missing. Meanwhile we lower the quality automatically.',
-    tabLocal:'Same device',p1:'Player 1',p2:'Player 2',p3:'Player 3',p4:'Player 4',nTeams:'Teams',p2is:'Player 2 is',human:'Human',cpuEasy:'Easy CPU',cpuHard:'Hard CPU',crateIn:'Crate!',nPlayersLbl:'Players',nPlayers:(k,n)=>k+'/'+n+' players',rosterTxt:(k,n,l)=>'Players '+k+'/'+n+': '+l,missing:n=>n+' to go',inLobby:(h,k,n,l)=>'You are in '+h+"'s game ("+k+'/'+n+': '+l+'). Waiting for it to fill up…',full:'That game is already full.',leftGame:n=>n+' left the game',rmLeftOne:n=>n+' left.',bugNames:'Bug names',bnRandom:'Random',bugN:n=>'Bug '+n,surrender:'Surrender',setTitle:'Settings',setBtn:'⚙️ Settings',nwcConnect:'Connect wallet',nwcOff:'Disconnect wallet',nwcSub:'Connect your Lightning wallet with Nostr Wallet Connect (NWC) to send zaps during games. Look for "Nostr Wallet Connect" or "NWC connection" in your wallet.',nwcNeedLogin:'First sign in with Nostr (extension or remote signer): zaps are sent under your name.',nwcBad:'That does not look like an NWC connection (it starts with nostr+walletconnect://).',nwcChecking:'Testing the connection…',nwcOk:b=>'✅ Wallet connected'+(b!=null?' · balance '+b+' sats':''),nwcSaved:'✅ Saved (the wallet did not answer the test, but it will be used anyway).',nwcOn:'✅ A wallet is connected. It is only stored in this browser.',zapTitle:'⚡ Send a zap',zapPh:'Message (optional)',zapOther:'Other',zapGo:'⚡ Zap',zapWallet:'⚙️ Wallet',zapNoWallet:'First connect your wallet in ⚙️ Wallet.',zapPick:'Pick who to zap.',zapNoLn:'They have no Lightning address in their Nostr profile.',zapInvoice:'Requesting the invoice…',zapPaying:'Paying with your wallet…',zapOk:n=>'⚡ Done! You sent '+n+' sats.',zapFail:m=>'Could not do it: '+m,zapSigning:'Signing the zap request…',zapNone:'There is nobody to zap.',zapLine:(a,b,n)=>'⚡ '+a+' sent '+n+' sats to '+b,mentPh:'@ name, npub or name@domain',mentNone:'Nobody found with that name.',mentSearch:'Searching…',turnLbl:'Turn',sdLbl:'Sudden death',never:'Never',rotate:'Rotate',szLbl:'Size',szNormal:'Normal',szBig:'Large',selBug:'Switch bug',surrTitle:'Surrender?',surrGo:'🏳️ Yes, I give up',surrLocal:n=>n+' raises the white flag and loses all their bugs.',surrNet:()=>'You lose the game and it counts as a loss on the leaderboard.',surrBanner:n=>'🏳️ '+n+' surrenders',surrWhy:n=>n+' surrendered.',surrWait:'You can surrender on your turn.',rmGone:'The opponent left: no rematch.',imgMapName:'Image',imgTooBig:'The image is too detailed to play online. Try another cut-off or a simpler image.',imgNone:'Pick an image first.',reroll:'Another map',imgEdTitle:'Your map',imgEdSub:'Brown is ground and light blue is air. Move the slider until it looks right.',imgGround:'Ground is',imgDark:'Dark areas',imgLight2:'Light areas',imgOpaque:'Non-transparent areas',imgCut:'Cut-off',imgUse:'Use this map',imgPct:p=>p+'% ground',imgFull:'Almost no air left: not every bug may fit.',imgAdjust:'Adjust',allyLbl:'Allied CPUs',yes:'Yes',no:'No',allyWon:'The allied CPUs win!',revenge:n=>'going after '+n+' 😠',chat:'Chat',chatSend:'Send',chatPh:'Write a message…',spectator:'spectator',fallLost:'Ouch! Turn lost',crateTime:'+15 s',crateDbl:'Double damage!',perTeam:'Bugs per team',hpLbl:'Health',hpShort:'health',map:'Map',play:'Play!',
+    teamOut:'Eliminated',tabLocal:'Same device',p1:'Player 1',p2:'Player 2',p3:'Player 3',p4:'Player 4',nTeams:'Teams',p2is:'Player 2 is',human:'Human',cpuEasy:'Easy CPU',cpuHard:'Hard CPU',crateIn:'Crate!',nPlayersLbl:'Players',nPlayers:(k,n)=>k+'/'+n+' players',rosterTxt:(k,n,l)=>'Players '+k+'/'+n+': '+l,missing:n=>n+' to go',inLobby:(h,k,n,l)=>'You are in '+h+"'s game ("+k+'/'+n+': '+l+'). Waiting for it to fill up…',full:'That game is already full.',leftGame:n=>n+' left the game',rmLeftOne:n=>n+' left.',bugNames:'Bug names',bnRandom:'Random',bugN:n=>'Bug '+n,surrender:'Surrender',setTitle:'Settings',setBtn:'⚙️ Settings',nwcConnect:'Connect wallet',nwcOff:'Disconnect wallet',nwcSub:'Connect your Lightning wallet with Nostr Wallet Connect (NWC) to send zaps during games. Look for "Nostr Wallet Connect" or "NWC connection" in your wallet.',nwcNeedLogin:'First sign in with Nostr (extension or remote signer): zaps are sent under your name.',nwcBad:'That does not look like an NWC connection (it starts with nostr+walletconnect://).',nwcChecking:'Testing the connection…',nwcOk:b=>'✅ Wallet connected'+(b!=null?' · balance '+b+' sats':''),nwcSaved:'✅ Saved (the wallet did not answer the test, but it will be used anyway).',nwcOn:'✅ A wallet is connected. It is only stored in this browser.',zapTitle:'⚡ Send a zap',zapPh:'Message (optional)',zapOther:'Other',zapGo:'⚡ Zap',zapWallet:'⚙️ Wallet',zapNoWallet:'First connect your wallet in ⚙️ Wallet.',zapPick:'Pick who to zap.',zapNoLn:'They have no Lightning address in their Nostr profile.',zapInvoice:'Requesting the invoice…',zapPaying:'Paying with your wallet…',zapOk:n=>'⚡ Done! You sent '+n+' sats.',zapFail:m=>'Could not do it: '+m,zapSigning:'Signing the zap request…',zapNone:'There is nobody to zap.',zapLine:(a,b,n)=>'⚡ '+a+' sent '+n+' sats to '+b,mentPh:'@ name, npub or name@domain',mentNone:'Nobody found with that name.',mentSearch:'Searching…',turnLbl:'Turn',sdLbl:'Sudden death',never:'Never',rotate:'Rotate',szLbl:'Size',szNormal:'Normal',szBig:'Large',selBug:'Switch bug',surrTitle:'Surrender?',surrGo:'🏳️ Yes, I give up',surrLocal:n=>n+' raises the white flag and loses all their bugs.',surrNet:()=>'You lose the game and it counts as a loss on the leaderboard.',surrBanner:n=>'🏳️ '+n+' surrenders',surrWhy:n=>n+' surrendered.',surrWait:'You can surrender on your turn.',rmGone:'The opponent left: no rematch.',imgMapName:'Image',imgTooBig:'The image is too detailed to play online. Try another cut-off or a simpler image.',imgNone:'Pick an image first.',reroll:'Another map',imgEdTitle:'Your map',imgEdSub:'Brown is ground and light blue is air. Move the slider until it looks right.',imgGround:'Ground is',imgDark:'Dark areas',imgLight2:'Light areas',imgOpaque:'Non-transparent areas',imgCut:'Cut-off',imgUse:'Use this map',imgPct:p=>p+'% ground',imgFull:'Almost no air left: not every bug may fit.',imgAdjust:'Adjust',allyLbl:'Allied CPUs',yes:'Yes',no:'No',allyWon:'The allied CPUs win!',revenge:n=>'going after '+n+' 😠',chat:'Chat',chatSend:'Send',chatPh:'Write a message…',spectator:'spectator',fallLost:'Ouch! Turn lost',crateTime:'+15 s',crateDbl:'Double damage!',perTeam:'Bugs per team',hpLbl:'Health',hpShort:'health',map:'Map',play:'Play!',
     useExt:'Use extension',yourName:'Your name',create:'Create game',waiting:'Waiting for an opponent',copy:'Copy link',copied:'Copied!',copyHand:'Copy it manually',cancel:'Cancel',
     openGames:'Open games',searching:'Searching the relays',saveRelays:'Save and reconnect',again:'Rematch',changeBugs:'Change bugs',backLobby:'Back to lobby',
     err:'Could not load the 3D engine. Check your connection and reload.',
@@ -916,7 +917,7 @@ function propGeo(k){if(PRG[k])return PRG[k];const L=[],a=p=>L.push(p),gr=M(0x4f9
 
 /* ---------- estado ---------- */
 let acc=0,state='setup',teams=[],units=[],projs=[],floats=[],graves=[],crates=[],props=[],active=null,turnTeam=0,wind=0,timer=0,power=0,charging=false,settleT=0,wi=0,perTeam=3,hpSel=150,TT=0,shake=0,zoom=1,curVH=700;
-let played=new Set(),selThis=0,theme=MAPS[0],turnNo=0,shotsLeft=0,shotK=0,crateId=0,ai=null,menuOpen=false,rival=0;
+let played=new Set(),selBase=null,turnMv=0,theme=MAPS[0],turnNo=0,shotsLeft=0,shotK=0,crateId=0,ai=null,menuOpen=false,rival=0;
 // muertes en cámara: holdT frena el fin de turno (tiempo de simulación, igual en los dos clientes)
 let holdT=0,pend=null,focusU=null,turnKills=0,cheered=false;
 const tgt={x:W/2,y:300};
@@ -1254,7 +1255,7 @@ function slide(u,dt){const s=Math.sign(u.vx);let d=Math.abs(u.vx)*dt,fr=380;
   const nv=Math.abs(u.vx)-Math.max(120,fr)*dt;u.vx=nv<25?0:s*nv;
   if(u.x<-60||u.x>W+60){u.grounded=false}
   if(Math.random()<dt*25)puff(u.x-s*6,u.y-2,{c:0xc9a27a,s:2,l:.35,vx:-s*40+rnd()*30,vy:30+Math.random()*40,z:20})}
-function walk(u,dir,dt){if(u.flipT>0&&!u.grounded)return;u.facing=dir;if(!u.grounded)return;u.stT=(u.stT||0)+dt;if(u.stT>.3){u.stT=0;sfx('step')}const nx=u.x+dir*WALK*dt;let ny=u.y,c=0;while(solid(nx,ny)&&c<8){ny--;c++}
+function walk(u,dir,dt){if(u.flipT>0&&!u.grounded)return;u.facing=dir;if(!u.grounded)return;acted(u);u.stT=(u.stT||0)+dt;if(u.stT>.3){u.stT=0;sfx('step')}const nx=u.x+dir*WALK*dt;let ny=u.y,c=0;while(solid(nx,ny)&&c<8){ny--;c++}
   if(solid(nx,ny)||solid(nx,ny-14)||solid(nx,ny-24))return;u.x=nx;u.y=ny;let d=0;while(!solid(u.x,u.y+1)&&d<8){u.y++;d++}if(!solid(u.x,u.y+1))u.grounded=false}
 /* ---------- soga: la tirás con Fuego, te balanceás con ← →, ↑ ↓ acortan y alargan.
    Fuego de nuevo la suelta, y en el aire la podés volver a tirar. No gasta el turno:
@@ -1266,10 +1267,10 @@ function ropeFire(){const u=active;if(!u||u.dead||!isMine()||shotK>0||state!=='a
   if(!u.grounded&&!u.ropeAir)return;
   const dx=Math.cos(u.aim)*u.facing,dy=-Math.sin(u.aim),x0=u.x,y0=u.y-16,hit=ropeHit(u);
   if(!hit){for(let d=12;d<160;d+=10)puff(x0+dx*d,y0+dy*d,{c:0xd9b56a,s:1.6,l:.3,z:20});sfx('rope');return}
-  u.rope={ax:hit.x,ay:hit.y,len:Math.max(24,hit.d-10)};u.grounded=false;u.ropeAir=true;u.y-=1;sfx('rope');sfx('tok')}
+  acted(u);u.rope={ax:hit.x,ay:hit.y,len:Math.max(24,hit.d-10)};u.grounded=false;u.ropeAir=true;u.y-=1;sfx('rope');sfx('tok')}
 function jetFire(){const u=active,t=u&&teams[u.team];if(!u||u.dead||!isMine()||shotK>0||state!=='aim'||u.rope)return;
   if(u.jet){u.jet=null;hud();return}if(!avail(t,wi))return;if(t.ammo[wi]>0)t.ammo[wi]--;
-  u.jet={fuel:JETF};u.grounded=false;u.vy=-140;u.y-=2;sfx('jump');hud()}
+  acted(u);u.jet={fuel:JETF};u.grounded=false;u.vy=-140;u.y-=2;sfx('jump');hud()}
 // empuje del jetpack: arriba contra la gravedad y a los costados; el combustible solo se gasta mientras empuja
 function jetStep(u,dt){const j=u.jet,i=u.jin||{},th=i.u||i.l||i.r;
   if(i.u){if(u.grounded){u.grounded=false;u.y-=2}u.vy-=G*1.6*dt}
@@ -1294,9 +1295,9 @@ function canJump(u){return(state==='aim'||state==='flying')&&u&&!u.dead&&u.groun
 // como en el clásico: un toque salta para adelante; dos toques seguidos, mortal hacia atrás
 let jumpPend=0;
 function jumpPress(){if(!canJump(active))return;if(jumpPend>0){jumpPend=0;backflip();return}jumpPend=.24}
-function jump(){const u=active;if(!canJump(u))return;u.vy=-250;u.vx=u.facing*130;u.grounded=false;u.y-=2;sfx('jump')}
+function jump(){const u=active;if(!canJump(u))return;acted(u);u.vy=-250;u.vx=u.facing*130;u.grounded=false;u.y-=2;sfx('jump')}
 // mortal hacia atrás: más alto y casi vertical, para subir a lugares que el salto normal no alcanza
-function backflip(){const u=active;if(!canJump(u))return;u.vy=-345;u.vx=-u.facing*42;u.grounded=false;u.y-=2;u.flipT=.75;u.flipD=u.facing;sfx('flip');voice('hup',u);if(net)net.flip=1}
+function backflip(){const u=active;if(!canJump(u))return;acted(u);u.vy=-345;u.vx=-u.facing*42;u.grounded=false;u.y-=2;u.flipT=.75;u.flipD=u.facing;sfx('flip');voice('hup',u);if(net)net.flip=1}
 function blast(x,y,R,dmg){if(window.blog)window.blog.push([+x.toFixed(1),+y.toFixed(1),R,turnNo]);
   carve(x,y,R);
   puff(x,y,{c:0xfff2b0,s:R*.9,l:.12,z:22});
@@ -1424,7 +1425,7 @@ function doWeapon(u,w,rp){
 }
 // colgado de la soga se pueden soltar granadas y dinamita: el bicho sigue balanceándose (igual en todos lados: se manda la soga y la velocidad)
 const dropOK=w=>w.kind==='proj'&&!!w.fuse||w.kind==='drop';let netRp=null;
-function fire(){const u=active,w=WEAP[wi],t=teams[u.team];if(w.kind==='rope'||w.kind==='jet')return;
+function fire(){const u=active,w=WEAP[wi],t=teams[u.team];if(w.kind==='rope'||w.kind==='jet')return;acted(u);
   let rp=null;if(ctrl()==='remote')rp=netRp;else if(u.rope&&dropOK(w))rp=[+u.rope.ax.toFixed(1),+u.rope.ay.toFixed(1),+u.rope.len.toFixed(1),+u.vx.toFixed(1),+u.vy.toFixed(1)];netRp=null;
   if(u.rope&&!rp){u.rope=null;u.vx=u.vy=0}u.jet=null;
   if(isMine()&&w.kind==='target'&&!targetOk(w)){floatText(tgt.x,tgt.y-24,tr('noFit'),'#ff5a4e');charging=false;power=0;$('#powerWrap').classList.remove('on');return}
@@ -1482,13 +1483,13 @@ function aiStep(u,dt){const A=ai;if(!A||!A.plan)return;const P=A.plan;u.facing=P
 let bannerT=0;
 function banner(t,s){const b=$('#banner');b.innerHTML=esc(t)+(s?'<small>'+esc(s)+'</small>':'');b.classList.add('show');clearTimeout(bannerT);bannerT=setTimeout(()=>b.classList.remove('show'),1600)}
 function hud(){
-  $('#teamsBox').innerHTML=teams.map((t,i)=>{const us=units.filter(u=>u.team===i),hp=us.reduce((a,u)=>a+u.hp,0),pct=us.length?Math.min(100,hp/(us.length*MAXHP)*100):0;
-    return `<div class="tm${i===turnTeam?' on':''}" style="--tc:${t.color}"><span class="pic"><img src="${PREV[i][t.animal]||''}" alt="">${t.id?avImg(t.id):''}</span><div><b style="color:${t.color}">${esc(t.id?profName(t.id,t.name):t.name)}${teams.some((o,j)=>j!==i&&o.side===t.side)?' 🤝':''}</b><div class="bar"><i style="width:${pct}%;background:${t.color}"></i></div></div></div>`}).join('');
+  $('#teamsBox').innerHTML=teams.map((t,i)=>{const us=units.filter(u=>u.team===i),hp=us.reduce((a,u)=>a+u.hp,0),pct=us.length?Math.min(100,hp/(us.length*MAXHP)*100):0,out=us.length&&us.every(u=>u.dead);
+    return `<div class="tm${i===turnTeam?' on':''}${out?' out':''}" style="--tc:${t.color}"><span class="pic"><img src="${PREV[i][t.animal]||''}" alt="">${t.id?avImg(t.id):''}</span><div><b style="color:${t.color}">${esc(t.id?profName(t.id,t.name):t.name)}${teams.some((o,j)=>j!==i&&o.side===t.side)?' 🤝':''}</b><div class="barw"><div class="bar"><i style="width:${pct}%;background:${t.color}"></i></div>${out?`<span class="rip" title="${tr('teamOut')}">💀</span>`:''}</div></div></div>`}).join('');
   $('#wfill').style.cssText=wind>=0?`left:50%;width:${wind*50}%`:`right:50%;width:${-wind*50}%`;
   const t=teams[turnTeam],w=WEAP[wi],am=t?t.ammo[wi]:-1;$('#wbtn').textContent=w.n+(am>=0?' ×'+am:'');
   $('#water').hidden=turnNo<=SUDDEN;
   $('#rotBtn').hidden=!(w&&w.sub==='beam'&&isMine()&&state==='aim');
-  const sb=$('#selBtn'),mine=t&&isMine()&&state==='aim'&&units.filter(u=>u.team===turnTeam&&!u.dead).length>1;sb.hidden=!mine;if(mine){sb.textContent='⇄ '+(selThis?'✓':t.sel);sb.disabled=!canSel();sb.title=tr('selBug')+' (Tab)'}
+  const sb=$('#selBtn'),mine=t&&isMine()&&state==='aim'&&units.filter(u=>u.team===turnTeam&&!u.dead).length>1;sb.hidden=!mine;if(mine){sb.textContent='⇄ '+(active!==selBase?'✓':t.sel);sb.disabled=!canSel();sb.title=tr('selBug')+' (Tab)'}
   if(menuOpen)renderWMenu();
 }
 // cada arma tiene su tecla: 1-9 y 0 siempre; las letras, con el panel abierto (Q y la letra)
@@ -1499,10 +1500,10 @@ function openWMenu(o){menuOpen=!!o&&state==='aim'&&isMine()&&shotK===0;$('#wmenu
 function selectW(i){const t=teams[turnTeam];if(!t||state!=='aim'||!isMine()||shotK>0||!avail(t,i))return;wi=t.wi=i;
   if(WEAP[i].kind==='target'&&active){tgt.x=clamp(active.x+active.facing*120,15,W-15);tgt.y=active.y-140}
   charging=false;power=0;$('#powerWrap').classList.remove('on');openWMenu(false);hud()}
-function startTurn(newRound){for(const u of units){u.rope=null;u.ropeAir=false;u.jet=null;u.jin=null}dmgMul=1;turnLost=false;jumpPend=0;selThis=0;beamRot=0;
+function startTurn(newRound){for(const u of units){u.rope=null;u.ropeAir=false;u.jet=null;u.jin=null}dmgMul=1;turnLost=false;jumpPend=0;turnMv=0;beamRot=0;
   const t=teams[turnTeam],list=units.filter(u=>u.team===turnTeam);
   for(let i=0;i<list.length;i++){t.idx=(t.idx+1)%list.length;if(!list[t.idx].dead)break}
-  active=list[t.idx];turnNo++;const w0=wind;wind=Math.round((R()*2-1)*10)/10;if(theme.noWind)wind=0;
+  active=selBase=list[t.idx];turnNo++;const w0=wind;wind=Math.round((R()*2-1)*10)/10;if(theme.noWind)wind=0;
   const rise=newRound&&turnNo>SUDDEN;if(rise){WATER=Math.max(360,WATER-WRISE);placeWater();if(!sdSnd){sdSnd=1;sfx('siren')}sfx('rise')}
   if(turnNo>2&&R()<.45)spawnCrate();
   timer=TURN;power=0;charging=false;pan.x=pan.y=0;state='aim';shotsLeft=0;shotK=0;openWMenu(false);holdT=0;pend=null;focusU=null;turnKills=0;cheered=false;
@@ -1514,11 +1515,14 @@ function startTurn(newRound){for(const u of units){u.rope=null;u.ropeAir=false;u
   const sd=rise?' · '+tr(WATER>=H-30-WRISE?'sudden':'waterUp'):'';
   banner(tr('turnOf',t.name),c==='me'?active.name+' · '+tr('windDir',wind)+sd:c==='ai'?tr('thinking')+rev+sd:tr('waitMove')+sd);hud();
 }
-// cambiar de bicho: SELMAX veces por partida; dentro del mismo turno se puede seguir rotando sin gastar otra, hasta disparar
-function canSel(){const u=active,t=teams[turnTeam];return state==='aim'&&shotK===0&&isMine()&&!!u&&u.grounded&&!u.rope&&!!t&&(selThis||t.sel>0)&&units.some(o=>o.team===turnTeam&&!o.dead&&o!==u)}
-function selectBug(){if(!canSel())return;const t=teams[turnTeam],list=units.filter(u=>u.team===turnTeam);let i=list.indexOf(active);
+// cambiar de bicho: SELMAX veces por partida. Rotar para elegir a cuál es gratis; el uso se gasta recién cuando el elegido
+// se mueve (camina, salta, soga, mochila o dispara). Después de moverse, cambiar de nuevo gasta otro: no se puede acomodar a todo el equipo.
+function canSel(){const u=active,t=teams[turnTeam];return state==='aim'&&shotK===0&&isMine()&&!!u&&u.grounded&&!u.rope&&!!t&&(u!==selBase||t.sel>0)&&units.some(o=>o.team===turnTeam&&!o.dead&&o!==u)}
+function selectBug(){if(!canSel())return;const list=units.filter(u=>u.team===turnTeam);let i=list.indexOf(active);
   for(let k=0;k<list.length;k++){i=(i+1)%list.length;if(!list[i].dead)break}if(list[i]===active)return;
-  if(!selThis){t.sel--;selThis=1}charging=false;power=0;$('#powerWrap').classList.remove('on');setActive(list[i]);hud()}
+  charging=false;power=0;$('#powerWrap').classList.remove('on');setActive(list[i]);hud()}
+// el bicho del turno hizo algo: si es uno elegido con ⇄, ahí se gasta el cambio
+function acted(u){if(u!==active||state!=='aim')return;turnMv=1;if(u!==selBase&&(!net||isMine())){const t=teams[u.team];if(t&&t.sel>0)t.sel--;selBase=u;hud()}}
 function setActive(u){if(!u||u===active)return;active=u;const t=teams[u.team];t.idx=units.filter(o=>o.team===u.team).indexOf(u);
   tgt.x=clamp(u.x+u.facing*120,15,W-15);tgt.y=u.y-140;pan.x=pan.y=0;if(!replaying){floatText(u.x,u.y-60,u.name,t.color);sfx('pick')}}
 function nextTurn(){
@@ -2247,7 +2251,9 @@ function remoteAim(u,dt){
 function step(dt){
   if(jumpPend>0&&(jumpPend-=dt)<=0){jumpPend=0;jump()}
   if(state==='aim'){const u=active,c=ctrl();
-    if(u.dead){if(c!=='remote'||endOf()||net.gone.has(curPk()))toSettle()}
+    if(u.dead){const l=units.filter(o=>o.team===turnTeam);let nx=null;if(c!=='remote'&&!turnMv&&shotK===0)for(let k=1;k<=l.length&&!nx;k++){const o=l[(l.indexOf(u)+k)%l.length];if(!o.dead&&o.hp>0)nx=o}
+      if(nx){setActive(nx);selBase=nx;if(c==='ai')ai=newAI(null);hud()}
+      else if(c!=='remote'||endOf()||net.gone.has(curPk()))toSettle()}
     else if(c==='me'){if(!charging)timer-=dt;if(timer<=0)toSettle();else humanAim(u,dt)}
     else if(c==='ai'){if(!charging)timer-=dt;if(timer<=0)toSettle();else aiStep(u,dt)}
     else remoteAim(u,dt)}

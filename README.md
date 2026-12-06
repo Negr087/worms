@@ -86,7 +86,7 @@ Q (or the weapon button) opens the menu. Every weapon shows its key: 1-9 and 0 p
 
 **Controls:** ← → or A D walk · ↑ ↓ or W S aim · Space fire (hold to charge) · Enter jump · Enter twice quickly: backflip (higher and almost vertical; Backspace also works) · Q weapons · R / Shift+R rotate the twig · Tab switch bug · Escape pause. **With a mouse:** moving aims (or moves the marker of point weapons), click fires and holding charges, right-drag moves the camera and the wheel zooms. On phones there are on-screen buttons; tapping "Jump" twice does a backflip.
 
-**Switching bugs:** on your turn, before firing, Tab (or the ⇄ button) moves control to another bug on your team. Each team can do it in **2 turns** per game; within the same turn you can keep cycling without spending another one. The next turn continues from the bug you picked.
+**Switching bugs:** on your turn, before firing, Tab (or the ⇄ button) moves control to another bug on your team. Each team gets **2 switches** per game. Cycling to choose which bug is free; the switch is spent once the chosen bug does something (walks, jumps, uses the rope or the jetpack, or fires). Switching again after that spends another one, so you can't rearrange the whole team in one turn. The next turn continues from the bug you picked. If the bug whose turn it is dies before you do anything (say it finishes falling into the water), the next bug on your team plays and you don't lose the turn. When a team has no bugs left, a 💀 shows next to its bar.
 
 **Falls:** if the bug on turn gets hurt by a fall, it loses the turn.
 
