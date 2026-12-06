@@ -30,6 +30,27 @@ npx serve .
 
 > Dentro de Claude el modo online no anda: el visor bloquea WebSockets a otros dominios. Necesita estar publicado en un dominio propio.
 
+## App Android
+
+La carpeta `app/` empaqueta el mismo `index.html` como app Android con [Capacitor](https://capacitorjs.com). No hay una segunda copia del juego: `scripts/build-www.mjs` copia el `index.html`, cambia los CDN (three.js, nostr-tools, Google Fonts) por copias locales y agrega `assets/app.js`, que solo corre dentro de la app:
+- El botón atrás de Android cierra lo que esté abierto, pausa en partida y desde el menú manda la app al fondo.
+- Se oculta el botón NIP-07 (en Android no hay extensiones); se entra con firmador remoto (Amber, Primal…) o como invitado.
+- Los links externos (njump, `nostrconnect://`) se abren afuera de la app.
+
+Dentro de la app, el aviso de "versión más nueva" pide actualizar la app en vez de recargar. Los jugadores de la app y de la web juegan juntos mientras tengan la misma versión del protocolo.
+
+**Compilar** necesita JDK 21, Node 24 y el SDK de Android (plataforma 37, build-tools 37). Después, dentro de `app/`:
+
+```bash
+npm install
+npm run apk:debug   # APK de prueba
+npm run apk         # APK final firmado en app/dist/wormstr-<versión>.apk
+```
+
+La versión sale de `app/package.json` (`1.2.3` → versionCode `10203`). La clave de firma nunca está en el repo: Gradle lee `~/Android/wormstr-firma/keystore.properties` (o la ruta de `WORMSTR_KEYSTORE_PROPS`) y sin ella no arma el APK final. Si se pierde esa clave, no hay más actualizaciones para la misma app. `npm run icons` regenera el ícono y la pantalla de inicio desde `logo.png`.
+
+**Publicar:** el APK se adjunta a una release de GitHub y se publica en [Zapstore](https://zapstore.dev) con `zsp`, que lee `zapstore.yaml`.
+
 ## Modos
 
 - **Mismo celu:** de 2 a 4 equipos de 2 a 6 bichos que se pasan el dispositivo. Cada equipo puede ser una persona o la compu.
@@ -171,6 +192,10 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 - El lobby solo muestra partidas con la misma versión de protocolo. El anfitrión vuelve a publicar el `open` cada 60 s mientras espera, y el lobby esconde las que no se renovaron en 2,5 min. Un `open` posterior a un `close` reabre la partida.
 - Si el anfitrión no contesta un `join` en 15 s, el invitado ve un aviso y puede elegir otra.
 - Cada jugador ve la interfaz y los nombres de los bichos en su idioma; por la red no viaja nada que dependa del idioma.
+
+## Licencia
+
+[MIT](LICENSE).
 
 ## Pendiente
 

@@ -1,0 +1,29 @@
+# Publicación en Zapstore (https://zapstore.dev) con zsp. El APK sale de las releases de GitHub.
+repository: https://github.com/Negr087/worms
+release_source: https://github.com/Negr087/worms
+match: 'wormstr-.*\.apk$'
+
+name: Wormstr
+summary: Turn-based artillery between bugs. Play on the same phone, against the computer or online over Nostr.
+description: |
+  **Wormstr** is a turn-based artillery game with bugs: worms, ants, snails, beetles and more, each with its own special weapon.
+
+  - Play on the same phone (2 to 4 teams), against the computer, or **online over Nostr** with 2 to 4 players.
+  - Spectators can watch live games and chat.
+  - Bazooka, grenade, ninja rope, jetpack, flying honey badger, air strike and many more weapons.
+  - Destructible terrain, wind, crates and sudden death with rising water.
+  - Several maps, including a volcano, the moon, a pirate port and a giant kitchen.
+  - Log in with a remote signer (Amber, Primal…) to show your Nostr profile, post results and send **zaps** with NWC during a game.
+  - Spanish and English.
+
+  The same game runs on the web at https://wormstr.vercel.app — app and web players can play together.
+website: https://wormstr.vercel.app
+license: MIT
+tags: [game, nostr, artillery, multiplayer, zaps]
+icon: ./app/zapstore/icon.png
+images:
+  - ./app/zapstore/1-partida.png
+  - ./app/zapstore/2-menu.png
+  - ./app/zapstore/3-ranking.png
+supported_nips: ["01", "05", "19", "46", "47", "50", "57"]
+metadata_sources: []

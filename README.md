@@ -30,6 +30,27 @@ npx serve .
 
 > Online mode does not work inside Claude: the viewer blocks WebSockets to other domains. It needs to be published on its own domain.
 
+## Android app
+
+The `app/` folder wraps the same `index.html` into an Android app with [Capacitor](https://capacitorjs.com). There is no second copy of the game: `scripts/build-www.mjs` copies `index.html`, swaps the CDNs (three.js, nostr-tools, Google Fonts) for local copies and adds `assets/app.js`, which only runs inside the app:
+- Android's back button closes whatever is open, pauses during a game and sends the app to the background from the menu.
+- The NIP-07 button is hidden (there are no extensions on Android); log in with a remote signer (Amber, Primal…) or as a guest.
+- External links (njump, `nostrconnect://`) open outside the app.
+
+Inside the app the "newer version" notice says to update the app instead of reloading. App and web players can play together as long as they share the protocol version.
+
+**Building** needs JDK 21, Node 24 and the Android SDK (platform 37, build-tools 37). Then, inside `app/`:
+
+```bash
+npm install
+npm run apk:debug   # test APK (debug key)
+npm run apk         # signed release APK in app/dist/wormstr-<version>.apk
+```
+
+The version comes from `app/package.json` (`1.2.3` → versionCode `10203`). The signing key is never in the repo: Gradle reads `~/Android/wormstr-firma/keystore.properties` (or the path in `WORMSTR_KEYSTORE_PROPS`) and refuses to build a release without it. Losing that key means no more updates for the same app. `npm run icons` regenerates the icon and splash from `logo.png`.
+
+**Publishing:** attach the APK to a GitHub release and publish it on [Zapstore](https://zapstore.dev) with `zsp`, which reads `zapstore.yaml`.
+
 ## Modes
 
 - **Same device:** 2 to 4 teams of 2 to 6 bugs pass the device around. Each team can be a person or the computer.
@@ -171,6 +192,10 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 - The lobby only shows games with the same protocol version. The host re-publishes `open` every 60 s while waiting, and the lobby hides games not renewed in 2.5 min. An `open` newer than a `close` reopens the game.
 - If the host does not answer a `join` within 15 s, the guest sees a notice and can pick another game.
 - Each player sees the interface and bug names in their own language; nothing language-dependent is sent over the network.
+
+## License
+
+[MIT](LICENSE).
 
 ## To do
 
