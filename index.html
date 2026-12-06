@@ -98,6 +98,11 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .pill{background:rgba(36,21,13,.85);border-radius:12px;padding:8px 12px;font:400 16px 'Lilita One',sans-serif;min-height:40px;border:2px solid var(--org)}
 .right .row2{display:flex;gap:6px;justify-content:flex-end}#mus.off{opacity:.45;text-decoration:line-through}
 #emoBar{position:absolute;right:10px;top:104px;display:none;grid-template-columns:repeat(4,auto);gap:6px;background:rgba(36,21,13,.92);border:2px solid var(--org);border-radius:14px;padding:8px;pointer-events:auto;max-width:calc(100vw - 20px)}
+#sbBar{position:absolute;right:10px;top:104px;display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:min(420px,calc(100vw - 20px));max-height:calc(100vh - 130px);overflow:auto;background:rgba(36,21,13,.94);border:2px solid var(--org);border-radius:14px;padding:8px;pointer-events:auto}
+#sbBar.on{display:grid}#sbBar button{position:relative;background:#4a2e1b;border-radius:10px;min-height:46px;padding:5px 6px;font:800 12px/1.15 Nunito,sans-serif;text-align:center}#sbBar button b{display:block;font-size:18px;line-height:1.15}
+#sbBar h4{grid-column:1/-1;margin:4px 2px 0;font:400 14px 'Lilita One',sans-serif;color:var(--muted)}#sbBar .x{position:absolute;top:-5px;right:-5px;width:22px;height:22px;border-radius:50%;background:#ff5a4e;color:#fff;font:800 12px/22px Nunito,sans-serif}
+#sbBar .add{border:2px dashed var(--org);background:transparent}#sbMsg{grid-column:1/-1;margin:0 2px;font:600 12px Nunito,sans-serif;color:var(--muted)}#emoBar button.sbo{grid-column:1/-1;font-size:14px}
+.sndBox label{display:flex;align-items:center;gap:10px;margin:8px 0;font:800 14px Nunito,sans-serif;text-align:left}.sndBox input[type=range]{flex:1;accent-color:var(--org)}.sndBox span{min-width:92px}.sndBox input[type=checkbox]{accent-color:var(--org);width:18px;height:18px;margin:0}
 #emoBar.on{display:grid}#emoBar button{background:#4a2e1b;border-radius:10px;min-width:44px;min-height:40px;padding:4px 8px;font:800 14px Nunito,sans-serif}#emoBar button.e{font-size:22px}
 .pill.q{border-color:#5a3a24;font-size:13px;min-height:34px;padding:5px 10px}
 #wmenu{position:absolute;right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 92px);display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:min(372px,calc(100vw - 20px));background:rgba(36,21,13,.94);border:2px solid var(--org);border-radius:16px;padding:8px}
@@ -193,6 +198,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
   </div>
   <div id="wmenu"></div>
   <div id="emoBar"></div>
+  <div id="sbBar"></div><input type="file" id="sbIn" accept="audio/*,video/*" hidden>
   <div id="chatToast"></div>
   <div id="chatBox"><div id="chatLog"></div><form id="chatForm"><input id="chatIn" maxlength="140" autocomplete="off" enterkeyhint="send"><button class="mini" data-i18n="chatSend">Enviar</button></form></div>
   <div id="banner"></div>
@@ -203,12 +209,12 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
     <div class="grp v"><button data-k="u" data-i18n-aria="aimUp" aria-label="Apuntar arriba">▲</button><button data-k="d" data-i18n-aria="aimDown" aria-label="Apuntar abajo">▼</button></div>
     <div class="grp"><button data-a="jump" class="txt" data-i18n="jump">Saltar</button><button data-k="f" class="fire" data-i18n="fire">Fuego</button></div>
   </div>
-  <div id="hint" data-i18n="hint">← → caminar · ↑ ↓ apuntar · Espacio disparar · Enter saltar · Q armas (1-9) · arrastrá para mirar</div>
+  <div id="hint" data-i18n="hint">← → caminar · ↑ ↓ apuntar · Espacio disparar · Enter saltar · Q armas (cada una con su tecla) · arrastrá para mirar</div>
 </div>
 
 <div id="setup" class="screen on">
   <div class="card">
-    <div class="head"><div class="brand"><img src="icons/logo-256.png" alt="" width="92" height="92"><h1>Wormstr</h1></div><div class="seg" id="lang" role="group" aria-label="Idioma / Language"><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div>
+    <div class="head"><div class="brand"><img src="icons/logo-256.png" alt="" width="92" height="92"><h1>Wormstr</h1></div><div style="display:flex;gap:8px;align-items:center"><button id="setBtn2" class="mini" data-i18n-aria="setTitle" aria-label="Configuración" style="font-size:18px;padding:6px 10px">⚙️</button><div class="seg" id="lang" role="group" aria-label="Idioma / Language"><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
     <p class="sub" data-i18n="sub">Artillería por turnos entre bichos. Jugá en el mismo celu, contra la compu o desafiá a alguien por Nostr.</p>
     <p id="gpuWarn" class="warn" hidden data-i18n="gpuWarn">Tu navegador está dibujando sin la placa de video, así que el juego puede ir lento. En Chrome: Configuración → Sistema → activá «Usar aceleración de gráficos cuando esté disponible» y reiniciá el navegador. Mientras tanto bajamos la calidad solos.</p>
     <div class="tabs" role="tablist"><button id="tabL" class="on" role="tab" data-i18n="tabLocal">Mismo celu</button><button id="tabO" role="tab">Online · Nostr</button></div>
@@ -260,7 +266,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <details><summary>Relays</summary><textarea id="relays" spellcheck="false"></textarea><button id="saveRelays" class="mini" data-i18n="saveRelays">Guardar y reconectar</button></details>
       <p id="netStatus" class="foot"></p>
     </div>
-    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.4</p>
+    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.5</p>
   </div>
 </div>
 
@@ -276,6 +282,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
   <div class="card" style="max-width:400px;text-align:center">
     <h2 data-i18n="paused">Pausa</h2>
     <p id="pauseSub" class="sub"></p>
+    <div class="sndBox"></div>
     <button id="resumePlay" class="big" data-i18n="keepPlaying">Seguir jugando</button>
     <button id="leaveGame" class="ghost" data-i18n="leaveGame">Abandonar partida</button>
   </div>
@@ -296,6 +303,9 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
 <div id="setM" class="screen">
   <div class="card" style="max-width:460px">
     <h2 data-i18n="setTitle">Configuración</h2>
+    <h3 data-i18n="soundTitle">Sonido</h3>
+    <div class="sndBox"></div>
+    <h3 data-i18n="walletTitle">Billetera</h3>
     <p class="sub" data-i18n="nwcSub">Conectá tu billetera Lightning con Nostr Wallet Connect (NWC) para mandar zaps durante las partidas. Lo buscás en tu billetera como "Nostr Wallet Connect" o "conexión NWC".</p>
     <input id="nwcIn" type="password" autocomplete="off" spellcheck="false" placeholder="nostr+walletconnect://…">
     <p id="nwcStat" class="sub" style="margin:8px 0"></p>
@@ -350,10 +360,10 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
 const IN_APP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const LANGS={
   es:{wind:'Viento',water:'Muerte súbita: sube el agua',menu:'Menú',left:'Izquierda',right:'Derecha',aimUp:'Apuntar arriba',aimDown:'Apuntar abajo',jump:'Saltar',flip:'Mortal',fire:'Fuego',
-    hint:'← → o A D caminar · ↑ ↓ o W S apuntar · Espacio disparar · Enter saltar (dos veces: mortal) · Q armas · Tab cambiar bicho · R girar ramita · Mouse: apuntá y hacé clic (mantené para cargar), clic derecho arrastrando para mirar',
+    hint:'← → o A D caminar · ↑ ↓ o W S apuntar · Espacio disparar · Enter saltar (dos veces: mortal) · Q armas (cada una con su tecla: números y letras) · Tab cambiar bicho · R girar ramita · Mouse: apuntá y hacé clic (mantené para cargar), clic derecho arrastrando para mirar',
     sub:'Artillería por turnos entre bichos. Jugá en el mismo celu, contra la compu o desafiá a alguien por Nostr.',
     gpuWarn:'Tu navegador está dibujando sin la placa de video, así que el juego puede ir lento. En Chrome o Brave: Configuración → Sistema → activá «Usar aceleración de gráficos cuando esté disponible» y reiniciá el navegador. Si ya está activado, puede faltar el driver de video. Mientras tanto bajamos la calidad solos.',
-    tabLocal:'Mismo celu',p1:'Jugador 1',p2:'Jugador 2',p3:'Jugador 3',p4:'Jugador 4',nTeams:'Equipos',p2is:'Jugador 2 es',human:'Persona',cpuEasy:'Compu fácil',cpuHard:'Compu difícil',crateIn:'¡Caja!',nPlayersLbl:'Jugadores',nPlayers:(k,n)=>k+'/'+n+' jugadores',rosterTxt:(k,n,l)=>'Jugadores '+k+'/'+n+': '+l,missing:n=>n===1?'falta 1':'faltan '+n,inLobby:(h,k,n,l)=>'Estás en la partida de '+h+' ('+k+'/'+n+': '+l+'). Esperando que se complete…',full:'La partida ya se llenó.',leftGame:n=>n+' abandonó la partida',rmLeftOne:n=>n+' se fue.',bugNames:'Nombres de los bichos',bnRandom:'Al azar',bugN:n=>'Bicho '+n,surrender:'Rendirse',setTitle:'Configuración',setBtn:'⚙️ Billetera',nwcConnect:'Conectar billetera',nwcOff:'Desconectar billetera',nwcSub:'Conectá tu billetera Lightning con Nostr Wallet Connect (NWC) para mandar zaps durante las partidas. Lo buscás en tu billetera como "Nostr Wallet Connect" o "conexión NWC".',nwcNeedLogin:'Primero conectate con Nostr (extensión o firmador remoto): los zaps salen a tu nombre.',nwcBad:'Eso no parece una conexión NWC (empieza con nostr+walletconnect://).',nwcChecking:'Probando la conexión…',nwcOk:b=>'✅ Billetera conectada'+(b!=null?' · saldo '+b+' sats':''),nwcSaved:'✅ Guardada (la billetera no respondió a la prueba, pero se va a usar igual).',nwcOn:'✅ Hay una billetera conectada. Se guarda solo en este navegador.',zapTitle:'⚡ Mandar un zap',zapPh:'Mensaje (opcional)',zapOther:'Otro',zapGo:'⚡ Zapear',zapWallet:'⚙️ Billetera',zapNoWallet:'Primero conectá tu billetera en ⚙️ Billetera.',zapPick:'Elegí a quién.',zapNoLn:'No tiene una dirección Lightning en su perfil de Nostr.',zapInvoice:'Pidiendo la factura…',zapPaying:'Pagando con tu billetera…',zapOk:n=>'⚡ ¡Listo! Mandaste '+n+' sats.',zapFail:m=>'No se pudo: '+m,zapSigning:'Firmando el pedido de zap…',zapNone:'No hay a quién zapear.',zapLine:(a,b,n)=>'⚡ '+a+' le mandó '+n+' sats a '+b,mentPh:'@ nombre, npub o nombre@dominio',mentNone:'No encontré a nadie con ese nombre.',mentSearch:'Buscando…',turnLbl:'Turno',sdLbl:'Muerte súbita',never:'Nunca',rotate:'Girar',szLbl:'Tamaño',szNormal:'Normal',szBig:'Grande',selBug:'Cambiar bicho',surrTitle:'¿Rendirse?',surrGo:'🏳️ Sí, me rindo',surrLocal:n=>n+' levanta la bandera blanca y pierde todos sus bichos.',surrNet:()=>'Perdés la partida y cuenta como derrota en el ranking.',surrBanner:n=>'🏳️ '+n+' se rinde',surrWhy:n=>n+' se rindió.',surrWait:'Te podés rendir en tu turno.',rmGone:'El rival se fue: no hay revancha.',imgMapName:'Imagen',imgTooBig:'La imagen es demasiado detallada para jugar online. Probá con otro corte o una imagen más simple.',imgNone:'Primero elegí una imagen.',reroll:'Otro mapa',imgEdTitle:'Tu mapa',imgEdSub:'Marrón es tierra y celeste es aire. Mové la barra hasta que quede como querés.',imgGround:'La tierra es',imgDark:'Lo oscuro',imgLight2:'Lo claro',imgOpaque:'Lo no transparente',imgCut:'Corte',imgUse:'Usar este mapa',imgPct:p=>p+'% de tierra',imgFull:'Casi no queda aire: puede que no entren todos los bichos.',imgAdjust:'Ajustar',allyLbl:'Compus aliadas',yes:'Sí',no:'No',allyWon:'¡Ganan las compus aliadas!',revenge:n=>'va por '+n+' 😠',chat:'Chat',chatSend:'Enviar',chatPh:'Escribí un mensaje…',spectator:'espectador',fallLost:'¡Se golpeó! Pierde el turno',crateTime:'+15 s',crateDbl:'¡Doble daño!',perTeam:'Bichos por equipo',hpLbl:'Energía',hpShort:'energía',map:'Mapa',play:'¡A jugar!',
+    tabLocal:'Mismo celu',p1:'Jugador 1',p2:'Jugador 2',p3:'Jugador 3',p4:'Jugador 4',nTeams:'Equipos',p2is:'Jugador 2 es',human:'Persona',cpuEasy:'Compu fácil',cpuHard:'Compu difícil',crateIn:'¡Caja!',nPlayersLbl:'Jugadores',nPlayers:(k,n)=>k+'/'+n+' jugadores',rosterTxt:(k,n,l)=>'Jugadores '+k+'/'+n+': '+l,missing:n=>n===1?'falta 1':'faltan '+n,inLobby:(h,k,n,l)=>'Estás en la partida de '+h+' ('+k+'/'+n+': '+l+'). Esperando que se complete…',full:'La partida ya se llenó.',leftGame:n=>n+' abandonó la partida',rmLeftOne:n=>n+' se fue.',bugNames:'Nombres de los bichos',bnRandom:'Al azar',bugN:n=>'Bicho '+n,surrender:'Rendirse',setTitle:'Configuración',setBtn:'⚙️ Ajustes',nwcConnect:'Conectar billetera',nwcOff:'Desconectar billetera',nwcSub:'Conectá tu billetera Lightning con Nostr Wallet Connect (NWC) para mandar zaps durante las partidas. Lo buscás en tu billetera como "Nostr Wallet Connect" o "conexión NWC".',nwcNeedLogin:'Primero conectate con Nostr (extensión o firmador remoto): los zaps salen a tu nombre.',nwcBad:'Eso no parece una conexión NWC (empieza con nostr+walletconnect://).',nwcChecking:'Probando la conexión…',nwcOk:b=>'✅ Billetera conectada'+(b!=null?' · saldo '+b+' sats':''),nwcSaved:'✅ Guardada (la billetera no respondió a la prueba, pero se va a usar igual).',nwcOn:'✅ Hay una billetera conectada. Se guarda solo en este navegador.',zapTitle:'⚡ Mandar un zap',zapPh:'Mensaje (opcional)',zapOther:'Otro',zapGo:'⚡ Zapear',zapWallet:'⚙️ Billetera',zapNoWallet:'Primero conectá tu billetera en ⚙️ Billetera.',zapPick:'Elegí a quién.',zapNoLn:'No tiene una dirección Lightning en su perfil de Nostr.',zapInvoice:'Pidiendo la factura…',zapPaying:'Pagando con tu billetera…',zapOk:n=>'⚡ ¡Listo! Mandaste '+n+' sats.',zapFail:m=>'No se pudo: '+m,zapSigning:'Firmando el pedido de zap…',zapNone:'No hay a quién zapear.',zapLine:(a,b,n)=>'⚡ '+a+' le mandó '+n+' sats a '+b,mentPh:'@ nombre, npub o nombre@dominio',mentNone:'No encontré a nadie con ese nombre.',mentSearch:'Buscando…',turnLbl:'Turno',sdLbl:'Muerte súbita',never:'Nunca',rotate:'Girar',szLbl:'Tamaño',szNormal:'Normal',szBig:'Grande',selBug:'Cambiar bicho',surrTitle:'¿Rendirse?',surrGo:'🏳️ Sí, me rindo',surrLocal:n=>n+' levanta la bandera blanca y pierde todos sus bichos.',surrNet:()=>'Perdés la partida y cuenta como derrota en el ranking.',surrBanner:n=>'🏳️ '+n+' se rinde',surrWhy:n=>n+' se rindió.',surrWait:'Te podés rendir en tu turno.',rmGone:'El rival se fue: no hay revancha.',imgMapName:'Imagen',imgTooBig:'La imagen es demasiado detallada para jugar online. Probá con otro corte o una imagen más simple.',imgNone:'Primero elegí una imagen.',reroll:'Otro mapa',imgEdTitle:'Tu mapa',imgEdSub:'Marrón es tierra y celeste es aire. Mové la barra hasta que quede como querés.',imgGround:'La tierra es',imgDark:'Lo oscuro',imgLight2:'Lo claro',imgOpaque:'Lo no transparente',imgCut:'Corte',imgUse:'Usar este mapa',imgPct:p=>p+'% de tierra',imgFull:'Casi no queda aire: puede que no entren todos los bichos.',imgAdjust:'Ajustar',allyLbl:'Compus aliadas',yes:'Sí',no:'No',allyWon:'¡Ganan las compus aliadas!',revenge:n=>'va por '+n+' 😠',chat:'Chat',chatSend:'Enviar',chatPh:'Escribí un mensaje…',spectator:'espectador',fallLost:'¡Se golpeó! Pierde el turno',crateTime:'+15 s',crateDbl:'¡Doble daño!',perTeam:'Bichos por equipo',hpLbl:'Energía',hpShort:'energía',map:'Mapa',play:'¡A jugar!',
     useExt:'Usar extensión',yourName:'Tu nombre',create:'Crear partida',waiting:'Esperando rival',copy:'Copiar link',copied:'¡Copiado!',copyHand:'Copialo a mano',cancel:'Cancelar',
     openGames:'Partidas abiertas',searching:'Buscando en los relays',saveRelays:'Guardar y reconectar',again:'Revancha',changeBugs:'Cambiar bichos',backLobby:'Volver al lobby',
     err:'No se pudo cargar el motor 3D. Revisá la conexión y recargá.',
@@ -373,7 +383,7 @@ const LANGS={
     postWin:(r,a,n)=>'Le gané a '+r+' en Wormstr con mis '+a+' 💥 ('+n+' turnos)\n\n'+location.origin+'/\n\n#wormstr',postLose:(r,a,n)=>'Perdí contra '+r+' en Wormstr. Se viene la revancha 😤\n\n'+location.origin+'/\n\n#wormstr',
     close:'Cerrar',
     paused:'Pausa',keepPlaying:'Seguir jugando',leaveGame:'Abandonar partida',stopWatching:'Dejar de mirar',pausedLocal:'El juego está frenado.',pausedNet:'Online el juego sigue corriendo. Si abandonás, perdés la partida.',pausedSpect:'La partida sigue mientras tanto.',
-    emotes:'Emotes',music:'Música',said:['¡GG!','¡Buena!','¡Uy!','¡Apurate!'],
+    emotes:'Emotes',music:'Música',soundboard:'🔊 Botonera de sonidos',sbN:['Risa','Aplausos','Bocina','Grillos','Ba-dum-tss','Trompeta triste','Uuuh'],sbMine:'Tus sonidos',sbAdd:'Subir sonido',sbHint:'Subí un audio corto: se usan los primeros 2,5 s y lo escuchan todos los de la partida.',sbBad:'No se pudo leer ese audio.',sbFull:'Ya tenés 6 sonidos: borrá uno para subir otro.',sbAdded:n=>'Listo: «'+n+'» está en tus sonidos.',sbDelQ:n=>'¿Borrar «'+n+'»?',sbMineOne:'Mi sonido',soundTitle:'Sonido',walletTitle:'Billetera',volMus:'Música',volFx:'Efectos',sbOthers:'Escuchar la botonera de los demás',said:['¡GG!','¡Buena!','¡Uy!','¡Apurate!'],
     guest:'Invitado',genKey:'Generando clave…',localKey:' · clave local',connected:'Conectado',
     noExt:'No encontré una extensión NIP-07 (Alby, nos2x, Nostash…). Seguís como invitado.',extRejected:'La extensión rechazó la conexión.',pubFail:'No pude publicar en ningún relay. Revisá la lista de relays.',
     noLib:'No cargó la librería de Nostr: el modo online no está disponible acá.',invited:'Te invitaron a una partida: elegí tu bicho y tocá “Unirme” cuando aparezca abajo.',
@@ -386,10 +396,10 @@ const LANGS={
     weap:{bazooka:'Bazuca',granada:'Granada',escopeta:'Escopeta',racimo:'Bellota racimo',dinamita:'Dinamita',cachetazo:'Cachetazo',bombardeo:'Bombardeo',tele:'Teletransporte',ramita:'Ramita',naranja:'Naranja',tejon:'Tejón volador',jetpack:'Jetpack',soga:'Soga',tunel:'Túnel',enjambre:'Enjambre',caparazon:'Caparazón',embestida:'Embestida',zap:'Zap',lunares:'Lunares',aguijon:'Aguijón',moscas:'Moscas',picadura:'Picadura',patada:'Patada',guadana:'Guadaña',telarana:'Telaraña',pinzas:'Pinzas',capullo:'Capullo',vuelo:'Vuelo'},
     maps:{huerta:'Huerta',desierto:'Hormiguero',nieve:'Montaña',cueva:'Cueva',islas:'Archipiélago',basural:'Basural',volcan:'Volcán',luna:'Luna',puerto:'Puerto pirata',cocina:'Cocina'}},
   en:{wind:'Wind',water:'Sudden death: the water is rising',menu:'Menu',left:'Left',right:'Right',aimUp:'Aim up',aimDown:'Aim down',jump:'Jump',flip:'Flip',fire:'Fire',
-    hint:'← → or A D walk · ↑ ↓ or W S aim · Space fire · Enter jump (twice: backflip) · Q weapons · Tab switch bug · R rotate twig · Mouse: aim and click (hold to charge), right-drag to look around',
+    hint:'← → or A D walk · ↑ ↓ or W S aim · Space fire · Enter jump (twice: backflip) · Q weapons (each one has its key: numbers and letters) · Tab switch bug · R rotate twig · Mouse: aim and click (hold to charge), right-drag to look around',
     sub:'Turn-based artillery between bugs. Play on one device, against the computer, or challenge someone over Nostr.',
     gpuWarn:'Your browser is drawing without the graphics card, so the game may run slowly. In Chrome or Brave: Settings → System → turn on “Use graphics acceleration when available” and restart the browser. If it is already on, your video driver may be missing. Meanwhile we lower the quality automatically.',
-    tabLocal:'Same device',p1:'Player 1',p2:'Player 2',p3:'Player 3',p4:'Player 4',nTeams:'Teams',p2is:'Player 2 is',human:'Human',cpuEasy:'Easy CPU',cpuHard:'Hard CPU',crateIn:'Crate!',nPlayersLbl:'Players',nPlayers:(k,n)=>k+'/'+n+' players',rosterTxt:(k,n,l)=>'Players '+k+'/'+n+': '+l,missing:n=>n+' to go',inLobby:(h,k,n,l)=>'You are in '+h+"'s game ("+k+'/'+n+': '+l+'). Waiting for it to fill up…',full:'That game is already full.',leftGame:n=>n+' left the game',rmLeftOne:n=>n+' left.',bugNames:'Bug names',bnRandom:'Random',bugN:n=>'Bug '+n,surrender:'Surrender',setTitle:'Settings',setBtn:'⚙️ Wallet',nwcConnect:'Connect wallet',nwcOff:'Disconnect wallet',nwcSub:'Connect your Lightning wallet with Nostr Wallet Connect (NWC) to send zaps during games. Look for "Nostr Wallet Connect" or "NWC connection" in your wallet.',nwcNeedLogin:'First sign in with Nostr (extension or remote signer): zaps are sent under your name.',nwcBad:'That does not look like an NWC connection (it starts with nostr+walletconnect://).',nwcChecking:'Testing the connection…',nwcOk:b=>'✅ Wallet connected'+(b!=null?' · balance '+b+' sats':''),nwcSaved:'✅ Saved (the wallet did not answer the test, but it will be used anyway).',nwcOn:'✅ A wallet is connected. It is only stored in this browser.',zapTitle:'⚡ Send a zap',zapPh:'Message (optional)',zapOther:'Other',zapGo:'⚡ Zap',zapWallet:'⚙️ Wallet',zapNoWallet:'First connect your wallet in ⚙️ Wallet.',zapPick:'Pick who to zap.',zapNoLn:'They have no Lightning address in their Nostr profile.',zapInvoice:'Requesting the invoice…',zapPaying:'Paying with your wallet…',zapOk:n=>'⚡ Done! You sent '+n+' sats.',zapFail:m=>'Could not do it: '+m,zapSigning:'Signing the zap request…',zapNone:'There is nobody to zap.',zapLine:(a,b,n)=>'⚡ '+a+' sent '+n+' sats to '+b,mentPh:'@ name, npub or name@domain',mentNone:'Nobody found with that name.',mentSearch:'Searching…',turnLbl:'Turn',sdLbl:'Sudden death',never:'Never',rotate:'Rotate',szLbl:'Size',szNormal:'Normal',szBig:'Large',selBug:'Switch bug',surrTitle:'Surrender?',surrGo:'🏳️ Yes, I give up',surrLocal:n=>n+' raises the white flag and loses all their bugs.',surrNet:()=>'You lose the game and it counts as a loss on the leaderboard.',surrBanner:n=>'🏳️ '+n+' surrenders',surrWhy:n=>n+' surrendered.',surrWait:'You can surrender on your turn.',rmGone:'The opponent left: no rematch.',imgMapName:'Image',imgTooBig:'The image is too detailed to play online. Try another cut-off or a simpler image.',imgNone:'Pick an image first.',reroll:'Another map',imgEdTitle:'Your map',imgEdSub:'Brown is ground and light blue is air. Move the slider until it looks right.',imgGround:'Ground is',imgDark:'Dark areas',imgLight2:'Light areas',imgOpaque:'Non-transparent areas',imgCut:'Cut-off',imgUse:'Use this map',imgPct:p=>p+'% ground',imgFull:'Almost no air left: not every bug may fit.',imgAdjust:'Adjust',allyLbl:'Allied CPUs',yes:'Yes',no:'No',allyWon:'The allied CPUs win!',revenge:n=>'going after '+n+' 😠',chat:'Chat',chatSend:'Send',chatPh:'Write a message…',spectator:'spectator',fallLost:'Ouch! Turn lost',crateTime:'+15 s',crateDbl:'Double damage!',perTeam:'Bugs per team',hpLbl:'Health',hpShort:'health',map:'Map',play:'Play!',
+    tabLocal:'Same device',p1:'Player 1',p2:'Player 2',p3:'Player 3',p4:'Player 4',nTeams:'Teams',p2is:'Player 2 is',human:'Human',cpuEasy:'Easy CPU',cpuHard:'Hard CPU',crateIn:'Crate!',nPlayersLbl:'Players',nPlayers:(k,n)=>k+'/'+n+' players',rosterTxt:(k,n,l)=>'Players '+k+'/'+n+': '+l,missing:n=>n+' to go',inLobby:(h,k,n,l)=>'You are in '+h+"'s game ("+k+'/'+n+': '+l+'). Waiting for it to fill up…',full:'That game is already full.',leftGame:n=>n+' left the game',rmLeftOne:n=>n+' left.',bugNames:'Bug names',bnRandom:'Random',bugN:n=>'Bug '+n,surrender:'Surrender',setTitle:'Settings',setBtn:'⚙️ Settings',nwcConnect:'Connect wallet',nwcOff:'Disconnect wallet',nwcSub:'Connect your Lightning wallet with Nostr Wallet Connect (NWC) to send zaps during games. Look for "Nostr Wallet Connect" or "NWC connection" in your wallet.',nwcNeedLogin:'First sign in with Nostr (extension or remote signer): zaps are sent under your name.',nwcBad:'That does not look like an NWC connection (it starts with nostr+walletconnect://).',nwcChecking:'Testing the connection…',nwcOk:b=>'✅ Wallet connected'+(b!=null?' · balance '+b+' sats':''),nwcSaved:'✅ Saved (the wallet did not answer the test, but it will be used anyway).',nwcOn:'✅ A wallet is connected. It is only stored in this browser.',zapTitle:'⚡ Send a zap',zapPh:'Message (optional)',zapOther:'Other',zapGo:'⚡ Zap',zapWallet:'⚙️ Wallet',zapNoWallet:'First connect your wallet in ⚙️ Wallet.',zapPick:'Pick who to zap.',zapNoLn:'They have no Lightning address in their Nostr profile.',zapInvoice:'Requesting the invoice…',zapPaying:'Paying with your wallet…',zapOk:n=>'⚡ Done! You sent '+n+' sats.',zapFail:m=>'Could not do it: '+m,zapSigning:'Signing the zap request…',zapNone:'There is nobody to zap.',zapLine:(a,b,n)=>'⚡ '+a+' sent '+n+' sats to '+b,mentPh:'@ name, npub or name@domain',mentNone:'Nobody found with that name.',mentSearch:'Searching…',turnLbl:'Turn',sdLbl:'Sudden death',never:'Never',rotate:'Rotate',szLbl:'Size',szNormal:'Normal',szBig:'Large',selBug:'Switch bug',surrTitle:'Surrender?',surrGo:'🏳️ Yes, I give up',surrLocal:n=>n+' raises the white flag and loses all their bugs.',surrNet:()=>'You lose the game and it counts as a loss on the leaderboard.',surrBanner:n=>'🏳️ '+n+' surrenders',surrWhy:n=>n+' surrendered.',surrWait:'You can surrender on your turn.',rmGone:'The opponent left: no rematch.',imgMapName:'Image',imgTooBig:'The image is too detailed to play online. Try another cut-off or a simpler image.',imgNone:'Pick an image first.',reroll:'Another map',imgEdTitle:'Your map',imgEdSub:'Brown is ground and light blue is air. Move the slider until it looks right.',imgGround:'Ground is',imgDark:'Dark areas',imgLight2:'Light areas',imgOpaque:'Non-transparent areas',imgCut:'Cut-off',imgUse:'Use this map',imgPct:p=>p+'% ground',imgFull:'Almost no air left: not every bug may fit.',imgAdjust:'Adjust',allyLbl:'Allied CPUs',yes:'Yes',no:'No',allyWon:'The allied CPUs win!',revenge:n=>'going after '+n+' 😠',chat:'Chat',chatSend:'Send',chatPh:'Write a message…',spectator:'spectator',fallLost:'Ouch! Turn lost',crateTime:'+15 s',crateDbl:'Double damage!',perTeam:'Bugs per team',hpLbl:'Health',hpShort:'health',map:'Map',play:'Play!',
     useExt:'Use extension',yourName:'Your name',create:'Create game',waiting:'Waiting for an opponent',copy:'Copy link',copied:'Copied!',copyHand:'Copy it manually',cancel:'Cancel',
     openGames:'Open games',searching:'Searching the relays',saveRelays:'Save and reconnect',again:'Rematch',changeBugs:'Change bugs',backLobby:'Back to lobby',
     err:'Could not load the 3D engine. Check your connection and reload.',
@@ -409,7 +419,7 @@ const LANGS={
     postWin:(r,a,n)=>'I beat '+r+' at Wormstr with my '+a+' 💥 ('+n+' turns)\n\n'+location.origin+'/\n\n#wormstr',postLose:(r,a,n)=>'I lost to '+r+' at Wormstr. Rematch incoming 😤\n\n'+location.origin+'/\n\n#wormstr',
     close:'Close',
     paused:'Paused',keepPlaying:'Keep playing',leaveGame:'Leave game',stopWatching:'Stop watching',pausedLocal:'The game is paused.',pausedNet:'Online, the game keeps running. If you leave, you lose.',pausedSpect:'The game goes on meanwhile.',
-    emotes:'Emotes',music:'Music',said:['GG!','Nice one!','Oops!','Hurry up!'],
+    emotes:'Emotes',music:'Music',soundboard:'🔊 Soundboard',sbN:['Laugh','Applause','Air horn','Crickets','Ba-dum-tss','Sad trombone','Ooooh'],sbMine:'Your sounds',sbAdd:'Upload sound',sbHint:'Upload a short clip: the first 2.5 s are used and everyone in the game hears it.',sbBad:'That audio could not be read.',sbFull:'You already have 6 sounds: delete one to upload another.',sbAdded:n=>'Done: “'+n+'” is in your sounds.',sbDelQ:n=>'Delete “'+n+'”?',sbMineOne:'My sound',soundTitle:'Sound',walletTitle:'Wallet',volMus:'Music',volFx:'Effects',sbOthers:'Hear the other players’ soundboard',said:['GG!','Nice one!','Oops!','Hurry up!'],
     guest:'Guest',genKey:'Generating key…',localKey:' · local key',connected:'Connected',
     noExt:'No NIP-07 extension found (Alby, nos2x, Nostash…). You stay as a guest.',extRejected:'The extension rejected the connection.',pubFail:'Could not publish to any relay. Check the relay list.',
     noLib:'The Nostr library did not load: online mode is not available here.',invited:'You were invited to a game: pick your bug and tap “Join” when it shows up below.',
@@ -962,11 +972,14 @@ function makeUnit(team,name,x,y){
   const lab=new THREE.Sprite(new THREE.SpriteMaterial({depthTest:false,transparent:true}));lab.scale.set(84,31,1);lab.position.y=52;lab.renderOrder=10;obj.add(lab);
   scene.add(obj);const u={team,name,hp:MAXHP,x,y,vx:0,vy:0,grounded:false,facing:x<W/2?1:-1,aim:.45,dead:false,obj,bod,gun,lab};setLabel(u);units.push(u);
 }
-function floatText(x,y,txt,col){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.font='36px "Lilita One",sans-serif';g.textAlign='center';g.lineWidth=7;g.lineJoin='round';g.strokeStyle='#000';g.strokeText(txt,128,46);g.fillStyle=col;g.fillText(txt,128,46);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));s.scale.set(96,24,1);s.position.set(x,H-y,40);s.renderOrder=11;scene.add(s);floats.push({s,life:1.6})}
+function floatText(x,y,txt,col){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.font='36px "Lilita One",sans-serif';{const w=g.measureText(txt).width;if(w>244)g.font=Math.max(16,Math.floor(36*244/w))+'px "Lilita One",sans-serif'}g.textAlign='center';g.lineWidth=7;g.lineJoin='round';g.strokeStyle='#000';g.strokeText(txt,128,46);g.fillStyle=col;g.fillText(txt,128,46);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));s.scale.set(96,24,1);s.position.set(x,H-y,40);s.renderOrder=11;scene.add(s);floats.push({s,life:1.6})}
 
 /* ---------- sonido: todo sintetizado con Web Audio (nada grabado) ----------
    bus de efectos con reverb (más en la cueva), voces de los bichos con formantes, ambiente de cada mapa */
-let ac=null,noise=null,master=null,fxG=null,verbS=null,ambN=null,ambF=null,ambG=null;
+let ac=null,noise=null,master=null,fxG=null,verbS=null,ambN=null,ambF=null,ambG=null,sbG=null,sdSnd=0;
+// volumen de música y de efectos (0 = silencio) y si se escucha la botonera de los demás; queda guardado en el dispositivo
+const VOL=(()=>{const d={m:1,f:1,sb:1};try{const v=JSON.parse(localStorage.getItem('wormstr_vol'));if(v&&typeof v==='object'){for(const k of['m','f'])if(v[k]!=null&&isFinite(+v[k]))d[k]=Math.min(1,Math.max(0,+v[k]));d.sb=v.sb===0?0:1}}catch(e){}return d})();
+function applyVol(){if(!ac)return;const t=ac.currentTime;musG.gain.setTargetAtTime(.17*VOL.m,t,.05);fxG.gain.setTargetAtTime(.9*VOL.f,t,.05);sbG.gain.setTargetAtTime(VOL.f,t,.05)}
 function audioInit(){if(ac)return;try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
   noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);{const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
   master=ac.createDynamicsCompressor();master.threshold.value=-16;master.ratio.value=8;master.attack.value=.003;master.release.value=.2;const out=ac.createGain();out.gain.value=.75;master.connect(out).connect(ac.destination);
@@ -976,6 +989,7 @@ function audioInit(){if(ac)return;try{ac=new(window.AudioContext||window.webkitA
   musG=ac.createGain();musG.gain.value=.17;musG.connect(master);const ms=ac.createGain();ms.gain.value=.18;musG.connect(ms).connect(verb);
   // ambiente: un ruido en loop que se filtra distinto en cada mapa (viento, olas, cueva)
   ambN=ac.createBufferSource();ambN.buffer=noise;ambN.loop=true;ambF=ac.createBiquadFilter();ambF.type='lowpass';ambF.frequency.value=400;ambG=ac.createGain();ambG.gain.value=0;ambN.connect(ambF).connect(ambG).connect(master);ambN.start();
+  sbG=ac.createGain();sbG.connect(master);applyVol();
   musTimer=setInterval(musTick,90)}
 const tnow=()=>ac.currentTime;
 function env(g,t,a,v,d){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v),t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)}
@@ -1012,29 +1026,97 @@ function sfx(type,k=1){if(!ac||replaying)return;const t=tnow(),r=Math.random;
   case'start':{for(let i=0;i<14;i++)hiss('bandpass',1800,1400,.9,t+i*.045,.05,.12+i*.012);tone('sine',90,45,t+.66,.4,.5);hiss('lowpass',2500,300,.7,t+.66,.5,.35);
     [[392,.7],[523,.82],[659,.94],[784,1.06],[1047,1.22]].forEach(([f,d],i)=>{const L=i===4?.7:.14;tone('square',f,f,t+d,L,.08,fxG,.01);tone('triangle',f/2,f/2,t+d,L,.14,fxG,.01);tone('sawtooth',f*1.5,f*1.5,t+d,L,.025,fxG,.01)});
     tone('sine',1900,2300,t+1.22,.12,.06);tone('sine',2300,1900,t+1.36,.14,.06);break}
+  case'siren':for(let i=0;i<3;i++){tone('sawtooth',600,900,t+i*.7,.35,.05,fxG,.03);tone('sawtooth',900,600,t+i*.7+.35,.35,.05,fxG,.03);tone('square',300,450,t+i*.7,.35,.015,fxG,.03)}break
+  case'rise':hiss('lowpass',500,250,.8,t,1.4,.12,fxG,.3);for(let i=0;i<14;i++){const f=250+r()*500;tone('sine',f,f*2.4,t+r()*1.3,.07,.06)}break
+  case'gust':hiss('bandpass',350,1100+k*900,1.4,t,1.3,.07+k*.12,fxG,.45);break
+  case'click':tone('triangle',1100,800,t,.035,.07);break
   case'win':[[523,0],[659,.14],[784,.28],[1047,.42],[784,.62],[1047,.76]].forEach(([f,d],i)=>{tone('square',f,f,t+d,i>4?.7:.16,.07,fxG,.01);tone('triangle',f/2,f/2,t+d,i>4?.7:.16,.12,fxG,.01)});break
   case'lose':[[392,0],[370,.25],[349,.5],[330,.75]].forEach(([f,d],i)=>tone('triangle',f,f*(i===3?.8:1),t+d,i===3?.9:.22,.13,fxG,.01));break}}
 // voces: una sierra a la altura de cada bicho pasa por tres filtros que imitan vocales ("¡ay!", "¡uy!", "¡yupi!", "¡chau!")
 const VOW={a:[800,1150,2900],e:[450,1700,2600],i:[300,2300,3000],o:[480,820,2800],u:[330,700,2500]};
 const VPITCH={lombriz:330,hormiga:520,caracol:240,escarabajo:190,avestruz:290,mariquita:560,abeja:640,mosca:700,mosquito:780,saltamontes:470,mantis:380,arana:260,escorpion:220,oruga:420,mariposa:600};
-const WORDS={ouch:[['a',.06],['i',.12]],big:[['a',.25],['i',.15]],fall:[['a',.9]],yay:[['i',.1],['u',.08],['i',.18]],bye:[['a',.14],['u',.22]],hup:[['u',.08]]};
+const WORDS={ouch:[['a',.06],['i',.12]],big:[['a',.25],['i',.15]],fall:[['a',.9]],yay:[['i',.1],['u',.08],['i',.18]],bye:[['a',.14],['u',.22]],hup:[['u',.08]],hey:[['e',.08],['i',.1]],uff:[['u',.3]]};
 function voice(word,u){if(!ac||replaying||!u)return;const now=tnow();if(u.vT&&now-u.vT<.35)return;u.vT=now;const seq=WORDS[word];if(!seq)return;
   const t=now+.01,p0=(VPITCH[teams[u.team]&&teams[u.team].animal]||400)*(.94+Math.random()*.12),tot=seq.reduce((a,s)=>a+s[1],0);
   const o=ac.createOscillator();o.type='sawtooth';const g=ac.createGain(),fs=[0,1,2].map(()=>{const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=9;return f}),out=ac.createGain();out.gain.value=.9;
   for(const f of fs){o.connect(f);f.connect(g)}g.connect(out).connect(fxG);
-  const up=word==='yay',down=word==='fall'||word==='bye'||word==='big';
+  const up=word==='yay',down=word==='fall'||word==='bye'||word==='big'||word==='uff';
   o.frequency.setValueAtTime(p0*(up?.9:1.15),t);o.frequency.exponentialRampToValueAtTime(p0*(up?1.5:down?.55:.85),t+tot);
   const vib=ac.createOscillator(),vg=ac.createGain();vib.frequency.value=word==='fall'?7:5;vg.gain.value=p0*.03;vib.connect(vg).connect(o.frequency);
   let tt=t;for(const[v,d]of seq){VOW[v].forEach((f,j)=>fs[j].frequency.linearRampToValueAtTime(f,tt+.03));tt+=d}
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.02);g.gain.setValueAtTime(.5,t+tot*.75);g.gain.exponentialRampToValueAtTime(.0001,t+tot+.06);
   if(word==='bye')hiss('highpass',3000,3000,1,t-.01,.06,.08);
   o.start(t);vib.start(t);o.stop(t+tot+.1);vib.stop(t+tot+.1)}
+/* ---------- botonera: sonidos que escuchan todos los de la partida (viajan como índice o, los propios, como audio) ---------- */
+// los primeros se sintetizan; las frases bitcoiners son audios cortos en sounds/ (voz generada con Kokoro, licencia Apache 2.0)
+const SB=[{id:'laugh',e:'😂'},{id:'clap',e:'👏'},{id:'horn',e:'📯'},{id:'crickets',e:'🦗'},{id:'rimshot',e:'🥁'},{id:'sad',e:'🎺'},{id:'ooh',e:'😮'},
+  {id:'moon',e:'🚀',f:1,n:'To the moon!'},{id:'dip',e:'📉',f:1,n:'Buy the dip!'},{id:'stack',e:'🪙',f:1,n:'Stack sats!'},{id:'hodl',e:'💎',f:1,n:'HODL!'},{id:'ngu',e:'📈',f:1,n:'Number go up!'},
+  {id:'few',e:'🧠',f:1,n:'Few understand'},{id:'tick',e:'⏰',f:1,n:'Tick tock, next block'},{id:'poor',e:'🤑',f:1,n:'Have fun staying poor!'},{id:'keys',e:'🔑',f:1,n:'Not your keys…'},
+  {id:'21m',e:'₿',f:1,n:'21 million'},{id:'lambo',e:'🏎️',f:1,n:'Wen lambo?'},{id:'fixes',e:'🛠️',f:1,n:'Bitcoin fixes this'},{id:'wagmi',e:'🤝',f:1,n:'WAGMI'},{id:'rekt',e:'💥',f:1,n:'Rekt!'}];
+const sbName=i=>SB[i].n||tr('sbN')[i]||SB[i].id;
+// una voz con formantes que pasa de una vocal a otra (para la risa y el "uuuh")
+function vox(t,d,p0,p1,va,vb,v,dest){const o=ac.createOscillator(),g=ac.createGain(),out=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(p0,t);o.frequency.exponentialRampToValueAtTime(p1,t+d);out.gain.value=v;
+  VOW[va].forEach((f,j)=>{const b=ac.createBiquadFilter();b.type='bandpass';b.Q.value=8;b.frequency.setValueAtTime(f,t);b.frequency.linearRampToValueAtTime(VOW[vb][j],t+d);o.connect(b);b.connect(g)});
+  g.connect(out).connect(dest);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.6,t+Math.min(.06,d*.3));g.gain.setValueAtTime(.6,t+d*.7);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.05)}
+function sbSynth(id){const t=tnow()+.02,r=Math.random,D=sbG;
+  switch(id){
+  case'laugh':for(let i=0;i<6;i++){const p=310-i*16;vox(t+i*.17,.12,p*1.08,p*.92,'a','e',1.1,D);hiss('bandpass',1500,1200,1,t+i*.17,.05,.04,D)}break
+  case'clap':for(let i=0;i<55;i++){const x=r(),tt=t+x*x*1.8+r()*.1;hiss('bandpass',900+r()*1600,0,1.2,tt,.025+r()*.02,.08+r()*.12*(1-x),D,.002)}break
+  case'horn':[[0,.14],[.2,.14],[.4,.8]].forEach(([d,l])=>{for(const f of[466,470,587,700])tone('sawtooth',f,f*.97,t+d,l,.05,D,.01)});break
+  case'crickets':for(let g=0;g<5;g++)for(let i=0;i<3;i++){const tt=t+g*.42+i*.05;tone('sine',4400,4400,tt,.03,.05,D,.004);tone('sine',4900,4900,tt+.2,.03,.035,D,.004)}break
+  case'rimshot':tone('sine',220,170,t,.16,.5,D);tone('sine',150,95,t+.2,.24,.6,D);hiss('bandpass',2000,1500,1,t+.46,.08,.4,D);hiss('highpass',6000,5000,.7,t+.46,1.1,.25,D);break
+  case'sad':[[392,0,.4],[370,.48,.4],[349,.96,.4],[330,1.44,1.1]].forEach(([f,d,l],i)=>{const o=ac.createOscillator(),fl=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f,t+d);
+      if(i===3){const v=ac.createOscillator(),vg=ac.createGain();v.frequency.value=6;vg.gain.value=9;v.connect(vg).connect(o.frequency);v.start(t+d);v.stop(t+d+l+.1)}
+      fl.type='lowpass';fl.Q.value=6;fl.frequency.setValueAtTime(300,t+d);fl.frequency.linearRampToValueAtTime(1600,t+d+l*.35);fl.frequency.linearRampToValueAtTime(400,t+d+l);env(g,t+d,.04,.22,l);o.connect(fl).connect(g).connect(D);o.start(t+d);o.stop(t+d+l+.1)});break
+  case'ooh':for(let i=0;i<6;i++){const p=150+r()*170;vox(t+r()*.12,1.5,p*.9,p*1.15,'o','u',.5,D)}break}}
+const sbBuf=new Map();
+function sbLoad(id){if(!sbBuf.has(id))sbBuf.set(id,fetch('sounds/'+id+'.mp3').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).catch(e=>{console.warn('sb',id,e);sbBuf.delete(id);return null}));return sbBuf.get(id)}
+function playBuf(b){if(!b||!ac)return;const s=ac.createBufferSource();s.buffer=b;s.connect(sbG);s.start()}
+async function sbPlay(i){audioInit();const s=SB[i];if(!ac||!s)return;if(ac.state==='suspended')ac.resume();if(s.f)playBuf(await sbLoad(s.id));else sbSynth(s.id)}
+// sonidos propios: mono, 11025 Hz, μ-law (1 byte por muestra), 2,5 s como mucho: ~37 KB en base64, entra en un evento
+const SBRATE=11025,SBMAX=2.5,MUD=new Float32Array(256);for(let i=0;i<256;i++){const u=~i&255,e=(u>>4)&7;const v=((((u&15)<<3)+132)<<e)-132;MUD[i]=(u&128?-v:v)/32768}
+function muEnc(f){let v=Math.max(-32635,Math.min(32635,Math.round(f*32767)));const sg=v<0?128:0;if(v<0)v=-v;v+=132;let e=7;for(let m=16384;!(v&m)&&e>0;m>>=1)e--;return ~(sg|(e<<4)|((v>>(e+3))&15))&255}
+function hash16(s){let a=0x811c9dc5,b=0x5bd1e995;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b^c,0x5bd1e995)^(b>>>13)}return(a>>>0).toString(16).padStart(8,'0')+(b>>>0).toString(16).padStart(8,'0')}
+const mySnd=()=>{try{const v=JSON.parse(localStorage.getItem('wormstr_snd'));return Array.isArray(v)?v.filter(x=>x&&typeof x.d==='string'&&/^[0-9a-f]{16}$/.test(x.id)):[]}catch(e){return[]}};
+const pcmCache=new Map();
+function playPcm(key,d){if(!ac)return;let b=pcmCache.get(key);if(!b){try{const bin=atob(d),n=Math.min(bin.length,Math.ceil(SBRATE*SBMAX));if(n<1)return;b=ac.createBuffer(1,n,SBRATE);const ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=MUD[bin.charCodeAt(i)];pcmCache.set(key,b)}catch(e){return}}playBuf(b)}
+async function sbUpload(f){audioInit();const msg=t=>{const m=$('#sbMsg');if(m)m.textContent=t};if(!ac)return;
+  if(mySnd().length>=6){msg(tr('sbFull'));return}
+  try{if(f.size>20e6)throw new Error('size');const src=await ac.decodeAudioData(await f.arrayBuffer()),ch=src.getChannelData(0);let st=0;while(st<ch.length&&Math.abs(ch[st])<.02)st++;
+    const off=st/src.sampleRate,len=Math.min(SBMAX,src.duration-off);if(!(len>.05))throw new Error('silence');
+    const oc=new OfflineAudioContext(1,Math.ceil(len*SBRATE),SBRATE),bs=oc.createBufferSource();bs.buffer=src;bs.connect(oc.destination);bs.start(0,off,len);const out=(await oc.startRendering()).getChannelData(0);
+    let pk=0;for(const v of out)pk=Math.max(pk,Math.abs(v));const k=pk>0?.9/pk:1,fade=Math.min(out.length,Math.round(SBRATE*.04));
+    let bin='';for(let i=0;i<out.length;i++)bin+=String.fromCharCode(muEnc(out[i]*k*(i>out.length-fade?(out.length-i)/fade:1)));
+    const d=btoa(bin),id=hash16(d),n=String(f.name||'').replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim().slice(0,16)||tr('sbMineOne');
+    const l=mySnd().filter(x=>x.id!==id);l.push({id,n,d});try{localStorage.setItem('wormstr_snd',JSON.stringify(l))}catch(e){msg(tr('sbFull'));return}
+    renderSb();msg(tr('sbAdded',n));playPcm(id,d)}
+  catch(e){console.warn('snd',e);msg(tr('sbBad'))}}
+function renderSb(){const mine=mySnd();$('#sbBar').innerHTML=SB.map((x,i)=>`<button data-sb="${i}"><b>${x.e}</b>${esc(sbName(i))}</button>`).join('')+
+  `<h4>${esc(tr('sbMine'))}</h4>`+mine.map(x=>`<button data-sbc="${x.id}"><b>🎵</b>${esc(x.n)}<span class="x" data-sbdel="${x.id}" role="button" aria-label="${esc(tr('mapDel'))}">✕</span></button>`).join('')+
+  `<button class="add" id="sbAddB"><b>＋</b>${esc(tr('sbAdd'))}</button><p id="sbMsg">${esc(tr('sbHint'))}</p>`}
+let sbLast=0;const sbFrom=new Map();
+function sbShow(team,label,play,mine){if(replaying)return;const us=units.filter(u=>u.team===team&&!u.dead),u=(active&&active.team===team&&!active.dead)?active:us[0];
+  if(u)floatText(u.x,u.y-78,label,teams[team]?teams[team].color:'#fff');if(mine||VOL.sb)play()}
+function sendSb(i,cid){const now=performance.now();if(now-sbLast<2500||state==='setup'||state==='over')return;const t=myTeamIdx();if(t<0)return;let m;
+  if(cid){const x=mySnd().find(v=>v.id===cid);if(!x)return;m={t:'sb',c:x.id,n:x.n,d:x.d};sbShow(t,'🎵 '+x.n,()=>playPcm(x.id,x.d),true)}
+  else{if(!SB[i])return;m={t:'sb',s:i};sbShow(t,SB[i].e+' '+sbName(i),()=>sbPlay(i),true)}
+  sbLast=now;if(net)send(m,true);$('#sbBar').classList.remove('on')}
+function onSb(ev,c){const ti=teams.findIndex(t=>t.pk===ev.pubkey);if(ti<0)return;const nw=performance.now();if(nw-(sbFrom.get(ev.pubkey)||0)<2000)return;sbFrom.set(ev.pubkey,nw);
+  if(typeof c.c==='string'){if(!/^[0-9a-f]{16}$/.test(c.c)||typeof c.d!=='string'||c.d.length>48000||!/^[A-Za-z0-9+/]+=*$/.test(c.d))return;
+    sbShow(ti,'🎵 '+String(c.n||'♪').replace(/\s+/g,' ').slice(0,16),()=>playPcm('r'+c.c,c.d))}
+  else{const i=c.s|0;if(i>=0&&i<SB.length)sbShow(ti,SB[i].e+' '+sbName(i),()=>sbPlay(i))}}
+// controles de volumen (en Ajustes y en la pausa)
+function renderSnd(){for(const b of document.querySelectorAll('.sndBox'))b.innerHTML=`<label><span>🎵 ${esc(tr('volMus'))}</span><input type="range" min="0" max="100" data-vol="m" value="${Math.round(VOL.m*100)}" aria-label="${esc(tr('volMus'))}"></label><label><span>🔊 ${esc(tr('volFx'))}</span><input type="range" min="0" max="100" data-vol="f" value="${Math.round(VOL.f*100)}" aria-label="${esc(tr('volFx'))}"></label><label><input type="checkbox" data-vol="sb"${VOL.sb?' checked':''}> ${esc(tr('sbOthers'))}</label>`}
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.vol;if(!k)return;VOL[k]=k==='sb'?(e.target.checked?1:0):(+e.target.value)/100;try{localStorage.setItem('wormstr_vol',JSON.stringify(VOL))}catch(_){}
+  audioInit();applyVol();if(k==='m'&&VOL.m>0&&!musOn)setMusic(true);for(const o of document.querySelectorAll('[data-vol="'+k+'"]'))if(o!==e.target){if(k==='sb')o.checked=!!VOL.sb;else o.value=Math.round(VOL[k]*100)}});
+// el audio arranca con el primer toque (los navegadores no dejan antes); en el menú, los botones hacen clic
+addEventListener('pointerdown',e=>{audioInit();if(ac&&ac.state==='suspended')ac.resume();if((state==='setup'||state==='over')&&e.target.closest&&e.target.closest('button:not(:disabled),summary'))sfx('click')},true);
 // ambiente: viento según el viento del turno, olas en las islas, eco en la cueva, y bichitos sueltos de vez en cuando
 const AMB={huerta:['lowpass',500,.025,.12],desierto:['bandpass',700,.035,.1],nieve:['bandpass',450,.05,.14],cueva:['lowpass',220,.03,.5],islas:['lowpass',380,.06,.14],basural:['lowpass',300,.025,.16],volcan:['lowpass',150,.05,.3],luna:['lowpass',120,.008,.6],puerto:['lowpass',380,.06,.14],cocina:['bandpass',900,.012,.12]};
 let ambEv=2;
 function ambSound(dt){if(!ac)return;const a=AMB[theme.deco]||AMB.huerta,on=state!=='setup'&&!document.hidden,t=tnow();
   ambF.type=a[0];const wv=Math.abs(wind);ambF.frequency.setTargetAtTime(a[1]*(1+wv*.8),t,.5);verbS.gain.setTargetAtTime(a[3],t,.3);
-  const swell=theme.deco==='islas'||theme.deco==='puerto'?.6+.4*Math.sin(TT*.7):1;ambG.gain.setTargetAtTime(on?a[2]*(.6+wv)*swell:0,t,.4);
+  const swell=theme.deco==='islas'||theme.deco==='puerto'?.6+.4*Math.sin(TT*.7):1;ambG.gain.setTargetAtTime(on?a[2]*(.6+wv)*swell*VOL.f:0,t,.4);
   if(!on||replaying)return;ambEv-=dt;if(ambEv>0)return;ambEv=2+Math.random()*5;const r=Math.random;
   switch(theme.deco){
   case'huerta':for(let i=0;i<3+r()*4;i++){const f=2600+r()*1400;tone('sine',f,f*(r()<.5?1.3:.75),t+i*.09,.06,.025)}break
@@ -1053,6 +1135,8 @@ let musOn=localStorage.getItem('wormstr_music')!=='0',musG=null,musT=0,musStep=0
 const hz=n=>440*Math.pow(2,(n-69)/12);
 const MAJ=[0,2,4,5,7,9,11];
 const SONGS={
+  menu:{bpm:96,root:62,sc:MAJ,prog:[0,5,3,4],lead:'pluck',bass:'long',chord:'arp',dr:['x.......','....x...','..x...x.'],
+    A:[7,-1,9,-1,11,-1,9,7,8,-1,7,-1,5,-2,-1,-1,4,-1,5,-1,7,-1,9,-1,8,-2,-2,-1,-1,-1,-1,-1],B:[11,-1,12,-1,11,-1,9,-1,10,-1,9,-1,8,-2,-1,-1,7,-1,9,-1,8,-1,6,-1,7,-2,-2,-2,-1,-1,-1,-1]},
   huerta:{bpm:120,root:60,sc:MAJ,prog:[0,5,3,4],lead:'chip',bass:'oct',chord:'stab',dr:['x...x...','..x...x.','xxxxxxxx'],
     A:[7,-1,9,7,11,-1,9,-1,9,-1,7,5,7,-2,-1,-1,5,-1,7,8,9,-1,7,5,4,5,7,-2,6,-2,-1,-1],B:[11,-1,11,12,11,9,7,-1,9,-1,9,11,9,7,5,-1,8,-1,7,5,7,-1,9,-1,11,-1,9,-1,7,-2,-2,-1]},
   desierto:{bpm:100,root:62,sc:[0,1,4,5,7,8,10],prog:[0,1,6,0],lead:'reed',bass:'drone',chord:'none',dr:['x..x..x.','....x...','..x...x.'],
@@ -1089,9 +1173,10 @@ function inst(kind,n,t,d,v){const f=hz(n),G=musG;
   case'snare':hiss('bandpass',1800,1200,.8,t,.12,v*.6,G);tone('triangle',220,160,t,.06,v*.3,G);break
   case'hat':hiss('highpass',7000,7000,1,t,.035,v*.25,G);break
   case'jingle':for(let i=0;i<3;i++)hiss('bandpass',6000+i*1200,6000,8,t+i*.012,.12,v*.3,G);break}}
-function musTick(){if(!ac||state==='setup'||state==='over'||paused){return}
-  if(!musOn)return;const S=SONGS[theme.deco]||SONGS.huerta;if(S!==musSong){musSong=S;musStep=0}
-  const sd=turnNo>SUDDEN,sp=60/(S.bpm*(sd?1.12:1))/2;if(musT<tnow())musT=tnow()+.05;
+function musTick(){if(!ac||state==='over'||paused)return;const menu=state==='setup';if(menu&&(document.hidden||!$('#setup').classList.contains('on')))return;
+  if(!musOn)return;const S=menu?SONGS.menu:SONGS[theme.deco]||SONGS.huerta;if(S!==musSong){musSong=S;musStep=0}
+  // en los últimos 10 s del turno la música se apura y suma platillos
+  const sd=!menu&&turnNo>SUDDEN,tens=!menu&&state==='aim'&&timer>0&&timer<10,sp=60/(S.bpm*(sd?1.12:1)*(tens?1.1:1))/2;if(musT<tnow())musT=tnow()+.05;
   while(musT<tnow()+.3){const st=musStep%128,sec=ORDER[st>>5],i=st%32,bar=(i>>3),k=i%8,deg=S.prog[bar],tr=sd&&sec==='B'?1:0;
     const ch=[deg,deg+2,deg+4].map(d=>sdeg(S,d)-12+tr),bn=sdeg(S,deg)-24+tr,m=S[sec][i];
     // bajo
@@ -1106,7 +1191,7 @@ function musTick(){if(!ac||state==='setup'||state==='over'||paused){return}
     else if(S.chord==='pad'&&k===0)for(const n of ch)inst('pad',n,musT,sp*8,.5);
     // melodía (en la sección A de la primera vuelta solo entra a partir del segundo compás para no saturar)
     if(m>=0){let len=1;while(i+len<32&&S[sec][i+len]===-2)len++;inst(S.lead,sdeg(S,m)+tr,musT,sp*len,S.lead==='bell'?.28:.3)}
-    const [K,Sn,Hh]=S.dr;if(K[k]==='x')inst('kick',0,musT,0,.5);if(Sn[k]==='x')inst('snare',0,musT,0,.35);if(Hh[k]==='x'||sd&&k%2)inst(S.jingle?'jingle':'hat',0,musT,0,sd?.3:.22);
+    const [K,Sn,Hh]=S.dr;if(K[k]==='x')inst('kick',0,musT,0,.5);if(Sn[k]==='x')inst('snare',0,musT,0,.35);if(tens&&k===4)inst('kick',0,musT,0,.45);if(Hh[k]==='x'||sd&&k%2||tens)inst(S.jingle?'jingle':'hat',0,musT,0,sd?.3:.22);
     musT+=sp;musStep++}}
 function musInit(){audioInit()}
 function setMusic(o){musOn=o;try{localStorage.setItem('wormstr_music',o?'1':'0')}catch(e){}$('#mus').classList.toggle('off',!o);if(o)musInit()}
@@ -1135,11 +1220,11 @@ $('#chatBtn').addEventListener('click',()=>openChat(!$('#chatBox').classList.con
 $('#chatForm').addEventListener('submit',e=>{e.preventDefault();sendChat()});
 $('#chatIn').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();openChat(false);$('#chatIn').blur()}});
 function sendEmo(i){const now=performance.now();if(now-emoLast<1200||state==='setup'||state==='over')return;const t=myTeamIdx();if(t<0)return;emoLast=now;showEmo(t,i);if(net)send({t:'emo',e:i},true);$('#emoBar').classList.remove('on')}
-function renderEmo(){$('#emoBar').innerHTML=EMO.map((e,i)=>`<button class="e" data-e="${i}">${e}</button>`).join('')+tr('said').map((t,i)=>`<button data-e="${EMO.length+i}">${esc(t)}</button>`).join('')}
+function renderEmo(){$('#emoBar').innerHTML=EMO.map((e,i)=>`<button class="e" data-e="${i}">${e}</button>`).join('')+tr('said').map((t,i)=>`<button data-e="${EMO.length+i}">${esc(t)}</button>`).join('')+`<button class="sbo" id="sbOpen">${esc(tr('soundboard'))}</button>`}
 
 /* ---------- física ---------- */
 let dmgMul=1,blastSfx=0,turnLost=false;
-function hurt(u,dm){dm=Math.round(dm*dmgMul);{const vt=teams[u.team];if(vt&&vt.ai&&dm>0&&state!=='aim'&&foe(u.team,turnTeam)&&vt.agg)vt.agg[turnTeam]+=dm}if(dm>0)voice(dm>=25?'big':'ouch',u);u.hp=Math.max(0,u.hp-dm);u.hitT=.4;floatText(u.x,u.y-55,'-'+dm,'#ffd23f');setLabel(u);hud()}
+function hurt(u,dm){dm=Math.round(dm*dmgMul);{const vt=teams[u.team];if(vt&&vt.ai&&dm>0&&state!=='aim'&&foe(u.team,turnTeam)&&vt.agg)vt.agg[turnTeam]+=dm}if(dm>0)voice(dm>=25?'big':'ouch',u);const hp0=u.hp;u.hp=Math.max(0,u.hp-dm);u.hitT=.4;if(u.hp>0&&u.hp<=30&&hp0>30)setTimeout(()=>voice('uff',u),450);floatText(u.x,u.y-55,'-'+dm,'#ffd23f');setLabel(u);hud()}
 function land(u){if(u.vy>260)sfx('land');if(u.vy>520){const dm=Math.round((u.vy-520)/9);if(dm>0){hurt(u,dm);if(u===active&&!turnLost&&ctrl()!=='remote'&&(state==='aim'||state==='flying')){turnLost=true;banner(tr('fallLost'));if(state==='aim')toSettle();else shotsLeft=0}}}u.vx=Math.abs(u.vx)>150?u.vx*.8:0;u.vy=0;u.grounded=true;let c=0;while(solid(u.x,u.y)&&c<20){u.y--;c++}}
 function splash(x,n=10){for(let k=0;k<n;k++)puff(x,WATER-12,{c:0xbfe9ff,s:2+Math.random()*2,l:.8,vx:rnd()*90,vy:120+Math.random()*160,g:600,z:34})}
 function drown(u){voice('fall',u);u.dead=true;u.hp=0;setLabel(u);u.sinkT=0;u.sinkY=WATER;splash(u.x,18);floatText(u.x,WATER-60,tr('glub'),'#9fe0ff');sfx('splash');
@@ -1406,8 +1491,10 @@ function hud(){
   const sb=$('#selBtn'),mine=t&&isMine()&&state==='aim'&&units.filter(u=>u.team===turnTeam&&!u.dead).length>1;sb.hidden=!mine;if(mine){sb.textContent='⇄ '+(selThis?'✓':t.sel);sb.disabled=!canSel();sb.title=tr('selBug')+' (Tab)'}
   if(menuOpen)renderWMenu();
 }
+// cada arma tiene su tecla: 1-9 y 0 siempre; las letras, con el panel abierto (Q y la letra)
+const WKEYS='1234567890ZXCVBNMGHJKLYUIOP';
 function renderWMenu(){const t=teams[turnTeam];if(!t)return;$('#wmenu').innerHTML=visW().map((i,n)=>{const w=WEAP[i],a=t.ammo[i];
-  return `<button data-w="${i}" class="${i===wi?'on':''}${w.animal?' sp':''}"${avail(t,i)?'':' disabled'}>${esc(w.n)}<small>${n<9?(n+1)+' · ':''}${a<0?'∞':'×'+a}${w.animal?' · '+tr('special'):''}</small></button>`}).join('')}
+  return `<button data-w="${i}" class="${i===wi?'on':''}${w.animal?' sp':''}"${avail(t,i)?'':' disabled'}>${esc(w.n)}<small>${n<WKEYS.length?WKEYS[n]+' · ':''}${a<0?'∞':'×'+a}${w.animal?' · '+tr('special'):''}</small></button>`}).join('')}
 function openWMenu(o){menuOpen=!!o&&state==='aim'&&isMine()&&shotK===0;$('#wmenu').classList.toggle('on',menuOpen);if(menuOpen)renderWMenu()}
 function selectW(i){const t=teams[turnTeam];if(!t||state!=='aim'||!isMine()||shotK>0||!avail(t,i))return;wi=t.wi=i;
   if(WEAP[i].kind==='target'&&active){tgt.x=clamp(active.x+active.facing*120,15,W-15);tgt.y=active.y-140}
@@ -1415,12 +1502,12 @@ function selectW(i){const t=teams[turnTeam];if(!t||state!=='aim'||!isMine()||sho
 function startTurn(newRound){for(const u of units){u.rope=null;u.ropeAir=false;u.jet=null;u.jin=null}dmgMul=1;turnLost=false;jumpPend=0;selThis=0;beamRot=0;
   const t=teams[turnTeam],list=units.filter(u=>u.team===turnTeam);
   for(let i=0;i<list.length;i++){t.idx=(t.idx+1)%list.length;if(!list[t.idx].dead)break}
-  active=list[t.idx];turnNo++;wind=Math.round((R()*2-1)*10)/10;if(theme.noWind)wind=0;
-  const rise=newRound&&turnNo>SUDDEN;if(rise){WATER=Math.max(360,WATER-WRISE);placeWater()}
+  active=list[t.idx];turnNo++;const w0=wind;wind=Math.round((R()*2-1)*10)/10;if(theme.noWind)wind=0;
+  const rise=newRound&&turnNo>SUDDEN;if(rise){WATER=Math.max(360,WATER-WRISE);placeWater();if(!sdSnd){sdSnd=1;sfx('siren')}sfx('rise')}
   if(turnNo>2&&R()<.45)spawnCrate();
   timer=TURN;power=0;charging=false;pan.x=pan.y=0;state='aim';shotsLeft=0;shotK=0;openWMenu(false);holdT=0;pend=null;focusU=null;turnKills=0;cheered=false;
   wi=avail(t,t.wi)?t.wi:(t.wi=0);tgt.x=clamp(active.x+active.facing*120,15,W-15);tgt.y=active.y-140;
-  const c=ctrl();ai=c==='ai'?newAI(null):null;if(turnNo>1)sfx('turn');
+  const c=ctrl();ai=c==='ai'?newAI(null):null;if(turnNo>1){sfx('turn');voice('hey',active);if(Math.abs(wind-w0)>=.5)sfx('gust',Math.abs(wind))}
   let rev='';if(c==='ai'&&t.agg){const k=t.agg.indexOf(Math.max(...t.agg));if(t.agg[k]>=15&&teams[k]&&foe(k,turnTeam)&&units.some(u=>u.team===k&&!u.dead))rev=' · '+tr('revenge',teams[k].name);t.agg=t.agg.map(v=>v*.6)}
   arrow.material.color.set(t.color);
   if(net){net.tgt=null;net.mvT=0;net.last='';net.idle=0}$('#hud').classList.toggle('remote',c!=='me');
@@ -1460,7 +1547,8 @@ function applySnap(sn){if(!sn)return;const us=Array.isArray(sn)?sn:sn.u;
   hud()}
 function toSettle(){for(const u of units){u.rope=null;u.ropeAir=false;u.jet=null;u.jin=null}state='settle';settleT=0;charging=false;openWMenu(false);$('#powerWrap').classList.remove('on')}
 function gameOver(i,why){if(net&&!replaying)store.set('wormstr_game',null);state='over';active=null;ai=null;openWMenu(false);hud();
-  {const w=teams[i],mine=w&&(net?w.pk===myPk:!w.ai);sfx(i<0||!mine&&(net?!net.spect:teams.some(t=>!t.ai))?'lose':'win')}
+  {const w=teams[i],mine=w&&(net?w.pk===myPk:!w.ai);sfx(i<0||!mine&&(net?!net.spect:teams.some(t=>!t.ai))?'lose':'win');
+    if(w)units.filter(u=>!u.dead&&teams[u.team].side===w.side).slice(0,3).forEach((u,k)=>setTimeout(()=>voice('yay',u),350+k*280))}
   const allyWin=i>=0&&teams.filter(t=>t.side===teams[i].side).length>1;
   $('#winTxt').textContent=i<0?tr('draw'):allyWin?tr('allyWon'):tr('won',teams[i].name);$('#winTxt').dataset.w=i;$('#postRes').hidden=i<0||(net&&net.spect)||!canPost()||(!net&&!teams.some(t=>t.ai));
   $('#winSub').textContent=why||(i<0?tr('noneLeft'):tr('rule',PLUR[teams[i].animal]));
@@ -1508,8 +1596,8 @@ for(const id of TN_IDS){const el=$('#'+id),v=typeof teamNames[id]==='string'?cle
 function localCfg(){const sd=mapSeed.L;mapSeed.L=Math.random()*2**31|0;setTimeout(()=>drawMapPrev('L'),50);return{v:PROTO,seed:sd,per:perTeam,hp:hpSel,sz:sizeSel.L,tt:optSel.L.tt,sd:optSel.L.sd,ally:allyOn,map:resolveMap(mapSel.L),first:Math.random()*nTeams|0,players:[...Array(nTeams).keys()].map(i=>({names:cleanNames(bugNames['L'+i]).slice(0,perTeam),name:($('#n'+i).value.trim()||(i===0?tr('meName'):tr('player',i+1))).slice(0,12),animal:choice[i],ai:i===1?rival:i>1?aiOf[i]:0}))}}
 function startGame(cfg){
   const fromLocal=bgLocal&&!!net;if(fromLocal)bgLocal=false;if(fromLocal)setTimeout(()=>{banner(tr('onlineGo'),teams.map(t=>t.name).join(' · '));sfx('pick')},1800);
-  rmEarly=null;$('#surr').classList.remove('on');paused=false;$('#pause').classList.remove('on');menuOpen=false;for(const id of['#wmenu','#emoBar','#post','#zapM','#setM','#imgEd','#over'])$(id).classList.remove('on');
-  audioInit();chatMsgs=[];chatUnread=0;openChat(false);$('#chatToast').innerHTML='';delete $('#chatBtn').dataset.n;$('#chatBtn').hidden=!net;$('#zapBtn').hidden=!net;
+  rmEarly=null;$('#surr').classList.remove('on');paused=false;$('#pause').classList.remove('on');menuOpen=false;for(const id of['#wmenu','#emoBar','#sbBar','#post','#zapM','#setM','#imgEd','#over'])$(id).classList.remove('on');
+  audioInit();sdSnd=0;chatMsgs=[];chatUnread=0;openChat(false);$('#chatToast').innerHTML='';delete $('#chatBtn').dataset.n;$('#chatBtn').hidden=!net;$('#zapBtn').hidden=!net;
   TURN=ttOf(cfg);SUDDEN=sdOf(cfg)||1e9;seedRng(cfg.seed);setSize(cfg.map==='imagen'?0:cfg.sz|0);
   let Th=MAPS.find(m=>m.id===cfg.map)||MAPS[0];G=Th.grav||640;playMask=cfg.map!=='imagen'?null:typeof cfg.img==='string'?decodeMask(cfg.img):net?null:customMask;if(playMask)Th={...MAPS[0],id:'imagen',gen:'imagen'};
   teams=cfg.players.slice(0,4).map((p,i)=>({name:String(p.name||tr('player',i+1)).slice(0,12),animal:ANIMALS.some(a=>a.id===p.animal)?p.animal:'lombriz',pk:p.pk,id:p.pk&&(proofId(p.proof,p.pk)||p.pk),ai:net?0:clamp(p.ai|0,0,2),side:i,agg:[0,0,0,0],color:TEAMCOL[i],idx:-1,wi:0,sel:SELMAX,ammo:null}));
@@ -1547,7 +1635,8 @@ addEventListener('keydown',e=>{if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName))re
   else if(ingame&&(e.key==='r'||e.key==='R')){e.preventDefault();rotBeam(e.shiftKey?-1:1)}
   else if(ingame&&(e.key==='q'||e.key==='Q')){e.preventDefault();openWMenu(!menuOpen)}
   else if(e.key==='Escape'){if($('#pause').classList.contains('on'))closePause();else if(menuOpen)openWMenu(false);else if(ingame)openPause()}
-  else if(ingame&&/^[1-9]$/.test(e.key)){const i=visW()[+e.key-1];if(i!=null)selectW(i)}});
+  else if(ingame&&/^[0-9]$/.test(e.key)){const i=visW()[WKEYS.indexOf(e.key)];if(i!=null)selectW(i)}
+  else if(ingame&&menuOpen&&e.key.length===1&&WKEYS.indexOf(e.key.toUpperCase())>=10){e.preventDefault();const i=visW()[WKEYS.indexOf(e.key.toUpperCase())];if(i!=null)selectW(i)}});
 addEventListener('keyup',e=>{const k=keyOf(e)||KC[e.code];if(k)release(k)});
 for(const b of document.querySelectorAll('#pad [data-k]')){const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}press(k)});const up=()=>release(k);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up)}
 $('#pad [data-a=jump]').addEventListener('pointerdown',e=>{e.preventDefault();jumpPress()});
@@ -1555,8 +1644,11 @@ $('#wbtn').addEventListener('click',()=>openWMenu(!menuOpen));
 $('#selBtn').addEventListener('click',selectBug);
 $('#rotBtn').addEventListener('click',()=>rotBeam(1));
 $('#wmenu').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(b)selectW(+b.dataset.w)});
-$('#emoBtn').addEventListener('click',()=>{renderEmo();$('#emoBar').classList.toggle('on')});
-$('#emoBar').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(b)sendEmo(+b.dataset.e)});
+$('#emoBtn').addEventListener('click',()=>{renderEmo();const o=$('#emoBar').classList.contains('on')||$('#sbBar').classList.contains('on');$('#sbBar').classList.remove('on');$('#emoBar').classList.toggle('on',!o)});
+$('#emoBar').addEventListener('click',e=>{if(e.target.closest('#sbOpen')){audioInit();renderSb();$('#emoBar').classList.remove('on');$('#sbBar').classList.add('on');return}const b=e.target.closest('button[data-e]');if(b)sendEmo(+b.dataset.e)});
+$('#sbBar').addEventListener('click',e=>{const del=e.target.closest('[data-sbdel]');if(del){const x=mySnd().find(v=>v.id===del.dataset.sbdel);if(x&&confirm(tr('sbDelQ',x.n))){try{localStorage.setItem('wormstr_snd',JSON.stringify(mySnd().filter(v=>v.id!==x.id)))}catch(_){}renderSb()}return}
+  if(e.target.closest('#sbAddB')){$('#sbIn').click();return}const b=e.target.closest('[data-sb]');if(b){sendSb(+b.dataset.sb);return}const c=e.target.closest('[data-sbc]');if(c)sendSb(null,c.dataset.sbc)});
+$('#sbIn').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)sbUpload(f)});
 $('#mus').addEventListener('click',()=>setMusic(!musOn));$('#mus').classList.toggle('off',!musOn);
 // Menú: primero pausa (en local se frena el juego; online sigue corriendo, porque el rival no espera)
 let paused=false;
@@ -1891,6 +1983,7 @@ function onGame(ev){
       if(rmOffer&&rmOffer.pk===ev.pubkey){rmOffer=null;$('#rematch').textContent=tr('again')}
       if(net.host&&net.priv&&!net.started){net.rvs=(net.rvs||[]).filter(p=>p!==ev.pubkey);net.joined=net.joined.filter(j=>j.pk!==ev.pubkey);net.np=net.rvs.length+1;if(net.np<2){$('#rematchTxt').textContent=tr('rmGone');$('#rematch').disabled=true;return}if(net.joined.length>=net.np-1){startHosted();return}}
       if(teams.filter(t=>t.pk!==myPk&&!net.byes.has(t.pk)).length===0){$('#rematch').disabled=true;$('#rematchTxt').textContent=tr('rmGone')}else $('#rematchTxt').textContent=tr('rmLeftOne',nm);$('#rematchTxt').hidden=false}return}
+  if(c.t==='sb'){onSb(ev,c);return}
   if(c.t==='emo'){const ti=teams.findIndex(t=>t.pk===ev.pubkey),i=c.e|0;if(ti>=0&&i>=0&&i<EMO.length+4)showEmo(ti,i);return}
   net.idle=0;
   if(c.t==='back'){banner(tr('rivalBack'));if(state==='aim'&&ctrl()==='remote')timer=Math.max(timer,25);return}
@@ -2034,6 +2127,7 @@ function showZap(pk,c){const a=clamp(c.a|0,1,1e7),ti=teams.findIndex(t=>t.id===c
   const u=ti>=0&&(units.find(o=>o.team===ti&&o===active)||units.find(o=>o.team===ti&&!o.dead));if(u){zapBolt(u.x,u.y-20);floatText(u.x,u.y-80,'⚡ '+a,'#ffd23f');for(let i=0;i<14;i++)puff(u.x+rnd()*10,u.y-40,{c:0xffd23f,s:2,l:.8,vx:rnd()*120,vy:120+Math.random()*120,g:300,fade:false,z:36})}sfx('pick')}
 function onZap(ev,c){if(typeof c.to!=='string'||!isFinite(c.a))return;const t=ev.created_at*1000,l=chatLast.get('z'+ev.pubkey)||0;if(t-l<2000)return;chatLast.set('z'+ev.pubkey,t);showZap(ev.pubkey,c)}
 $('#zapBtn').addEventListener('click',openZap);$('#zapClose').addEventListener('click',()=>$('#zapM').classList.remove('on'));$('#zapGo').addEventListener('click',zapSend);
+$('#setBtn2').addEventListener('click',()=>openSet());
 $('#zapSet').addEventListener('click',()=>{$('#zapM').classList.remove('on');openSet()});
 $('#zapTo').addEventListener('click',e=>{const b=e.target.closest('button[data-z]');if(!b)return;zapTo=b.dataset.z;for(const o of document.querySelectorAll('#zapTo button'))o.classList.toggle('on',o===b)});
 $('#zapAmt').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;zapAmt=+b.dataset.a;$('#zapCustom').value='';zapAmtUi()});
@@ -2114,10 +2208,10 @@ setInterval(()=>{if(pool&&!$('#paneO').hidden)renderOpens()},30000);
   if(rp&&now()-rp.at<600)remoteStart();
   if(!(rm&&useRemote(rm))&&store.get('wormstr_ext')){for(let i=0;i<30&&!window.nostr;i++)await new Promise(r=>setTimeout(r,100));await useExt()}
   renderOpens();checkResume()})();
-function setLang(l){if(l===LANG||!LANGS[l])return;LANG=l;try{localStorage.setItem('wormstr_lang',l)}catch(e){}applyStatic();localize();renderPick();renderMaps();renderWho();renderBN();if(pool)renderOpens();
+function setLang(l){if(l===LANG||!LANGS[l])return;LANG=l;try{localStorage.setItem('wormstr_lang',l)}catch(e){}applyStatic();localize();renderPick();renderMaps();renderWho();renderBN();renderSnd();if($('#sbBar').classList.contains('on'))renderSb();if(pool)renderOpens();
   const n=$('#n1');if(rival&&['Compu','CPU'].includes(n.value))n.value=tr('cpu');for(const i of[2,3]){const m=$('#n'+i);if(aiOf[i]&&['Compu','CPU'].includes(m.value))m.value=tr('cpu')}if(customMask&&mapSel.L==='imagen')imgNote('L');if(teams.length)hud()}
 $('#lang').addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(b)setLang(b.dataset.lang)});
-renderWho();renderBN();for(const i of[2,3])if(!teamNames['n'+i])$('#n'+i).value=tr('cpu');
+renderWho();renderBN();renderSnd();for(const i of[2,3])if(!teamNames['n'+i])$('#n'+i).value=tr('cpu');
 
 renderPick();renderMaps();buildWorld(MAPS[0]);prewarm();
 if(qs.get('debug'))window.wcrate=(kind,x,y)=>{spawnCrate();const c=crates[crates.length-1];c.kind=kind;c.x=x;c.y=y??-30;c.m.remove(c.box);c.box=new THREE.Mesh(projGeo(kind===-1?'crateHp':kind<0?'crateU':'crate'),MATV);c.m.add(c.box);return c.id};

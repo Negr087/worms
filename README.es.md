@@ -82,7 +82,7 @@ Identidad (la elección queda guardada al recargar):
 
 ## Armas
 
-Q (o el botón del arma) abre el menú; 1-9 eligen directo. Las armas con munición limitada muestran `×N`. Después de disparar podés seguir caminando o saltar hasta que explote lo que tiraste.
+Q (o el botón del arma) abre el menú. Cada arma muestra su tecla: 1-9 y 0 eligen directo, y las demás usan letras (Z, X, C, V…) con el menú abierto. Las armas con munición limitada muestran `×N`. Después de disparar podés seguir caminando o saltar hasta que explote lo que tiraste.
 
 **Controles:** ← → o A D caminar · ↑ ↓ o W S apuntar · Espacio disparar (mantener carga) · Enter saltar · Enter dos veces seguidas: mortal hacia atrás (salta más alto y casi vertical; también con Borrar) · Q armas · R / Shift+R girar la ramita · Tab cambiar de bicho · Escape pausa. **Con mouse:** mover apunta (o mueve la mira de las armas de punto), clic dispara y mantenerlo carga, clic derecho arrastrando mueve la cámara y la rueda hace zoom. En el celular hay botones en pantalla; tocar "Saltar" dos veces hace la mortal.
 
@@ -140,7 +140,11 @@ Desde el turno 3 pueden caer **cajas** en paracaídas: vida (+30, blanca con cru
 
 ## Sonido
 
-Todo el audio se genera con Web Audio, sin archivos grabados. Al arrancar cada partida suena un redoble con fanfarria. Cada mapa tiene su propio tema musical (con bajo, acordes, melodía y batería) que se acelera en la muerte súbita, y su ambiente: viento que sigue al viento del turno, pájaros, gaviotas y olas, gotas con eco en la cueva o moscas en el basural. Los bichos tienen voz ("¡ay!", "¡yupi!", "¡chau!"), cada especie con su tono, y hay sonidos para pasos, soga, cajas, mecha y la cuenta regresiva de los últimos 5 segundos.
+Todo el audio se genera con Web Audio, salvo las frases de la botonera (ver abajo). Al arrancar cada partida suena un redoble con fanfarria. Cada mapa tiene su propio tema musical (con bajo, acordes, melodía y batería) que se acelera en la muerte súbita, y su ambiente: viento que sigue al viento del turno, pájaros, gaviotas y olas, gotas con eco en la cueva o moscas en el basural. Los bichos tienen voz ("¡ay!", "¡yupi!", "¡chau!"), cada especie con su tono, y hay sonidos para pasos, soga, cajas, mecha y la cuenta regresiva de los últimos 5 segundos. Los bichos también dicen "¡ey!" al empezar su turno y "uff" cuando quedan con 30 de vida o menos, y los ganadores festejan. Una sirena marca el arranque de la muerte súbita, el agua burbujea al subir, sopla una ráfaga cuando el viento cambia mucho y los botones del menú hacen clic. El menú tiene su propio tema, y en los últimos 10 segundos del turno la música se apura y suma platillos.
+
+**Volumen:** ⚙️ (al lado del idioma, y en la pausa) tiene barras de Música y Efectos (0 = silencio) y una opción para no escuchar la botonera de los demás. Queda guardado en el dispositivo.
+
+**Botonera:** desde el botón de emotes (😀 → "Botonera de sonidos"). La escuchan todos los de la partida, con un cartel sobre tu bicho; un sonido cada 2,5 s. Risa, aplausos, bocina, grillos, ba-dum-tss, trompeta triste y "uuuh" son sintetizados; las frases bitcoiners (To the moon!, Buy the dip!, Stack sats!, HODL!, Number go up!, Few understand, Tick tock next block, Have fun staying poor!, Not your keys…, 21 million, Wen lambo?, Bitcoin fixes this, WAGMI, Rekt!) son MP3 cortos en `sounds/` (unos 100 KB en total), con voz de [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). "Subir sonido" agrega uno propio: hasta 6, los primeros 2,5 s de cualquier audio, guardados en el dispositivo como mono 11025 Hz μ-law (~37 KB en base64), y viajan con el evento cuando lo tocás.
 
 ## Mapas
 
@@ -184,6 +188,7 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 | 7171 + tag `t=wormstr-open` | `live` / `done` | host | la partida está en juego (jugadores, mapa; se repite cada 2 min) / terminó |
 | 7171 + tag `t=wormstr-result` | `result` | el que perdió | ganador y perdedor (pubkey, nombre, `proof`), turnos |
 | 27171 (efímero) | `emo` | jugador | índice de emote o frase rápida |
+| 27171 (efímero) | `sb` | jugador | botonera: `s` = índice de un sonido incluido, o tu sonido propio como `c` (id), `n` (nombre) y `d` (audio μ-law en base64) |
 | 27171 (efímero) | `chat` | jugador o espectador | texto (hasta 140), nombre y `proof` opcional |
 | 27171 (efímero) | `zap` | jugador o espectador | se pagó un zap: a quién (`to`), sats (`a`), mensaje (`m`), nombre. Es solo un aviso; el recibo es el de NIP-57 |
 | 27171 (efímero) | `mv` | jugador de turno | posición, puntería, arma y punto elegido en vivo, 4 por segundo (también mientras escapa después de disparar; ~8 por segundo en el aire o con la soga). `u` es el bicho en juego. Con la soga lleva el punto de enganche (`rx`,`ry`), y `fl` marca una mortal. `c` = está cargando un disparo: los demás también frenan el reloj (4 s como mucho) |

@@ -25,6 +25,7 @@ fs.cpSync(path.join(APP,'assets/fonts'),path.join(WWW,'vendor/fonts'),{recursive
 fs.copyFileSync(path.join(APP,'assets/app.js'),path.join(WWW,'app.js'));
 fs.cpSync(path.join(ROOT,'icons'),path.join(WWW,'icons'),{recursive:true,filter:s=>!s.endsWith('og.png')});
 fs.cpSync(path.join(ROOT,'sprites/game'),path.join(WWW,'sprites/game'),{recursive:true});
+fs.cpSync(path.join(ROOT,'sounds'),path.join(WWW,'sounds'),{recursive:true});
 
 const size=d=>fs.readdirSync(d,{withFileTypes:true}).reduce((t,e)=>t+(e.isDirectory()?size(path.join(d,e.name)):fs.statSync(path.join(d,e.name)).size),0);
 console.log(`www listo: ${(size(WWW)/1024/1024).toFixed(1)} MB`);

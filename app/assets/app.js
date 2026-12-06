@@ -25,6 +25,7 @@
     if(on('#imgEd'))return click('#imgCancel');
     if(on('#chatBox')&&typeof openChat==='function')return openChat(false);
     if(on('#emoBar'))return $('#emoBar').classList.remove('on');
+    if(on('#sbBar'))return $('#sbBar').classList.remove('on');
     if(on('#wmenu')&&typeof openWMenu==='function')return openWMenu(false);
     if(on('#hud')){document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return}
     if(AppP)AppP.minimizeApp()}

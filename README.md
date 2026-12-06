@@ -82,7 +82,7 @@ Identity (the choice is remembered on reload):
 
 ## Weapons
 
-Q (or the weapon button) opens the menu; 1-9 pick directly. Limited weapons show `×N`. After firing you can keep walking or jumping until your shot explodes.
+Q (or the weapon button) opens the menu. Every weapon shows its key: 1-9 and 0 pick directly, and the rest use letters (Z, X, C, V…) with the menu open. Limited weapons show `×N`. After firing you can keep walking or jumping until your shot explodes.
 
 **Controls:** ← → or A D walk · ↑ ↓ or W S aim · Space fire (hold to charge) · Enter jump · Enter twice quickly: backflip (higher and almost vertical; Backspace also works) · Q weapons · R / Shift+R rotate the twig · Tab switch bug · Escape pause. **With a mouse:** moving aims (or moves the marker of point weapons), click fires and holding charges, right-drag moves the camera and the wheel zooms. On phones there are on-screen buttons; tapping "Jump" twice does a backflip.
 
@@ -140,7 +140,11 @@ From turn 3, **crates** may parachute in: health (+30, white with a cross), ammo
 
 ## Sound
 
-All audio is generated with Web Audio, with no recorded files. Every game starts with a drum roll and a fanfare. Each map has its own music theme (bass, chords, melody and drums) that speeds up in sudden death, and its own ambience: wind that follows the turn's wind, birds, seagulls and waves, echoing drips in the cave or flies in the junkyard. Bugs have voices ("ouch!", "yay!", "bye!"), each species with its own pitch, and there are sounds for steps, rope, crates, fuses and the countdown in the last 5 seconds.
+All audio is generated with Web Audio, except the soundboard phrases (see below). Every game starts with a drum roll and a fanfare. Each map has its own music theme (bass, chords, melody and drums) that speeds up in sudden death, and its own ambience: wind that follows the turn's wind, birds, seagulls and waves, echoing drips in the cave or flies in the junkyard. Bugs have voices ("ouch!", "yay!", "bye!"), each species with its own pitch, and there are sounds for steps, rope, crates, fuses and the countdown in the last 5 seconds. Bugs also say "hey!" when their turn starts and "oof" when they drop to 30 health or less, and the winners cheer. A siren marks the start of sudden death, the water bubbles as it rises, a gust blows when the wind changes a lot, and menu buttons click. The menu has its own theme, and in the last 10 seconds of a turn the music speeds up and adds cymbals.
+
+**Volume:** ⚙️ (next to the language, and in the pause menu) has Music and Effects sliders (0 = mute) and a switch to stop hearing other players' soundboard. Saved on the device.
+
+**Soundboard:** from the emotes button (😀 → "Soundboard"). Everyone in the game hears it, with a label over your bug; one sound every 2.5 s. Laugh, applause, air horn, crickets, ba-dum-tss, sad trombone and "ooooh" are synthesized; the Bitcoin phrases (To the moon!, Buy the dip!, Stack sats!, HODL!, Number go up!, Few understand, Tick tock next block, Have fun staying poor!, Not your keys…, 21 million, Wen lambo?, Bitcoin fixes this, WAGMI, Rekt!) are short MP3s in `sounds/` (about 100 KB in total), voiced with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). "Upload sound" adds your own: up to 6, the first 2.5 s of any audio, saved on the device as mono 11025 Hz μ-law (~37 KB in base64), and sent along with the event when you play it.
 
 ## Maps
 
@@ -184,6 +188,7 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 | 7171 + tag `t=wormstr-open` | `live` / `done` | host | the game is being played (players, map; repeated every 2 min) / it ended |
 | 7171 + tag `t=wormstr-result` | `result` | the loser | winner and loser (pubkey, name, `proof`), turns |
 | 27171 (ephemeral) | `emo` | player | index of an emote or quick phrase |
+| 27171 (ephemeral) | `sb` | player | soundboard: `s` = index of a built-in sound, or your own sound as `c` (id), `n` (name) and `d` (μ-law audio in base64) |
 | 27171 (ephemeral) | `chat` | player or spectator | text (up to 140), name and optional `proof` |
 | 27171 (ephemeral) | `zap` | player or spectator | a zap was paid: recipient (`to`), sats (`a`), message (`m`), name. Only a notice; the receipt is the NIP-57 one |
 | 27171 (ephemeral) | `mv` | player on turn | live position, aim, weapon and chosen point, 4 times per second (also while escaping after firing; ~8 per second in the air or on the rope). `u` is the bug in play. On the rope it carries the anchor point (`rx`,`ry`), and `fl` marks a backflip. `c` = charging a shot: the others freeze the clock too (at most 4 s) |
