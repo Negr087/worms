@@ -55,7 +55,7 @@ La versión sale de `app/package.json` (`1.2.3` → versionCode `10203`). La cla
 
 - **Mismo celu:** de 2 a 4 equipos de 2 a 6 bichos que se pasan el dispositivo. Cada equipo puede ser una persona o la compu.
 - **Turno y muerte súbita:** cada turno dura 30, 45, 60 o 90 s, y la muerte súbita empieza en el turno 10, 20 o 30, o nunca. Se eligen al armar la partida, también online.
-- **Nombres:** en cada equipo, "Nombres de los bichos" deja ponerle nombre a cada uno (vacío = al azar). Se guardan en el navegador y online viajan en `open`/`join`.
+- **Nombres:** el jugador 1 arranca sin nombre ("Yo" si lo dejás vacío). En cada equipo, "Nombres de los bichos" deja ponerle nombre a cada uno (vacío = al azar). Se guardan en el navegador y online viajan en `open`/`join`.
 - **Energía:** cada bicho arranca con 100, 150 o 200 (se elige al armar la partida, también online).
 - **Contra la compu:** en "Jugador 2 es" (o en cada equipo extra) elegí *Compu fácil* o *Compu difícil*. La IA simula cientos de tiros (bazuca, granada, escopeta) con el viento del turno y elige el mejor; la fácil le agrega error.
   - **Compus aliadas:** con dos o más compus aparece la opción de aliarlas. No se atacan entre sí (llevan 🤝 en el marcador) y ganan juntas.
@@ -73,9 +73,9 @@ Identidad (la elección queda guardada al recargar):
 - **Firmador remoto NIP-46**, pensado para el celular: el botón "Firmador remoto" muestra un QR `nostrconnect://` para escanear con Amber, Primal, nsec.app u otro firmador, y un botón "Abrir app firmadora" si el firmador está en el mismo celular. También se puede pegar un `bunker://…` o un `nombre@dominio` con NIP-05. El firmador se usa una sola vez: firma una prueba (kind 27172, tag `p` con una clave de sesión local) que dice que esa clave juega en nombre de tu npub. Los eventos de la partida los firma la clave de sesión, así el celular no pide aprobar cada disparo. El rival verifica la prueba y en el lobby ve tu npub con ✓.
 - **Invitado:** si no, se genera una clave guardada en `localStorage`. "Cerrar sesión" vuelve a invitado.
 
-**Publicar en Nostr:** con la partida creada se puede publicar la invitación (con el link), y al terminar el resultado. Antes de publicar se puede editar el texto. Es una nota pública (kind 1, tag `t=wormstr`) firmada con tu identidad real (extensión o firmador remoto; no se ofrece a invitados). Se publica en tus relays de escritura (kind 10002) y en los del juego. El rival se menciona (`nostr:npub…` + tag `p`, con su npub real si entró con firmador remoto) para que le llegue la notificación. Abajo del texto, el buscador de menciones encuentra a otras personas por nombre (relays de búsqueda NIP-50 y perfiles ya cargados), `npub`/`nprofile` o NIP-05 `nombre@dominio`; al tocar una se inserta `nostr:npub…` donde está el cursor. Los tags `p` salen del texto final: si borrás una mención, se va su tag.
+**Publicar en Nostr:** con la partida creada se puede publicar la invitación (con el link), y al terminar el resultado. Antes de publicar se puede editar el texto. Es una nota pública (kind 1, tag `t=wormstr`) firmada con tu identidad real (extensión o firmador remoto; no se ofrece a invitados). Se publica en tus relays de escritura (kind 10002) y en los del juego. El rival se menciona (`nostr:npub…` + tag `p`, con su npub real si entró con firmador remoto) para que le llegue la notificación. Abajo del texto, el buscador de menciones muestra desde la primera letra a la gente que seguís (tu lista kind 3), y también encuentra a otras personas por nombre (relays de búsqueda NIP-50 y perfiles ya cargados), `npub`/`nprofile` o NIP-05 `nombre@dominio`; al tocar una se inserta `nostr:npub…` donde está el cursor. Los tags `p` salen del texto final: si borrás una mención, se va su tag.
 
-**Zaps:** en una partida online, ⚡ manda sats a cualquier otro jugador, con un mensaje opcional. El monto es 21, 100, 500 o 1000 sats, u otro que escribas (hasta 1.000.000). En el **ranking** también aparece ⚡ al lado de los jugadores cuyo perfil tiene dirección Lightning, para zapearlos fuera de una partida (ese zap no se anuncia en ninguna partida). Pueden zapear jugadores y espectadores. Hace falta una identidad Nostr real (extensión o firmador remoto) y una billetera conectada con **NWC** (NIP-47): el botón "⚙️ Billetera" al lado de tu identidad abre la configuración, donde pegás tu URI `nostr+walletconnect://…`. Se prueba con `get_balance` y se guarda solo en este navegador (`localStorage`, por identidad). El zap es un zap NIP-57 normal: el pedido (kind 9734, con el tag `g` de la partida) se firma con tu identidad, la factura se pide a la dirección Lightning del que recibe (`lud16`/`lud06` de su kind 0) y se paga con `pay_invoice`. Todos en la partida lo ven en el chat y con un ⚡ arriba del bicho que lo recibe.
+**Zaps:** en una partida online, ⚡ manda sats a cualquier otro jugador, con un mensaje opcional. El monto es 21, 100, 500 o 1000 sats, u otro que escribas (hasta 1.000.000). En el **ranking** también aparece ⚡ al lado de los jugadores cuyo perfil tiene dirección Lightning, para zapearlos fuera de una partida (ese zap no se anuncia en ninguna partida). Pueden zapear jugadores y espectadores. Hace falta una identidad Nostr real (extensión o firmador remoto) y una billetera conectada con **NWC** (NIP-47): el botón "⚙️ Billetera" al lado de tu identidad abre la configuración, donde pegás tu URI `nostr+walletconnect://…`. Se prueba con `get_balance` y se guarda solo en este navegador (`localStorage`, por identidad). El zap es un zap NIP-57 normal: el pedido (kind 9734, con el tag `g` de la partida) se firma con tu identidad, la factura se pide a la dirección Lightning del que recibe (`lud16`/`lud06` de su kind 0) y se paga con `pay_invoice`. Todos en la partida lo ven en el chat, con un rayo que cae sobre el bicho que lo recibe.
 
 **Recargar o cerrar sin querer:** la partida en curso queda guardada (3 horas). Al volver aparece "Volver a la partida": el juego baja el historial de la partida de los relays y vuelve a simular todos los disparos para reconstruir el terreno. Si estabas esperando rival, se vuelve a publicar la misma partida.
 
@@ -89,11 +89,15 @@ Q (o el botón del arma) abre el menú; 1-9 eligen directo. Las armas con munici
 
 **Caídas:** si el bicho que está jugando se lastima al caer, pierde el turno.
 
+**Puntería:** las armas que se cargan (bazuca, granada, bellota, naranja, lunares) muestran la trayectoria completa hasta donde caería el tiro, con la carga actual (o la del último tiro, si no estás cargando). No tiene en cuenta el viento ni los rebotes, así que es aproximada. El viento solo empuja a la bazuca.
+
+**Fuera del mapa:** cuando un bicho sale despedido del mapa, una flecha en el borde de la pantalla lo señala y muestra a qué distancia está, en metros o kilómetros (10 px = 1 m).
+
 | Arma | Cómo se usa |
 |---|---|
 | Bazuca | Se carga con Espacio, la afecta el viento, explota al tocar algo. |
 | Granada | Se carga, rebota y explota a los 3 s. |
-| Escopeta | Tiro directo, dos disparos por turno. |
+| Escopeta | Tiro directo, dos disparos por turno. Pega en cualquier parte del cuerpo del bicho, y entre los dos tiros podés caminar o saltar. |
 | Bellota racimo | Como la granada, pero se parte en 5 fragmentos. |
 | Dinamita | Se suelta a los pies; 4 s y explosión grande. |
 | Cachetazo | Golpe cuerpo a cuerpo que tira lejos. |

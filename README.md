@@ -54,7 +54,7 @@ The version comes from `app/package.json` (`1.2.3` → versionCode `10203`). The
 ## Modes
 
 - **Same device:** 2 to 4 teams of 2 to 6 bugs pass the device around. Each team can be a person or the computer.
-- **Names:** in each team, "Bug names" lets you name every bug (empty = random). They are saved in the browser and travel online in `open`/`join`.
+- **Names:** player 1 starts with no name ("Me" if left empty). In each team, "Bug names" lets you name every bug (empty = random). They are saved in the browser and travel online in `open`/`join`.
 - **Health:** each bug starts with 100, 150 or 200 (picked when setting up the game, online too).
 - **Turn and sudden death:** each turn lasts 30, 45, 60 or 90 s, and sudden death starts at turn 10, 20 or 30, or never. Both are picked when setting up the game, online too.
 - **Against the computer:** under "Player 2 is" (or in each extra team), pick *Easy CPU* or *Hard CPU*. The AI simulates hundreds of shots (bazooka, grenade, shotgun) with the turn's wind and picks the best one; the easy one adds some error.
@@ -73,9 +73,9 @@ Identity (the choice is remembered on reload):
 - **NIP-46 remote signer**, meant for phones: the "Remote signer" button shows a `nostrconnect://` QR to scan with Amber, Primal, nsec.app or another signer, plus an "Open signer app" button when the signer is on the same phone. You can also paste a `bunker://…` or a NIP-05 `name@domain`. The signer is used only once: it signs a proof (kind 27172, `p` tag with a local session key) saying that key plays on behalf of your npub. Game events are signed by the session key, so the phone does not ask you to approve every shot. The opponent verifies the proof and sees your npub with ✓ in the lobby.
 - **Guest:** otherwise a key is generated and kept in `localStorage`. "Log out" goes back to guest.
 
-**Post on Nostr:** once you create a game you can post the invitation (with the link), and at the end the result. You can edit the text before posting. It is a public note (kind 1, tag `t=wormstr`) signed with your real identity (extension or remote signer; not offered to guests). It goes to your write relays (kind 10002) and the game relays. The opponent is mentioned (`nostr:npub…` + `p` tag, with their real npub if they joined with a remote signer) so they get the notification. Under the text, the mention box finds other people by name (NIP-50 search relays and profiles already loaded), `npub`/`nprofile` or NIP-05 `name@domain`; clicking one inserts `nostr:npub…` where the cursor is. The `p` tags come from the final text, so deleting a mention also removes its tag.
+**Post on Nostr:** once you create a game you can post the invitation (with the link), and at the end the result. You can edit the text before posting. It is a public note (kind 1, tag `t=wormstr`) signed with your real identity (extension or remote signer; not offered to guests). It goes to your write relays (kind 10002) and the game relays. The opponent is mentioned (`nostr:npub…` + `p` tag, with their real npub if they joined with a remote signer) so they get the notification. Under the text, the mention box shows the people you follow (your kind 3 list) from the first letter, and also finds other people by name (NIP-50 search relays and profiles already loaded), `npub`/`nprofile` or NIP-05 `name@domain`; clicking one inserts `nostr:npub…` where the cursor is. The `p` tags come from the final text, so deleting a mention also removes its tag.
 
-**Zaps:** during an online game, ⚡ sends sats to any other player, with an optional message. The amount is 21, 100, 500 or 1000 sats, or any other you type (up to 1,000,000). The **leaderboard** also shows ⚡ next to players whose profile has a Lightning address, so you can zap them outside a game (that zap is not announced in any game). Players and spectators can zap. It needs a real Nostr identity (extension or remote signer) and a wallet connected with **NWC** (NIP-47): the "⚙️ Wallet" button next to your identity opens the settings, where you paste your `nostr+walletconnect://…` URI. It is checked with `get_balance` and saved only in this browser (`localStorage`, per identity). The zap is a normal NIP-57 zap: the zap request (kind 9734, with the game's `g` tag) is signed with your identity, the invoice is requested from the recipient's Lightning address (`lud16`/`lud06` in their kind 0) and paid with `pay_invoice`. Everyone in the game sees it in the chat and as a ⚡ over the recipient's bug.
+**Zaps:** during an online game, ⚡ sends sats to any other player, with an optional message. The amount is 21, 100, 500 or 1000 sats, or any other you type (up to 1,000,000). The **leaderboard** also shows ⚡ next to players whose profile has a Lightning address, so you can zap them outside a game (that zap is not announced in any game). Players and spectators can zap. It needs a real Nostr identity (extension or remote signer) and a wallet connected with **NWC** (NIP-47): the "⚙️ Wallet" button next to your identity opens the settings, where you paste your `nostr+walletconnect://…` URI. It is checked with `get_balance` and saved only in this browser (`localStorage`, per identity). The zap is a normal NIP-57 zap: the zap request (kind 9734, with the game's `g` tag) is signed with your identity, the invoice is requested from the recipient's Lightning address (`lud16`/`lud06` in their kind 0) and paid with `pay_invoice`. Everyone in the game sees it in the chat, with a lightning bolt striking the recipient's bug.
 
 **Accidental reload or close:** the game in progress is saved (3 hours). When you come back, "Back to the game" shows up: the game downloads the game history from the relays and re-simulates every shot to rebuild the terrain. If you were waiting for an opponent, the same game is published again.
 
@@ -89,11 +89,15 @@ Q (or the weapon button) opens the menu; 1-9 pick directly. Limited weapons show
 
 **Falls:** if the bug on turn gets hurt by a fall, it loses the turn.
 
+**Aim:** weapons you charge (bazooka, grenade, acorn, orange, spots) show the full trajectory up to where the shot would land, for the current charge (or the last one, if you are not charging). It ignores wind and bounces, so it is an approximation. Wind only pushes the bazooka.
+
+**Off the map:** when a bug is blown off the map, an arrow on the edge of the screen points to it and shows how far it is, in meters or kilometers (10 px = 1 m).
+
 | Weapon | How it works |
 |---|---|
 | Bazooka | Charge with Space, affected by wind, explodes on contact. |
 | Grenade | Charge it; it bounces and explodes after 3 s. |
-| Shotgun | Direct shot, two shots per turn. |
+| Shotgun | Direct shot, two shots per turn. It hits anywhere on the bug's body, and between the two shots you can walk or jump. |
 | Cluster acorn | Like the grenade, but splits into 5 fragments. |
 | Dynamite | Dropped at your feet; 4 s and a big blast. |
 | Slap | Melee hit that sends bugs flying. |
