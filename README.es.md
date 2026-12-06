@@ -4,7 +4,7 @@
 
 Artillería por turnos entre 15 bichos (lombriz, hormiga, caracol, escarabajo, avestruz, vaquita, abeja, mosca, mosquito, saltamontes, mantis, araña, escorpión, oruga y mariposa) en three.js, con partidas online sobre Nostr.
 
-**Jugar:** https://wormstr.vercel.app
+**Jugar:** https://wormstr.vercel.app · **Android:** [Zapstore](https://zapstore.dev/apps/app.wormstr) o el APK de las [releases de GitHub](https://github.com/Negr087/worms/releases)
 
 Es un solo `index.html` estático: three.js y nostr-tools se cargan desde CDN.
 
@@ -49,7 +49,7 @@ npm run apk         # APK final firmado en app/dist/wormstr-<versión>.apk
 
 La versión sale de `app/package.json` (`1.2.3` → versionCode `10203`). La clave de firma nunca está en el repo: Gradle lee `~/Android/wormstr-firma/keystore.properties` (o la ruta de `WORMSTR_KEYSTORE_PROPS`) y sin ella no arma el APK final. Si se pierde esa clave, no hay más actualizaciones para la misma app. `npm run icons` regenera el ícono y la pantalla de inicio desde `logo.png`.
 
-**Publicar:** el APK se adjunta a una release de GitHub y se publica en [Zapstore](https://zapstore.dev) con `zsp`, que lee `zapstore.yaml`.
+**Publicar:** el APK se adjunta a una release de GitHub y se publica en [Zapstore](https://zapstore.dev) con `zsp`, que lee `zapstore.yaml`. Está en https://zapstore.dev/apps/app.wormstr.
 
 ## Modos
 

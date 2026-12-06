@@ -4,7 +4,7 @@
 
 Turn-based artillery between 15 bugs (worm, ant, snail, beetle, ostrich, ladybug, bee, fly, mosquito, grasshopper, mantis, spider, scorpion, caterpillar and butterfly) in three.js, with online games over Nostr.
 
-**Play:** https://wormstr.vercel.app
+**Play:** https://wormstr.vercel.app · **Android:** [Zapstore](https://zapstore.dev/apps/app.wormstr) or the APK from [GitHub releases](https://github.com/Negr087/worms/releases)
 
 It is a single static `index.html`: three.js and nostr-tools load from a CDN.
 
@@ -49,7 +49,7 @@ npm run apk         # signed release APK in app/dist/wormstr-<version>.apk
 
 The version comes from `app/package.json` (`1.2.3` → versionCode `10203`). The signing key is never in the repo: Gradle reads `~/Android/wormstr-firma/keystore.properties` (or the path in `WORMSTR_KEYSTORE_PROPS`) and refuses to build a release without it. Losing that key means no more updates for the same app. `npm run icons` regenerates the icon and splash from `logo.png`.
 
-**Publishing:** attach the APK to a GitHub release and publish it on [Zapstore](https://zapstore.dev) with `zsp`, which reads `zapstore.yaml`.
+**Publishing:** attach the APK to a GitHub release and publish it on [Zapstore](https://zapstore.dev) with `zsp`, which reads `zapstore.yaml`. It is listed at https://zapstore.dev/apps/app.wormstr.
 
 ## Modes
 
