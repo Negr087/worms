@@ -1,3 +1,6 @@
 # Reportes y capturas de diagnóstico
 about-gpu-*.txt
 Screenshot_*.png
+
+# video de promoción (pesado; no va al repo ni a la web)
+demo.mp4
