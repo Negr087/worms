@@ -36,7 +36,7 @@ The `app/` folder wraps the same `index.html` into an Android app with [Capacito
 - Android's back button closes whatever is open, pauses during a game and sends the app to the background from the menu.
 - The NIP-07 button is hidden (there are no extensions on Android); log in with a remote signer (Amber, Primal…) or as a guest.
 - External links (njump, `nostrconnect://`) open outside the app.
-- **Update notice:** on start (and when coming back after a while) it asks `wss://relay.zapstore.dev` for `app.wormstr` releases (kind 30063) signed by the developer's npub. If one is newer than the installed versionCode, the menu shows "A new version is out!" with a button to Wormstr on Zapstore. Never during a game.
+- **Update notice:** on start (and when coming back after a while) it asks `wss://relay.zapstore.dev` for `app.wormstr` releases (kind 30063) signed by the developer's npub. If one is newer than the installed versionCode, the menu shows "A new version is out!". Never during a game. "Update" downloads the APK right there (URL and SHA-256 come from the release's file event, kind 3063, also signed by the developer), checks the hash and that it is signed with the same key as the installed app, and opens the Android installer, the same prompt Zapstore shows. The first time, Android asks to allow Wormstr to install apps; after granting it the install continues by itself. If anything fails, it offers to open Zapstore.
 
 Inside the app the "newer version" notice says to update the app instead of reloading. App and web players can play together as long as they share the protocol version.
 
@@ -48,16 +48,16 @@ npm run apk:debug   # test APK (debug key)
 npm run apk         # signed release APK in app/dist/wormstr-<version>.apk
 ```
 
-The version comes from `app/package.json` (`1.2.3` → versionCode `10203`). The signing key is never in the repo: Gradle reads `~/Android/wormstr-firma/keystore.properties` (or the path in `WORMSTR_KEYSTORE_PROPS`) and refuses to build a release without it. Losing that key means no more updates for the same app. `npm run icons` regenerates the icon and splash from `logo.png`.
+The version comes from `app/package.json` (`1.2.3` → versionCode `10203`) and is shown at the bottom of the menu (`Wormstr v1.2.3` in `index.html`; the build fails if they differ). The signing key is never in the repo: Gradle reads `~/Android/wormstr-firma/keystore.properties` (or the path in `WORMSTR_KEYSTORE_PROPS`) and refuses to build a release without it. Losing that key means no more updates for the same app. `npm run icons` regenerates the icon and splash from `logo.png`.
 
 **Publishing:** attach the APK to a GitHub release and publish it on [Zapstore](https://zapstore.dev) with `zsp`, which reads `zapstore.yaml`. It is listed at https://zapstore.dev/apps/app.wormstr.
 
 ## Modes
 
 - **Same device:** 2 to 4 teams of 2 to 6 bugs pass the device around. Each team can be a person or the computer.
-- **Names:** player 1 starts with no name ("Me" if left empty). In each team, "Bug names" lets you name every bug (empty = random). They are saved in the browser and travel online in `open`/`join`.
+- **Names:** player 1 starts with no name ("Me" if left empty). In each team, "Bug names" lets you name every bug (empty = random). They are saved in the browser and travel online in `open`/`join`. Team names are saved too.
 - **Health:** each bug starts with 100, 150 or 200 (picked when setting up the game, online too).
-- **Turn and sudden death:** each turn lasts 30, 45, 60 or 90 s, and sudden death starts at turn 10, 20 or 30, or never. Both are picked when setting up the game, online too.
+- **Turn and sudden death:** each turn lasts 30, 45, 60 or 90 s, and sudden death starts at turn 10, 20 or 30, or never. Both are picked when setting up the game, online too. Once you start charging a shot the clock stops, so a shot started with little time left always goes out.
 - **Against the computer:** under "Player 2 is" (or in each extra team), pick *Easy CPU* or *Hard CPU*. The AI simulates hundreds of shots (bazooka, grenade, shotgun) with the turn's wind and picks the best one; the easy one adds some error.
   - **Allied CPUs:** with two or more CPUs you can make them allies. They do not attack each other (they show 🤝 on the scoreboard) and win together.
   - **Aggro:** if you hit a CPU, it remembers and goes after you on its turn ("going after… 😠"). The grudge fades over the turns.
@@ -148,6 +148,8 @@ Garden, Anthill (tunnels), Mountain, Cave (with a ceiling), Archipelago, Junkyar
 
 **Size:** Normal (2000×1000) or Large (3000×1300, more room for 3-4 teams or many bugs). It is chosen when setting up the game, online too. Image maps are always Normal.
 
+**My maps:** an image map can be saved with a name ("Save to My maps" in the map editor) and shows up as one more map in the list. It is always kept on the device; when logged in with Nostr it is also published to your relays as a NIP-78 event (kind 30078, `d=wormstr-map:<id>`, tag `t=wormstr-map`, the mask in `content`), so it appears on any phone or browser where you log in with the same identity. Deleting it publishes the same event with empty content. Up to 20 maps.
+
 Everything is drawn with code, with no image files: soft noise and wavy layers in the ground, light from the upper left that rounds the edges, shading under the grass, and embedded details for each map (lava veins, craters, coins, sprinkles…). Above the buttons there is a **preview** of the chosen map: it is exactly the terrain you will get (the game uses that same seed), and 🎲 makes another one. You can also upload an image, in local and online mode. A preview opens where you pick what is ground (dark, light or non-transparent areas) and move a slider to set the cut-off; brown is ground and light blue is air. "Adjust" lets you change it again later.
 
 ## Performance
@@ -184,7 +186,7 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 | 27171 (ephemeral) | `emo` | player | index of an emote or quick phrase |
 | 27171 (ephemeral) | `chat` | player or spectator | text (up to 140), name and optional `proof` |
 | 27171 (ephemeral) | `zap` | player or spectator | a zap was paid: recipient (`to`), sats (`a`), message (`m`), name. Only a notice; the receipt is the NIP-57 one |
-| 27171 (ephemeral) | `mv` | player on turn | live position, aim, weapon and chosen point, 4 times per second (also while escaping after firing; ~8 per second in the air or on the rope). `u` is the bug in play. On the rope it carries the anchor point (`rx`,`ry`), and `fl` marks a backflip |
+| 27171 (ephemeral) | `mv` | player on turn | live position, aim, weapon and chosen point, 4 times per second (also while escaping after firing; ~8 per second in the air or on the rope). `u` is the bug in play. On the rope it carries the anchor point (`rx`,`ry`), and `fl` marks a backflip. `c` = charging a shot: the others freeze the clock too (at most 4 s) |
 
 **How it stays in sync:**
 - Terrain, decorations, starting positions, names, wind and crates come from an RNG seeded with the `start` seed. Both clients generate the same thing. The RNG is not used during the simulation, only at the start of each turn.

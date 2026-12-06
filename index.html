@@ -172,7 +172,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
 @media (max-width:420px){h1{font-size:38px}.brand img{width:44px}#lang button{width:36px;height:30px;font-size:14px}}
 #err{position:fixed;inset:auto 0 0;padding:12px;background:#b3261e;color:#fff;text-align:center;display:none;z-index:30}
 #post{z-index:25}
-#imgEd .row{gap:10px;align-items:center}#imgCut{accent-color:var(--org)}
+#imgEd .row{gap:10px;align-items:center}#imgName{flex:1;min-width:150px;font:600 14px Nunito,sans-serif;padding:9px 10px;border-radius:10px;border:2px solid #4a2e1b;background:#3a2416;color:var(--cream)}#imgName::placeholder{color:var(--muted)}#imgCut{accent-color:var(--org)}
 </style>
 </head>
 <body>
@@ -260,6 +260,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <details><summary>Relays</summary><textarea id="relays" spellcheck="false"></textarea><button id="saveRelays" class="mini" data-i18n="saveRelays">Guardar y reconectar</button></details>
       <p id="netStatus" class="foot"></p>
     </div>
+    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.4</p>
   </div>
 </div>
 
@@ -288,6 +289,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
     <div class="row"><span data-i18n="imgCut">Corte</span><input type="range" id="imgCut" min="5" max="250" value="200" style="flex:1"></div>
     <p id="imgEdNote" class="sub" style="margin:6px 0 10px"></p>
     <button id="imgOk" class="big" data-i18n="imgUse">Usar este mapa</button>
+    <div class="row" style="margin:10px 0 4px"><input id="imgName" maxlength="24" data-i18n-ph="mapNamePh" placeholder="Nombre del mapa"><button id="imgSave" class="mini" data-i18n="mapSaveUse">Guardar en Mis mapas</button></div>
     <button id="imgCancel" class="ghost" data-i18n="cancel">Cancelar</button>
   </div>
 </div>
@@ -358,7 +360,7 @@ const LANGS={
     glub:'¡Glub!',bye:'¡Chau!',cheers:['¡Toma!','¡Golazo!','¡Al agua!','¡Adiós!','¡Je je!','¡Qué puntería!'],noFit:'No entra',special:'especial',turnOf:n=>'Turno de '+n,windDir:d=>'viento '+(d===0?'calmo':d>0?'→':'←'),thinking:'pensando…',waitMove:'esperando su jugada…',sudden:'¡muerte súbita!',waterUp:'¡sube el agua!',
     draw:'¡Empate!',won:n=>'¡Ganó '+n+'!',noneLeft:'No quedó ningún bicho en pie.',rule:p=>`Sus ${p} dominan la isla.`,
     waitP:n=>'Esperando a '+n+'…',waitOut:'si no vuelve en 60 s, queda afuera',waitWin:'si no vuelve en 60 s, ganás',noResp:'Tu rival no responde',yours:'la partida es tuya',disc:'Tu rival se desconectó.',rivalLeft:'Tu rival se fue',gameEnded:'la partida terminó',
-    player:i=>'Jugador '+i,meName:'Yo',anon:'Anónimo',rival:'Rival',cpu:'Compu',random:'Al azar',yourImg:'Tu imagen ✓',fromImg:'Desde imagen…',usingImg:'Usando tu imagen.',pickOther:'Elegir otra',
+    player:i=>'Jugador '+i,meName:'Yo',anon:'Anónimo',rival:'Rival',cpu:'Compu',random:'Al azar',yourImg:'Tu imagen ✓',fromImg:'Desde imagen…',usingImg:'Usando tu imagen.',mapNamePh:'Nombre del mapa',mapSaveUse:'Guardar en Mis mapas',mapSave:'Guardar',mapDel:'Borrar',mapN:i=>'Mapa '+i,usingMap:n=>'Usando «'+n+'».',mapSaving:'Guardado acá, subiéndolo a tus relays…',mapSaved:'Guardado en Mis mapas ✓',mapSavedLocal:'Guardado en este dispositivo ✓ Entrá con Nostr para tenerlo en todos lados.',mapLocalOnly:'Guardado en este dispositivo, pero no se pudo subir a tus relays.',mapReconn:'Guardado acá. Volvé a conectar tu firmador para subirlo a tus relays.',mapDelQ:n=>'¿Borrar «'+n+'» de Mis mapas?',mapDeleted:'Mapa borrado.',mapsFull:'Ya tenés 20 mapas: borrá alguno para guardar otro.',pickOther:'Elegir otra',
     imgNoRoom:'La imagen no tenía lugar para todos los bichos: usamos la Huerta.',imgRead:'No pude leer esa imagen.',imgEmpty:'La imagen casi no tiene tierra. Usá una con fondo transparente o blanco y formas oscuras.',
     imgAlpha:'Lo transparente es aire.',imgLight:'Lo claro es aire y lo oscuro, tierra.',
     remote:'Firmador remoto',rmHelp:'Escaneá el código con Amber, Primal, nsec.app u otro firmador NIP-46. Si el firmador está en este celular, tocá «Abrir app firmadora».',rmOpen:'Abrir app firmadora',rmCopy:'Copiar código',rmCopied:'¡Copiado!',rmBunker:'…o pegá un bunker:// (o nombre@dominio)',rmConnect:'Conectar',rmRetry:'Reintentar',rmAuthGo:'Autorizar',
@@ -394,7 +396,7 @@ const LANGS={
     glub:'Glub!',bye:'Bye!',cheers:['Take that!','Gotcha!','Bullseye!','So long!','Hehe!','What a shot!'],noFit:"Doesn't fit",special:'special',turnOf:n=>n+"'s turn",windDir:d=>d===0?'no wind':'wind '+(d>0?'→':'←'),thinking:'thinking…',waitMove:'waiting for their move…',sudden:'sudden death!',waterUp:'the water rises!',
     draw:'Draw!',won:n=>n+' wins!',noneLeft:'No bugs left standing.',rule:p=>`Their ${p} rule the island.`,
     waitP:n=>'Waiting for '+n+'…',waitOut:'if they are not back in 60 s, they are out',waitWin:'if they are not back in 60 s, you win',noResp:'Your opponent is not responding',yours:'the game is yours',disc:'Your opponent disconnected.',rivalLeft:'Your opponent left',gameEnded:'the game is over',
-    player:i=>'Player '+i,meName:'Me',anon:'Anonymous',rival:'Rival',cpu:'CPU',random:'Random',yourImg:'Your image ✓',fromImg:'From image…',usingImg:'Using your image.',pickOther:'Pick another',
+    player:i=>'Player '+i,meName:'Me',anon:'Anonymous',rival:'Rival',cpu:'CPU',random:'Random',yourImg:'Your image ✓',fromImg:'From image…',usingImg:'Using your image.',mapNamePh:'Map name',mapSaveUse:'Save to My maps',mapSave:'Save',mapDel:'Delete',mapN:i=>'Map '+i,usingMap:n=>'Using “'+n+'”.',mapSaving:'Saved here, uploading to your relays…',mapSaved:'Saved to My maps ✓',mapSavedLocal:'Saved on this device ✓ Log in with Nostr to have it everywhere.',mapLocalOnly:'Saved on this device, but it could not be uploaded to your relays.',mapReconn:'Saved here. Reconnect your signer to upload it to your relays.',mapDelQ:n=>'Delete “'+n+'” from My maps?',mapDeleted:'Map deleted.',mapsFull:'You already have 20 maps: delete one to save another.',pickOther:'Pick another',
     imgNoRoom:'The image had no room for every bug, so we used the Garden.',imgRead:'Could not read that image.',imgEmpty:'The image has almost no ground. Use one with a transparent or white background and dark shapes.',
     imgAlpha:'Transparent areas are air.',imgLight:'Light areas are air and dark areas are ground.',
     remote:'Remote signer',rmHelp:'Scan the code with Amber, Primal, nsec.app or another NIP-46 signer. If the signer is on this phone, tap “Open signer app”.',rmOpen:'Open signer app',rmCopy:'Copy code',rmCopied:'Copied!',rmBunker:'…or paste a bunker:// (or name@domain)',rmConnect:'Connect',rmRetry:'Retry',rmAuthGo:'Authorize',
@@ -1499,6 +1501,10 @@ function renderBN(){for(const d of document.querySelectorAll('details.bn')){cons
   d.querySelector('.bnl').innerHTML=Array.from({length:n},(_,j)=>`<input maxlength="12" data-j="${j}" placeholder="${esc(tr('bnRandom'))}" value="${esc(arr[j]||'')}" aria-label="${esc(tr('bugN',j+1))}">`).join('')}}
 document.addEventListener('input',e=>{const d=e.target.closest('details.bn');if(!d)return;const k=d.dataset.b;(bugNames[k]=bugNames[k]||[])[+e.target.dataset.j]=cleanName(e.target.value);try{localStorage.setItem('wormstr_names',JSON.stringify(bugNames))}catch(_){}});
 document.addEventListener('click',e=>{if(e.target.closest('#seg,#segO'))setTimeout(renderBN)});
+// los nombres de los equipos también quedan guardados en este dispositivo
+const TN_IDS=['n0','n1','n2','n3','onName'];let teamNames=(()=>{try{const v=JSON.parse(localStorage.getItem('wormstr_teams'));if(v&&typeof v==='object')return v}catch(e){}return{}})();
+for(const id of TN_IDS){const el=$('#'+id),v=typeof teamNames[id]==='string'?cleanName(teamNames[id]).slice(0,12):'';if(v)el.value=v;
+  el.addEventListener('input',()=>{teamNames[id]=el.value.trim().slice(0,12);try{localStorage.setItem('wormstr_teams',JSON.stringify(teamNames))}catch(_){}})}
 function localCfg(){const sd=mapSeed.L;mapSeed.L=Math.random()*2**31|0;setTimeout(()=>drawMapPrev('L'),50);return{v:PROTO,seed:sd,per:perTeam,hp:hpSel,sz:sizeSel.L,tt:optSel.L.tt,sd:optSel.L.sd,ally:allyOn,map:resolveMap(mapSel.L),first:Math.random()*nTeams|0,players:[...Array(nTeams).keys()].map(i=>({names:cleanNames(bugNames['L'+i]).slice(0,perTeam),name:($('#n'+i).value.trim()||(i===0?tr('meName'):tr('player',i+1))).slice(0,12),animal:choice[i],ai:i===1?rival:i>1?aiOf[i]:0}))}}
 function startGame(cfg){
   const fromLocal=bgLocal&&!!net;if(fromLocal)bgLocal=false;if(fromLocal)setTimeout(()=>{banner(tr('onlineGo'),teams.map(t=>t.name).join(' · '));sfx('pick')},1800);
@@ -1594,10 +1600,12 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*(e.deltaY>0?1
 /* ---------- menú ---------- */
 const mapSel={L:'huerta',O:'huerta'},sizeSel={L:0,O:0},optSel={L:{tt:45,sd:20},O:{tt:45,sd:20}};
 let imgTab='L';const noteSel=s=>s==='O'?'#mapNoteO':'#mapNote';
-function imgNote(s,pre){$(noteSel(s)).innerHTML=esc(pre||tr('usingImg'))+(imgSrc?' <a href="#" id="imgAdjust" style="color:var(--org)">'+esc(tr('imgAdjust'))+'</a> ·':'')+pickOther()}
+function imgNote(s,pre){const cm=curMy&&myMaps().find(m=>m.d===curMy),a=(id,k)=>' <a href="#" id="'+id+'" style="color:var(--org)">'+esc(tr(k))+'</a> ·';
+  $(noteSel(s)).innerHTML=esc(pre||(cm?tr('usingMap',cm.n):tr('usingImg')))+(imgSrc&&!cm?a('imgAdjust','imgAdjust'):'')+(imgSrc&&!cm?a('mapSave','mapSave'):'')+(cm?a('mapDel','mapDel'):'')+pickOther()}
 const pickOther=()=>' <a href="#" id="imgAgain" style="color:var(--org)">'+esc(tr('pickOther'))+'</a>';
-function renderMaps(){for(const s of['L','O']){const list=[...MAPS.map(m=>[m.id,m.n]),['azar',tr('random')]];list.push(['imagen',customMask?tr('yourImg'):tr('fromImg')]);
-  $('#maps'+s).innerHTML=list.map(([id,n])=>`<button data-m="${id}" data-s="${s}" class="${mapSel[s]===id?'on':''}" aria-pressed="${mapSel[s]===id}">${esc(n)}</button>`).join('');drawMapPrev(s)}}
+function renderMaps(){for(const s of['L','O']){const list=[...MAPS.map(m=>[m.id,m.n]),['azar',tr('random')]];list.push(['imagen',customMask&&!curMy?tr('yourImg'):tr('fromImg')]);for(const m of myMaps())list.push(['my:'+m.d,'🗺 '+m.n]);
+  const isOn=id=>id.startsWith('my:')?mapSel[s]==='imagen'&&curMy===id.slice(3):id==='imagen'?mapSel[s]==='imagen'&&!curMy:mapSel[s]===id;
+  $('#maps'+s).innerHTML=list.map(([id,n])=>`<button data-m="${esc(id)}" data-s="${s}" class="${isOn(id)?'on':''}" aria-pressed="${isOn(id)}">${esc(n)}</button>`).join('');drawMapPrev(s)}}
 /* ---------- vista previa del mapa: se genera con la misma semilla que se va a usar en la partida ---------- */
 const mapSeed={L:Math.random()*2**31|0,O:Math.random()*2**31|0};
 function previewMask(id,seed,sz){const Th=MAPS.find(m=>m.id===id);if(!Th)return null;const sW=W,sH=H,sM=mask,sR=R;
@@ -1616,10 +1624,13 @@ function drawMapPrev(s){const c=$('#mprev'+s);if(!c)return;const g=c.getContext(
 document.addEventListener('click',e=>{const b=e.target.closest('[data-reroll]');if(!b)return;const s=b.dataset.reroll;mapSeed[s]=Math.random()*2**31|0;drawMapPrev(s)});
 function renderPick(){$('#pickO').innerHTML=ANIMALS.map(a=>`<button class="an${oChoice===a.id?' on':''}" data-o="1" data-a="${a.id}" style="--tc:#f7931a" aria-pressed="${oChoice===a.id}"><img src="${PREV[0][a.id]||''}" alt=""><span>${a.n}</span></button>`).join('');for(const p of[0,1,2,3])$('#pick'+p).innerHTML=ANIMALS.map(a=>`<button class="an${choice[p]===a.id?' on':''}" data-p="${p}" data-a="${a.id}" style="--tc:${TEAMCOL[p]}" aria-pressed="${choice[p]===a.id}"><img src="${PREV[p][a.id]||''}" alt=""><span>${a.n}</span></button>`).join('')}
 document.addEventListener('click',e=>{const b=e.target.closest('.an');if(b){if(b.dataset.o)oChoice=b.dataset.a;else choice[+b.dataset.p]=b.dataset.a;renderPick()}
-  const m=e.target.closest('.maps button');if(m){const st=m.dataset.s;imgTab=st;if(m.dataset.m==='imagen'&&!customMask){$('#imgIn').click();return}mapSel[st]=m.dataset.m;renderMaps();
+  const m=e.target.closest('.maps button');if(m){const st=m.dataset.s;imgTab=st;if(m.dataset.m==='imagen'&&(!customMask||curMy)){$('#imgIn').click();return}
+    if(m.dataset.m.startsWith('my:')){useMyMap(m.dataset.m.slice(3),st);return}mapSel[st]=m.dataset.m;renderMaps();
     if(m.dataset.m==='imagen')imgNote(st);else $(noteSel(st)).textContent=''}
   if(e.target.id==='imgAgain'){e.preventDefault();$('#imgIn').click()}
-  if(e.target.id==='imgAdjust'&&imgSrc){e.preventDefault();openImgEd()}});
+  if(e.target.id==='imgAdjust'&&imgSrc){e.preventDefault();openImgEd()}
+  if(e.target.id==='mapSave'&&imgSrc){e.preventDefault();openImgEd();$('#imgName').focus()}
+  if(e.target.id==='mapDel'){e.preventDefault();delMyMap(imgTab)}});
 // imagen propia: se elige qué es tierra (lo oscuro, lo claro o lo no transparente) y dónde cortar, con vista previa
 let imgSrc=null;const imgSt={mode:'dark',cut:200};
 $('#imgIn').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const url=URL.createObjectURL(f),im=new Image();
@@ -1630,7 +1641,7 @@ $('#imgIn').addEventListener('change',e=>{const f=e.target.files[0];e.target.val
     imgSrc={lum,al,alpha,pv};Object.assign(imgSt,alpha?{mode:'alpha',cut:127}:{mode:'dark',cut:200});openImgEd()};
   im.src=url});
 const imgEarth=(i)=>{const{mode,cut}=imgSt;return mode==='alpha'?imgSrc.al[i]>cut:mode==='dark'?imgSrc.al[i]>127&&imgSrc.lum[i]<cut:imgSrc.al[i]>127&&imgSrc.lum[i]>cut};
-function openImgEd(){$('#imgMode [data-m=alpha]').hidden=!imgSrc.alpha;$('#imgCut').value=imgSt.cut;for(const b of document.querySelectorAll('#imgMode button'))b.classList.toggle('on',b.dataset.m===imgSt.mode);drawImgEd();$('#imgEd').classList.add('on')}
+function openImgEd(){$('#imgName').value='';$('#imgMode [data-m=alpha]').hidden=!imgSrc.alpha;$('#imgCut').value=imgSt.cut;for(const b of document.querySelectorAll('#imgMode button'))b.classList.toggle('on',b.dataset.m===imgSt.mode);drawImgEd();$('#imgEd').classList.add('on')}
 function drawImgEd(){const c=$('#imgPrev'),g=c.getContext('2d'),id=g.createImageData(500,250),d=id.data;let n=0;
   const src=imgSrc.pv.getContext('2d').getImageData(0,0,500,250).data;
   for(let y=0;y<250;y++)for(let x=0;x<500;x++){const i=(y*4)*NW+x*4,p=(y*500+x)*4,e=imgEarth(i);if(e)n++;
@@ -1642,7 +1653,36 @@ function drawImgEd(){const c=$('#imgPrev'),g=c.getContext('2d'),id=g.createImage
 $('#imgCut').addEventListener('input',()=>{imgSt.cut=+$('#imgCut').value;drawImgEd()});
 $('#imgMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.m;if(m!==imgSt.mode){imgSt.mode=m;imgSt.cut=m==='alpha'?127:m==='dark'?200:90;$('#imgCut').value=imgSt.cut}for(const o of document.querySelectorAll('#imgMode button'))o.classList.toggle('on',o===b);drawImgEd()});
 $('#imgCancel').addEventListener('click',()=>$('#imgEd').classList.remove('on'));
-$('#imgOk').addEventListener('click',()=>{const m=new Uint8Array(NW*NH);for(let i=0;i<NW*NH;i++)if(imgEarth(i))m[i]=1;customMask=m;mapSel[imgTab]='imagen';renderMaps();$('#imgEd').classList.remove('on');imgNote(imgTab)});
+function useImg(){const m=new Uint8Array(NW*NH);for(let i=0;i<NW*NH;i++)if(imgEarth(i))m[i]=1;customMask=m;curMy=null;mapSel[imgTab]='imagen';renderMaps();$('#imgEd').classList.remove('on');imgNote(imgTab)}
+$('#imgOk').addEventListener('click',useImg);
+$('#imgSave').addEventListener('click',()=>{if($('#imgOk').disabled)return;useImg();saveMyMap($('#imgName').value,imgTab)});
+/* ---------- Mis mapas: quedan en este dispositivo y, si entraste con Nostr, también en tus relays (NIP-78, kind 30078),
+   así aparecen en cualquier celu o navegador donde entres con la misma identidad ---------- */
+const MAPK=30078,MAPMAX=20,mapsAll=()=>store.get('wormstr_maps')||{},mapOwner=()=>who&&!who.local?(who.id||myPk):'guest',cleanMapName=v=>String(v??'').replace(/\s+/g,' ').trim().slice(0,24);
+let curMy=null,mapsFor=null;
+// los de tu identidad y los que guardaste sin entrar; los borrados quedan como marca (sin imagen) para que una copia vieja no los reviva
+function myMaps(){const a=mapsAll(),seen=new Set(),out=[];for(const k of[mapOwner(),'guest'])for(const m of a[k]||[])if(m&&typeof m.d==='string'&&!seen.has(m.d)){seen.add(m.d);if(m.img)out.push({...m,own:k})}return out.sort((x,y)=>y.at-x.at)}
+function putMap(owner,m){const a=mapsAll(),l=Array.isArray(a[owner])?a[owner]:[],i=l.findIndex(x=>x&&x.d===m.d);if(i>=0){if(l[i].at>=m.at)return false;l[i]=m}else l.push(m);a[owner]=l;store.set('wormstr_maps',a);return true}
+function useMyMap(d,st){const mm=myMaps().find(x=>x.d===d),mk=mm&&decodeMask(mm.img);if(!mk)return;customMask=mk;curMy=d;imgSrc=null;mapSel[st]='imagen';renderMaps();imgNote(st)}
+async function saveMyMap(name,st){if(!customMask)return;const img=encodeMask(customMask);if(!img){imgNote(st,tr('imgTooBig'));return}
+  const n=myMaps().length;if(n>=MAPMAX){imgNote(st,tr('mapsFull'));return}
+  const o=mapOwner(),m={d:Math.random().toString(36).slice(2,10),n:cleanMapName(name)||tr('mapN',n+1),img,at:now()};putMap(o,m);curMy=m.d;mapSel[st]='imagen';renderMaps();
+  if(o==='guest'){imgNote(st,tr('mapSavedLocal'));return}imgNote(st,tr('mapSaving'));imgNote(st,tr(await pubMap(m)||'mapSaved'))}
+// devuelve la clave del error, o nada si salió bien
+async function pubMap(m){try{initOnline();const id=who.id||myPk,rl=await writeRelays(id);
+    const ev=await signReal({kind:MAPK,created_at:m.at,tags:[['d','wormstr-map:'+m.d],['t','wormstr-map'],['title',m.n],['alt','Wormstr custom map']],content:m.img});
+    if(ev.pubkey!==id)throw new Error('pubkey');await Promise.any(pool.publish(rl,ev));return null}
+  catch(e){console.warn('map',e);return e&&e.message==='reconnect'?'mapReconn':'mapLocalOnly'}}
+async function delMyMap(st){const mm=curMy&&myMaps().find(x=>x.d===curMy);if(!mm||!confirm(tr('mapDelQ',mm.n)))return;
+  const t={d:mm.d,n:mm.n,img:'',at:Math.max(now(),mm.at+1)};putMap(mm.own,t);curMy=null;customMask=null;mapSel[st]=MAPS[0].id;renderMaps();$(noteSel(st)).textContent=tr('mapDeleted');
+  if(mm.own!=='guest'&&mm.own===mapOwner())pubMap(t)}
+// al entrar con Nostr se traen los mapas guardados en tus relays
+async function loadMyMaps(id){if(!id||!pool||mapsFor===id)return;mapsFor=id;
+  try{const rl=[...new Set([...relays,...await writeRelays(id)])],evs=await pool.querySync(rl,{kinds:[MAPK],authors:[id],'#t':['wormstr-map']},{maxWait:5000});let ch=false;
+    for(const e of evs){const dt=(e.tags.find(t=>t[0]==='d')||[])[1]||'';if(e.pubkey!==id||!dt.startsWith('wormstr-map:'))continue;
+      const img=typeof e.content==='string'&&e.content.length<48000&&decodeMask(e.content)?e.content:'';
+      if(putMap(id,{d:dt.slice(12,40),n:cleanMapName((e.tags.find(t=>t[0]==='title')||[])[1])||tr('mapN',1),img,at:e.created_at}))ch=true}
+    if(ch)renderMaps()}catch(e){console.warn('maps',e);mapsFor=null}}
 for(const b of document.querySelectorAll('#rivalSeg button'))b.addEventListener('click',()=>{rival=+b.dataset.r;for(const o of document.querySelectorAll('#rivalSeg button'))o.classList.toggle('on',o===b);
   const n=$('#n1'),RV=['Rival'],CP=['Compu','CPU'];if(rival&&RV.includes(n.value))n.value=tr('cpu');if(!rival&&CP.includes(n.value))n.value=tr('rival')});
 for(const[id,k]of[['#segSz','L'],['#segSzO','O']])for(const b of document.querySelectorAll(id+' button'))b.addEventListener('click',()=>{sizeSel[k]=+b.dataset.z;for(const o of document.querySelectorAll(id+' button'))o.classList.toggle('on',o===b);drawMapPrev(k)});
@@ -1684,12 +1724,12 @@ function guestKey(){let sk=null;try{sk=localStorage.getItem('wormstr_sk')}catch(
   const b=NT.utils.hexToBytes(sk);myPk=NT.getPublicKey(b);signer=t=>Promise.resolve(NT.finalizeEvent(t,b));
   who={local:true,name:null};renderWho();$('#avatar').removeAttribute('src')}
 let who=null;
-function renderWho(){const on=!!who&&!who.local;$('#nip07').textContent=tr(on?'useGuest':'useExt');$('#nip07').hidden=!on&&!window.nostr;$('#remoteBtn').hidden=on;
+function renderWho(){const on=!!who&&!who.local;renderMaps();$('#nip07').textContent=tr(on?'useGuest':'useExt');$('#nip07').hidden=!on&&!window.nostr;$('#remoteBtn').hidden=on;
   $('#whoName').textContent=!who?tr('guest'):who.name||(who.local?tr('guest'):tr('connected'));$('#whoNpub').textContent=myPk?short(who&&who.id||myPk)+(who&&who.local?tr('localKey'):who&&who.id?tr('viaRemote'):''):tr('genKey')}
 setTimeout(renderWho,1500); // las extensiones a veces inyectan window.nostr tarde
 async function loadProfile(pk){if(!pool)return;try{
   const p=await pool.get(relays,{kinds:[0],authors:[pk]},{maxWait:3000});const m=p&&parse(p);if(!m||!who||(who.id||myPk)!==pk)return;
-  const nm=m.display_name||m.name;if(nm){who.name=String(nm);renderWho();$('#onName').value=String(nm).slice(0,12)}if(typeof m.picture==='string'&&/^https:\/\//.test(m.picture))$('#avatar').src=m.picture}catch(e){}}
+  const nm=m.display_name||m.name;if(nm){who.name=String(nm);renderWho();if(!teamNames.onName)$('#onName').value=String(nm).slice(0,12)}if(typeof m.picture==='string'&&/^https:\/\//.test(m.picture))$('#avatar').src=m.picture}catch(e){}finally{if(who&&!who.local&&(who.id||myPk)===pk)loadMyMaps(pk)}}
 async function useExt(){
   if(!window.nostr){nstat(tr('noExt'));return false}
   try{myPk=await window.nostr.getPublicKey();signer=t=>window.nostr.signEvent(t);who={local:false,name:null};renderWho();nstat('');store.set('wormstr_ext',1);store.set('wormstr_remote',null);
@@ -1856,7 +1896,7 @@ function onGame(ev){
   if(c.t==='back'){banner(tr('rivalBack'));if(state==='aim'&&ctrl()==='remote')timer=Math.max(timer,25);return}
   if(c.t==='shot'||c.t==='end'||c.t==='gx')addHist(c,ev.pubkey);
   else if(c.t==='gm'&&c.n===net.turn&&ev.pubkey===curPk()&&isFinite(c.x)&&isFinite(c.y)){const g=projs.find(q=>q.puppet&&q.k===(c.k|0));if(g)g.tg={x:+c.x,y:+c.y,h:+c.h||0}}
-  else if(c.t==='mv'&&c.n===net.turn&&ev.pubkey===curPk()&&isFinite(c.x)&&isFinite(c.y)){net.tgt={x:+c.x,y:+c.y,f:c.f<0?-1:1,a:+c.a||0,w:c.w|0,tx:+c.tx,ty:+c.ty,rx:isFinite(c.rx)?+c.rx:null,ry:+c.ry,j:c.j?1:0,ro:isFinite(c.ro)?+c.ro:0};if(typeof c.u==='number'){const v=units[c.u];if(v&&v.team===turnTeam&&!v.dead)setActive(v)}if(c.fl&&active){active.flipT=.75;active.flipD=c.f<0?-1:1}}
+  else if(c.t==='mv'&&c.n===net.turn&&ev.pubkey===curPk()&&isFinite(c.x)&&isFinite(c.y)){net.tgt={x:+c.x,y:+c.y,f:c.f<0?-1:1,a:+c.a||0,w:c.w|0,tx:+c.tx,ty:+c.ty,rx:isFinite(c.rx)?+c.rx:null,ry:+c.ry,j:c.j?1:0,c:c.c?TT:0,ro:isFinite(c.ro)?+c.ro:0};if(typeof c.u==='number'){const v=units[c.u];if(v&&v.team===turnTeam&&!v.dead)setActive(v)}if(c.fl&&active){active.flipT=.75;active.flipD=c.f<0?-1:1}}
 }
 // el anfitrión arranca cuando se completa la partida
 function startHosted(){net.started=true;clearInterval(net.hb);clearTimeout(net.joinT);const P=[{...net.info,pk:myPk},...net.joined.slice(0,net.np-1)];
@@ -2075,9 +2115,9 @@ setInterval(()=>{if(pool&&!$('#paneO').hidden)renderOpens()},30000);
   if(!(rm&&useRemote(rm))&&store.get('wormstr_ext')){for(let i=0;i<30&&!window.nostr;i++)await new Promise(r=>setTimeout(r,100));await useExt()}
   renderOpens();checkResume()})();
 function setLang(l){if(l===LANG||!LANGS[l])return;LANG=l;try{localStorage.setItem('wormstr_lang',l)}catch(e){}applyStatic();localize();renderPick();renderMaps();renderWho();renderBN();if(pool)renderOpens();
-  const n=$('#n1');if(rival&&['Compu','CPU'].includes(n.value))n.value=tr('cpu');for(const i of[2,3]){const m=$('#n'+i);if(aiOf[i]&&['Compu','CPU'].includes(m.value))m.value=tr('cpu')}if(customMask&&mapSel.L==='imagen')$('#mapNote').innerHTML=esc(tr('usingImg'))+pickOther();if(teams.length)hud()}
+  const n=$('#n1');if(rival&&['Compu','CPU'].includes(n.value))n.value=tr('cpu');for(const i of[2,3]){const m=$('#n'+i);if(aiOf[i]&&['Compu','CPU'].includes(m.value))m.value=tr('cpu')}if(customMask&&mapSel.L==='imagen')imgNote('L');if(teams.length)hud()}
 $('#lang').addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(b)setLang(b.dataset.lang)});
-renderWho();renderBN();for(const i of[2,3])$('#n'+i).value=tr('cpu');
+renderWho();renderBN();for(const i of[2,3])if(!teamNames['n'+i])$('#n'+i).value=tr('cpu');
 
 renderPick();renderMaps();buildWorld(MAPS[0]);prewarm();
 if(qs.get('debug'))window.wcrate=(kind,x,y)=>{spawnCrate();const c=crates[crates.length-1];c.kind=kind;c.x=x;c.y=y??-30;c.m.remove(c.box);c.box=new THREE.Mesh(projGeo(kind===-1?'crateHp':kind<0?'crateU':'crate'),MATV);c.m.add(c.box);return c.id};
@@ -2095,16 +2135,16 @@ function humanAim(u,dt){const w=WEAP[wi],lock=false;
   if(u.rope||(u.ropeAir&&!u.grounded)){u.rin={l:keys.l,r:keys.r,u:keys.u,d:keys.d};if(!u.rope){if(keys.u)u.aim=Math.min(1.5,u.aim+dt*1.4);if(keys.d)u.aim=Math.max(-1.5,u.aim-dt*1.4);if(keys.l^keys.r)u.facing=keys.r?1:-1}sendMv(u,dt);return}
   if(w.kind==='target'){const s=420*dt;if(keys.l)tgt.x-=s;if(keys.r)tgt.x+=s;if(keys.u)tgt.y-=s;if(keys.d)tgt.y+=s;tgt.x=clamp(tgt.x,15,W-15);tgt.y=clamp(tgt.y,-200,WATER-10)}
   else{if(keys.l^keys.r){if(lock)u.facing=keys.r?1:-1;else walk(u,keys.r?1:-1,dt)}if(keys.u)u.aim=Math.min(1.5,u.aim+dt*1.4);if(keys.d)u.aim=Math.max(-1.5,u.aim-dt*1.4)}
-  if(charging&&keys.f){power=Math.min(1,power+dt/1.3);if(power>=1)fire()}
+  if(charging&&keys.f){power=Math.min(1,power+dt/1.3);if(power>=1)fire()}else if(charging)fire() // si se perdió el soltar (cambio de ventana), dispara igual y el reloj no queda congelado
   if(state==='aim')sendMv(u,dt)}
-function sendMv(u,dt){if(!net)return;net.mvT-=dt;const k=[beamRot,u.jin&&u.jin.u?1:0,units.indexOf(u),u.x.toFixed(1),u.y.toFixed(1),u.facing,u.aim.toFixed(2),wi,tgt.x|0,tgt.y|0,u.rope?1:0].join();
-  if(net.mvT<=0&&(k!==net.last||net.flip)){net.mvT=u.rope||u.jet||!u.grounded?.12:.25;net.last=k;const m={t:'mv',n:net.turn,ro:beamRot,u:units.indexOf(u),x:+u.x.toFixed(1),y:+u.y.toFixed(1),f:u.facing,a:+u.aim.toFixed(3),w:wi,tx:tgt.x|0,ty:tgt.y|0};
+function sendMv(u,dt){if(!net)return;net.mvT-=dt;const k=[beamRot,u.jin&&u.jin.u?1:0,units.indexOf(u),u.x.toFixed(1),u.y.toFixed(1),u.facing,u.aim.toFixed(2),wi,tgt.x|0,tgt.y|0,u.rope?1:0,charging?1:0].join();
+  if(net.mvT<=0&&(k!==net.last||net.flip)){net.mvT=u.rope||u.jet||!u.grounded?.12:.25;net.last=k;const m={t:'mv',n:net.turn,ro:beamRot,u:units.indexOf(u),x:+u.x.toFixed(1),y:+u.y.toFixed(1),f:u.facing,a:+u.aim.toFixed(3),w:wi,tx:tgt.x|0,ty:tgt.y|0};if(charging)m.c=1;
     if(u.rope){m.rx=+u.rope.ax.toFixed(1);m.ry=+u.rope.ay.toFixed(1)}if(u.jet&&u.jin&&u.jin.u)m.j=1;if(net.flip){m.fl=1;net.flip=0}send(m,true)}}
 // mientras vuela lo que disparaste podés escapar caminando o saltando
 function retreat(u,dt){if(u.rope){u.rin={};return}if(keys.l^keys.r)walk(u,keys.r?1:-1,dt);sendMv(u,dt)}
 function follow(u,dt,force){const t=net.tgt;if(!t||(!force&&!u.grounded))return;const k=Math.min(1,dt*10);u.x+=(t.x-u.x)*k;u.y+=(t.y-u.y)*k;u.facing=t.f;u.vx=u.vy=0;u.grounded=true;if(force)u.aim=t.a}
 function remoteAim(u,dt){
-  timer=Math.max(0,timer-dt);if(timer<=0){if(!net.idle&&!replaying)banner(tr('waitP',teams[turnTeam].name),net.spect?'':tr(multi()?'waitOut':'waitWin'));net.idle+=dt;if(net.idle>60&&!replaying){rivalGone();if(!multi()||state==='over')return}}
+  if(!(net.tgt&&net.tgt.c&&TT-net.tgt.c<4))timer=Math.max(0,timer-dt); // el rival está cargando un disparo: el reloj se congela (como mucho 4 s por si se cortó)if(timer<=0){if(!net.idle&&!replaying)banner(tr('waitP',teams[turnTeam].name),net.spect?'':tr(multi()?'waitOut':'waitWin'));net.idle+=dt;if(net.idle>60&&!replaying){rivalGone();if(!multi()||state==='over')return}}
   const sh=net.queue.find(c=>c.n===net.turn&&(c.k|0)===shotK&&c.pk===curPk());
   if(sh){net.queue=net.queue.filter(c=>c!==sh);net.tgt=null;netRp=Array.isArray(sh.rp)&&sh.rp.length===5&&sh.rp.every(v=>isFinite(v))?sh.rp.map(Number):null;if(isFinite(sh.ro))beamRot=+sh.ro;applySnap(sh.snap);wi=clamp(sh.w|0,0,WEAP.length-1);power=clamp(+sh.p||0,0,1);if(isFinite(sh.tx)&&isFinite(sh.ty)){tgt.x=+sh.tx;tgt.y=+sh.ty}hud();fire()}
   else if(endOf()||net.gone.has(curPk()))toSettle();
@@ -2114,8 +2154,8 @@ function step(dt){
   if(jumpPend>0&&(jumpPend-=dt)<=0){jumpPend=0;jump()}
   if(state==='aim'){const u=active,c=ctrl();
     if(u.dead){if(c!=='remote'||endOf()||net.gone.has(curPk()))toSettle()}
-    else if(c==='me'){timer-=dt;if(timer<=0)toSettle();else humanAim(u,dt)}
-    else if(c==='ai'){timer-=dt;if(timer<=0)toSettle();else aiStep(u,dt)}
+    else if(c==='me'){if(!charging)timer-=dt;if(timer<=0)toSettle();else humanAim(u,dt)}
+    else if(c==='ai'){if(!charging)timer-=dt;if(timer<=0)toSettle();else aiStep(u,dt)}
     else remoteAim(u,dt)}
   if(state==='flying'&&active&&!active.dead){const c=ctrl();if(c==='me'&&!turnLost&&!projs.some(q=>q.w.kind==='guided'))retreat(active,dt);else if(c==='remote'&&net&&!replaying)follow(active,dt,false)}
   for(const u of units)updateUnit(u,dt);

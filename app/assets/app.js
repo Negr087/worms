@@ -33,22 +33,41 @@
 
   // Aviso de versión nueva: se consulta el relay de Zapstore por las versiones de app.wormstr firmadas por el desarrollador
   // (así nadie puede falsificar el aviso). Solo aparece en el menú, nunca en medio de una partida.
+  // "Actualizar" baja el APK ahí mismo y abre el instalador de Android (la parte nativa comprueba hash y firma).
   const DEV='20d29810d6a5f92b045ade02ebbadc9036d741cc686b00415c42b4236fe4ad2f',APPID='app.wormstr',STORE='https://zapstore.dev/apps/app.wormstr';
   const UPD_RELAY=new URLSearchParams(location.search).get('updrelay')||'wss://relay.zapstore.dev';
-  let updLast=0,updNew=null,updSkip=0,updT=null;
-  const es=()=>(document.documentElement.lang||'es')!=='en';
-  async function checkUpd(){const NT=window.NostrTools;if(!AppP||!NT||Date.now()-updLast<6*3600e3)return;updLast=Date.now();
+  const Upd=Cap&&(Cap.registerPlugin?Cap.registerPlugin('Updater'):Cap.Plugins&&Cap.Plugins.Updater);
+  let updLast=0,updNew=null,updSkip=0,updT=null,updBusy=false,updPerm=false;
+  const es=()=>(document.documentElement.lang||'es')!=='en',tx=(a,b)=>es()?a:b;
+  const tag=(e,k)=>(e.tags.find(t=>t[0]===k)||[])[1];
+  async function checkUpd(){const NT=window.NostrTools;if(!AppP||!NT||updBusy||Date.now()-updLast<6*3600e3)return;updLast=Date.now();
     try{const info=await AppP.getInfo(),mine=parseInt(info.build,10)||0,pool=new NT.SimplePool();
-      const evs=await pool.querySync([UPD_RELAY],{kinds:[30063],authors:[DEV],'#i':[APPID]},{maxWait:6000});try{pool.close([UPD_RELAY])}catch(e){}
-      let best=null;for(const e of evs){if(e.pubkey!==DEV)continue;const g=k=>(e.tags.find(t=>t[0]===k)||[])[1],code=parseInt(g('version_code'),10),ch=g('c')||'main';
-        if(ch==='main'&&code>mine&&(!best||code>best.code))best={code,ver:String(g('version')||'').slice(0,20)}}
-      if(best&&best.code>updSkip){updNew=best;waitMenu()}}catch(e){console.warn('upd',e)}}
-  function waitMenu(){clearTimeout(updT);if(!updNew)return;const busy=on('#hud')||[...document.querySelectorAll('.screen.on')].some(el=>el.id!=='setup');if(busy||!on('#setup')){updT=setTimeout(waitMenu,3000);return}showUpd()}
+      try{const evs=await pool.querySync([UPD_RELAY],{kinds:[30063],authors:[DEV],'#i':[APPID]},{maxWait:6000});
+        let best=null;for(const e of evs){if(e.pubkey!==DEV)continue;const code=parseInt(tag(e,'version_code'),10),ch=tag(e,'c')||'main';
+          if(ch==='main'&&code>mine&&(!best||code>best.code))best={code,ver:String(tag(e,'version')||'').slice(0,20),ids:e.tags.filter(t=>t[0]==='e'&&/^[0-9a-f]{64}$/.test(t[1]||'')).map(t=>t[1])}}
+        if(!best||best.code<=updSkip)return;
+        // el archivo de esa versión: URL del APK y su SHA-256, también firmados por el desarrollador
+        if(best.ids.length){const fs=await pool.querySync([UPD_RELAY],{ids:best.ids.slice(0,10)},{maxWait:6000});
+          for(const f of fs){const url=tag(f,'url')||'',x=tag(f,'x')||'';if(f.pubkey===DEV&&f.kind===3063&&/\.apk$/i.test(url)&&/^[0-9a-f]{64}$/.test(x)&&(parseInt(tag(f,'version_code'),10)||best.code)===best.code){best.url=url;best.sha=x;break}}}
+        updNew=best;waitMenu()}finally{try{pool.close([UPD_RELAY])}catch(e){}}}catch(e){console.warn('upd',e)}}
+  function waitMenu(){clearTimeout(updT);if(!updNew)return;const busy=on('#hud')||[...document.querySelectorAll('.screen.on')].some(el=>el.id!=='setup'&&el.id!=='updM');if(busy||!on('#setup')){updT=setTimeout(waitMenu,3000);return}showUpd()}
+  function card(title,text,go,no){$('#updT').textContent=title;$('#updP').textContent=text;const g=$('#updGo'),n=$('#updNo');g.hidden=!go;n.hidden=!no;if(go)g.textContent=go;if(no)n.textContent=no;g.disabled=false}
   function showUpd(){let m=$('#updM');if(!m){m=document.createElement('div');m.id='updM';m.className='screen';m.innerHTML='<div class="card" style="max-width:420px;text-align:center"><h2 id="updT"></h2><p id="updP" class="sub" style="margin:10px 0 16px"></p><button id="updGo" class="big"></button><button id="updNo" class="ghost"></button></div>';document.body.appendChild(m);
-      $('#updGo').addEventListener('click',()=>{closeUpd();location.href=STORE});$('#updNo').addEventListener('click',()=>{updSkip=updNew?updNew.code:updSkip;closeUpd()})}
-    $('#updT').textContent=es()?'¡Hay una versión nueva!':'A new version is out!';
-    $('#updP').textContent=es()?`Wormstr ${updNew.ver} ya está en Zapstore. Actualizá para tener las últimas mejoras y seguir jugando online con todos.`:`Wormstr ${updNew.ver} is on Zapstore. Update to get the latest improvements and keep playing online with everyone.`;
-    $('#updGo').textContent=es()?'Actualizar':'Update';$('#updNo').textContent=es()?'Más tarde':'Later';m.classList.add('on')}
-  function closeUpd(){const m=$('#updM');if(m)m.classList.remove('on');updNew=null}
-  if(AppP){setTimeout(checkUpd,2500);AppP.addListener('resume',()=>setTimeout(checkUpd,1500))}
+      $('#updGo').addEventListener('click',()=>{const k=$('#updGo').dataset.k;if(k==='store'){closeUpd();location.href=STORE}else if(k==='perm'){updPerm=true;Upd.openSettings().catch(()=>{})}else doUpd()});
+      $('#updNo').addEventListener('click',()=>{if(updBusy)return;updSkip=updNew?updNew.code:updSkip;closeUpd()})}
+    const inApp=!!(Upd&&updNew.url&&updNew.sha);
+    card(tx('¡Hay una versión nueva!','A new version is out!'),tx(`Wormstr ${updNew.ver} ya está disponible. Actualizá para tener las últimas mejoras y seguir jugando online con todos.`,`Wormstr ${updNew.ver} is out. Update to get the latest improvements and keep playing online with everyone.`),tx('Actualizar','Update'),tx('Más tarde','Later'));
+    $('#updGo').dataset.k=inApp?'install':'store';m.classList.add('on')}
+  async function doUpd(){if(updBusy||!updNew)return;updBusy=true;updPerm=false;const g=$('#updGo');g.disabled=true;$('#updNo').hidden=true;
+    card(tx('Actualizando…','Updating…'),tx('Bajando la versión nueva…','Downloading the new version…'));let lis=null;
+    try{lis=await Upd.addListener('progress',p=>{if(p&&p.pct>=0)$('#updP').textContent=tx('Bajando la versión nueva… ','Downloading the new version… ')+p.pct+'%'})}catch(e){}
+    try{const r=await Upd.install({url:updNew.url,sha256:updNew.sha});
+      if(r&&r.status==='permission'){card(tx('Falta un permiso','One more step'),tx('Para instalar la versión nueva, Android te pide que dejes a Wormstr instalar apps. Activá «Permitir de esta fuente» y volvé: la instalación sigue sola.','To install the new version, Android needs you to allow Wormstr to install apps. Turn on “Allow from this source” and come back: the install continues by itself.'),tx('Dar permiso','Allow'),tx('Más tarde','Later'));$('#updGo').dataset.k='perm'}
+      else{card(tx('¡Listo!','Done!'),tx('Confirmá la instalación en el cartel de Android. Wormstr se va a cerrar y abrir con la versión nueva.','Confirm the install in the Android prompt. Wormstr will close and reopen with the new version.'),null,tx('Cerrar','Close'));updNew=null}}
+    catch(e){console.warn('upd',e);card(tx('No se pudo actualizar','The update failed'),tx('No se pudo bajar o comprobar la versión nueva. Probá de nuevo o actualizá desde Zapstore.','The new version could not be downloaded or verified. Try again or update from Zapstore.'),tx('Abrir Zapstore','Open Zapstore'),tx('Más tarde','Later'));$('#updGo').dataset.k='store'}
+    finally{updBusy=false;try{lis&&lis.remove()}catch(e){}}}
+  function closeUpd(){if(updBusy)return;const m=$('#updM');if(m)m.classList.remove('on');updNew=null;updPerm=false}
+  // al volver de dar el permiso sigue la instalación (el APK ya quedó bajado)
+  async function onResume(){if(updPerm&&updNew&&on('#updM')){let ok=false;try{ok=(await Upd.canInstall()).value}catch(e){}if(ok){doUpd();return}}setTimeout(checkUpd,1500)}
+  if(AppP){setTimeout(checkUpd,2500);AppP.addListener('resume',onResume)}
 })();

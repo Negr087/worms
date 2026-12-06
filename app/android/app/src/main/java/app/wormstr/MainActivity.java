@@ -11,6 +11,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(UpdaterPlugin.class);
         super.onCreate(savedInstanceState);
         // la pantalla no se apaga mientras la app está abierta (los turnos online pueden tardar)
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);

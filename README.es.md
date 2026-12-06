@@ -36,7 +36,7 @@ La carpeta `app/` empaqueta el mismo `index.html` como app Android con [Capacito
 - El botón atrás de Android cierra lo que esté abierto, pausa en partida y desde el menú manda la app al fondo.
 - Se oculta el botón NIP-07 (en Android no hay extensiones); se entra con firmador remoto (Amber, Primal…) o como invitado.
 - Los links externos (njump, `nostrconnect://`) se abren afuera de la app.
-- **Aviso de actualización:** al abrir (y al volver después de un rato) consulta `wss://relay.zapstore.dev` por las versiones de `app.wormstr` (kind 30063) firmadas por la npub del desarrollador. Si hay una más nueva que el versionCode instalado, el menú muestra "¡Hay una versión nueva!" con un botón a Wormstr en Zapstore. Nunca en medio de una partida.
+- **Aviso de actualización:** al abrir (y al volver después de un rato) consulta `wss://relay.zapstore.dev` por las versiones de `app.wormstr` (kind 30063) firmadas por la npub del desarrollador. Si hay una más nueva que el versionCode instalado, el menú muestra "¡Hay una versión nueva!". Nunca en medio de una partida. "Actualizar" baja el APK ahí mismo (la URL y el SHA-256 salen del evento del archivo de esa versión, kind 3063, también firmado por el desarrollador), comprueba el hash y que esté firmado con la misma clave que la app instalada, y abre el instalador de Android, el mismo cartel que muestra Zapstore. La primera vez Android pide permitir que Wormstr instale apps; después de darlo, la instalación sigue sola. Si algo falla, ofrece abrir Zapstore.
 
 Dentro de la app, el aviso de "versión más nueva" pide actualizar la app en vez de recargar. Los jugadores de la app y de la web juegan juntos mientras tengan la misma versión del protocolo.
 
@@ -48,15 +48,15 @@ npm run apk:debug   # APK de prueba
 npm run apk         # APK final firmado en app/dist/wormstr-<versión>.apk
 ```
 
-La versión sale de `app/package.json` (`1.2.3` → versionCode `10203`). La clave de firma nunca está en el repo: Gradle lee `~/Android/wormstr-firma/keystore.properties` (o la ruta de `WORMSTR_KEYSTORE_PROPS`) y sin ella no arma el APK final. Si se pierde esa clave, no hay más actualizaciones para la misma app. `npm run icons` regenera el ícono y la pantalla de inicio desde `logo.png`.
+La versión sale de `app/package.json` (`1.2.3` → versionCode `10203`) y se ve al pie del menú (`Wormstr v1.2.3` en `index.html`; el armado falla si no coinciden). La clave de firma nunca está en el repo: Gradle lee `~/Android/wormstr-firma/keystore.properties` (o la ruta de `WORMSTR_KEYSTORE_PROPS`) y sin ella no arma el APK final. Si se pierde esa clave, no hay más actualizaciones para la misma app. `npm run icons` regenera el ícono y la pantalla de inicio desde `logo.png`.
 
 **Publicar:** el APK se adjunta a una release de GitHub y se publica en [Zapstore](https://zapstore.dev) con `zsp`, que lee `zapstore.yaml`. Está en https://zapstore.dev/apps/app.wormstr.
 
 ## Modos
 
 - **Mismo celu:** de 2 a 4 equipos de 2 a 6 bichos que se pasan el dispositivo. Cada equipo puede ser una persona o la compu.
-- **Turno y muerte súbita:** cada turno dura 30, 45, 60 o 90 s, y la muerte súbita empieza en el turno 10, 20 o 30, o nunca. Se eligen al armar la partida, también online.
-- **Nombres:** el jugador 1 arranca sin nombre ("Yo" si lo dejás vacío). En cada equipo, "Nombres de los bichos" deja ponerle nombre a cada uno (vacío = al azar). Se guardan en el navegador y online viajan en `open`/`join`.
+- **Turno y muerte súbita:** cada turno dura 30, 45, 60 o 90 s, y la muerte súbita empieza en el turno 10, 20 o 30, o nunca. Se eligen al armar la partida, también online. Cuando empezás a cargar un disparo el reloj se frena, así un disparo empezado con poco tiempo siempre sale.
+- **Nombres:** el jugador 1 arranca sin nombre ("Yo" si lo dejás vacío). En cada equipo, "Nombres de los bichos" deja ponerle nombre a cada uno (vacío = al azar). Se guardan en el navegador (los nombres de los equipos también) y online viajan en `open`/`join`.
 - **Energía:** cada bicho arranca con 100, 150 o 200 (se elige al armar la partida, también online).
 - **Contra la compu:** en "Jugador 2 es" (o en cada equipo extra) elegí *Compu fácil* o *Compu difícil*. La IA simula cientos de tiros (bazuca, granada, escopeta) con el viento del turno y elige el mejor; la fácil le agrega error.
   - **Compus aliadas:** con dos o más compus aparece la opción de aliarlas. No se atacan entre sí (llevan 🤝 en el marcador) y ganan juntas.
@@ -148,6 +148,8 @@ Huerta, Hormiguero (túneles), Montaña, Cueva (con techo), Archipiélago, Basur
 
 **Tamaño:** Normal (2000×1000) o Grande (3000×1300, más lugar para 3-4 equipos o muchos bichos). Se elige al armar la partida, también online. Los mapas de imagen siempre son Normal.
 
+**Mis mapas:** un mapa de imagen se puede guardar con nombre ("Guardar en Mis mapas" en el editor) y aparece como un mapa más en la lista. Siempre queda en el dispositivo; si entraste con Nostr, también se publica en tus relays como evento NIP-78 (kind 30078, `d=wormstr-map:<id>`, tag `t=wormstr-map`, la máscara en `content`), así aparece en cualquier celu o navegador donde entres con la misma identidad. Borrarlo publica el mismo evento vacío. Hasta 20 mapas.
+
 Todo se dibuja con código, sin archivos de imagen: ruido suave y capas onduladas en la tierra, luz desde arriba a la izquierda que redondea los bordes, sombra bajo el pasto y detalles incrustados de cada mapa (vetas de lava, cráteres, monedas, granas…). Arriba de los botones hay una **vista previa** del mapa elegido: es exactamente el terreno que va a tocar (la partida usa esa misma semilla), y 🎲 genera otro. También podés subir una imagen, en el modo local y online. Se abre una vista previa donde elegís qué es tierra (lo oscuro, lo claro o lo no transparente) y movés una barra para decidir dónde corta; marrón es tierra y celeste es aire. Después se puede volver a ajustar con "Ajustar".
 
 ## Rendimiento
@@ -184,7 +186,7 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 | 27171 (efímero) | `emo` | jugador | índice de emote o frase rápida |
 | 27171 (efímero) | `chat` | jugador o espectador | texto (hasta 140), nombre y `proof` opcional |
 | 27171 (efímero) | `zap` | jugador o espectador | se pagó un zap: a quién (`to`), sats (`a`), mensaje (`m`), nombre. Es solo un aviso; el recibo es el de NIP-57 |
-| 27171 (efímero) | `mv` | jugador de turno | posición, puntería, arma y punto elegido en vivo, 4 por segundo (también mientras escapa después de disparar; ~8 por segundo en el aire o con la soga). `u` es el bicho en juego. Con la soga lleva el punto de enganche (`rx`,`ry`), y `fl` marca una mortal |
+| 27171 (efímero) | `mv` | jugador de turno | posición, puntería, arma y punto elegido en vivo, 4 por segundo (también mientras escapa después de disparar; ~8 por segundo en el aire o con la soga). `u` es el bicho en juego. Con la soga lleva el punto de enganche (`rx`,`ry`), y `fl` marca una mortal. `c` = está cargando un disparo: los demás también frenan el reloj (4 s como mucho) |
 
 **Cómo se mantiene sincronizado:**
 - El terreno, la decoración, la posición inicial de los bichos, los nombres, el viento y las cajas salen de un RNG con la `seed` del `start`. Los dos clientes generan lo mismo. Durante la simulación no se usa el RNG, solo al empezar cada turno.

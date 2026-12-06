@@ -13,6 +13,8 @@ rep('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min
 rep('<script src="https://cdn.jsdelivr.net/npm/nostr-tools@2.26.1/lib/nostr.bundle.js"></script>','<script src="vendor/nostr.bundle.js"></script>');
 rep("import('https://cdn.jsdelivr.net/npm/nostr-tools@2.26.1/nip46/+esm')","import('./vendor/nip46.mjs')");
 rep('</body>','<script src="app.js"></script>\n</body>');
+// el número de versión del pie del menú tiene que ser el de la app
+const VER=JSON.parse(fs.readFileSync(path.join(APP,'package.json'),'utf8')).version;if(!html.includes(`>Wormstr v${VER}</p>`))throw new Error(`El pie del menú no dice Wormstr v${VER}: actualizalo en index.html`);
 fs.writeFileSync(path.join(WWW,'index.html'),html);
 
 const nm=p=>path.join(APP,'node_modules',p);
