@@ -36,6 +36,7 @@ La carpeta `app/` empaqueta el mismo `index.html` como app Android con [Capacito
 - El botón atrás de Android cierra lo que esté abierto, pausa en partida y desde el menú manda la app al fondo.
 - Se oculta el botón NIP-07 (en Android no hay extensiones); se entra con firmador remoto (Amber, Primal…) o como invitado.
 - Los links externos (njump, `nostrconnect://`) se abren afuera de la app.
+- **Aviso de actualización:** al abrir (y al volver después de un rato) consulta `wss://relay.zapstore.dev` por las versiones de `app.wormstr` (kind 30063) firmadas por la npub del desarrollador. Si hay una más nueva que el versionCode instalado, el menú muestra "¡Hay una versión nueva!" con un botón a Wormstr en Zapstore. Nunca en medio de una partida.
 
 Dentro de la app, el aviso de "versión más nueva" pide actualizar la app en vez de recargar. Los jugadores de la app y de la web juegan juntos mientras tengan la misma versión del protocolo.
 

@@ -36,6 +36,7 @@ The `app/` folder wraps the same `index.html` into an Android app with [Capacito
 - Android's back button closes whatever is open, pauses during a game and sends the app to the background from the menu.
 - The NIP-07 button is hidden (there are no extensions on Android); log in with a remote signer (Amber, Primal…) or as a guest.
 - External links (njump, `nostrconnect://`) open outside the app.
+- **Update notice:** on start (and when coming back after a while) it asks `wss://relay.zapstore.dev` for `app.wormstr` releases (kind 30063) signed by the developer's npub. If one is newer than the installed versionCode, the menu shows "A new version is out!" with a button to Wormstr on Zapstore. Never during a game.
 
 Inside the app the "newer version" notice says to update the app instead of reloading. App and web players can play together as long as they share the protocol version.
 
