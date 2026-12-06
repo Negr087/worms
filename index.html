@@ -267,7 +267,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <details><summary>Relays</summary><textarea id="relays" spellcheck="false"></textarea><button id="saveRelays" class="mini" data-i18n="saveRelays">Guardar y reconectar</button></details>
       <p id="netStatus" class="foot"></p>
     </div>
-    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.6</p>
+    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.7</p>
   </div>
 </div>
 
@@ -381,7 +381,7 @@ const LANGS={
     rmSent:'Revancha ofrecida, esperando respuesta…',rmOffer:n=>n+' quiere la revancha',rmAccept:'Aceptar revancha',rmJoining:'Uniéndote a la revancha…',rmNo:'El rival no respondió.',
     postBtn:'Publicar en Nostr',postTitle:'Publicar en Nostr',postGo:'Publicar',postSigning:'Firmando…',postRemote:'Aprobá la publicación en tu firmador…',postOk:'¡Publicado!',postSee:'Ver la nota',postFail:'No se pudo publicar.',postNeedLogin:'Para publicar con tu cuenta, entrá con una extensión o un firmador remoto (pestaña Online).',postReconnect:'Volvé a conectar el firmador remoto para poder publicar.',postNote:n=>'Se publica como nota pública en '+n+' relays.',
     postInvite:l=>'¿Quién se anima a una partida de Wormstr? 🐛💣 Artillería por turnos entre bichos, sobre Nostr.\n\n'+l+'\n\n#wormstr',
-    postWin:(r,a,n)=>'Le gané a '+r+' en Wormstr con mis '+a+' 💥 ('+n+' turnos)\n\n'+location.origin+'/\n\n#wormstr',postLose:(r,a,n)=>'Perdí contra '+r+' en Wormstr. Se viene la revancha 😤\n\n'+location.origin+'/\n\n#wormstr',
+    postWin:(r,a,n)=>'Le gané a '+r+' en Wormstr con mis '+a+' 💥 ('+n+' turnos)\n\n'+SITE+'/\n\n#wormstr',postLose:(r,a,n)=>'Perdí contra '+r+' en Wormstr. Se viene la revancha 😤\n\n'+SITE+'/\n\n#wormstr',
     close:'Cerrar',
     paused:'Pausa',keepPlaying:'Seguir jugando',leaveGame:'Abandonar partida',stopWatching:'Dejar de mirar',pausedLocal:'El juego está frenado.',pausedNet:'Online el juego sigue corriendo. Si abandonás, perdés la partida.',pausedSpect:'La partida sigue mientras tanto.',
     emotes:'Emotes',music:'Música',soundboard:'🔊 Botonera de sonidos',sbN:['Risa','Aplausos','Bocina','Grillos','Ba-dum-tss','Trompeta triste','Uuuh'],sbMine:'Tus sonidos',sbAdd:'Subir sonido',sbHint:'Subí un audio corto: se usan los primeros 2,5 s y lo escuchan todos los de la partida.',sbBad:'No se pudo leer ese audio.',sbFull:'Ya tenés 6 sonidos: borrá uno para subir otro.',sbAdded:n=>'Listo: «'+n+'» está en tus sonidos.',sbDelQ:n=>'¿Borrar «'+n+'»?',sbMineOne:'Mi sonido',soundTitle:'Sonido',walletTitle:'Billetera',volMus:'Música',volFx:'Efectos',sbOthers:'Escuchar la botonera de los demás',said:['¡GG!','¡Buena!','¡Uy!','¡Apurate!'],
@@ -417,7 +417,7 @@ const LANGS={
     rmSent:'Rematch offered, waiting for an answer…',rmOffer:n=>n+' wants a rematch',rmAccept:'Accept rematch',rmJoining:'Joining the rematch…',rmNo:'The opponent did not answer.',
     postBtn:'Post on Nostr',postTitle:'Post on Nostr',postGo:'Post',postSigning:'Signing…',postRemote:'Approve the post in your signer…',postOk:'Posted!',postSee:'See the note',postFail:'Could not post.',postNeedLogin:'To post with your account, log in with an extension or a remote signer (Online tab).',postReconnect:'Connect your remote signer again to be able to post.',postNote:n=>'It is posted as a public note on '+n+' relays.',
     postInvite:l=>'Who is up for a game of Wormstr? 🐛💣 Turn-based artillery between bugs, over Nostr.\n\n'+l+'\n\n#wormstr',
-    postWin:(r,a,n)=>'I beat '+r+' at Wormstr with my '+a+' 💥 ('+n+' turns)\n\n'+location.origin+'/\n\n#wormstr',postLose:(r,a,n)=>'I lost to '+r+' at Wormstr. Rematch incoming 😤\n\n'+location.origin+'/\n\n#wormstr',
+    postWin:(r,a,n)=>'I beat '+r+' at Wormstr with my '+a+' 💥 ('+n+' turns)\n\n'+SITE+'/\n\n#wormstr',postLose:(r,a,n)=>'I lost to '+r+' at Wormstr. Rematch incoming 😤\n\n'+SITE+'/\n\n#wormstr',
     close:'Close',
     paused:'Paused',keepPlaying:'Keep playing',leaveGame:'Leave game',stopWatching:'Stop watching',pausedLocal:'The game is paused.',pausedNet:'Online, the game keeps running. If you leave, you lose.',pausedSpect:'The game goes on meanwhile.',
     emotes:'Emotes',music:'Music',soundboard:'🔊 Soundboard',sbN:['Laugh','Applause','Air horn','Crickets','Ba-dum-tss','Sad trombone','Ooooh'],sbMine:'Your sounds',sbAdd:'Upload sound',sbHint:'Upload a short clip: the first 2.5 s are used and everyone in the game hears it.',sbBad:'That audio could not be read.',sbFull:'You already have 6 sounds: delete one to upload another.',sbAdded:n=>'Done: “'+n+'” is in your sounds.',sbDelQ:n=>'Delete “'+n+'”?',sbMineOne:'My sound',soundTitle:'Sound',walletTitle:'Wallet',volMus:'Music',volFx:'Effects',sbOthers:'Hear the other players’ soundboard',said:['GG!','Nice one!','Oops!','Hurry up!'],
@@ -442,6 +442,8 @@ const SIZES=[[2000,1000],[3000,1300]],NW=2000,NH=1000;
 let W=2000,H=1000,G=640;
 let TURN=45,SUDDEN=20;
 const TURNS=[30,45,60,90],SDS=[10,20,30,0],ttOf=c=>TURNS.includes(+c.tt)?+c.tt:45,sdOf=c=>SDS.includes(+c.sd)?+c.sd:20;
+// dirección pública del juego para los posts: en la app (https://localhost) o probando en local se usa la web
+const SITE=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname)?location.origin:'https://wormstr.vercel.app';
 const WALK=62,TS=500,PROTO=14,JETF=5,SELMAX=2,WRISE=36;
 let MAXHP=100,HPCAP=150;
 const hpOf=c=>[100,150,200].includes(+c.hp)?+c.hp:100;
@@ -1851,8 +1853,8 @@ async function remoteStart(){initOnline();if(!pool||net)return;$('#remote').hidd
   let p=store.get('wormstr_rmpend');if(!p||now()-p.at>600||!/^[0-9a-f]{64}$/.test(p.sk||'')){p={sk:hex(NT.generateSecretKey()),secret:hex(NT.generateSecretKey()).slice(0,16),at:now()};store.set('wormstr_rmpend',p)}
   if(p.bp)return rmFinish(p);
   rmStat(tr('rmLoading'));let m;try{m=await n46lib()}catch(e){rmStat(tr('rmFail'),true);return}
-  const img=location.origin+'/icons/favicon-192.png';
-  rmUri=m.createNostrConnectURI({clientPubkey:NT.getPublicKey(unhex(p.sk)),relays:R46,secret:p.secret,perms:['get_public_key','sign_event:'+PROOF_KIND,'sign_event:1'],name:'Wormstr',url:location.origin,image:img});
+  const img=SITE+'/icons/favicon-192.png';
+  rmUri=m.createNostrConnectURI({clientPubkey:NT.getPublicKey(unhex(p.sk)),relays:R46,secret:p.secret,perms:['get_public_key','sign_event:'+PROOF_KIND,'sign_event:1'],name:'Wormstr',url:SITE,image:img});
   $('#rmOpen').href=rmUri;
   try{if(!window.qrcode)await loadScript('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js');const q=qrcode(0,'L');q.addData(rmUri);q.make();$('#qr').innerHTML=q.createSvgTag({cellSize:4,margin:3,scalable:true})}catch(e){$('#qr').innerHTML=''}
   rmStat(tr('rmWait'));rmListen(p)}
@@ -1945,7 +1947,7 @@ async function createGame(sv){
   const open=()=>net&&net.gid===gid&&sendLobby({t:'open',v:PROTO,g:gid,...info,per,hp,sz,tt,sd,map,np,k:1+net.joined.length,pl:net.joined.map(j=>j.pk)});net.open=open;
   subGame(gid);renderRoster();await open();
   net.hb=setInterval(()=>withNet(()=>{if(net&&net.gid===gid&&!net.started)open()}),60000);
-  const link=location.origin+location.pathname+'?g='+gid+(qs.get('relay')?'&relay='+encodeURIComponent(qs.get('relay')):'');
+  const link=(SITE===location.origin?location.origin+location.pathname:SITE+'/')+'?g='+gid+(qs.get('relay')?'&relay='+encodeURIComponent(qs.get('relay')):'');
   $('#link').textContent=link;$('#waiting').hidden=false;$('#create').hidden=true;nstat(tr('published',relays.length))}
 async function joinGame(gid){fgNet();
   const o=opens.get(gid);if(!o)return;
