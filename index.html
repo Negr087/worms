@@ -93,6 +93,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .wind{display:flex;align-items:center;gap:6px;background:rgba(36,21,13,.8);border-radius:10px;padding:4px 8px;font-size:12px}
 .wbar{position:relative;width:80px;height:8px;background:#0006;border-radius:4px}.wbar::after{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:#fff9}
 #wfill{position:absolute;top:0;bottom:0;background:#9fe0ff;border-radius:4px}
+#btcT{font:800 11px Nunito,sans-serif;background:rgba(36,21,13,.8);border-radius:8px;padding:2px 8px;color:#ffd23f}#btcT .up{color:#7dff7a}#btcT .dn{color:#ff7a6a}
+#evFlash{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:9}#evFlash.on{animation:fl 1.1s ease-out}
 #water{font-size:11px;color:#9fe0ff;background:rgba(36,21,13,.8);border-radius:8px;padding:2px 8px}
 #water[hidden]{display:none}
 .right{display:grid;gap:6px;justify-items:end}
@@ -109,6 +111,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 #wmenu{position:absolute;right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 92px);display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:min(372px,calc(100vw - 20px));background:rgba(36,21,13,.94);border:2px solid var(--org);border-radius:16px;padding:8px}
 #wmenu.on{display:grid}
 #wmenu button{background:#3a2416;border-radius:10px;padding:8px 4px 6px;font:400 15px/1.1 'Lilita One',sans-serif;min-height:54px;border:2px solid transparent;text-align:center}
+#wmenu button .wic{display:block;font-size:20px;line-height:1;margin-bottom:3px}
 #wmenu button small{display:block;font:800 11px Nunito,sans-serif;color:var(--muted);margin-top:3px}
 #wmenu button.on{border-color:var(--org);background:#4a2e1b}
 #wmenu button.sp{color:#ffd23f}
@@ -190,6 +193,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
     <div class="mid">
       <div id="timer">45</div>
       <div class="wind"><span data-i18n="wind">Viento</span><div class="wbar"><i id="wfill"></i></div></div>
+      <div id="btcT" hidden></div>
       <div id="water" hidden data-i18n="water">Muerte súbita: sube el agua</div>
     </div>
     <div class="right">
@@ -233,6 +237,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <div class="row"><span data-i18n="szLbl">Tamaño</span><div class="seg" id="segSz"><button class="on" data-z="0" data-i18n="szNormal">Normal</button><button data-z="1" data-i18n="szBig">Grande</button></div></div>
       <div class="row"><span data-i18n="turnLbl">Turno</span><div class="seg" id="segT"><button data-v="30">30 s</button><button class="on" data-v="45">45 s</button><button data-v="60">60 s</button><button data-v="90">90 s</button></div></div>
       <div class="row"><span data-i18n="sdLbl">Muerte súbita</span><div class="seg" id="segSD"><button data-v="10">10</button><button class="on" data-v="20">20</button><button data-v="30">30</button><button data-v="0" data-i18n="never">Nunca</button></div></div>
+      <div class="row"><span data-i18n="btcLbl" data-i18n-title="btcTip" title="">Modo Bitcoin 📈📉</span><div class="seg" id="segBTC"><button class="on" data-v="1" data-i18n="yes">Sí</button><button data-v="0" data-i18n="no">No</button></div></div>
       <div class="row"><span data-i18n="hpLbl">Energía</span><div class="seg" id="segH"><button>100</button><button class="on">150</button><button>200</button></div></div>
       <div class="mrow"><span data-i18n="map">Mapa</span><div class="mprev"><canvas id="mprevL" width="200" height="100"></canvas><button data-reroll="L" data-i18n-aria="reroll" aria-label="Otro">🎲</button></div><div class="maps" id="mapsL"></div><small id="mapNote" style="color:var(--muted)"></small></div>
       <input type="file" id="imgIn" accept="image/*" hidden>
@@ -255,6 +260,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <div class="row"><span data-i18n="szLbl">Tamaño</span><div class="seg" id="segSzO"><button class="on" data-z="0" data-i18n="szNormal">Normal</button><button data-z="1" data-i18n="szBig">Grande</button></div></div>
       <div class="row"><span data-i18n="turnLbl">Turno</span><div class="seg" id="segTO"><button data-v="30">30 s</button><button class="on" data-v="45">45 s</button><button data-v="60">60 s</button><button data-v="90">90 s</button></div></div>
       <div class="row"><span data-i18n="sdLbl">Muerte súbita</span><div class="seg" id="segSDO"><button data-v="10">10</button><button class="on" data-v="20">20</button><button data-v="30">30</button><button data-v="0" data-i18n="never">Nunca</button></div></div>
+      <div class="row"><span data-i18n="btcLbl" data-i18n-title="btcTip" title="">Modo Bitcoin 📈📉</span><div class="seg" id="segBTCO"><button class="on" data-v="1" data-i18n="yes">Sí</button><button data-v="0" data-i18n="no">No</button></div></div>
       <div class="row"><span data-i18n="hpLbl">Energía</span><div class="seg" id="segHO"><button>100</button><button class="on">150</button><button>200</button></div></div>
       <div class="mrow"><span data-i18n="map">Mapa</span><div class="mprev"><canvas id="mprevO" width="200" height="100"></canvas><button data-reroll="O" data-i18n-aria="reroll" aria-label="Otro">🎲</button></div><div class="maps" id="mapsO"></div><small id="mapNoteO" style="color:var(--muted)"></small></div>
       <button id="create" class="big" data-i18n="create">Crear partida</button>
@@ -267,7 +273,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <details><summary>Relays</summary><textarea id="relays" spellcheck="false"></textarea><button id="saveRelays" class="mini" data-i18n="saveRelays">Guardar y reconectar</button></details>
       <p id="netStatus" class="foot"></p>
     </div>
-    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.7</p>
+    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.8</p>
   </div>
 </div>
 
@@ -364,7 +370,7 @@ const LANGS={
     hint:'← → / A D caminar · ↑ ↓ / W S apuntar · Espacio disparar · Enter saltar (2 veces: mortal) · Q armas (o su tecla) · Tab cambiar bicho · R girar ramita · Mouse: apuntá y clic (mantené para cargar) · clic derecho y arrastrá para mirar',
     sub:'Artillería por turnos entre bichos. Jugá en el mismo celu, contra la compu o desafiá a alguien por Nostr.',
     gpuWarn:'Tu navegador está dibujando sin la placa de video, así que el juego puede ir lento. En Chrome o Brave: Configuración → Sistema → activá «Usar aceleración de gráficos cuando esté disponible» y reiniciá el navegador. Si ya está activado, puede faltar el driver de video. Mientras tanto bajamos la calidad solos.',
-    teamOut:'Eliminado',tabLocal:'Mismo celu',p1:'Jugador 1',p2:'Jugador 2',p3:'Jugador 3',p4:'Jugador 4',nTeams:'Equipos',p2is:'Jugador 2 es',human:'Persona',cpuEasy:'Compu fácil',cpuHard:'Compu difícil',crateIn:'¡Caja!',nPlayersLbl:'Jugadores',nPlayers:(k,n)=>k+'/'+n+' jugadores',rosterTxt:(k,n,l)=>'Jugadores '+k+'/'+n+': '+l,missing:n=>n===1?'falta 1':'faltan '+n,inLobby:(h,k,n,l)=>'Estás en la partida de '+h+' ('+k+'/'+n+': '+l+'). Esperando que se complete…',full:'La partida ya se llenó.',leftGame:n=>n+' abandonó la partida',rmLeftOne:n=>n+' se fue.',bugNames:'Nombres de los bichos',bnRandom:'Al azar',bugN:n=>'Bicho '+n,surrender:'Rendirse',setTitle:'Configuración',setBtn:'⚙️ Ajustes',nwcConnect:'Conectar billetera',nwcOff:'Desconectar billetera',nwcSub:'Conectá tu billetera Lightning con Nostr Wallet Connect (NWC) para mandar zaps durante las partidas. Lo buscás en tu billetera como "Nostr Wallet Connect" o "conexión NWC".',nwcNeedLogin:'Primero conectate con Nostr (extensión o firmador remoto): los zaps salen a tu nombre.',nwcBad:'Eso no parece una conexión NWC (empieza con nostr+walletconnect://).',nwcChecking:'Probando la conexión…',nwcOk:b=>'✅ Billetera conectada'+(b!=null?' · saldo '+b+' sats':''),nwcSaved:'✅ Guardada (la billetera no respondió a la prueba, pero se va a usar igual).',nwcOn:'✅ Hay una billetera conectada. Se guarda solo en este navegador.',zapTitle:'⚡ Mandar un zap',zapPh:'Mensaje (opcional)',zapOther:'Otro',zapGo:'⚡ Zapear',zapWallet:'⚙️ Billetera',zapNoWallet:'Primero conectá tu billetera en ⚙️ Billetera.',zapPick:'Elegí a quién.',zapNoLn:'No tiene una dirección Lightning en su perfil de Nostr.',zapInvoice:'Pidiendo la factura…',zapPaying:'Pagando con tu billetera…',zapOk:n=>'⚡ ¡Listo! Mandaste '+n+' sats.',zapFail:m=>'No se pudo: '+m,zapSigning:'Firmando el pedido de zap…',zapNone:'No hay a quién zapear.',zapLine:(a,b,n)=>'⚡ '+a+' le mandó '+n+' sats a '+b,mentPh:'@ nombre, npub o nombre@dominio',mentNone:'No encontré a nadie con ese nombre.',mentSearch:'Buscando…',turnLbl:'Turno',sdLbl:'Muerte súbita',never:'Nunca',rotate:'Girar',szLbl:'Tamaño',szNormal:'Normal',szBig:'Grande',selBug:'Cambiar bicho',surrTitle:'¿Rendirse?',surrGo:'🏳️ Sí, me rindo',surrLocal:n=>n+' levanta la bandera blanca y pierde todos sus bichos.',surrNet:()=>'Perdés la partida y cuenta como derrota en el ranking.',surrBanner:n=>'🏳️ '+n+' se rinde',surrWhy:n=>n+' se rindió.',surrWait:'Te podés rendir en tu turno.',rmGone:'El rival se fue: no hay revancha.',imgMapName:'Imagen',imgTooBig:'La imagen es demasiado detallada para jugar online. Probá con otro corte o una imagen más simple.',imgNone:'Primero elegí una imagen.',reroll:'Otro mapa',imgEdTitle:'Tu mapa',imgEdSub:'Marrón es tierra y celeste es aire. Mové la barra hasta que quede como querés.',imgGround:'La tierra es',imgDark:'Lo oscuro',imgLight2:'Lo claro',imgOpaque:'Lo no transparente',imgCut:'Corte',imgUse:'Usar este mapa',imgPct:p=>p+'% de tierra',imgFull:'Casi no queda aire: puede que no entren todos los bichos.',imgAdjust:'Ajustar',allyLbl:'Compus aliadas',yes:'Sí',no:'No',allyWon:'¡Ganan las compus aliadas!',revenge:n=>'va por '+n+' 😠',chat:'Chat',chatSend:'Enviar',chatPh:'Escribí un mensaje…',spectator:'espectador',fallLost:'¡Se golpeó! Pierde el turno',crateTime:'+15 s',crateDbl:'¡Doble daño!',perTeam:'Bichos por equipo',hpLbl:'Energía',hpShort:'energía',map:'Mapa',play:'¡A jugar!',
+    teamOut:'Eliminado',btcLbl:'Modo Bitcoin 📈📉',btcTip:'Con el precio de Bitcoin en vivo: si baja 0,3 % hay terremoto o lluvia de meteoritos; si sube, caen refuerzos en paracaídas',btcDown:(c,p)=>'📉 ¡Bitcoin bajó '+c+'! ('+p+')',btcUp:(c,p)=>'📈 ¡Bitcoin subió '+c+'! ('+p+')',ev_quake:'¡TERREMOTO!',ev_meteor:'¡LLUVIA DE METEORITOS!',ev_para:'¡Llegan refuerzos en paracaídas!',tabLocal:'Mismo celu',p1:'Jugador 1',p2:'Jugador 2',p3:'Jugador 3',p4:'Jugador 4',nTeams:'Equipos',p2is:'Jugador 2 es',human:'Persona',cpuEasy:'Compu fácil',cpuHard:'Compu difícil',crateIn:'¡Caja!',nPlayersLbl:'Jugadores',nPlayers:(k,n)=>k+'/'+n+' jugadores',rosterTxt:(k,n,l)=>'Jugadores '+k+'/'+n+': '+l,missing:n=>n===1?'falta 1':'faltan '+n,inLobby:(h,k,n,l)=>'Estás en la partida de '+h+' ('+k+'/'+n+': '+l+'). Esperando que se complete…',full:'La partida ya se llenó.',leftGame:n=>n+' abandonó la partida',rmLeftOne:n=>n+' se fue.',bugNames:'Nombres de los bichos',bnRandom:'Al azar',bugN:n=>'Bicho '+n,surrender:'Rendirse',setTitle:'Configuración',setBtn:'⚙️ Ajustes',nwcConnect:'Conectar billetera',nwcOff:'Desconectar billetera',nwcSub:'Conectá tu billetera Lightning con Nostr Wallet Connect (NWC) para mandar zaps durante las partidas. Lo buscás en tu billetera como "Nostr Wallet Connect" o "conexión NWC".',nwcNeedLogin:'Primero conectate con Nostr (extensión o firmador remoto): los zaps salen a tu nombre.',nwcBad:'Eso no parece una conexión NWC (empieza con nostr+walletconnect://).',nwcChecking:'Probando la conexión…',nwcOk:b=>'✅ Billetera conectada'+(b!=null?' · saldo '+b+' sats':''),nwcSaved:'✅ Guardada (la billetera no respondió a la prueba, pero se va a usar igual).',nwcOn:'✅ Hay una billetera conectada. Se guarda solo en este navegador.',zapTitle:'⚡ Mandar un zap',zapPh:'Mensaje (opcional)',zapOther:'Otro',zapGo:'⚡ Zapear',zapWallet:'⚙️ Billetera',zapNoWallet:'Primero conectá tu billetera en ⚙️ Billetera.',zapPick:'Elegí a quién.',zapNoLn:'No tiene una dirección Lightning en su perfil de Nostr.',zapInvoice:'Pidiendo la factura…',zapPaying:'Pagando con tu billetera…',zapOk:n=>'⚡ ¡Listo! Mandaste '+n+' sats.',zapFail:m=>'No se pudo: '+m,zapSigning:'Firmando el pedido de zap…',zapNone:'No hay a quién zapear.',zapLine:(a,b,n)=>'⚡ '+a+' le mandó '+n+' sats a '+b,mentPh:'@ nombre, npub o nombre@dominio',mentNone:'No encontré a nadie con ese nombre.',mentSearch:'Buscando…',turnLbl:'Turno',sdLbl:'Muerte súbita',never:'Nunca',rotate:'Girar',szLbl:'Tamaño',szNormal:'Normal',szBig:'Grande',selBug:'Cambiar bicho',surrTitle:'¿Rendirse?',surrGo:'🏳️ Sí, me rindo',surrLocal:n=>n+' levanta la bandera blanca y pierde todos sus bichos.',surrNet:()=>'Perdés la partida y cuenta como derrota en el ranking.',surrBanner:n=>'🏳️ '+n+' se rinde',surrWhy:n=>n+' se rindió.',surrWait:'Te podés rendir en tu turno.',rmGone:'El rival se fue: no hay revancha.',imgMapName:'Imagen',imgTooBig:'La imagen es demasiado detallada para jugar online. Probá con otro corte o una imagen más simple.',imgNone:'Primero elegí una imagen.',reroll:'Otro mapa',imgEdTitle:'Tu mapa',imgEdSub:'Marrón es tierra y celeste es aire. Mové la barra hasta que quede como querés.',imgGround:'La tierra es',imgDark:'Lo oscuro',imgLight2:'Lo claro',imgOpaque:'Lo no transparente',imgCut:'Corte',imgUse:'Usar este mapa',imgPct:p=>p+'% de tierra',imgFull:'Casi no queda aire: puede que no entren todos los bichos.',imgAdjust:'Ajustar',allyLbl:'Compus aliadas',yes:'Sí',no:'No',allyWon:'¡Ganan las compus aliadas!',revenge:n=>'va por '+n+' 😠',chat:'Chat',chatSend:'Enviar',chatPh:'Escribí un mensaje…',spectator:'espectador',fallLost:'¡Se golpeó! Pierde el turno',crateTime:'+15 s',crateDbl:'¡Doble daño!',perTeam:'Bichos por equipo',hpLbl:'Energía',hpShort:'energía',map:'Mapa',play:'¡A jugar!',
     useExt:'Usar extensión',yourName:'Tu nombre',create:'Crear partida',waiting:'Esperando rival',copy:'Copiar link',copied:'¡Copiado!',copyHand:'Copialo a mano',cancel:'Cancelar',
     openGames:'Partidas abiertas',searching:'Buscando en los relays',saveRelays:'Guardar y reconectar',again:'Revancha',changeBugs:'Cambiar bichos',backLobby:'Volver al lobby',
     err:'No se pudo cargar el motor 3D. Revisá la conexión y recargá.',
@@ -400,7 +406,7 @@ const LANGS={
     hint:'← → / A D walk · ↑ ↓ / W S aim · Space fire · Enter jump (twice: backflip) · Q weapons (or their key) · Tab switch bug · R rotate twig · Mouse: aim and click (hold to charge) · right-drag to look around',
     sub:'Turn-based artillery between bugs. Play on one device, against the computer, or challenge someone over Nostr.',
     gpuWarn:'Your browser is drawing without the graphics card, so the game may run slowly. In Chrome or Brave: Settings → System → turn on “Use graphics acceleration when available” and restart the browser. If it is already on, your video driver may be missing. Meanwhile we lower the quality automatically.',
-    teamOut:'Eliminated',tabLocal:'Same device',p1:'Player 1',p2:'Player 2',p3:'Player 3',p4:'Player 4',nTeams:'Teams',p2is:'Player 2 is',human:'Human',cpuEasy:'Easy CPU',cpuHard:'Hard CPU',crateIn:'Crate!',nPlayersLbl:'Players',nPlayers:(k,n)=>k+'/'+n+' players',rosterTxt:(k,n,l)=>'Players '+k+'/'+n+': '+l,missing:n=>n+' to go',inLobby:(h,k,n,l)=>'You are in '+h+"'s game ("+k+'/'+n+': '+l+'). Waiting for it to fill up…',full:'That game is already full.',leftGame:n=>n+' left the game',rmLeftOne:n=>n+' left.',bugNames:'Bug names',bnRandom:'Random',bugN:n=>'Bug '+n,surrender:'Surrender',setTitle:'Settings',setBtn:'⚙️ Settings',nwcConnect:'Connect wallet',nwcOff:'Disconnect wallet',nwcSub:'Connect your Lightning wallet with Nostr Wallet Connect (NWC) to send zaps during games. Look for "Nostr Wallet Connect" or "NWC connection" in your wallet.',nwcNeedLogin:'First sign in with Nostr (extension or remote signer): zaps are sent under your name.',nwcBad:'That does not look like an NWC connection (it starts with nostr+walletconnect://).',nwcChecking:'Testing the connection…',nwcOk:b=>'✅ Wallet connected'+(b!=null?' · balance '+b+' sats':''),nwcSaved:'✅ Saved (the wallet did not answer the test, but it will be used anyway).',nwcOn:'✅ A wallet is connected. It is only stored in this browser.',zapTitle:'⚡ Send a zap',zapPh:'Message (optional)',zapOther:'Other',zapGo:'⚡ Zap',zapWallet:'⚙️ Wallet',zapNoWallet:'First connect your wallet in ⚙️ Wallet.',zapPick:'Pick who to zap.',zapNoLn:'They have no Lightning address in their Nostr profile.',zapInvoice:'Requesting the invoice…',zapPaying:'Paying with your wallet…',zapOk:n=>'⚡ Done! You sent '+n+' sats.',zapFail:m=>'Could not do it: '+m,zapSigning:'Signing the zap request…',zapNone:'There is nobody to zap.',zapLine:(a,b,n)=>'⚡ '+a+' sent '+n+' sats to '+b,mentPh:'@ name, npub or name@domain',mentNone:'Nobody found with that name.',mentSearch:'Searching…',turnLbl:'Turn',sdLbl:'Sudden death',never:'Never',rotate:'Rotate',szLbl:'Size',szNormal:'Normal',szBig:'Large',selBug:'Switch bug',surrTitle:'Surrender?',surrGo:'🏳️ Yes, I give up',surrLocal:n=>n+' raises the white flag and loses all their bugs.',surrNet:()=>'You lose the game and it counts as a loss on the leaderboard.',surrBanner:n=>'🏳️ '+n+' surrenders',surrWhy:n=>n+' surrendered.',surrWait:'You can surrender on your turn.',rmGone:'The opponent left: no rematch.',imgMapName:'Image',imgTooBig:'The image is too detailed to play online. Try another cut-off or a simpler image.',imgNone:'Pick an image first.',reroll:'Another map',imgEdTitle:'Your map',imgEdSub:'Brown is ground and light blue is air. Move the slider until it looks right.',imgGround:'Ground is',imgDark:'Dark areas',imgLight2:'Light areas',imgOpaque:'Non-transparent areas',imgCut:'Cut-off',imgUse:'Use this map',imgPct:p=>p+'% ground',imgFull:'Almost no air left: not every bug may fit.',imgAdjust:'Adjust',allyLbl:'Allied CPUs',yes:'Yes',no:'No',allyWon:'The allied CPUs win!',revenge:n=>'going after '+n+' 😠',chat:'Chat',chatSend:'Send',chatPh:'Write a message…',spectator:'spectator',fallLost:'Ouch! Turn lost',crateTime:'+15 s',crateDbl:'Double damage!',perTeam:'Bugs per team',hpLbl:'Health',hpShort:'health',map:'Map',play:'Play!',
+    teamOut:'Eliminated',btcLbl:'Bitcoin mode 📈📉',btcTip:'Uses the live Bitcoin price: if it drops 0.3% there is an earthquake or a meteor shower; if it rises, reinforcements parachute in',btcDown:(c,p)=>'📉 Bitcoin dropped '+c+'! ('+p+')',btcUp:(c,p)=>'📈 Bitcoin went up '+c+'! ('+p+')',ev_quake:'EARTHQUAKE!',ev_meteor:'METEOR SHOWER!',ev_para:'Reinforcements are parachuting in!',tabLocal:'Same device',p1:'Player 1',p2:'Player 2',p3:'Player 3',p4:'Player 4',nTeams:'Teams',p2is:'Player 2 is',human:'Human',cpuEasy:'Easy CPU',cpuHard:'Hard CPU',crateIn:'Crate!',nPlayersLbl:'Players',nPlayers:(k,n)=>k+'/'+n+' players',rosterTxt:(k,n,l)=>'Players '+k+'/'+n+': '+l,missing:n=>n+' to go',inLobby:(h,k,n,l)=>'You are in '+h+"'s game ("+k+'/'+n+': '+l+'). Waiting for it to fill up…',full:'That game is already full.',leftGame:n=>n+' left the game',rmLeftOne:n=>n+' left.',bugNames:'Bug names',bnRandom:'Random',bugN:n=>'Bug '+n,surrender:'Surrender',setTitle:'Settings',setBtn:'⚙️ Settings',nwcConnect:'Connect wallet',nwcOff:'Disconnect wallet',nwcSub:'Connect your Lightning wallet with Nostr Wallet Connect (NWC) to send zaps during games. Look for "Nostr Wallet Connect" or "NWC connection" in your wallet.',nwcNeedLogin:'First sign in with Nostr (extension or remote signer): zaps are sent under your name.',nwcBad:'That does not look like an NWC connection (it starts with nostr+walletconnect://).',nwcChecking:'Testing the connection…',nwcOk:b=>'✅ Wallet connected'+(b!=null?' · balance '+b+' sats':''),nwcSaved:'✅ Saved (the wallet did not answer the test, but it will be used anyway).',nwcOn:'✅ A wallet is connected. It is only stored in this browser.',zapTitle:'⚡ Send a zap',zapPh:'Message (optional)',zapOther:'Other',zapGo:'⚡ Zap',zapWallet:'⚙️ Wallet',zapNoWallet:'First connect your wallet in ⚙️ Wallet.',zapPick:'Pick who to zap.',zapNoLn:'They have no Lightning address in their Nostr profile.',zapInvoice:'Requesting the invoice…',zapPaying:'Paying with your wallet…',zapOk:n=>'⚡ Done! You sent '+n+' sats.',zapFail:m=>'Could not do it: '+m,zapSigning:'Signing the zap request…',zapNone:'There is nobody to zap.',zapLine:(a,b,n)=>'⚡ '+a+' sent '+n+' sats to '+b,mentPh:'@ name, npub or name@domain',mentNone:'Nobody found with that name.',mentSearch:'Searching…',turnLbl:'Turn',sdLbl:'Sudden death',never:'Never',rotate:'Rotate',szLbl:'Size',szNormal:'Normal',szBig:'Large',selBug:'Switch bug',surrTitle:'Surrender?',surrGo:'🏳️ Yes, I give up',surrLocal:n=>n+' raises the white flag and loses all their bugs.',surrNet:()=>'You lose the game and it counts as a loss on the leaderboard.',surrBanner:n=>'🏳️ '+n+' surrenders',surrWhy:n=>n+' surrendered.',surrWait:'You can surrender on your turn.',rmGone:'The opponent left: no rematch.',imgMapName:'Image',imgTooBig:'The image is too detailed to play online. Try another cut-off or a simpler image.',imgNone:'Pick an image first.',reroll:'Another map',imgEdTitle:'Your map',imgEdSub:'Brown is ground and light blue is air. Move the slider until it looks right.',imgGround:'Ground is',imgDark:'Dark areas',imgLight2:'Light areas',imgOpaque:'Non-transparent areas',imgCut:'Cut-off',imgUse:'Use this map',imgPct:p=>p+'% ground',imgFull:'Almost no air left: not every bug may fit.',imgAdjust:'Adjust',allyLbl:'Allied CPUs',yes:'Yes',no:'No',allyWon:'The allied CPUs win!',revenge:n=>'going after '+n+' 😠',chat:'Chat',chatSend:'Send',chatPh:'Write a message…',spectator:'spectator',fallLost:'Ouch! Turn lost',crateTime:'+15 s',crateDbl:'Double damage!',perTeam:'Bugs per team',hpLbl:'Health',hpShort:'health',map:'Map',play:'Play!',
     useExt:'Use extension',yourName:'Your name',create:'Create game',waiting:'Waiting for an opponent',copy:'Copy link',copied:'Copied!',copyHand:'Copy it manually',cancel:'Cancel',
     openGames:'Open games',searching:'Searching the relays',saveRelays:'Save and reconnect',again:'Rematch',changeBugs:'Change bugs',backLobby:'Back to lobby',
     err:'Could not load the 3D engine. Check your connection and reload.',
@@ -434,7 +440,7 @@ const LANGS={
     maps:{huerta:'Garden',desierto:'Anthill',nieve:'Mountain',cueva:'Cave',islas:'Archipelago',basural:'Junkyard',volcan:'Volcano',luna:'Moon',puerto:'Pirate Cove',cocina:'Kitchen'}}};
 let LANG=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='es'||q==='en')return q;try{const s=localStorage.getItem('wormstr_lang');if(s==='es'||s==='en')return s}catch(e){}return /^es\b/i.test(navigator.language||'')?'es':'en'})();
 const tr=(k,...a)=>{const v=LANGS[LANG][k]??LANGS.es[k]??k;return typeof v==='function'?v(...a):v};
-function applyStatic(){document.documentElement.lang=LANG;for(const el of document.querySelectorAll('[data-i18n]'))el.textContent=tr(el.dataset.i18n);for(const el of document.querySelectorAll('[data-i18n-aria]'))el.setAttribute('aria-label',tr(el.dataset.i18nAria));for(const el of document.querySelectorAll('[data-i18n-ph]'))el.placeholder=tr(el.dataset.i18nPh);for(const b of document.querySelectorAll('#lang button'))b.classList.toggle('on',b.dataset.lang===LANG)}
+function applyStatic(){document.documentElement.lang=LANG;for(const el of document.querySelectorAll('[data-i18n]'))el.textContent=tr(el.dataset.i18n);for(const el of document.querySelectorAll('[data-i18n-aria]'))el.setAttribute('aria-label',tr(el.dataset.i18nAria));for(const el of document.querySelectorAll('[data-i18n-ph]'))el.placeholder=tr(el.dataset.i18nPh);for(const el of document.querySelectorAll('[data-i18n-title]'))el.title=tr(el.dataset.i18nTitle);for(const b of document.querySelectorAll('#lang button'))b.classList.toggle('on',b.dataset.lang===LANG)}
 applyStatic();
 if(!window.THREE){document.getElementById('err').style.display='block';throw new Error('no three')}
 // tamaños de mapa: Normal y Grande (los mapas de imagen siempre son Normal)
@@ -444,7 +450,7 @@ let TURN=45,SUDDEN=20;
 const TURNS=[30,45,60,90],SDS=[10,20,30,0],ttOf=c=>TURNS.includes(+c.tt)?+c.tt:45,sdOf=c=>SDS.includes(+c.sd)?+c.sd:20;
 // dirección pública del juego para los posts: en la app (https://localhost) o probando en local se usa la web
 const SITE=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname)?location.origin:'https://wormstr.vercel.app';
-const WALK=62,TS=500,PROTO=14,JETF=5,SELMAX=2,WRISE=36;
+const WALK=62,TS=500,PROTO=15,JETF=5,SELMAX=2,WRISE=36;
 let MAXHP=100,HPCAP=150;
 const hpOf=c=>[100,150,200].includes(+c.hp)?+c.hp:100;
 let WATER=H-30;
@@ -495,9 +501,12 @@ const WEAP=[
   {id:'capullo',kind:'drop',animal:'oruga',R:62,dmg:58,fuse:3,bounce:.1,ammo:1},
   {id:'vuelo',kind:'target',sub:'tele',animal:'mariposa',ammo:3},
 ];
-const FRAG={id:'frag',kind:'proj',impact:1,R:22,dmg:20},GAJO={id:'gajo',kind:'proj',impact:1,R:38,dmg:32},FRAGS={gajo:GAJO},BOMB={id:'bomba',kind:'proj',impact:1,R:32,dmg:28},ZAPB={id:'zapb',kind:'proj',impact:1,R:40,dmg:45,trail:1};
+const FRAG={id:'frag',kind:'proj',impact:1,R:22,dmg:20},GAJO={id:'gajo',kind:'proj',impact:1,R:38,dmg:32},FRAGS={gajo:GAJO},BOMB={id:'bomba',kind:'proj',impact:1,R:32,dmg:28},ZAPB={id:'zapb',kind:'proj',impact:1,R:40,dmg:45,trail:1},METEOR={id:'meteoro',kind:'proj',impact:1,R:44,dmg:30,trail:1,fire:1};
 function localize(){for(const a of ANIMALS)a.n=tr('animals')[a.id];Object.assign(NAMES,tr('names'));Object.assign(PLUR,tr('plur'));for(const w of WEAP)w.n=tr('weap')[w.id];for(const m of MAPS)m.n=tr('maps')[m.id]}
 const WI=id=>WEAP.findIndex(w=>w.id===id);
+// ícono de cada arma (emoji) para el panel y el botón del arma elegida
+const WICO={bazooka:'🚀',granada:'💣',escopeta:'🔫',racimo:'🌰',dinamita:'🧨',cachetazo:'👋',bombardeo:'✈️',tele:'🌀',ramita:'🌿',naranja:'🍊',jetpack:'🎒',tejon:'🦡',soga:'➰',tunel:'🕳️',enjambre:'🐜',caparazon:'🐌',embestida:'🐞',zap:'⚡',lunares:'🐄',aguijon:'🐝',moscas:'🪰',picadura:'🦟',patada:'🦗',guadana:'🗡️',telarana:'🕸️',pinzas:'🦂',capullo:'🐛',vuelo:'🦋'};
+const wico=w=>WICO[w.id]||'🎯';
 const MAPS=[
   {id:'huerta',deco:'huerta',gen:'colinas',sky:['#4fb9ee','#a9e2f5','#ffe0a3'],ridge:[0xa6d3e4,0x86b7a0],water:[0x2b86d6,0x1a5a9e],top:[86,178,60],edge:[66,116,40],dirt:[152,98,58],band:[26,18,10],props:['flor','flor2','hongo','pasto','pasto'],sun:1},
   {id:'desierto',deco:'desierto',gen:'dunas',sky:['#f2b45a','#f7d79a','#fff0c8'],ridge:[0xe8c48a,0xcf9f62],water:[0x2f9fc9,0x1d6e8e],top:[232,196,120],edge:[205,160,90],dirt:[196,140,78],band:[30,24,14],props:['cactus','cactus','piedra'],sun:1},
@@ -870,6 +879,7 @@ function projGeo(id){if(PGEO[id])return PGEO[id];const L=[],a=p=>L.push(p);
   else if(id==='granada'){a(S(4.2,M(0x2f5d2a),0,0));a(C(1,1,3,M(0x999999),0,4.5,0))}
   else if(id==='racimo'){a(S(4.6,M(0x9a5b2a),0,-1,0,1,1.2,1));a(S(4.8,M(0x5a3a1e),0,2.5,0,1,.6,1));a(C(.7,.7,3,M(0x3a2414),0,5.5,0))}
   else if(id==='frag'){a(S(2.4,M(0x9a5b2a),0,0))}
+  else if(id==='meteoro'){a(S(9,M(0xff8a2a),0,0));a(S(7,M(0x6a3a26),2,2,4));a(S(3,M(0x3a2418),-2,4,7))}
   else if(id==='naranja'){const o=M(0xff8a1e),d=M(0xe0700f),g=M(0x3f9e3a);a(S(5.2,o,0,0));for(let i=0;i<14;i++){const t=i*2.4,h=(i%5-2)*1.8;a(S(.5,d,Math.cos(t)*4.9,h,Math.sin(t)*4.9))}a(C(.5,.6,2,M(0x6b4a2b),0,5.6,0));a(S(2.2,g,1.8,6.4,0,1.6,.45,.9))}
   else if(id==='tejon'){const k=M(0x2a2624),wh=M(0xe9e6df),rd=M(0xe0332b);a(S(6,k,0,0,0,1.5,.8,.8));a(S(4.2,wh,-1,3,0,1.7,.35,.7));a(S(3.6,k,8,1,0,1,.85,.85));a(S(2.6,wh,8.4,3.2,0,1,.4,.8));a(S(1,M(0x111111),11.6,.6,0));a(S(1.1,M(0xffd23f),9.6,2.4,2.4));a(S(1.1,M(0xffd23f),9.6,2.4,-2.4));for(const z of[-3,3])for(const x of[-5,4])a(C(.9,.7,3.4,k,x,-4.6,z));a(B(9,.6,7,rd,-7,2,0,0,0,.35));a(C(.6,1.6,5,k,-10,1,0,0,0,1.2))}
   else if(id==='gajo'){a(part(new THREE.SphereGeometry(3,8,6,0,Math.PI),M(0xffa53a),0,0,0,0,0,Math.PI/2,1,1,.7));a(B(.6,5.6,2,M(0xfff0d0),0,0,0))}
@@ -1029,6 +1039,7 @@ function sfx(type,k=1){if(!ac||replaying)return;const t=tnow(),r=Math.random;
   case'start':{for(let i=0;i<14;i++)hiss('bandpass',1800,1400,.9,t+i*.045,.05,.12+i*.012);tone('sine',90,45,t+.66,.4,.5);hiss('lowpass',2500,300,.7,t+.66,.5,.35);
     [[392,.7],[523,.82],[659,.94],[784,1.06],[1047,1.22]].forEach(([f,d],i)=>{const L=i===4?.7:.14;tone('square',f,f,t+d,L,.08,fxG,.01);tone('triangle',f/2,f/2,t+d,L,.14,fxG,.01);tone('sawtooth',f*1.5,f*1.5,t+d,L,.025,fxG,.01)});
     tone('sine',1900,2300,t+1.22,.12,.06);tone('sine',2300,1900,t+1.36,.14,.06);break}
+  case'quake':hiss('lowpass',140,90,.7,t,3.2,.5,fxG,.25);for(let i=0;i<9;i++)tone('sine',38+r()*20,30,t+i*.33,.5,.22);for(let i=0;i<14;i++)hiss('bandpass',300+r()*500,200,2,t+r()*3,.12,.06);break
   case'siren':for(let i=0;i<3;i++){tone('sawtooth',600,900,t+i*.7,.35,.05,fxG,.03);tone('sawtooth',900,600,t+i*.7+.35,.35,.05,fxG,.03);tone('square',300,450,t+i*.7,.35,.015,fxG,.03)}break
   case'rise':hiss('lowpass',500,250,.8,t,1.4,.12,fxG,.3);for(let i=0;i<14;i++){const f=250+r()*500;tone('sine',f,f*2.4,t+r()*1.3,.07,.06)}break
   case'gust':hiss('bandpass',350,1100+k*900,1.4,t,1.3,.07+k*.12,fxG,.45);break
@@ -1228,7 +1239,7 @@ function renderEmo(){$('#emoBar').innerHTML=EMO.map((e,i)=>`<button class="e" da
 /* ---------- física ---------- */
 let dmgMul=1,blastSfx=0,turnLost=false;
 function hurt(u,dm){dm=Math.round(dm*dmgMul);{const vt=teams[u.team];if(vt&&vt.ai&&dm>0&&state!=='aim'&&foe(u.team,turnTeam)&&vt.agg)vt.agg[turnTeam]+=dm}if(dm>0)voice(dm>=25?'big':'ouch',u);const hp0=u.hp;u.hp=Math.max(0,u.hp-dm);u.hitT=.4;if(u.hp>0&&u.hp<=30&&hp0>30)setTimeout(()=>voice('uff',u),450);floatText(u.x,u.y-55,'-'+dm,'#ffd23f');setLabel(u);hud()}
-function land(u){if(u.vy>260)sfx('land');if(u.vy>520){const dm=Math.round((u.vy-520)/9);if(dm>0){hurt(u,dm);if(u===active&&!turnLost&&ctrl()!=='remote'&&(state==='aim'||state==='flying')){turnLost=true;banner(tr('fallLost'));if(state==='aim')toSettle();else shotsLeft=0}}}u.vx=Math.abs(u.vx)>150?u.vx*.8:0;u.vy=0;u.grounded=true;let c=0;while(solid(u.x,u.y)&&c<20){u.y--;c++}}
+function land(u){if(u.vy>260)sfx('land');if(u.vy>520){const dm=Math.round((u.vy-520)/9);if(dm>0){hurt(u,dm);if(u===active&&!turnLost&&!evPh&&ctrl()!=='remote'&&(state==='aim'||state==='flying')){turnLost=true;banner(tr('fallLost'));if(state==='aim')toSettle();else shotsLeft=0}}}u.vx=Math.abs(u.vx)>150?u.vx*.8:0;u.vy=0;u.grounded=true;let c=0;while(solid(u.x,u.y)&&c<20){u.y--;c++}}
 function splash(x,n=10){for(let k=0;k<n;k++)puff(x,WATER-12,{c:0xbfe9ff,s:2+Math.random()*2,l:.8,vx:rnd()*90,vy:120+Math.random()*160,g:600,z:34})}
 function drown(u){voice('fall',u);u.dead=true;u.hp=0;setLabel(u);u.sinkT=0;u.sinkY=WATER;splash(u.x,18);floatText(u.x,WATER-60,tr('glub'),'#9fe0ff');sfx('splash');
   if(foe(u.team,turnTeam))turnKills++;focusU=u;holdT=Math.max(holdT,2.4);hud()}
@@ -1237,7 +1248,8 @@ function updateUnit(u,dt){
   if(u.rope){ropeStep(u,dt);if(u.y>WATER){u.rope=null;drown(u)}return}
   if(u.jet&&u===active)jetStep(u,dt);
   if(u.grounded&&!solid(u.x,u.y+1)&&!solid(u.x,u.y+2))u.grounded=false;
-  if(!u.grounded){u.vy+=G*dt;const n=Math.ceil(Math.max(Math.abs(u.vx),Math.abs(u.vy))*dt)+1,sx=u.vx*dt/n,sy=u.vy*dt/n;
+  if(u.chute&&(u.grounded||u.rope||u.jet)){u.obj.remove(u.chute);u.chute=null}
+  if(!u.grounded){u.vy+=G*dt;if(u.chute){u.vy=Math.min(u.vy,85);u.vx+=(wind*10-u.vx)*Math.min(1,dt*2);u.chute.rotation.z=Math.sin(TT*2+u.x)*.12}const n=Math.ceil(Math.max(Math.abs(u.vx),Math.abs(u.vy))*dt)+1,sx=u.vx*dt/n,sy=u.vy*dt/n;
     for(let i=0;i<n;i++){
       if(sx){const nx=u.x+sx;if(solid(nx,u.y-8)||solid(nx,u.y-16)||solid(nx,u.y-24))u.vx*=-.35;else u.x=nx}
       if(sy>0){if(solid(u.x,u.y+sy)){land(u);break}u.y+=sy}
@@ -1280,9 +1292,22 @@ function jetStep(u,dt){const j=u.jet,i=u.jin||{},th=i.u||i.l||i.r;
   u.vx=clamp(u.vx,-220,220);u.vy=Math.max(u.vy,-170);
   if(th){j.fuel-=dt;j.sn=(j.sn||0)-dt;if(j.sn<=0){j.sn=.15;if(!replaying)sfx('jet')}}
   if(j.fuel<=0){u.jet=null;u.jin=null;if(u===active&&isMine())hud()}}
-function ropeStep(u,dt){const r=u.rope,i=u.rin||{};
-  u.vy+=G*dt;if(i.l)u.vx-=400*dt;if(i.r)u.vx+=400*dt;if(i.u)r.len=Math.max(22,r.len-220*dt);if(i.d)r.len=Math.min(460,r.len+220*dt);
-  u.vx*=1-.12*dt;u.vy*=1-.04*dt;
+// péndulo de verdad: la soga no empuja (puede quedar floja), ← → bombean a lo largo de la soga, y al acortarla se conserva el
+// momento angular (gira más rápido, como el patinador que cierra los brazos): así se llega a dar vueltas completas
+let ROPEP=300,ROPED=4e-4;
+function ropeStep(u,dt){const r=u.rope,i=u.rin||{},key=(i.r?1:0)-(i.l?1:0);
+  {const dx=u.x-r.ax,dy=u.y-14-r.ay,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,tx=-uy,ty=ux,vt=u.vx*tx+u.vy*ty,taut=d>=r.len-3;
+    // acortar/alargar: arranca y frena suave
+    const want=i.u&&!i.d?-1:i.d&&!i.u?1:0;r.lv=(r.lv||0)+(want*260-(r.lv||0))*Math.min(1,dt*9);
+    const nl=clamp(r.len+r.lv*dt,22,460);
+    if(taut&&nl<r.len&&d>1){const k=Math.min(1.6,r.len/nl),nv=clamp(vt*k,-1100,1100)-vt;u.vx+=tx*nv;u.vy+=ty*nv}
+    r.len=nl;
+    if(key){if(taut){
+        // el empuje horizontal proyectado sobre la soga; a los costados (soga horizontal) sigue empujando hacia donde ya va
+        let a=key*tx;if(Math.abs(tx)<.35&&Math.abs(vt)>30&&key*tx*vt>=0)a=Math.sign(vt)*.35;
+        u.vx+=tx*a*ROPEP*dt;u.vy+=ty*a*ROPEP*dt}
+      else u.vx+=key*90*dt}}
+  u.vy+=G*dt;{const sp=Math.hypot(u.vx,u.vy),f=Math.max(0,1-(.04+ROPED*sp)*dt)*Math.min(1,1100/(sp||1));u.vx*=f;u.vy*=f}
   const n=Math.ceil(Math.hypot(u.vx,u.vy)*dt/2)+1,h=dt/n;
   for(let k=0;k<n;k++){let nx=u.x+u.vx*h,ny=u.y+u.vy*h;const dx=nx-r.ax,dy=ny-14-r.ay,d=Math.hypot(dx,dy)||1;
     if(d>r.len){const ux=dx/d,uy=dy/d;nx=r.ax+ux*r.len;ny=r.ay+uy*r.len+14;const vr=u.vx*ux+u.vy*uy;if(vr>0){u.vx-=vr*ux;u.vy-=vr*uy}}
@@ -1324,7 +1349,7 @@ function sinkAnim(u,dt){const t=u.sinkT+=dt;if(t>2.6){u.obj.visible=false;u.sink
 // se aplasta al caer, tiembla al recibir daño y festeja a los saltos sin darse vuelta
 function jetFx(u,dt){const on=u===active&&state==='aim'&&(u.jet&&u.jin&&u.jin.u||ctrl()==='remote'&&net&&net.tgt&&net.tgt.j);
   if(on&&Math.random()<dt*60)puff(u.x-u.facing*7+rnd()*2,u.y-10,{c:pick([0xffd23f,0xff8a2a,0xff4d1a]),s:1.6+Math.random(),l:.35,vx:rnd()*25,vy:-(140+Math.random()*80),z:24,a:.95});
-  if(u===active&&u.jet&&isMine()){const f=Math.ceil(u.jet.fuel/JETF*100);if(f!==u.jet.shown){u.jet.shown=f;$('#wbtn').textContent=WEAP[wi].n+' ⛽ '+f+'%'}}}
+  if(u===active&&u.jet&&isMine()){const f=Math.ceil(u.jet.fuel/JETF*100);if(f!==u.jet.shown){u.jet.shown=f;$('#wbtn').textContent=wico(WEAP[wi])+' '+WEAP[wi].n+' ⛽ '+f+'%'}}}
 function animUnit(u,dt){jetFx(u,dt);const ph=u.x*.07+u.team,b=u.bod,body=b.children[1];
   const vx=dt>0?(u.x-(u.px??u.x))/dt:0;u.px=u.x;
   if(u.grounded&&u.wasAir)u.land=.22;u.wasAir=!u.grounded;
@@ -1393,7 +1418,7 @@ function updateProj(p,dt){
   const n=Math.max(1,Math.ceil(Math.hypot(p.vx,p.vy)*dt/2)),h=dt/n;
   for(let i=0;i<n;i++){const r=projSub(p,h);if(r==='hit'){explode(p);return}if(r==='out'){if(p.y>WATER)splash(p.x);p.done=1;return}if(r==='b')sfx('tick')}
   p.tr++;
-  if(p.w.trail&&p.tr%3===0)puff(p.x,p.y,{c:0xdddddd,a:.5,s:3,l:.6,grow:1.6,vy:10,z:2});
+  if(p.w.trail&&p.tr%3===0)puff(p.x,p.y,p.w.fire?{c:p.tr%2?0xff8a2a:0xffd23f,a:.85,s:5,l:.45,grow:1.5,vy:10,z:2}:{c:0xdddddd,a:.5,s:3,l:.6,grow:1.6,vy:10,z:2});
   if(p.w.id==='dinamita'&&p.tr%4===0)puff(p.x,p.y-10,{c:0xffd23f,s:1.4,l:.3,vx:rnd()*40,vy:40,z:8});
 }
 function targetOk(w){if(w.sub==='air')return true;const x=tgt.x,y=tgt.y;if(x<15||x>W-15||y<30||y>WATER-20)return false;
@@ -1457,6 +1482,49 @@ function updateCrates(dt){for(const c of crates){if(c.gone)continue;
     for(const u of units)if(!u.dead&&Math.abs(u.x-c.x)<18&&Math.abs(u.y-c.y)<24){collect(u,c);break}}
   crates=crates.filter(c=>{if(c.gone)scene.remove(c.m);return!c.gone})}
 
+/* ---------- modo Bitcoin: si el precio baja 0,3 % hay una catástrofe (terremoto o meteoritos); si sube, caen refuerzos en paracaídas.
+   El precio se consulta cada minuto (mempool.space; si no responde, Coinbase). Decide el que termina el turno y el evento viaja
+   en su mensaje de fin de turno, así todos lo ven igual; la parte al azar sale de una semilla que va en el mensaje. */
+const btc={p:0,ref:0,busy:0};let btcOn=false,btcLast=0,pendEv=null,evPh=0,evT=0,evE=null,evRng=null,evHit=0;
+async function btcFetch(){if(btc.busy)return;btc.busy=1;try{let p=0;
+    try{const r=await fetch('https://mempool.space/api/v1/prices',{cache:'no-store'});p=+(await r.json()).USD}catch(e){}
+    if(!(p>0))try{const r=await fetch('https://api.coinbase.com/v2/prices/BTC-USD/spot',{cache:'no-store'});p=+(await r.json()).data.amount}catch(e){}
+    if(p>0&&p<1e8){btc.p=p;if(!btc.ref)btc.ref=p;btcHud()}}finally{btc.busy=0}}
+setInterval(()=>{if(btcOn&&state!=='setup'&&state!=='over'&&!document.hidden&&!replaying)btcFetch()},60000);
+const fmtUsd=p=>'US$ '+Math.round(p).toLocaleString(LANG==='en'?'en-US':'es-AR'),fmtPct=c=>(c*100).toFixed(2).replace('.',LANG==='en'?'.':',')+' %';
+function btcHud(){const b=$('#btcT');if(!b)return;b.hidden=!btcOn||!btc.p;if(b.hidden)return;const c=btc.ref?(btc.p-btc.ref)/btc.ref:0;
+  b.innerHTML='BTC '+esc(fmtUsd(btc.p))+(Math.abs(c)>=.00005?' <span class="'+(c>0?'up':'dn')+'">'+(c>0?'▲':'▼')+esc(fmtPct(Math.abs(c)))+'</span>':'');b.title=tr('btcTip')}
+const aliveT=i=>units.some(u=>u.team===i&&!u.dead);
+function btcPick(){if(!btcOn||!btc.p||!btc.ref||turnNo-btcLast<4||replaying||state==='over')return null;const c=(btc.p-btc.ref)/btc.ref,s=Math.random()*2**31|0;
+  if(c<=-.003)return{k:Math.random()<.5?'quake':'meteor',p:btc.p,c:+c.toFixed(5),s};
+  if(c>=.003){if(teams.some((t,i)=>aliveT(i)&&(t.reinf|0)<2))return{k:'para',p:btc.p,c:+c.toFixed(5),s};btc.ref=btc.p;btcHud()}
+  return null}
+function evOk(e){return e&&['quake','meteor','para'].includes(e.k)&&isFinite(e.p)&&e.p>0&&isFinite(e.c)&&isFinite(e.s)?{k:e.k,p:+e.p,c:+e.c,s:e.s|0}:null}
+const mkRng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function evFlash(col){let f=$('#evFlash');if(!f){f=document.createElement('div');f.id='evFlash';document.body.appendChild(f)}f.style.background=`radial-gradient(circle,transparent 35%,${col})`;f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
+function runEv(e){btcLast=turnNo;btc.ref=e.p;btcHud();evE=e;evPh=1;evT=0;evHit=0;evRng=mkRng(e.s);const up=e.k==='para';
+  state='flying';shotsLeft=0;charging=false;openWMenu(false);$('#powerWrap').classList.remove('on');
+  banner(tr(up?'btcUp':'btcDown',fmtPct(Math.abs(e.c)),fmtUsd(e.p)),tr('ev_'+e.k));
+  if(!replaying){evFlash(up?'rgba(60,255,120,.45)':'rgba(255,50,40,.5)');if(up)sfx('win');else sfx('siren');const sb=SB.findIndex(x=>x.id===(up?'moon':'dip'));if(sb>=0&&VOL.sb)setTimeout(()=>sbPlay(sb),900)}
+  if(e.k==='meteor'){const n=6+(evRng()*3|0);for(let i=0;i<n;i++){const x=90+evRng()*(W-180),dir=evRng()<.5?-1:1,d=.9+i*.38+evRng()*.2;addProj(METEOR,null,x-dir*260,-120,dir*230,560,d)}}
+  else if(e.k==='para'){teams.forEach((t,i)=>{if(!aliveT(i)||(t.reinf|0)>=2)return;t.reinf=(t.reinf|0)+1;let x=0;
+      for(let k=0;k<40;k++){const c=120+evRng()*(W-240);if(crateGround(c)&&units.every(u=>u.dead||Math.abs(u.x-c)>50)){x=c;break}}if(!x)x=120+evRng()*(W-240);
+      let y=0;if(solid(x,0)){while(y<H&&solid(x,y))y++;y+=30}const gy=surfAt(x);if(gy>0)y=Math.max(y,gy-300);
+      const used=new Set(units.filter(u=>u.team===i).map(u=>u.name)),nm=NAMES[t.animal].find(n=>!used.has(n))||NAMES[t.animal][0]+' '+(used.size+1);
+      makeUnit(i,nm,x,y);const u=units[units.length-1];u.hp=Math.min(60,MAXHP);setLabel(u);u.facing=x<W/2?1:-1;
+      const ch=new THREE.Mesh(projGeo('chute'),MATV);ch.position.y=8;ch.scale.setScalar(1.25);u.obj.add(ch);u.chute=ch;
+      if(!replaying)floatText(x,y-40,'🪂 '+nm,t.color)});if(!replaying)sfx('chute');hud()}
+  else if(e.k==='quake'&&!replaying)sfx('quake')}
+// terremoto: tres sacudones con empujones a todos y la tierra que se desmorona en algunos puntos
+function evStep(dt){evT+=dt;if(!evE||evE.k!=='quake')return;if(evT<3.2)shake=Math.max(shake,8);
+  const hits=[.25,1.25,2.25];while(evHit<hits.length&&evT>=hits[evHit]){evHit++;
+    for(const u of units){if(u.dead)continue;const vx=(evRng()*2-1)*230,vy=160+evRng()*190;if(u.rope)continue;u.vx+=vx;u.vy=-vy;u.grounded=false;u.y-=2}
+    for(let k=0;k<4;k++){const x=60+evRng()*(W-120),r=16+evRng()*14,y=surfAt(x);if(y>0&&y<WATER)blast(x,y,r,0)}}}
+const evBusy=()=>evE&&evE.k==='quake'&&evT<3.4;
+function evDone(){evPh=0;evE=null;state='aim';timer=TURN;turnKills=0;cheered=false;focusU=null;holdT=0;const t=teams[turnTeam],c=ctrl();
+  if(active&&!active.dead){tgt.x=clamp(active.x+active.facing*120,15,W-15);tgt.y=active.y-140}if(c==='ai')ai=newAI(null);
+  banner(tr('turnOf',t.name),c==='me'&&active?active.name+' · '+tr('windDir',wind):c==='ai'?tr('thinking'):tr('waitMove'));hud()}
+
 /* ---------- IA ---------- */
 const newAI=only=>({phase:'think',start:TT,only,best:null,bs:-1e9,gen:null,plan:null,t:0});
 function*aiCands(u,only){const t=teams[u.team];for(let i=0;i<WEAP.length;i++){const w=WEAP[i];if(!w.ai||!avail(t,i)||(only!=null&&i!==only))continue;
@@ -1488,7 +1556,7 @@ function hud(){
   $('#teamsBox').innerHTML=teams.map((t,i)=>{const us=units.filter(u=>u.team===i),hp=us.reduce((a,u)=>a+u.hp,0),pct=us.length?Math.min(100,hp/(us.length*MAXHP)*100):0,out=us.length&&us.every(u=>u.dead);
     return `<div class="tm${i===turnTeam?' on':''}${out?' out':''}" style="--tc:${t.color}"><span class="pic"><img src="${PREV[i][t.animal]||''}" alt="">${t.id?avImg(t.id):''}</span><div><b style="color:${t.color}">${esc(t.id?profName(t.id,t.name):t.name)}${teams.some((o,j)=>j!==i&&o.side===t.side)?' 🤝':''}</b><div class="barw"><div class="bar"><i style="width:${pct}%;background:${t.color}"></i></div>${out?`<span class="rip" title="${tr('teamOut')}">💀</span>`:''}</div></div></div>`}).join('');
   $('#wfill').style.cssText=wind>=0?`left:50%;width:${wind*50}%`:`right:50%;width:${-wind*50}%`;
-  const t=teams[turnTeam],w=WEAP[wi],am=t?t.ammo[wi]:-1;$('#wbtn').textContent=w.n+(am>=0?' ×'+am:'');
+  const t=teams[turnTeam],w=WEAP[wi],am=t?t.ammo[wi]:-1;$('#wbtn').textContent=wico(w)+' '+w.n+(am>=0?' ×'+am:'');
   $('#water').hidden=turnNo<=SUDDEN;
   $('#rotBtn').hidden=!(w&&w.sub==='beam'&&isMine()&&state==='aim');
   const sb=$('#selBtn'),mine=t&&isMine()&&state==='aim'&&units.filter(u=>u.team===turnTeam&&!u.dead).length>1;sb.hidden=!mine;if(mine){sb.textContent='⇄ '+(active!==selBase?'✓':t.sel);sb.disabled=!canSel();sb.title=tr('selBug')+' (Tab)'}
@@ -1497,7 +1565,7 @@ function hud(){
 // cada arma tiene su tecla: 1-9 y 0 siempre; las letras, con el panel abierto (Q y la letra)
 const WKEYS='1234567890ZXCVBNMGHJKLYUIOP';
 function renderWMenu(){const t=teams[turnTeam];if(!t)return;$('#wmenu').innerHTML=visW().map((i,n)=>{const w=WEAP[i],a=t.ammo[i];
-  return `<button data-w="${i}" class="${i===wi?'on':''}${w.animal?' sp':''}"${avail(t,i)?'':' disabled'}>${esc(w.n)}<small>${n<WKEYS.length?WKEYS[n]+' · ':''}${a<0?'∞':'×'+a}${w.animal?' · '+tr('special'):''}</small></button>`}).join('')}
+  return `<button data-w="${i}" class="${i===wi?'on':''}${w.animal?' sp':''}"${avail(t,i)?'':' disabled'}><span class="wic" aria-hidden="true">${wico(w)}</span>${esc(w.n)}<small>${n<WKEYS.length?WKEYS[n]+' · ':''}${a<0?'∞':'×'+a}${w.animal?' · '+tr('special'):''}</small></button>`}).join('')}
 function openWMenu(o){menuOpen=!!o&&state==='aim'&&isMine()&&shotK===0;$('#wmenu').classList.toggle('on',menuOpen);if(menuOpen)renderWMenu()}
 function selectW(i){const t=teams[turnTeam];if(!t||state!=='aim'||!isMine()||shotK>0||!avail(t,i))return;wi=t.wi=i;
   if(WEAP[i].kind==='target'&&active){tgt.x=clamp(active.x+active.facing*120,15,W-15);tgt.y=active.y-140}
@@ -1516,6 +1584,7 @@ function startTurn(newRound){for(const u of units){u.rope=null;u.ropeAir=false;u
   if(net){net.tgt=null;net.mvT=0;net.last='';net.idle=0}$('#hud').classList.toggle('remote',c!=='me');
   const sd=rise?' · '+tr(WATER>=H-30-WRISE?'sudden':'waterUp'):'';
   banner(tr('turnOf',t.name),c==='me'?active.name+' · '+tr('windDir',wind)+sd:c==='ai'?tr('thinking')+rev+sd:tr('waitMove')+sd);hud();
+  if(pendEv){const e=pendEv;pendEv=null;runEv(e)}
 }
 // cambiar de bicho: SELMAX veces por partida. Rotar para elegir a cuál es gratis; el uso se gasta recién cuando el elegido
 // se mueve (camina, salta, soga, mochila o dispara). Después de moverse, cambiar de nuevo gasta otro: no se puede acomodar a todo el equipo.
@@ -1529,15 +1598,15 @@ function setActive(u){if(!u||u===active)return;active=u;const t=teams[u.team];t.
   tgt.x=clamp(u.x+u.facing*120,15,W-15);tgt.y=u.y-140;pan.x=pan.y=0;if(!replaying){floatText(u.x,u.y-60,u.name,t.color);sfx('pick')}}
 function nextTurn(){
   const alive=teams.map((t,i)=>units.some(u=>u.team===i&&!u.dead)),n=new Set(teams.filter((t,i)=>alive[i]).map(t=>t.side)).size;
-  if(n<=1){gameOver(alive.indexOf(true));return}
+  if(n<=1){pendEv=null;gameOver(alive.indexOf(true));return}
   do{turnTeam=(turnTeam+1)%teams.length}while(!alive[turnTeam]);
   // una ronda termina cuando le vuelve a tocar a un equipo que ya jugó en ella
   const nr=played.has(turnTeam);if(nr)played.clear();played.add(turnTeam);startTurn(nr);
 }
 function finishTurn(){
-  if(!net){nextTurn();return}
-  if(isMine()){const sn=snap();send({t:'end',n:net.turn,snap:sn});applySnap(sn);applySurr();net.turn++;nextTurn();return}
-  const k=net.turn+'|'+curPk(),e=net.ends.get(k);if(e){net.ends.delete(k);applySnap(e.snap);applySurr();net.turn++;nextTurn()}
+  if(!net){pendEv=btcPick();nextTurn();return}
+  if(isMine()){const sn=snap(),ev=btcPick();send({t:'end',n:net.turn,snap:sn,...(ev?{ev}:{})});applySnap(sn);applySurr();pendEv=ev;net.turn++;nextTurn();return}
+  const k=net.turn+'|'+curPk(),e=net.ends.get(k);if(e){net.ends.delete(k);applySnap(e.snap);applySurr();pendEv=evOk(e.ev);net.turn++;nextTurn()}
   else if(net.gone.has(curPk())){applySurr();net.turn++;nextTurn()}
   else if(settleT>60&&!replaying)rivalGone();
 }
@@ -1599,14 +1668,14 @@ document.addEventListener('click',e=>{if(e.target.closest('#seg,#segO'))setTimeo
 const TN_IDS=['n0','n1','n2','n3','onName'];let teamNames=(()=>{try{const v=JSON.parse(localStorage.getItem('wormstr_teams'));if(v&&typeof v==='object')return v}catch(e){}return{}})();
 for(const id of TN_IDS){const el=$('#'+id),v=typeof teamNames[id]==='string'?cleanName(teamNames[id]).slice(0,12):'';if(v)el.value=v;
   el.addEventListener('input',()=>{teamNames[id]=el.value.trim().slice(0,12);try{localStorage.setItem('wormstr_teams',JSON.stringify(teamNames))}catch(_){}})}
-function localCfg(){const sd=mapSeed.L;mapSeed.L=Math.random()*2**31|0;setTimeout(()=>drawMapPrev('L'),50);return{v:PROTO,seed:sd,per:perTeam,hp:hpSel,sz:sizeSel.L,tt:optSel.L.tt,sd:optSel.L.sd,ally:allyOn,map:resolveMap(mapSel.L),first:Math.random()*nTeams|0,players:[...Array(nTeams).keys()].map(i=>({names:cleanNames(bugNames['L'+i]).slice(0,perTeam),name:($('#n'+i).value.trim()||(i===0?tr('meName'):tr('player',i+1))).slice(0,12),animal:choice[i],ai:i===1?rival:i>1?aiOf[i]:0}))}}
+function localCfg(){const sd=mapSeed.L;mapSeed.L=Math.random()*2**31|0;setTimeout(()=>drawMapPrev('L'),50);return{v:PROTO,seed:sd,per:perTeam,hp:hpSel,sz:sizeSel.L,tt:optSel.L.tt,sd:optSel.L.sd,btc:optSel.L.btc,ally:allyOn,map:resolveMap(mapSel.L),first:Math.random()*nTeams|0,players:[...Array(nTeams).keys()].map(i=>({names:cleanNames(bugNames['L'+i]).slice(0,perTeam),name:($('#n'+i).value.trim()||(i===0?tr('meName'):tr('player',i+1))).slice(0,12),animal:choice[i],ai:i===1?rival:i>1?aiOf[i]:0}))}}
 function startGame(cfg){
   const fromLocal=bgLocal&&!!net;if(fromLocal)bgLocal=false;if(fromLocal)setTimeout(()=>{banner(tr('onlineGo'),teams.map(t=>t.name).join(' · '));sfx('pick')},1800);
   rmEarly=null;$('#surr').classList.remove('on');paused=false;$('#pause').classList.remove('on');menuOpen=false;for(const id of['#wmenu','#emoBar','#sbBar','#post','#zapM','#setM','#imgEd','#over'])$(id).classList.remove('on');
   audioInit();sdSnd=0;chatMsgs=[];chatUnread=0;openChat(false);$('#chatToast').innerHTML='';delete $('#chatBtn').dataset.n;$('#chatBtn').hidden=!net;$('#zapBtn').hidden=!net;
-  TURN=ttOf(cfg);SUDDEN=sdOf(cfg)||1e9;seedRng(cfg.seed);setSize(cfg.map==='imagen'?0:cfg.sz|0);
+  TURN=ttOf(cfg);SUDDEN=sdOf(cfg)||1e9;seedRng(cfg.seed);btcOn=cfg.btc===1;btcLast=0;pendEv=null;evPh=0;btc.ref=btc.p;if(btcOn)btcFetch();setSize(cfg.map==='imagen'?0:cfg.sz|0);
   let Th=MAPS.find(m=>m.id===cfg.map)||MAPS[0];G=Th.grav||640;playMask=cfg.map!=='imagen'?null:typeof cfg.img==='string'?decodeMask(cfg.img):net?null:customMask;if(playMask)Th={...MAPS[0],id:'imagen',gen:'imagen'};
-  teams=cfg.players.slice(0,4).map((p,i)=>({name:String(p.name||tr('player',i+1)).slice(0,12),animal:ANIMALS.some(a=>a.id===p.animal)?p.animal:'lombriz',pk:p.pk,id:p.pk&&(proofId(p.proof,p.pk)||p.pk),ai:net?0:clamp(p.ai|0,0,2),side:i,agg:[0,0,0,0],color:TEAMCOL[i],idx:-1,wi:0,sel:SELMAX,ammo:null}));
+  teams=cfg.players.slice(0,4).map((p,i)=>({name:String(p.name||tr('player',i+1)).slice(0,12),animal:ANIMALS.some(a=>a.id===p.animal)?p.animal:'lombriz',pk:p.pk,id:p.pk&&(proofId(p.proof,p.pk)||p.pk),ai:net?0:clamp(p.ai|0,0,2),side:i,agg:[0,0,0,0],color:TEAMCOL[i],idx:-1,wi:0,sel:SELMAX,reinf:0,ammo:null}));
   if(net)wantProf(teams.map(t=>t.id));
   if(!net&&cfg.ally&&teams.filter(t=>t.ai).length>1)for(const t of teams)if(t.ai)t.side=9;
   for(const t of teams)t.ammo=WEAP.map(w=>w.animal&&w.animal!==t.animal?0:w.sub==='air'&&Th.noAir?0:w.ammo);
@@ -1623,7 +1692,7 @@ function startGame(cfg){
   camX=W/2;camY=H/2;
   if(net)net.cfg=cfg;
   if(net&&!net.spect)store.set('wormstr_game',{gid:net.gid,host:net.host,hostPk:net.host?myPk:net.hostPk,pk:myPk,cfg,at:Math.floor(Date.now()/1000)});
-  sfx('start');nextTurn();prewarm();
+  sfx('start');nextTurn();prewarm();btcHud();
 }
 // compila los shaders de una vez para que la primera explosión no trabe
 function prewarm(){const pv=pc;if(!pc)puff(0,-999,{c:0,s:1,l:.01});try{renderer.compile(scene,camera)}catch(e){}pc=pv}
@@ -1696,7 +1765,7 @@ cv.addEventListener('pointercancel',()=>drag=null);
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*(e.deltaY>0?1.1:.9),.55,1.7)},{passive:false});
 
 /* ---------- menú ---------- */
-const mapSel={L:'huerta',O:'huerta'},sizeSel={L:0,O:0},optSel={L:{tt:45,sd:20},O:{tt:45,sd:20}};
+const mapSel={L:'huerta',O:'huerta'},sizeSel={L:0,O:0},optSel={L:{tt:45,sd:20,btc:1},O:{tt:45,sd:20,btc:1}};
 let imgTab='L';const noteSel=s=>s==='O'?'#mapNoteO':'#mapNote';
 function imgNote(s,pre){const cm=curMy&&myMaps().find(m=>m.d===curMy),a=(id,k)=>' <a href="#" id="'+id+'" style="color:var(--org)">'+esc(tr(k))+'</a> ·';
   $(noteSel(s)).innerHTML=esc(pre||(cm?tr('usingMap',cm.n):tr('usingImg')))+(imgSrc&&!cm?a('imgAdjust','imgAdjust'):'')+(imgSrc&&!cm?a('mapSave','mapSave'):'')+(cm?a('mapDel','mapDel'):'')+pickOther()}
@@ -1784,7 +1853,7 @@ async function loadMyMaps(id){if(!id||!pool||mapsFor===id)return;mapsFor=id;
 for(const b of document.querySelectorAll('#rivalSeg button'))b.addEventListener('click',()=>{rival=+b.dataset.r;for(const o of document.querySelectorAll('#rivalSeg button'))o.classList.toggle('on',o===b);
   const n=$('#n1'),RV=['Rival'],CP=['Compu','CPU'];if(rival&&RV.includes(n.value))n.value=tr('cpu');if(!rival&&CP.includes(n.value))n.value=tr('rival')});
 for(const[id,k]of[['#segSz','L'],['#segSzO','O']])for(const b of document.querySelectorAll(id+' button'))b.addEventListener('click',()=>{sizeSel[k]=+b.dataset.z;for(const o of document.querySelectorAll(id+' button'))o.classList.toggle('on',o===b);drawMapPrev(k)});
-for(const[id,k,f]of[['#segT','L','tt'],['#segTO','O','tt'],['#segSD','L','sd'],['#segSDO','O','sd']])for(const b of document.querySelectorAll(id+' button'))b.addEventListener('click',()=>{optSel[k][f]=+b.dataset.v;for(const o of document.querySelectorAll(id+' button'))o.classList.toggle('on',o===b)});
+for(const[id,k,f]of[['#segT','L','tt'],['#segTO','O','tt'],['#segSD','L','sd'],['#segSDO','O','sd'],['#segBTC','L','btc'],['#segBTCO','O','btc']])for(const b of document.querySelectorAll(id+' button'))b.addEventListener('click',()=>{optSel[k][f]=+b.dataset.v;for(const o of document.querySelectorAll(id+' button'))o.classList.toggle('on',o===b)});
 for(const b of document.querySelectorAll('#segH button'))b.addEventListener('click',()=>{hpSel=+b.textContent;for(const o of document.querySelectorAll('#segH button'))o.classList.toggle('on',o===b)});
 for(const b of document.querySelectorAll('#segHO button'))b.addEventListener('click',()=>{oHp=+b.textContent;for(const o of document.querySelectorAll('#segHO button'))o.classList.toggle('on',o===b)});
 for(const b of document.querySelectorAll('#seg button'))b.addEventListener('click',()=>{perTeam=+b.textContent;for(const o of document.querySelectorAll('#seg button'))o.classList.toggle('on',o===b)});
@@ -1938,12 +2007,12 @@ function netSurr(ti,n,gone){if(!teams[ti]||state==='over')return;if(!net.pendS.s
 function applySurr(){if(!net||!net.pendS.length)return;net.pendS=net.pendS.filter(p=>{if(p.n>net.turn)return true;surrFx(p.ti);return false})}
 async function createGame(sv){
   initOnline();if(!pool)return;fgNet();if(net)leaveNet(false);sv=sv&&sv.waiting?sv:null;
-  const gid=sv?sv.gid:NT.utils.bytesToHex(NT.generateSecretKey()).slice(0,16),map=sv?sv.map:resolveMap(mapSel.O),per=sv?sv.per:oPer,hp=sv?sv.hp||100:oHp,sz=sv?sv.sz|0:sizeSel.O,tt=sv?ttOf(sv):optSel.O.tt,sd=sv?sdOf(sv):optSel.O.sd,info=sv?sv.info:myInfo(),seed=sv?sv.seed:mapSeed.O;
+  const gid=sv?sv.gid:NT.utils.bytesToHex(NT.generateSecretKey()).slice(0,16),map=sv?sv.map:resolveMap(mapSel.O),per=sv?sv.per:oPer,hp=sv?sv.hp||100:oHp,sz=sv?sv.sz|0:sizeSel.O,tt=sv?ttOf(sv):optSel.O.tt,sd=sv?sdOf(sv):optSel.O.sd,btc=sv?(sv.btc===0?0:1):optSel.O.btc,info=sv?sv.info:myInfo(),seed=sv?sv.seed:mapSeed.O;
   let img=sv?sv.img:null;if(map==='imagen'&&!img){img=customMask&&encodeMask(customMask);if(!img){nstat(tr(customMask?'imgTooBig':'imgNone'));return}}
   if(!sv){mapSeed.O=Math.random()*2**31|0;setTimeout(()=>drawMapPrev('O'),50)}
   const np=sv?clamp(sv.np|0||2,2,4):oNp;
-  net=newNet({gid,host:true,per,hp,sz,tt,sd,map,info,seed,img,np});
-  store.set('wormstr_game',{gid,host:true,waiting:true,per,hp,sz,tt,sd,map,info,seed,img,np,pk:myPk,at:now()});
+  net=newNet({gid,host:true,per,hp,sz,tt,sd,btc,map,info,seed,img,np});
+  store.set('wormstr_game',{gid,host:true,waiting:true,per,hp,sz,tt,sd,btc,map,info,seed,img,np,pk:myPk,at:now()});
   const open=()=>net&&net.gid===gid&&sendLobby({t:'open',v:PROTO,g:gid,...info,per,hp,sz,tt,sd,map,np,k:1+net.joined.length,pl:net.joined.map(j=>j.pk)});net.open=open;
   subGame(gid);renderRoster();await open();
   net.hb=setInterval(()=>withNet(()=>{if(net&&net.gid===gid&&!net.started)open()}),60000);
@@ -1999,7 +2068,7 @@ function onGame(ev){
 }
 // el anfitrión arranca cuando se completa la partida
 function startHosted(){net.started=true;clearInterval(net.hb);clearTimeout(net.joinT);const P=[{...net.info,pk:myPk},...net.joined.slice(0,net.np-1)];
-  const cfg={v:PROTO,seed:net.seed??(Math.random()*2**31|0),per:net.per,hp:net.hp||100,sz:net.sz|0,tt:ttOf(net),sd:sdOf(net),map:net.map,...(net.img?{img:net.img}:{}),first:Math.random()*P.length|0,players:P};
+  const cfg={v:PROTO,seed:net.seed??(Math.random()*2**31|0),per:net.per,hp:net.hp||100,sz:net.sz|0,tt:ttOf(net),sd:sdOf(net),btc:net.btc===0?0:1,map:net.map,...(net.img?{img:net.img}:{}),first:Math.random()*P.length|0,players:P};
   send({t:'start',cfg});if(!net.priv)sendLobby({t:'close',g:net.gid});liveBeat(cfg);startGame(cfg)}
 function sendRoster(){send({t:'roster',np:net.np,pl:[{pk:myPk,name:net.info.name},...net.joined.map(j=>({pk:j.pk,name:j.name}))]},true)}
 function renderRoster(){const r=$('#roster');if(!r||!net||!net.host)return;const k=1+net.joined.length;r.textContent=tr('rosterTxt',k,net.np,[net.info.name,...net.joined.map(j=>j.name)].join(', '))+(k<net.np?' · '+tr('missing',net.np-k):'')}
@@ -2011,7 +2080,7 @@ function offerRematch(){if(!net||net.spect||state!=='over')return;if(rmOffer){ac
   const old=net,cfg=old.cfg||{},rvs=teams.filter(t=>t.pk!==myPk&&!(old.gone&&old.gone.has(t.pk))&&!(old.byes&&old.byes.has(t.pk))).map(t=>t.pk),ng=hex(NT.generateSecretKey()).slice(0,16),info=myInfo();if(!rvs.length)return;
   send({t:'rematch',g:ng,name:info.name});
   clearInterval(old.hb);clearInterval(old.live);
-  net=newNet({gid:ng,host:true,priv:true,rvs,np:rvs.length+1,per:cfg.per||3,hp:cfg.hp||100,sz:cfg.sz|0,tt:ttOf(cfg),sd:sdOf(cfg),map:cfg.map||'huerta',img:cfg.img,info,old:old.gid});
+  net=newNet({gid:ng,host:true,priv:true,rvs,np:rvs.length+1,per:cfg.per||3,hp:cfg.hp||100,sz:cfg.sz|0,tt:ttOf(cfg),sd:sdOf(cfg),btc:cfg.btc===1?1:0,map:cfg.map||'huerta',img:cfg.img,info,old:old.gid});
   gameSub&&gameSub.close();gameSub=pool.subscribe(relays,{kinds:[KIND,EKIND],'#g':[ng,old.gid],since:now()-60},{onevent:onGame});
   $('#rematch').disabled=true;$('#rematchTxt').textContent=tr('rmSent');$('#rematchTxt').hidden=false;
   net.joinT=setTimeout(()=>{if(net&&net.gid===ng&&!net.started){$('#rematchTxt').textContent=tr('rmNo');$('#rematch').disabled=false}},120000)}
@@ -2259,21 +2328,22 @@ function step(dt){
     else if(c==='me'){if(!charging)timer-=dt;if(timer<=0)toSettle();else humanAim(u,dt)}
     else if(c==='ai'){if(!charging)timer-=dt;if(timer<=0)toSettle();else aiStep(u,dt)}
     else remoteAim(u,dt)}
-  if(state==='flying'&&active&&!active.dead){const c=ctrl();if(c==='me'&&!turnLost&&!projs.some(q=>q.w.kind==='guided'))retreat(active,dt);else if(c==='remote'&&net&&!replaying)follow(active,dt,false)}
+  if(evPh&&state==='flying')evStep(dt);
+  if(state==='flying'&&!evPh&&active&&!active.dead){const c=ctrl();if(c==='me'&&!turnLost&&!projs.some(q=>q.w.kind==='guided'))retreat(active,dt);else if(c==='remote'&&net&&!replaying)follow(active,dt,false)}
   for(const u of units)updateUnit(u,dt);
   for(const p of projs)updateProj(p,dt);
   projs=projs.filter(p=>{if(p.done)scene.remove(p.mesh);return!p.done});
   updateCrates(dt);
-  if(state==='flying'&&!projs.length){if(shotsLeft>0&&!active.dead&&timer>0){state='aim';if(ctrl()==='ai')ai=newAI(wi);hud()}else toSettle()}
+  if(state==='flying'&&!projs.length&&!(evPh&&evBusy())){if(evPh)toSettle();else if(shotsLeft>0&&!active.dead&&timer>0){state='aim';if(ctrl()==='ai')ai=newAI(wi);hud()}else toSettle()}
   if(holdT>0)holdT=Math.max(0,holdT-dt);
   if(state==='settle'){settleT+=dt;const moving=units.some(u=>!u.dead&&(!u.grounded||u.vx));
     if(pend){pend.t-=dt;if(pend.u.dead)pend=null;else if(pend.t<=0){kill(pend.u);pend=null;settleT=0;holdT=Math.max(holdT,.8)}}
-    else if(holdT<=0&&((!moving&&settleT>.7)||settleT>6)){const dying=units.find(u=>!u.dead&&u.hp<=0);
+    else if(holdT<=0&&((!moving&&settleT>.7)||settleT>(evPh?10:6))){const dying=units.find(u=>!u.dead&&u.hp<=0);
       // primero se ve al que muere, después explota
       if(dying){pend={u:dying,t:1.2};focusU=dying;dying.doom=1;sfx('die');voice('bye',dying);floatText(dying.x,dying.y-70,tr('bye'),'#ff9b8a')}
       // y al final festeja el que mató
-      else if(turnKills>0&&!cheered&&active&&!active.dead){cheered=true;focusU=active;holdT=2;settleT=0;cheer(active)}
-      else finishTurn()}}
+      else if(!evPh&&turnKills>0&&!cheered&&active&&!active.dead){cheered=true;focusU=active;holdT=2;settleT=0;cheer(active)}
+      else if(evPh)evDone();else finishTurn()}}
   for(const g of graves){if(!solid(g.x,g.y+1)){g.y+=170*dt;if(g.y>WATER+30){scene.remove(g.g);g.gone=1}}}
   graves=graves.filter(g=>!g.gone);
 }

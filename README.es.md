@@ -57,6 +57,7 @@ La versión sale de `app/package.json` (`1.2.3` → versionCode `10203`) y se ve
 - **Mismo celu:** de 2 a 4 equipos de 2 a 6 bichos que se pasan el dispositivo. Cada equipo puede ser una persona o la compu.
 - **Turno y muerte súbita:** cada turno dura 30, 45, 60 o 90 s, y la muerte súbita empieza en el turno 10, 20 o 30, o nunca. Se eligen al armar la partida, también online. Cuando empezás a cargar un disparo el reloj se frena, así un disparo empezado con poco tiempo siempre sale.
 - **Nombres:** el jugador 1 arranca sin nombre ("Yo" si lo dejás vacío). En cada equipo, "Nombres de los bichos" deja ponerle nombre a cada uno (vacío = al azar). Se guardan en el navegador (los nombres de los equipos también) y online viajan en `open`/`join`.
+- **Modo Bitcoin 📈📉:** con el precio de Bitcoin en vivo (se consulta cada minuto en mempool.space; si no responde, en Coinbase). Si baja 0,3 % o más desde el último evento hay una catástrofe: un **terremoto** (tres sacudones que hacen volar a todos los bichos y desmoronan la tierra en algunos puntos) o una **lluvia de meteoritos**. Si sube 0,3 % o más, a cada equipo vivo le cae un **refuerzo en paracaídas** con 60 de vida (2 por equipo como mucho). Un cartel avisa cuánto se movió el precio, la pantalla se tiñe de rojo o verde y suena *Buy the dip!* o *To the moon!*. Hay como mucho un evento cada 4 turnos, y arriba, debajo del viento, se ve el precio en vivo. Viene prendido; se apaga al armar la partida (online lo elige el que la crea). Sin conexión al precio no pasa nada.
 - **Energía:** cada bicho arranca con 100, 150 o 200 (se elige al armar la partida, también online).
 - **Contra la compu:** en "Jugador 2 es" (o en cada equipo extra) elegí *Compu fácil* o *Compu difícil*. La IA simula cientos de tiros (bazuca, granada, escopeta) con el viento del turno y elige el mejor; la fácil le agrega error.
   - **Compus aliadas:** con dos o más compus aparece la opción de aliarlas. No se atacan entre sí (llevan 🤝 en el marcador) y ganan juntas.
@@ -107,7 +108,7 @@ Q (o el botón del arma) abre el menú. Cada arma muestra su tecla: 1-9 y 0 elig
 | Ramita | Pone una viga de madera donde apuntás. R (o ⟳) la gira 15° antes de ponerla; Shift+R para el otro lado. |
 | Naranja | Solo de cajas. Se carga y se tira como la granada, rebota, y a los 3 s explota más fuerte que una granada (radio 64, hasta 70 de daño). Además tira 4 gajos que explotan al tocar algo. |
 | Jetpack | Solo de cajas. Fuego lo prende: ↑ empuja hacia arriba, ← → de costado. El combustible (5 s) solo se gasta mientras empujás y se ve en el botón del arma; si se acaba, caés, y un golpe fuerte saca vida y termina el turno. Fuego de nuevo lo apaga. No gasta el turno: podés volar, aterrizar y después disparar. |
-| Soga | Fuego la tira y se engancha; ← → te balancean, ↑ ↓ la acortan o alargan. Fuego de nuevo la suelta, y en el aire la podés volver a tirar. Un anillo verde muestra dónde se engancharía. No gasta el turno: al bajar podés elegir otra arma. **Colgado** podés elegir granada, dinamita u otra arma que se suelte, y Fuego la deja caer con la velocidad del balanceo; seguís colgado. |
+| Soga | Fuego la tira y se engancha; ← → te balancean (empujá hacia donde vas para tomar impulso), ↑ ↓ la acortan o alargan. Funciona como un péndulo: al acortarla girás más rápido, así que bombeando y acortando al pasar por abajo podés pasar por encima del enganche y dar vueltas completas. Al soltarla salís con la velocidad que llevabas. Fuego de nuevo la suelta, y en el aire la podés volver a tirar. Un anillo verde muestra dónde se engancharía. No gasta el turno: al bajar podés elegir otra arma. **Colgado** podés elegir granada, dinamita u otra arma que se suelte, y Fuego la deja caer con la velocidad del balanceo; seguís colgado. |
 | Tejón volador | Uno por partida (más en cajas). Sale como la bazuca, pero vuela solo durante 7 s: ← → lo dirigen y Fuego de nuevo lo hace explotar en el aire (radio 62, hasta 60 de daño). Si se queda sin combustible cae y explota al chocar. |
 
 Cada bicho tiene además un **arma especial**:
@@ -170,14 +171,14 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 
 | Kind | `t` | Quién | Qué lleva |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 14), nombre, bicho, bichos por equipo, energía (`hp`), mapa, tamaño (`sz`: 0 normal, 1 grande), segundos de turno (`tt`), turno de muerte súbita (`sd`, 0 = nunca), jugadores (`np`), cuántos entraron (`k`, `pl`) |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 15), nombre, bicho, bichos por equipo, energía (`hp`), mapa, tamaño (`sz`: 0 normal, 1 grande), segundos de turno (`tt`), turno de muerte súbita (`sd`, 0 = nunca), jugadores (`np`), cuántos entraron (`k`, `pl`) |
 | 7171 + tag `t=wormstr-open` | `close` | host | saca la partida del lobby |
 | 7171 | `join` | invitado | nombre, bicho, `names` (nombres de sus bichos), `proof` opcional (también va en `open`) |
-| 7171 | `start` | host | `cfg`: seed, mapa, jugadores con pubkey, quién arranca; con mapa de imagen, `img` (la máscara reducida a la mitad, en tramos aire/tierra y base64) |
+| 7171 | `start` | host | `cfg`: seed, mapa, jugadores con pubkey, quién arranca, `btc` (modo Bitcoin, 1 o 0); con mapa de imagen, `img` (la máscara reducida a la mitad, en tramos aire/tierra y base64) |
 | 7171 | `shot` | jugador de turno | n° de turno, `k` (n° de tiro dentro del turno), arma, potencia, punto elegido (`tx`,`ty`), snapshot. `ro` es el giro de la ramita; `rp` (enganche, largo, velocidad) restaura la soga al soltar algo desde ella |
 | 27171 (efímero) | `gm` | jugador de turno | tejón en vuelo: n° de tiro, posición y rumbo, ~12 por segundo |
 | 7171 | `gx` | jugador de turno | dónde explotó el tejón. El dueño simula el vuelo; los demás lo muestran y lo hacen explotar en ese punto, así el manejo no tiene que ser determinista |
-| 7171 | `end` | jugador de turno | n° de turno, snapshot final (`u` bichos, `c` cajas, `a` munición, `i` bicho en juego, `x` próximo bicho de cada equipo, `s` cambios de bicho que quedan) |
+| 7171 | `end` | jugador de turno | n° de turno, snapshot final (`u` bichos, `c` cajas, `a` munición, `i` bicho en juego, `x` próximo bicho de cada equipo, `s` cambios de bicho que quedan). Con el modo Bitcoin puede llevar `ev`: el evento que pasa al empezar el turno siguiente (`k` = `quake`, `meteor` o `para`; precio `p`, cambio `c` y semilla `s` para la parte al azar). Lo decide el que termina el turno con el precio que ve él |
 | 7171 | `quit` | cualquiera | abandono (`n` = turno; con más de dos jugadores, queda afuera al final del turno `n`) |
 | 27171 (efímero) | `roster` / `full` | host, antes de arrancar | quiénes entraron hasta ahora / la partida ya está llena |
 | 7171 | `leave` | invitado, antes de arrancar | sale de la sala de espera |

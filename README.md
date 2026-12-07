@@ -56,6 +56,7 @@ The version comes from `app/package.json` (`1.2.3` → versionCode `10203`) and 
 
 - **Same device:** 2 to 4 teams of 2 to 6 bugs pass the device around. Each team can be a person or the computer.
 - **Names:** player 1 starts with no name ("Me" if left empty). In each team, "Bug names" lets you name every bug (empty = random). They are saved in the browser and travel online in `open`/`join`. Team names are saved too.
+- **Bitcoin mode 📈📉:** uses the live Bitcoin price (checked every minute on mempool.space, or Coinbase if that fails). If it drops 0.3% or more since the last event there is a disaster: an **earthquake** (three shakes that throw every bug around and crumble the ground in a few spots) or a **meteor shower**. If it rises 0.3% or more, every team still alive gets a **parachuting reinforcement** with 60 health (at most 2 per team). A banner shows how much the price moved, the screen flashes red or green and *Buy the dip!* or *To the moon!* plays. There is at most one event every 4 turns, and the live price shows at the top, under the wind. It is on by default; turn it off when setting up the game (online, the host picks). With no price connection nothing happens.
 - **Health:** each bug starts with 100, 150 or 200 (picked when setting up the game, online too).
 - **Turn and sudden death:** each turn lasts 30, 45, 60 or 90 s, and sudden death starts at turn 10, 20 or 30, or never. Both are picked when setting up the game, online too. Once you start charging a shot the clock stops, so a shot started with little time left always goes out.
 - **Against the computer:** under "Player 2 is" (or in each extra team), pick *Easy CPU* or *Hard CPU*. The AI simulates hundreds of shots (bazooka, grenade, shotgun) with the turn's wind and picks the best one; the easy one adds some error.
@@ -107,7 +108,7 @@ Q (or the weapon button) opens the menu. Every weapon shows its key: 1-9 and 0 p
 | Twig | Places a wooden beam where you aim. R (or ⟳) rotates it 15° before placing it; Shift+R turns it the other way. |
 | Orange | Only from crates. It is charged and thrown like the grenade, bounces, and after 3 s blows up harder than a grenade (radius 64, up to 70 damage). It also throws 4 segments that explode on impact. |
 | Jetpack | Only from crates. Fire turns it on: ↑ thrusts up, ← → sideways. Fuel (5 s) is only used while thrusting and is shown on the weapon button; when it runs out you fall, and a hard landing hurts and ends the turn. Fire again turns it off. It does not use up your turn: you can fly, land and then shoot. |
-| Ninja rope | Fire shoots it and it hooks on; ← → swing, ↑ ↓ shorten or lengthen it. Fire again lets go, and in the air you can shoot it again. A green ring shows where it would hook. It does not use up your turn: once down you can pick another weapon. **While hanging** you can pick a grenade, dynamite or any other droppable weapon and Fire drops it with the swing's speed; you keep hanging. |
+| Ninja rope | Fire shoots it and it hooks on; ← → swing (push the way you're going to build momentum), ↑ ↓ shorten or lengthen it. It works like a pendulum: shortening it makes you spin faster, so by pumping and shortening as you pass the bottom you can go over the anchor and do full loops. Letting go keeps the speed you had. Fire again lets go, and in the air you can shoot it again. A green ring shows where it would hook. It does not use up your turn: once down you can pick another weapon. **While hanging** you can pick a grenade, dynamite or any other droppable weapon and Fire drops it with the swing's speed; you keep hanging. |
 | Flying honey badger | One per game (more from crates). Launched like the bazooka, but flies on its own for 7 s: ← → steer it and Fire again blows it up in the air (radius 62, up to 60 damage). If it runs out of fuel it falls and explodes on impact. |
 
 Each bug also has a **special weapon**:
@@ -170,14 +171,14 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 
 | Kind | `t` | Who | What it carries |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 14), name, bug, bugs per team, health (`hp`), map, size (`sz`: 0 normal, 1 large), turn seconds (`tt`), sudden death turn (`sd`, 0 = never), players (`np`), joined so far (`k`, `pl`) |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 15), name, bug, bugs per team, health (`hp`), map, size (`sz`: 0 normal, 1 large), turn seconds (`tt`), sudden death turn (`sd`, 0 = never), players (`np`), joined so far (`k`, `pl`) |
 | 7171 + tag `t=wormstr-open` | `close` | host | removes the game from the lobby |
 | 7171 | `join` | guest | name, bug, `names` (their bug names), optional `proof` (also sent in `open`) |
-| 7171 | `start` | host | `cfg`: seed, map, players with pubkey, who goes first; with an image map, `img` (the mask at half size, as air/ground runs in base64) |
+| 7171 | `start` | host | `cfg`: seed, map, players with pubkey, who goes first, `btc` (Bitcoin mode, 1 or 0); with an image map, `img` (the mask at half size, as air/ground runs in base64) |
 | 7171 | `shot` | player on turn | turn number, `k` (shot number within the turn), weapon, power, chosen point (`tx`,`ty`), snapshot. `ro` is the twig's rotation; `rp` (anchor, length, speed) restores the rope when dropping something from it |
 | 27171 (ephemeral) | `gm` | player on turn | badger in flight: shot number, position and heading, ~12 per second |
 | 7171 | `gx` | player on turn | where the badger exploded. The owner simulates the flight; the others show it and blow it up at that point, so steering does not have to be deterministic |
-| 7171 | `end` | player on turn | turn number, final snapshot (`u` bugs, `c` crates, `a` ammo, `i` bug in play, `x` next bug per team, `s` bug switches left) |
+| 7171 | `end` | player on turn | turn number, final snapshot (`u` bugs, `c` crates, `a` ammo, `i` bug in play, `x` next bug per team, `s` bug switches left). With Bitcoin mode it may carry `ev`: the event that happens when the next turn starts (`k` = `quake`, `meteor` or `para`; price `p`, change `c` and seed `s` for the random part). The player ending the turn decides it with the price they see |
 | 7171 | `quit` | either | forfeit (`n` = turn; with more than two players, that player is out at the end of turn `n`) |
 | 27171 (ephemeral) | `roster` / `full` | host, before starting | who has joined so far / the game is already full |
 | 7171 | `leave` | guest, before starting | leaves the waiting room |
