@@ -165,6 +165,15 @@ h3{font:400 22px 'Lilita One',sans-serif;margin:20px 0 8px}
 .rk .rav{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#3a2416}.rk .rav.bug{border-radius:0;background:none}
 .rk{display:grid;grid-template-columns:28px 32px 1fr auto 34px;gap:8px;align-items:center;padding:6px 4px;border-bottom:1px solid #4a2e1b;font-size:14px}.rk b{font:400 16px 'Lilita One',sans-serif}.rk small{display:block;color:var(--muted);font-size:12px}.rk.me{background:#4a2e1b;border-radius:8px}.rkzap{width:32px;height:32px;border-radius:50%;background:#3a2416;border:2px solid #4a2e1b;font-size:15px;padding:0}.rkzap:hover{border-color:var(--org)}
 #rankList{max-height:360px;overflow:auto;margin-top:6px}
+.clg{width:18px;height:18px;border-radius:5px;object-fit:cover;vertical-align:-4px;margin-right:4px;background:#3a2416}.tm .clg{width:16px;height:16px;vertical-align:-3px}
+#tourPane{display:grid;gap:8px;margin-top:6px;color:var(--cream)}#tourPane .cbox{background:var(--earth);border-radius:12px;padding:10px;display:grid;gap:8px}#tourPane .note{font-size:13px;color:var(--muted)}
+#tourPane .row3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#tourPane input[type=text],#tourPane input[type=number]{flex:1;min-width:120px}#tourPane h4{margin:0;font:400 19px 'Lilita One',sans-serif}
+.brk{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}.rnd{display:flex;flex-direction:column;justify-content:space-around;gap:8px;min-width:150px;flex:1}.rnd>b{font:400 14px 'Lilita One',sans-serif;color:var(--muted)}
+.mt{background:#3a2416;border-radius:10px;padding:6px 8px;font-size:13px;display:grid;gap:3px}.mt .p{display:flex;justify-content:space-between;gap:6px;opacity:.75}.mt .p.w{opacity:1;font-weight:800;color:#ffd23f}.mt .p.me{text-decoration:underline}.mt button{min-height:30px;padding:4px 8px;border-radius:8px;background:#4a2e1b;color:var(--cream);font:800 12px Nunito,sans-serif}.mt button.go{background:var(--org);color:#2a1606;font-size:13px}
+#clanPane{display:grid;gap:8px;margin-top:6px}#clanPane img.cl{width:40px;height:40px;border-radius:10px;object-fit:cover;background:#3a2416}#clanPane .shield{width:40px;height:40px;display:grid;place-items:center;font-size:26px;background:#3a2416;border-radius:10px;flex:none}
+#clanPane .cbox{background:var(--earth);border-radius:12px;padding:10px;display:grid;gap:8px;color:var(--cream)}#clanPane .cbox h4{margin:0;display:flex;align-items:center;gap:8px;font:400 18px 'Lilita One',sans-serif}
+#clanPane .mem{display:flex;align-items:center;gap:8px;font-size:14px}#clanPane .mem span{flex:1}#clanPane .mem button{min-height:30px;padding:4px 10px;border-radius:8px;background:#4a2e1b;color:var(--cream);font:800 13px Nunito,sans-serif}#clanPane .mem button.ok{background:var(--org);color:#2a1606}
+#clanPane .row3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#clanPane input[type=text]{flex:1;min-width:140px}#clanPane .note{font-size:13px;color:var(--muted)}
 #waiting{background:var(--earth);border:2px dashed var(--org);border-radius:14px;padding:14px;margin-top:12px;text-align:center}
 #waiting[hidden]{display:none}
 #waiting code{display:block;background:#3a2416;border-radius:8px;padding:8px;margin:8px 0;font-size:13px;overflow-wrap:anywhere;user-select:text}
@@ -269,11 +278,13 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <div id="openList"><p class="empty dots" data-i18n="searching">Buscando en los relays</p></div>
       <h3 data-i18n="liveGames">En juego</h3>
       <div id="liveList"><p class="empty" data-i18n="noLive">Nadie está jugando ahora.</p></div>
-      <details id="rankBox"><summary data-i18n="ranking">Ranking</summary><div id="rankList"></div></details>
+      <details id="tourBox"><summary data-i18n="tours">Torneos 🏆</summary><div id="tourPane"></div></details>
+      <details id="clanBox"><summary data-i18n="clans">Clanes 🛡️</summary><div id="clanPane"></div><input type="file" id="clanLogoIn" accept="image/*" hidden></details>
+      <details id="rankBox"><summary data-i18n="ranking">Ranking</summary><div class="seg wide" id="rankSeg" style="margin-top:6px;display:inline-flex"><button class="on" data-r="p" data-i18n="rankPlayers">Jugadores</button><button data-r="c" data-i18n="clanWord">Clanes</button></div><div id="rankList"></div></details>
       <details><summary>Relays</summary><textarea id="relays" spellcheck="false"></textarea><button id="saveRelays" class="mini" data-i18n="saveRelays">Guardar y reconectar</button></details>
       <p id="netStatus" class="foot"></p>
     </div>
-    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.8</p>
+    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.9</p>
   </div>
 </div>
 
@@ -370,7 +381,7 @@ const LANGS={
     hint:'← → / A D caminar · ↑ ↓ / W S apuntar · Espacio disparar · Enter saltar (2 veces: mortal) · Q armas (o su tecla) · Tab cambiar bicho · R girar ramita · Mouse: apuntá y clic (mantené para cargar) · clic derecho y arrastrá para mirar',
     sub:'Artillería por turnos entre bichos. Jugá en el mismo celu, contra la compu o desafiá a alguien por Nostr.',
     gpuWarn:'Tu navegador está dibujando sin la placa de video, así que el juego puede ir lento. En Chrome o Brave: Configuración → Sistema → activá «Usar aceleración de gráficos cuando esté disponible» y reiniciá el navegador. Si ya está activado, puede faltar el driver de video. Mientras tanto bajamos la calidad solos.',
-    teamOut:'Eliminado',btcLbl:'Modo Bitcoin 📈📉',btcTip:'Con el precio de Bitcoin en vivo: si baja 0,3 % hay terremoto o lluvia de meteoritos; si sube, caen refuerzos en paracaídas',btcDown:(c,p)=>'📉 ¡Bitcoin bajó '+c+'! ('+p+')',btcUp:(c,p)=>'📈 ¡Bitcoin subió '+c+'! ('+p+')',ev_quake:'¡TERREMOTO!',ev_meteor:'¡LLUVIA DE METEORITOS!',ev_para:'¡Llegan refuerzos en paracaídas!',tabLocal:'Mismo celu',p1:'Jugador 1',p2:'Jugador 2',p3:'Jugador 3',p4:'Jugador 4',nTeams:'Equipos',p2is:'Jugador 2 es',human:'Persona',cpuEasy:'Compu fácil',cpuHard:'Compu difícil',crateIn:'¡Caja!',nPlayersLbl:'Jugadores',nPlayers:(k,n)=>k+'/'+n+' jugadores',rosterTxt:(k,n,l)=>'Jugadores '+k+'/'+n+': '+l,missing:n=>n===1?'falta 1':'faltan '+n,inLobby:(h,k,n,l)=>'Estás en la partida de '+h+' ('+k+'/'+n+': '+l+'). Esperando que se complete…',full:'La partida ya se llenó.',leftGame:n=>n+' abandonó la partida',rmLeftOne:n=>n+' se fue.',bugNames:'Nombres de los bichos',bnRandom:'Al azar',bugN:n=>'Bicho '+n,surrender:'Rendirse',setTitle:'Configuración',setBtn:'⚙️ Ajustes',nwcConnect:'Conectar billetera',nwcOff:'Desconectar billetera',nwcSub:'Conectá tu billetera Lightning con Nostr Wallet Connect (NWC) para mandar zaps durante las partidas. Lo buscás en tu billetera como "Nostr Wallet Connect" o "conexión NWC".',nwcNeedLogin:'Primero conectate con Nostr (extensión o firmador remoto): los zaps salen a tu nombre.',nwcBad:'Eso no parece una conexión NWC (empieza con nostr+walletconnect://).',nwcChecking:'Probando la conexión…',nwcOk:b=>'✅ Billetera conectada'+(b!=null?' · saldo '+b+' sats':''),nwcSaved:'✅ Guardada (la billetera no respondió a la prueba, pero se va a usar igual).',nwcOn:'✅ Hay una billetera conectada. Se guarda solo en este navegador.',zapTitle:'⚡ Mandar un zap',zapPh:'Mensaje (opcional)',zapOther:'Otro',zapGo:'⚡ Zapear',zapWallet:'⚙️ Billetera',zapNoWallet:'Primero conectá tu billetera en ⚙️ Billetera.',zapPick:'Elegí a quién.',zapNoLn:'No tiene una dirección Lightning en su perfil de Nostr.',zapInvoice:'Pidiendo la factura…',zapPaying:'Pagando con tu billetera…',zapOk:n=>'⚡ ¡Listo! Mandaste '+n+' sats.',zapFail:m=>'No se pudo: '+m,zapSigning:'Firmando el pedido de zap…',zapNone:'No hay a quién zapear.',zapLine:(a,b,n)=>'⚡ '+a+' le mandó '+n+' sats a '+b,mentPh:'@ nombre, npub o nombre@dominio',mentNone:'No encontré a nadie con ese nombre.',mentSearch:'Buscando…',turnLbl:'Turno',sdLbl:'Muerte súbita',never:'Nunca',rotate:'Girar',szLbl:'Tamaño',szNormal:'Normal',szBig:'Grande',selBug:'Cambiar bicho',surrTitle:'¿Rendirse?',surrGo:'🏳️ Sí, me rindo',surrLocal:n=>n+' levanta la bandera blanca y pierde todos sus bichos.',surrNet:()=>'Perdés la partida y cuenta como derrota en el ranking.',surrBanner:n=>'🏳️ '+n+' se rinde',surrWhy:n=>n+' se rindió.',surrWait:'Te podés rendir en tu turno.',rmGone:'El rival se fue: no hay revancha.',imgMapName:'Imagen',imgTooBig:'La imagen es demasiado detallada para jugar online. Probá con otro corte o una imagen más simple.',imgNone:'Primero elegí una imagen.',reroll:'Otro mapa',imgEdTitle:'Tu mapa',imgEdSub:'Marrón es tierra y celeste es aire. Mové la barra hasta que quede como querés.',imgGround:'La tierra es',imgDark:'Lo oscuro',imgLight2:'Lo claro',imgOpaque:'Lo no transparente',imgCut:'Corte',imgUse:'Usar este mapa',imgPct:p=>p+'% de tierra',imgFull:'Casi no queda aire: puede que no entren todos los bichos.',imgAdjust:'Ajustar',allyLbl:'Compus aliadas',yes:'Sí',no:'No',allyWon:'¡Ganan las compus aliadas!',revenge:n=>'va por '+n+' 😠',chat:'Chat',chatSend:'Enviar',chatPh:'Escribí un mensaje…',spectator:'espectador',fallLost:'¡Se golpeó! Pierde el turno',crateTime:'+15 s',crateDbl:'¡Doble daño!',perTeam:'Bichos por equipo',hpLbl:'Energía',hpShort:'energía',map:'Mapa',play:'¡A jugar!',
+    teamOut:'Eliminado',tours:'Torneos 🏆',tourBack:'Torneos',tourBy:n=>'organiza '+n,tourPl:n=>n+' jugadores',tourBo3:'final al mejor de 3',tourGone:'El organizador canceló este torneo.',tourSigned:(n,k)=>'Anotados: '+n+'/'+k,you:'vos',tourOut:'Borrarme',tourIn:'Anotarme',tourStart:'Arrancar',tourDel:'Cancelar torneo',tourStartNote:'Podés arrancar sin llenar el cupo: los lugares vacíos son pases directos a la ronda siguiente.',tourChamp:n=>'Campeón: '+n,tourPrize:n=>'Mandar el premio ('+n+' sats)',tourFinal:'Final',tourSemi:'Semifinal',tourRound:n=>'Ronda '+n,tourBye:'pasa directo',tourPlay:'Jugar tu partido',tourPlayNext:'Jugar la siguiente',tourOvT:'Dar ganado (si el partido no se pudo jugar o falta el resultado)',tourOvNote:'Como organizador podés dar ganado un partido si alguien no se presentó o no llegó el resultado.',tourNew:'Crear torneo',tourNamePh:'Nombre del torneo',tourSize:'Jugadores',tourBo3Q:'Final al mejor de 3',tourPrizePh:'Premio en sats (opcional)',tourCfgNote:'Usa la configuración de partida online de arriba: mapa, bichos, energía, tiempo de turno, muerte súbita y modo Bitcoin.',tourCreate:'Crear torneo',tourOpenS:(n,k)=>'Inscripción abierta · '+n+'/'+k,tourRunS:'En juego',tourDoneS:n=>'Terminado · 🏆 '+n,tourSee:'Ver',tourNone:'No hay torneos. ¡Armá uno!',tourDelQ:n=>'¿Cancelar el torneo '+n+'?',tourStartQ:n=>'¿Arrancar el torneo con '+n+' jugadores? Se sortea el cuadro y ya no se puede anotar nadie más.',tourOvQ:n=>'¿Dar ganado este partido a '+n+'?',tourInGame:'Primero terminá o dejá la partida en la que estás.',tourWaiting:n=>'Esperando a '+n+'…',tourJoining:'Entrando a la partida…',clans:'Clanes 🛡️',clanWord:'Clanes',rankPlayers:'Jugadores',clanLogin:'Entrá con tu identidad de Nostr (extensión o firmador remoto) para crear un clan o pedir entrar a uno.',clanMembers:n=>n+(n===1?' miembro':' miembros'),clanReqs:'Quieren entrar',clanAccept:'Aceptar',clanKick:'Sacar',clanEdit:'Editar clan',clanDel:'Disolver',clanLeave:'Salir del clan',clanWaiting:'Pediste entrar. Falta que el capitán te acepte.',clanCancel:'Cancelar pedido',clanRejected:'El capitán no aceptó tu pedido (o te sacó del clan).',clanNew:'Crear un clan',clanLogo:'Logo',clanNamePh:'Nombre del clan',clanSave:'Guardar',clanCreate:'Crear clan',clanJoin:'Pedir entrar',clanNone:'Todavía no hay clanes. ¡Creá el primero!',clanNeedName:'Ponele un nombre.',clanTaken:'Ya hay un clan con ese nombre.',clanSaving:'Firmando y publicando…',clanFail:'No se pudo publicar. Probá de nuevo.',clanFull:'El clan está lleno (30 miembros).',clanBadImg:'No se pudo leer esa imagen.',clanLeaveQ:n=>'¿Salir de '+n+'?',clanDelQ:n=>'¿Disolver '+n+'? Todos los miembros quedan sin clan.',rankClanNote:'Suma las victorias y derrotas de los miembros de cada clan (sin contar las partidas entre compañeros).',rankNoClans:'Ningún clan tiene partidas todavía.',jetHint:'Mantené ▲ o Fuego para volar',btcLbl:'Modo Bitcoin 📈📉',btcTip:'Con el precio de Bitcoin en vivo: si baja 0,3 % hay terremoto o lluvia de meteoritos; si sube, caen refuerzos en paracaídas',btcDown:(c,p)=>'📉 ¡Bitcoin bajó '+c+'! ('+p+')',btcUp:(c,p)=>'📈 ¡Bitcoin subió '+c+'! ('+p+')',ev_quake:'¡TERREMOTO!',ev_meteor:'¡LLUVIA DE METEORITOS!',ev_para:'¡Llegan refuerzos en paracaídas!',tabLocal:'Mismo celu',p1:'Jugador 1',p2:'Jugador 2',p3:'Jugador 3',p4:'Jugador 4',nTeams:'Equipos',p2is:'Jugador 2 es',human:'Persona',cpuEasy:'Compu fácil',cpuHard:'Compu difícil',crateIn:'¡Caja!',nPlayersLbl:'Jugadores',nPlayers:(k,n)=>k+'/'+n+' jugadores',rosterTxt:(k,n,l)=>'Jugadores '+k+'/'+n+': '+l,missing:n=>n===1?'falta 1':'faltan '+n,inLobby:(h,k,n,l)=>'Estás en la partida de '+h+' ('+k+'/'+n+': '+l+'). Esperando que se complete…',full:'La partida ya se llenó.',leftGame:n=>n+' abandonó la partida',rmLeftOne:n=>n+' se fue.',bugNames:'Nombres de los bichos',bnRandom:'Al azar',bugN:n=>'Bicho '+n,surrender:'Rendirse',setTitle:'Configuración',setBtn:'⚙️ Ajustes',nwcConnect:'Conectar billetera',nwcOff:'Desconectar billetera',nwcSub:'Conectá tu billetera Lightning con Nostr Wallet Connect (NWC) para mandar zaps durante las partidas. Lo buscás en tu billetera como "Nostr Wallet Connect" o "conexión NWC".',nwcNeedLogin:'Primero conectate con Nostr (extensión o firmador remoto): los zaps salen a tu nombre.',nwcBad:'Eso no parece una conexión NWC (empieza con nostr+walletconnect://).',nwcChecking:'Probando la conexión…',nwcOk:b=>'✅ Billetera conectada'+(b!=null?' · saldo '+b+' sats':''),nwcSaved:'✅ Guardada (la billetera no respondió a la prueba, pero se va a usar igual).',nwcOn:'✅ Hay una billetera conectada. Se guarda solo en este navegador.',zapTitle:'⚡ Mandar un zap',zapPh:'Mensaje (opcional)',zapOther:'Otro',zapGo:'⚡ Zapear',zapWallet:'⚙️ Billetera',zapNoWallet:'Primero conectá tu billetera en ⚙️ Billetera.',zapPick:'Elegí a quién.',zapNoLn:'No tiene una dirección Lightning en su perfil de Nostr.',zapInvoice:'Pidiendo la factura…',zapPaying:'Pagando con tu billetera…',zapOk:n=>'⚡ ¡Listo! Mandaste '+n+' sats.',zapFail:m=>'No se pudo: '+m,zapSigning:'Firmando el pedido de zap…',zapNone:'No hay a quién zapear.',zapLine:(a,b,n)=>'⚡ '+a+' le mandó '+n+' sats a '+b,mentPh:'@ nombre, npub o nombre@dominio',mentNone:'No encontré a nadie con ese nombre.',mentSearch:'Buscando…',turnLbl:'Turno',sdLbl:'Muerte súbita',never:'Nunca',rotate:'Girar',szLbl:'Tamaño',szNormal:'Normal',szBig:'Grande',selBug:'Cambiar bicho',surrTitle:'¿Rendirse?',surrGo:'🏳️ Sí, me rindo',surrLocal:n=>n+' levanta la bandera blanca y pierde todos sus bichos.',surrNet:()=>'Perdés la partida y cuenta como derrota en el ranking.',surrBanner:n=>'🏳️ '+n+' se rinde',surrWhy:n=>n+' se rindió.',surrWait:'Te podés rendir en tu turno.',rmGone:'El rival se fue: no hay revancha.',imgMapName:'Imagen',imgTooBig:'La imagen es demasiado detallada para jugar online. Probá con otro corte o una imagen más simple.',imgNone:'Primero elegí una imagen.',reroll:'Otro mapa',imgEdTitle:'Tu mapa',imgEdSub:'Marrón es tierra y celeste es aire. Mové la barra hasta que quede como querés.',imgGround:'La tierra es',imgDark:'Lo oscuro',imgLight2:'Lo claro',imgOpaque:'Lo no transparente',imgCut:'Corte',imgUse:'Usar este mapa',imgPct:p=>p+'% de tierra',imgFull:'Casi no queda aire: puede que no entren todos los bichos.',imgAdjust:'Ajustar',allyLbl:'Compus aliadas',yes:'Sí',no:'No',allyWon:'¡Ganan las compus aliadas!',revenge:n=>'va por '+n+' 😠',chat:'Chat',chatSend:'Enviar',chatPh:'Escribí un mensaje…',spectator:'espectador',fallLost:'¡Se golpeó! Pierde el turno',crateTime:'+15 s',crateDbl:'¡Doble daño!',perTeam:'Bichos por equipo',hpLbl:'Energía',hpShort:'energía',map:'Mapa',play:'¡A jugar!',
     useExt:'Usar extensión',yourName:'Tu nombre',create:'Crear partida',waiting:'Esperando rival',copy:'Copiar link',copied:'¡Copiado!',copyHand:'Copialo a mano',cancel:'Cancelar',
     openGames:'Partidas abiertas',searching:'Buscando en los relays',saveRelays:'Guardar y reconectar',again:'Revancha',changeBugs:'Cambiar bichos',backLobby:'Volver al lobby',
     err:'No se pudo cargar el motor 3D. Revisá la conexión y recargá.',
@@ -406,7 +417,7 @@ const LANGS={
     hint:'← → / A D walk · ↑ ↓ / W S aim · Space fire · Enter jump (twice: backflip) · Q weapons (or their key) · Tab switch bug · R rotate twig · Mouse: aim and click (hold to charge) · right-drag to look around',
     sub:'Turn-based artillery between bugs. Play on one device, against the computer, or challenge someone over Nostr.',
     gpuWarn:'Your browser is drawing without the graphics card, so the game may run slowly. In Chrome or Brave: Settings → System → turn on “Use graphics acceleration when available” and restart the browser. If it is already on, your video driver may be missing. Meanwhile we lower the quality automatically.',
-    teamOut:'Eliminated',btcLbl:'Bitcoin mode 📈📉',btcTip:'Uses the live Bitcoin price: if it drops 0.3% there is an earthquake or a meteor shower; if it rises, reinforcements parachute in',btcDown:(c,p)=>'📉 Bitcoin dropped '+c+'! ('+p+')',btcUp:(c,p)=>'📈 Bitcoin went up '+c+'! ('+p+')',ev_quake:'EARTHQUAKE!',ev_meteor:'METEOR SHOWER!',ev_para:'Reinforcements are parachuting in!',tabLocal:'Same device',p1:'Player 1',p2:'Player 2',p3:'Player 3',p4:'Player 4',nTeams:'Teams',p2is:'Player 2 is',human:'Human',cpuEasy:'Easy CPU',cpuHard:'Hard CPU',crateIn:'Crate!',nPlayersLbl:'Players',nPlayers:(k,n)=>k+'/'+n+' players',rosterTxt:(k,n,l)=>'Players '+k+'/'+n+': '+l,missing:n=>n+' to go',inLobby:(h,k,n,l)=>'You are in '+h+"'s game ("+k+'/'+n+': '+l+'). Waiting for it to fill up…',full:'That game is already full.',leftGame:n=>n+' left the game',rmLeftOne:n=>n+' left.',bugNames:'Bug names',bnRandom:'Random',bugN:n=>'Bug '+n,surrender:'Surrender',setTitle:'Settings',setBtn:'⚙️ Settings',nwcConnect:'Connect wallet',nwcOff:'Disconnect wallet',nwcSub:'Connect your Lightning wallet with Nostr Wallet Connect (NWC) to send zaps during games. Look for "Nostr Wallet Connect" or "NWC connection" in your wallet.',nwcNeedLogin:'First sign in with Nostr (extension or remote signer): zaps are sent under your name.',nwcBad:'That does not look like an NWC connection (it starts with nostr+walletconnect://).',nwcChecking:'Testing the connection…',nwcOk:b=>'✅ Wallet connected'+(b!=null?' · balance '+b+' sats':''),nwcSaved:'✅ Saved (the wallet did not answer the test, but it will be used anyway).',nwcOn:'✅ A wallet is connected. It is only stored in this browser.',zapTitle:'⚡ Send a zap',zapPh:'Message (optional)',zapOther:'Other',zapGo:'⚡ Zap',zapWallet:'⚙️ Wallet',zapNoWallet:'First connect your wallet in ⚙️ Wallet.',zapPick:'Pick who to zap.',zapNoLn:'They have no Lightning address in their Nostr profile.',zapInvoice:'Requesting the invoice…',zapPaying:'Paying with your wallet…',zapOk:n=>'⚡ Done! You sent '+n+' sats.',zapFail:m=>'Could not do it: '+m,zapSigning:'Signing the zap request…',zapNone:'There is nobody to zap.',zapLine:(a,b,n)=>'⚡ '+a+' sent '+n+' sats to '+b,mentPh:'@ name, npub or name@domain',mentNone:'Nobody found with that name.',mentSearch:'Searching…',turnLbl:'Turn',sdLbl:'Sudden death',never:'Never',rotate:'Rotate',szLbl:'Size',szNormal:'Normal',szBig:'Large',selBug:'Switch bug',surrTitle:'Surrender?',surrGo:'🏳️ Yes, I give up',surrLocal:n=>n+' raises the white flag and loses all their bugs.',surrNet:()=>'You lose the game and it counts as a loss on the leaderboard.',surrBanner:n=>'🏳️ '+n+' surrenders',surrWhy:n=>n+' surrendered.',surrWait:'You can surrender on your turn.',rmGone:'The opponent left: no rematch.',imgMapName:'Image',imgTooBig:'The image is too detailed to play online. Try another cut-off or a simpler image.',imgNone:'Pick an image first.',reroll:'Another map',imgEdTitle:'Your map',imgEdSub:'Brown is ground and light blue is air. Move the slider until it looks right.',imgGround:'Ground is',imgDark:'Dark areas',imgLight2:'Light areas',imgOpaque:'Non-transparent areas',imgCut:'Cut-off',imgUse:'Use this map',imgPct:p=>p+'% ground',imgFull:'Almost no air left: not every bug may fit.',imgAdjust:'Adjust',allyLbl:'Allied CPUs',yes:'Yes',no:'No',allyWon:'The allied CPUs win!',revenge:n=>'going after '+n+' 😠',chat:'Chat',chatSend:'Send',chatPh:'Write a message…',spectator:'spectator',fallLost:'Ouch! Turn lost',crateTime:'+15 s',crateDbl:'Double damage!',perTeam:'Bugs per team',hpLbl:'Health',hpShort:'health',map:'Map',play:'Play!',
+    teamOut:'Eliminated',tours:'Tournaments 🏆',tourBack:'Tournaments',tourBy:n=>'by '+n,tourPl:n=>n+' players',tourBo3:'best-of-3 final',tourGone:'The organizer cancelled this tournament.',tourSigned:(n,k)=>'Signed up: '+n+'/'+k,you:'you',tourOut:'Withdraw',tourIn:'Sign up',tourStart:'Start',tourDel:'Cancel tournament',tourStartNote:'You can start before it fills up: empty spots are byes to the next round.',tourChamp:n=>'Champion: '+n,tourPrize:n=>'Send the prize ('+n+' sats)',tourFinal:'Final',tourSemi:'Semifinal',tourRound:n=>'Round '+n,tourBye:'bye',tourPlay:'Play your match',tourPlayNext:'Play the next one',tourOvT:'Award the win (if the match could not be played or the result is missing)',tourOvNote:'As the organizer you can award a match if someone did not show up or the result never arrived.',tourNew:'Create tournament',tourNamePh:'Tournament name',tourSize:'Players',tourBo3Q:'Best-of-3 final',tourPrizePh:'Prize in sats (optional)',tourCfgNote:'Uses the online game settings above: map, bugs, health, turn time, sudden death and Bitcoin mode.',tourCreate:'Create tournament',tourOpenS:(n,k)=>'Sign-up open · '+n+'/'+k,tourRunS:'In progress',tourDoneS:n=>'Finished · 🏆 '+n,tourSee:'View',tourNone:'No tournaments yet. Start one!',tourDelQ:n=>'Cancel the tournament '+n+'?',tourStartQ:n=>'Start the tournament with '+n+' players? The bracket is drawn and nobody else can sign up.',tourOvQ:n=>'Award this match to '+n+'?',tourInGame:'First finish or leave the game you are in.',tourWaiting:n=>'Waiting for '+n+'…',tourJoining:'Joining the game…',clans:'Clans 🛡️',clanWord:'Clans',rankPlayers:'Players',clanLogin:'Sign in with your Nostr identity (extension or remote signer) to create a clan or ask to join one.',clanMembers:n=>n+(n===1?' member':' members'),clanReqs:'Want to join',clanAccept:'Accept',clanKick:'Remove',clanEdit:'Edit clan',clanDel:'Disband',clanLeave:'Leave clan',clanWaiting:'You asked to join. Waiting for the captain to accept you.',clanCancel:'Cancel request',clanRejected:'The captain did not accept your request (or removed you from the clan).',clanNew:'Create a clan',clanLogo:'Logo',clanNamePh:'Clan name',clanSave:'Save',clanCreate:'Create clan',clanJoin:'Ask to join',clanNone:'No clans yet. Create the first one!',clanNeedName:'Give it a name.',clanTaken:'There is already a clan with that name.',clanSaving:'Signing and publishing…',clanFail:'Could not publish. Try again.',clanFull:'The clan is full (30 members).',clanBadImg:'Could not read that image.',clanLeaveQ:n=>'Leave '+n+'?',clanDelQ:n=>'Disband '+n+'? Every member will be left without a clan.',rankClanNote:'Adds up the wins and losses of each clan\'s members (games between clanmates do not count).',rankNoClans:'No clan has played any games yet.',jetHint:'Hold ▲ or Fire to fly',btcLbl:'Bitcoin mode 📈📉',btcTip:'Uses the live Bitcoin price: if it drops 0.3% there is an earthquake or a meteor shower; if it rises, reinforcements parachute in',btcDown:(c,p)=>'📉 Bitcoin dropped '+c+'! ('+p+')',btcUp:(c,p)=>'📈 Bitcoin went up '+c+'! ('+p+')',ev_quake:'EARTHQUAKE!',ev_meteor:'METEOR SHOWER!',ev_para:'Reinforcements are parachuting in!',tabLocal:'Same device',p1:'Player 1',p2:'Player 2',p3:'Player 3',p4:'Player 4',nTeams:'Teams',p2is:'Player 2 is',human:'Human',cpuEasy:'Easy CPU',cpuHard:'Hard CPU',crateIn:'Crate!',nPlayersLbl:'Players',nPlayers:(k,n)=>k+'/'+n+' players',rosterTxt:(k,n,l)=>'Players '+k+'/'+n+': '+l,missing:n=>n+' to go',inLobby:(h,k,n,l)=>'You are in '+h+"'s game ("+k+'/'+n+': '+l+'). Waiting for it to fill up…',full:'That game is already full.',leftGame:n=>n+' left the game',rmLeftOne:n=>n+' left.',bugNames:'Bug names',bnRandom:'Random',bugN:n=>'Bug '+n,surrender:'Surrender',setTitle:'Settings',setBtn:'⚙️ Settings',nwcConnect:'Connect wallet',nwcOff:'Disconnect wallet',nwcSub:'Connect your Lightning wallet with Nostr Wallet Connect (NWC) to send zaps during games. Look for "Nostr Wallet Connect" or "NWC connection" in your wallet.',nwcNeedLogin:'First sign in with Nostr (extension or remote signer): zaps are sent under your name.',nwcBad:'That does not look like an NWC connection (it starts with nostr+walletconnect://).',nwcChecking:'Testing the connection…',nwcOk:b=>'✅ Wallet connected'+(b!=null?' · balance '+b+' sats':''),nwcSaved:'✅ Saved (the wallet did not answer the test, but it will be used anyway).',nwcOn:'✅ A wallet is connected. It is only stored in this browser.',zapTitle:'⚡ Send a zap',zapPh:'Message (optional)',zapOther:'Other',zapGo:'⚡ Zap',zapWallet:'⚙️ Wallet',zapNoWallet:'First connect your wallet in ⚙️ Wallet.',zapPick:'Pick who to zap.',zapNoLn:'They have no Lightning address in their Nostr profile.',zapInvoice:'Requesting the invoice…',zapPaying:'Paying with your wallet…',zapOk:n=>'⚡ Done! You sent '+n+' sats.',zapFail:m=>'Could not do it: '+m,zapSigning:'Signing the zap request…',zapNone:'There is nobody to zap.',zapLine:(a,b,n)=>'⚡ '+a+' sent '+n+' sats to '+b,mentPh:'@ name, npub or name@domain',mentNone:'Nobody found with that name.',mentSearch:'Searching…',turnLbl:'Turn',sdLbl:'Sudden death',never:'Never',rotate:'Rotate',szLbl:'Size',szNormal:'Normal',szBig:'Large',selBug:'Switch bug',surrTitle:'Surrender?',surrGo:'🏳️ Yes, I give up',surrLocal:n=>n+' raises the white flag and loses all their bugs.',surrNet:()=>'You lose the game and it counts as a loss on the leaderboard.',surrBanner:n=>'🏳️ '+n+' surrenders',surrWhy:n=>n+' surrendered.',surrWait:'You can surrender on your turn.',rmGone:'The opponent left: no rematch.',imgMapName:'Image',imgTooBig:'The image is too detailed to play online. Try another cut-off or a simpler image.',imgNone:'Pick an image first.',reroll:'Another map',imgEdTitle:'Your map',imgEdSub:'Brown is ground and light blue is air. Move the slider until it looks right.',imgGround:'Ground is',imgDark:'Dark areas',imgLight2:'Light areas',imgOpaque:'Non-transparent areas',imgCut:'Cut-off',imgUse:'Use this map',imgPct:p=>p+'% ground',imgFull:'Almost no air left: not every bug may fit.',imgAdjust:'Adjust',allyLbl:'Allied CPUs',yes:'Yes',no:'No',allyWon:'The allied CPUs win!',revenge:n=>'going after '+n+' 😠',chat:'Chat',chatSend:'Send',chatPh:'Write a message…',spectator:'spectator',fallLost:'Ouch! Turn lost',crateTime:'+15 s',crateDbl:'Double damage!',perTeam:'Bugs per team',hpLbl:'Health',hpShort:'health',map:'Map',play:'Play!',
     useExt:'Use extension',yourName:'Your name',create:'Create game',waiting:'Waiting for an opponent',copy:'Copy link',copied:'Copied!',copyHand:'Copy it manually',cancel:'Cancel',
     openGames:'Open games',searching:'Searching the relays',saveRelays:'Save and reconnect',again:'Rematch',changeBugs:'Change bugs',backLobby:'Back to lobby',
     err:'Could not load the 3D engine. Check your connection and reload.',
@@ -450,7 +461,8 @@ let TURN=45,SUDDEN=20;
 const TURNS=[30,45,60,90],SDS=[10,20,30,0],ttOf=c=>TURNS.includes(+c.tt)?+c.tt:45,sdOf=c=>SDS.includes(+c.sd)?+c.sd:20;
 // dirección pública del juego para los posts: en la app (https://localhost) o probando en local se usa la web
 const SITE=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname)?location.origin:'https://wormstr.vercel.app';
-const WALK=62,TS=500,PROTO=15,JETF=5,SELMAX=2,WRISE=36;
+const RETREAT=3;let retreatEnd=0,ST=0; // ST: reloj de la simulación (avanza también al volver a simular una partida)
+const WALK=62,TS=500,PROTO=16,JETF=5,SELMAX=2,WRISE=36;
 let MAXHP=100,HPCAP=150;
 const hpOf=c=>[100,150,200].includes(+c.hp)?+c.hp:100;
 let WATER=H-30;
@@ -1256,9 +1268,18 @@ function updateUnit(u,dt){
       else if(sy<0){if(solid(u.x,u.y+sy-26))u.vy=0;else u.y+=sy}
     }}
   else if(u.vx)slide(u,dt);
+  bump(u);
   if(u.grounded)u.ropeAir=false;
   if(u.y>WATER)drown(u);
 }
+// un bicho que vuela (o patina) rápido y choca con otro se lo lleva puesto: le pasa parte de la velocidad en vez de atravesarlo
+function bump(u){if(u.dead||u.rope||u.jet||(u.bumpT||0)>ST||(u===active&&state==='aim'))return;const sp=Math.hypot(u.vx,u.vy);if(sp<120)return;
+  for(const o of units){if(o===u||o.dead||o.rope||(o.bumpT||0)>ST)continue;const dx=o.x-u.x,dy=o.y-u.y;if(Math.abs(dx)>17||Math.abs(dy)>24)continue;
+    const k=.55,dir=Math.sign(u.vx)||Math.sign(dx)||1;
+    o.vx=o.vx*.3+u.vx*k+dir*30;o.vy=Math.min(o.vy,u.vy*k,0)-110;o.grounded=false;o.y-=2;o.stT=0;
+    u.vx*=1-k;u.vy*=.6;u.bumpT=o.bumpT=ST+.3;
+    if(!replaying){sfx('hit');for(let i=0;i<6;i++)puff((u.x+o.x)/2,(u.y+o.y)/2-14,{c:0xffffff,s:2,l:.35,vx:rnd()*90,vy:rnd()*90,z:20});voice('ouch',o)}
+    break}}
 // al caer de un golpe fuerte sigue deslizándose por el suelo: frena por rozamiento, más en subida y menos en bajada
 function slide(u,dt){const s=Math.sign(u.vx);let d=Math.abs(u.vx)*dt,fr=380;
   while(d>0){const st=Math.min(1,d);d-=st;const nx=u.x+s*st;let ny=u.y,c=0;while(solid(nx,ny)&&c<6){ny--;c++}
@@ -1283,8 +1304,9 @@ function ropeFire(){const u=active;if(!u||u.dead||!isMine()||shotK>0||state!=='a
   if(!hit){for(let d=12;d<160;d+=10)puff(x0+dx*d,y0+dy*d,{c:0xd9b56a,s:1.6,l:.3,z:20});sfx('rope');return}
   acted(u);u.rope={ax:hit.x,ay:hit.y,len:Math.max(24,hit.d-10)};u.grounded=false;u.ropeAir=true;u.y-=1;sfx('rope');sfx('tok')}
 function jetFire(){const u=active,t=u&&teams[u.team];if(!u||u.dead||!isMine()||shotK>0||state!=='aim'||u.rope)return;
-  if(u.jet){u.jet=null;hud();return}if(!avail(t,wi))return;if(t.ammo[wi]>0)t.ammo[wi]--;
-  acted(u);u.jet={fuel:JETF};u.grounded=false;u.vy=-140;u.y-=2;sfx('jump');hud()}
+  if(u.jet)return; // ya prendido: mantener Fuego (o ▲) lo eleva
+  if(!avail(t,wi))return;if(t.ammo[wi]>0)t.ammo[wi]--;
+  acted(u);u.jet={fuel:JETF};u.grounded=false;u.vy=-140;u.y-=2;sfx('jump');floatText(u.x,u.y-70,tr('jetHint'),'#ffd23f');hud()}
 // empuje del jetpack: arriba contra la gravedad y a los costados; el combustible solo se gasta mientras empuja
 function jetStep(u,dt){const j=u.jet,i=u.jin||{},th=i.u||i.l||i.r;
   if(i.u){if(u.grounded){u.grounded=false;u.y-=2}u.vy-=G*1.6*dt}
@@ -1318,7 +1340,7 @@ function ropeStep(u,dt){const r=u.rope,i=u.rin||{},key=(i.r?1:0)-(i.l?1:0);
     else if(free(u.x,ny)){u.y=ny;u.vx*=-.3}   // rebota en la pared
     else{u.vx*=-.25;u.vy*=-.25;break}}
   if(Math.abs(u.vx)>25)u.facing=u.vx>0?1:-1}
-function canJump(u){return(state==='aim'||state==='flying')&&u&&!u.dead&&u.grounded&&!u.rope&&isMine()}
+function canJump(u){return(state==='aim'||state==='flying'||(state==='settle'&&!evPh&&ST<retreatEnd&&!turnLost))&&u&&!u.dead&&u.grounded&&!u.rope&&isMine()}
 // como en el clásico: un toque salta para adelante; dos toques seguidos, mortal hacia atrás
 let jumpPend=0;
 function jumpPress(){if(!canJump(active))return;if(jumpPend>0){jumpPend=0;backflip();return}jumpPend=.24}
@@ -1461,7 +1483,7 @@ function fire(){const u=active,w=WEAP[wi],t=teams[u.team];if(w.kind==='rope'||w.
   if(rp){u.rope={ax:rp[0],ay:rp[1],len:rp[2]};u.vx=rp[3];u.vy=rp[4];u.grounded=false;u.ropeAir=true;u.rin={}}
   if(t.dbl){t.dbl=0;dmgMul=2;floatText(u.x,u.y-70,'×2','#ff8c5a')}
   if(t.ammo[wi]>0)t.ammo[wi]--;t.wi=wi;
-  if(shotK===0)shotsLeft=w.shots||1;shotsLeft--;shotK++;
+  if(shotK===0)shotsLeft=w.shots||1;shotsLeft--;shotK++;if(shotsLeft<=0&&ctrl()!=='ai')retreatEnd=ST+RETREAT; // después del último tiro hay unos segundos para escaparse
   doWeapon(u,w,rp);
   power=0;charging=false;state='flying';pan.x=pan.y=0;openWMenu(false);$('#powerWrap').classList.remove('on');hud()}
 
@@ -1554,7 +1576,7 @@ let bannerT=0;
 function banner(t,s){const b=$('#banner');b.innerHTML=esc(t)+(s?'<small>'+esc(s)+'</small>':'');b.classList.add('show');clearTimeout(bannerT);bannerT=setTimeout(()=>b.classList.remove('show'),1600)}
 function hud(){
   $('#teamsBox').innerHTML=teams.map((t,i)=>{const us=units.filter(u=>u.team===i),hp=us.reduce((a,u)=>a+u.hp,0),pct=us.length?Math.min(100,hp/(us.length*MAXHP)*100):0,out=us.length&&us.every(u=>u.dead);
-    return `<div class="tm${i===turnTeam?' on':''}${out?' out':''}" style="--tc:${t.color}"><span class="pic"><img src="${PREV[i][t.animal]||''}" alt="">${t.id?avImg(t.id):''}</span><div><b style="color:${t.color}">${esc(t.id?profName(t.id,t.name):t.name)}${teams.some((o,j)=>j!==i&&o.side===t.side)?' 🤝':''}</b><div class="barw"><div class="bar"><i style="width:${pct}%;background:${t.color}"></i></div>${out?`<span class="rip" title="${tr('teamOut')}">💀</span>`:''}</div></div></div>`}).join('');
+    return `<div class="tm${i===turnTeam?' on':''}${out?' out':''}" style="--tc:${t.color}"><span class="pic"><img src="${PREV[i][t.animal]||''}" alt="">${t.id?avImg(t.id):''}</span><div><b style="color:${t.color}">${t.id?clanImg(clanOf(t.id)):''}${esc(t.id?profName(t.id,t.name):t.name)}${teams.some((o,j)=>j!==i&&o.side===t.side)?' 🤝':''}</b><div class="barw"><div class="bar"><i style="width:${pct}%;background:${t.color}"></i></div>${out?`<span class="rip" title="${tr('teamOut')}">💀</span>`:''}</div></div></div>`}).join('');
   $('#wfill').style.cssText=wind>=0?`left:50%;width:${wind*50}%`:`right:50%;width:${-wind*50}%`;
   const t=teams[turnTeam],w=WEAP[wi],am=t?t.ammo[wi]:-1;$('#wbtn').textContent=wico(w)+' '+w.n+(am>=0?' ×'+am:'');
   $('#water').hidden=turnNo<=SUDDEN;
@@ -1570,7 +1592,7 @@ function openWMenu(o){menuOpen=!!o&&state==='aim'&&isMine()&&shotK===0;$('#wmenu
 function selectW(i){const t=teams[turnTeam];if(!t||state!=='aim'||!isMine()||shotK>0||!avail(t,i))return;wi=t.wi=i;
   if(WEAP[i].kind==='target'&&active){tgt.x=clamp(active.x+active.facing*120,15,W-15);tgt.y=active.y-140}
   charging=false;power=0;$('#powerWrap').classList.remove('on');openWMenu(false);hud()}
-function startTurn(newRound){for(const u of units){u.rope=null;u.ropeAir=false;u.jet=null;u.jin=null}dmgMul=1;turnLost=false;jumpPend=0;turnMv=0;beamRot=0;
+function startTurn(newRound){for(const u of units){u.rope=null;u.ropeAir=false;u.jet=null;u.jin=null}dmgMul=1;turnLost=false;jumpPend=0;turnMv=0;beamRot=0;retreatEnd=0;
   const t=teams[turnTeam],list=units.filter(u=>u.team===turnTeam);
   for(let i=0;i<list.length;i++){t.idx=(t.idx+1)%list.length;if(!list[t.idx].dead)break}
   active=selBase=list[t.idx];turnNo++;const w0=wind;wind=Math.round((R()*2-1)*10)/10;if(theme.noWind)wind=0;
@@ -1628,7 +1650,7 @@ function gameOver(i,why){if(net&&!replaying)store.set('wormstr_game',null);state
   $('#winTxt').textContent=i<0?tr('draw'):allyWin?tr('allyWon'):tr('won',teams[i].name);$('#winTxt').dataset.w=i;$('#postRes').hidden=i<0||(net&&net.spect)||!canPost()||(!net&&!teams.some(t=>t.ai));
   $('#winSub').textContent=why||(i<0?tr('noneLeft'):tr('rule',PLUR[teams[i].animal]));
   $('#again').hidden=!!net;$('#back').textContent=tr(net?'backLobby':'changeBugs');
-  rmOffer=null;$('#rematch').hidden=!net||net.spect;$('#rematch').disabled=false;$('#rematch').textContent=tr('again');$('#rematchTxt').hidden=true;
+  rmOffer=null;$('#rematch').hidden=!net||net.spect||!!(net.cfg&&net.cfg.tour);$('#rematch').disabled=false;$('#rematch').textContent=tr('again');$('#rematchTxt').hidden=true;
   if(rmEarly&&net&&!net.spect&&teams.some(t=>t.pk===rmEarly.pk)){rmOffer={g:rmEarly.g,pk:rmEarly.pk};$('#rematch').textContent=tr('rmAccept');$('#rematchTxt').textContent=tr('rmOffer',String(rmEarly.name||tr('rival')).slice(0,12));$('#rematchTxt').hidden=false}rmEarly=null;
   if(net&&!replaying&&!net.spect){clearInterval(net.live);if(net.host)sendLobby({t:'done',g:net.gid});const me=teams.findIndex(t=>t.pk===myPk);if(i>=0&&me>=0&&i!==me)publishResult(i,me)}
   setTimeout(()=>$('#over').classList.add('on'),900)}
@@ -1673,6 +1695,7 @@ function startGame(cfg){
   const fromLocal=bgLocal&&!!net;if(fromLocal)bgLocal=false;if(fromLocal)setTimeout(()=>{banner(tr('onlineGo'),teams.map(t=>t.name).join(' · '));sfx('pick')},1800);
   rmEarly=null;$('#surr').classList.remove('on');paused=false;$('#pause').classList.remove('on');menuOpen=false;for(const id of['#wmenu','#emoBar','#sbBar','#post','#zapM','#setM','#imgEd','#over'])$(id).classList.remove('on');
   audioInit();sdSnd=0;chatMsgs=[];chatUnread=0;openChat(false);$('#chatToast').innerHTML='';delete $('#chatBtn').dataset.n;$('#chatBtn').hidden=!net;$('#zapBtn').hidden=!net;
+  if(cfg.tour){tourMsg='';tourStop()}
   TURN=ttOf(cfg);SUDDEN=sdOf(cfg)||1e9;seedRng(cfg.seed);btcOn=cfg.btc===1;btcLast=0;pendEv=null;evPh=0;btc.ref=btc.p;if(btcOn)btcFetch();setSize(cfg.map==='imagen'?0:cfg.sz|0);
   let Th=MAPS.find(m=>m.id===cfg.map)||MAPS[0];G=Th.grav||640;playMask=cfg.map!=='imagen'?null:typeof cfg.img==='string'?decodeMask(cfg.img):net?null:customMask;if(playMask)Th={...MAPS[0],id:'imagen',gen:'imagen'};
   teams=cfg.players.slice(0,4).map((p,i)=>({name:String(p.name||tr('player',i+1)).slice(0,12),animal:ANIMALS.some(a=>a.id===p.animal)?p.animal:'lombriz',pk:p.pk,id:p.pk&&(proofId(p.proof,p.pk)||p.pk),ai:net?0:clamp(p.ai|0,0,2),side:i,agg:[0,0,0,0],color:TEAMCOL[i],idx:-1,wi:0,sel:SELMAX,reinf:0,ammo:null}));
@@ -1896,7 +1919,7 @@ function renderWho(){const on=!!who&&!who.local;renderMaps();$('#nip07').textCon
 setTimeout(renderWho,1500); // las extensiones a veces inyectan window.nostr tarde
 async function loadProfile(pk){if(!pool)return;try{
   const p=await pool.get(relays,{kinds:[0],authors:[pk]},{maxWait:3000});const m=p&&parse(p);if(!m||!who||(who.id||myPk)!==pk)return;
-  const nm=m.display_name||m.name;if(nm){who.name=String(nm);renderWho();if(!teamNames.onName)$('#onName').value=String(nm).slice(0,12)}if(typeof m.picture==='string'&&/^https:\/\//.test(m.picture))$('#avatar').src=m.picture}catch(e){}finally{if(who&&!who.local&&(who.id||myPk)===pk)loadMyMaps(pk)}}
+  const nm=m.display_name||m.name;if(nm){who.name=String(nm);renderWho();if(!teamNames.onName)$('#onName').value=String(nm).slice(0,12)}if(typeof m.picture==='string'&&/^https:\/\//.test(m.picture))$('#avatar').src=m.picture}catch(e){}finally{if(who&&!who.local&&(who.id||myPk)===pk){loadMyMaps(pk);loadClans(true)}}}
 async function useExt(){
   if(!window.nostr){nstat(tr('noExt'));return false}
   try{myPk=await window.nostr.getPublicKey();signer=t=>window.nostr.signEvent(t);who={local:false,name:null};renderWho();nstat('');store.set('wormstr_ext',1);store.set('wormstr_remote',null);
@@ -1984,7 +2007,7 @@ function renderOpens(done){renderLives();
   if(!list.length){if(old.length){$('#openList').innerHTML=oldHtml;return}$('#openList').innerHTML=done?'<p class="empty">'+esc(tr('noGames'))+'</p>':'<p class="empty dots">'+esc(tr('searching'))+'</p>';return}
   wantProf(list.map(([g,o])=>o.id||o.pk));
   $('#openList').innerHTML=list.map(([g,o])=>{const a=ANIMALS.find(x=>x.id===o.animal)||ANIMALS[0],mp=mapInfo(o.map),mins=Math.max(0,Math.round((now()-o.at)/60));
-    return `<div class="og"><span class="ogpic"><img src="${PREV[0][a.id]||''}" alt="">${avImg(o.id||o.pk)}</span><div><b>${esc(profName(o.id||o.pk,o.name))}${g===inviteG?esc(tr('invitedYou')):''}</b><small>${o.np>2?esc(tr('nPlayers',o.k,o.np))+' · ':''}${esc(a.n)} · ${clamp(o.per,1,6)} ${esc(tr('bugs'))} · ${o.hp} ${esc(tr('hpShort'))} · ${esc(mp.n)}${o.sz?' · '+esc(tr('szBig')):''}${o.tt!==45?' · '+o.tt+' s':''}${o.sd!==20?' · ☠ '+(o.sd||'∞'):''} · ${esc(tr('ago',mins))} · ${esc(short(o.id||o.pk))}${o.id?' ✓':''}</small></div><button data-g="${esc(g)}">${esc(tr('join'))}</button></div>`}).join('')+oldHtml}
+    return `<div class="og"><span class="ogpic"><img src="${PREV[0][a.id]||''}" alt="">${avImg(o.id||o.pk)}</span><div><b>${clanImg(clanOf(o.id))}${esc(profName(o.id||o.pk,o.name))}${g===inviteG?esc(tr('invitedYou')):''}</b><small>${o.np>2?esc(tr('nPlayers',o.k,o.np))+' · ':''}${esc(a.n)} · ${clamp(o.per,1,6)} ${esc(tr('bugs'))} · ${o.hp} ${esc(tr('hpShort'))} · ${esc(mp.n)}${o.sz?' · '+esc(tr('szBig')):''}${o.tt!==45?' · '+o.tt+' s':''}${o.sd!==20?' · ☠ '+(o.sd||'∞'):''} · ${esc(tr('ago',mins))} · ${esc(short(o.id||o.pk))}${o.id?' ✓':''}</small></div><button data-g="${esc(g)}">${esc(tr('join'))}</button></div>`}).join('')+oldHtml}
 // si armaste (o te uniste a) una partida online y mientras esperás jugás en el mismo celu, la online queda de fondo en bgNet:
 // la partida local no publica nada y la CPU juega; cuando arranca la online, cierra la local y pasa al frente
 let bgNet=null,bgLocal=false;
@@ -2035,7 +2058,7 @@ function onGame(ev){
     if(rmOffer&&rmOffer.pk<ev.pubkey)return;
     rmOffer={g:c.g,pk:ev.pubkey};$('#rematch').textContent=tr('rmAccept');$('#rematchTxt').textContent=tr('rmOffer',String(c.name||tr('rival')).slice(0,12));$('#rematchTxt').hidden=false;return}
   if(c.t==='join'&&net.host&&!net.started){
-    if(net.priv&&!(net.rvs||[]).includes(ev.pubkey))return;
+    if(net.priv&&!(net.rvs||[]).includes(ev.pubkey)&&!(net.tour&&(proofId(c.proof,ev.pubkey)||ev.pubkey)===net.tour.opp))return;
     if(!net.joined.some(j=>j.pk===ev.pubkey)){if(net.joined.length>=net.np-1){send({t:'full',to:ev.pubkey},true);return}
       net.joined.push({name:String(c.name||tr('rival')).slice(0,12),animal:c.animal,names:cleanNames(c.names),pk:ev.pubkey,...(proofId(c.proof,ev.pubkey)?{proof:c.proof}:{})})}
     if(net.joined.length>=net.np-1)startHosted();else{sendRoster();if(!net.priv&&net.open)net.open();renderRoster()}return}
@@ -2068,7 +2091,7 @@ function onGame(ev){
 }
 // el anfitrión arranca cuando se completa la partida
 function startHosted(){net.started=true;clearInterval(net.hb);clearTimeout(net.joinT);const P=[{...net.info,pk:myPk},...net.joined.slice(0,net.np-1)];
-  const cfg={v:PROTO,seed:net.seed??(Math.random()*2**31|0),per:net.per,hp:net.hp||100,sz:net.sz|0,tt:ttOf(net),sd:sdOf(net),btc:net.btc===0?0:1,map:net.map,...(net.img?{img:net.img}:{}),first:Math.random()*P.length|0,players:P};
+  const cfg={v:PROTO,seed:net.seed??(Math.random()*2**31|0),per:net.per,hp:net.hp||100,sz:net.sz|0,tt:ttOf(net),sd:sdOf(net),btc:net.btc===0?0:1,map:net.map,...(net.img?{img:net.img}:{}),...(net.tour?{tour:{t:net.tour.t,r:net.tour.r,m:net.tour.m,k:net.tour.k}}:{}),first:Math.random()*P.length|0,players:P};
   send({t:'start',cfg});if(!net.priv)sendLobby({t:'close',g:net.gid});liveBeat(cfg);startGame(cfg)}
 function sendRoster(){send({t:'roster',np:net.np,pl:[{pk:myPk,name:net.info.name},...net.joined.map(j=>({pk:j.pk,name:j.name}))]},true)}
 function renderRoster(){const r=$('#roster');if(!r||!net||!net.host)return;const k=1+net.joined.length;r.textContent=tr('rosterTxt',k,net.np,[net.info.name,...net.joined.map(j=>j.name)].join(', '))+(k<net.np?' · '+tr('missing',net.np-k):'')}
@@ -2093,23 +2116,198 @@ function acceptRematch(o){const old=net;if(old){clearInterval(old.hb);clearInter
 $('#rematch').addEventListener('click',offerRematch);
 /* ---------- ranking: cada derrota la publica (y firma) el que perdió ---------- */
 function publishResult(wi_,li){if(!net||!net.cfg)return;const P=net.cfg.players||[],side=i=>{const p=P[i]||{},o={pk:p.pk,name:String(p.name||'').slice(0,12),animal:p.animal};if(p.proof)o.proof=p.proof;return o};
-  sign(KIND,[['t','wormstr-result'],['g',net.gid]],{t:'result',v:PROTO,g:net.gid,w:side(wi_),l:side(li),turns:turnNo}).then(pub)}
+  const tu=net.cfg.tour&&typeof net.cfg.tour.t==='string'?net.cfg.tour:null;
+  sign(KIND,[['t','wormstr-result'],...(tu?[['t','wormstr-tres']]:[]),['g',net.gid]],{t:'result',v:PROTO,g:net.gid,w:side(wi_),l:side(li),turns:turnNo,...(tu?{tr:tu}:{})}).then(pub);if(tu)setTimeout(()=>loadTours(true),3000)}
 let rankBusy=false;
 async function loadRank(){if(!pool||rankBusy)return;rankBusy=true;$('#rankList').innerHTML='<p class="empty dots">'+esc(tr('rankLoading'))+'</p>';
   let evs=[];try{evs=await pool.querySync(relays,{kinds:[KIND],'#t':['wormstr-result'],limit:1000},{maxWait:5000})}catch(e){}
-  const st=new Map(),games=new Set(),who_=(o)=>{if(!o||typeof o.pk!=='string')return null;return proofId(o.proof,o.pk)||o.pk};
+  const st=new Map(),games=new Set(),gl=[],who_=(o)=>{if(!o||typeof o.pk!=='string')return null;return proofId(o.proof,o.pk)||o.pk};
   for(const ev of evs.sort((a,b)=>a.created_at-b.created_at)){const c=parse(ev);if(!c||c.t!=='result'||!c.l||!c.w||ev.pubkey!==c.l.pk||c.w.pk===c.l.pk||games.has(c.g+'|'+c.l.pk))continue;games.add(c.g+'|'+c.l.pk);
-    const W=who_(c.w),L=who_(c.l);if(!W||!L)continue;
+    const W=who_(c.w),L=who_(c.l);if(!W||!L)continue;gl.push([W,L]);
     for(const[id,o,k]of[[W,c.w,'w'],[L,c.l,'l']]){const r=st.get(id)||{w:0,l:0,name:'',animal:o.animal};r[k]++;if(o.name)r.name=String(o.name).slice(0,12);if(o.animal)r.animal=o.animal;st.set(id,r)}}
   const me=who&&who.id||myPk,list=[...st.entries()].sort((a,b)=>b[1].w-a[1].w||(b[1].w/(b[1].w+b[1].l))-(a[1].w/(a[1].w+a[1].l))).slice(0,25);
-  rankData={list,me};wantProf(list.map(([id])=>id));renderRank();rankBusy=false}
+  rankData={list,me,games:gl};wantProf(list.map(([id])=>id));renderRank();rankBusy=false;loadClans()}
 let rankData=null;
+/* ---------- torneos de eliminación directa (4 u 8 jugadores; la final puede ser al mejor de 3).
+   El torneo lo publica el organizador (kind 30078, d=wormstr-tour:<id>): nombre, tamaño, configuración de partida, premio, estado, y al arrancar
+   el cuadro (players) y las correcciones del organizador (ov: ronda-partido → ganador). Cada jugador se anota con su propio evento
+   (d=wormstr-tj:<id>, etiqueta a = dirección del torneo). Los partidos son partidas online privadas; el resultado firmado por el que
+   perdió lleva el torneo, la ronda y el partido (t=wormstr-tres) y con eso avanza el cuadro. */
+let TOURS=new Map(),TJ=new Map(),TRES=[],tourBusy=false,tourAt=0,tourSel=null,tourPoll=null,tourWait=null,tourForm=false,tourMsg='';
+const cleanTour=v=>String(v??'').replace(/\s+/g,' ').trim().slice(0,32);
+async function loadTours(force){if(!pool||tourBusy||(!force&&now()-tourAt<15))return;tourBusy=true;
+  try{const since=now()-14*86400,q=f=>pool.querySync(relays,f,{maxWait:5000}).catch(()=>[]);
+    const[ts,js,rs]=await Promise.all([q({kinds:[CLK],'#t':['wormstr-tour'],since}),q({kinds:[CLK],'#t':['wormstr-tj'],since}),q({kinds:[KIND],'#t':['wormstr-tres'],since})]);
+    const T=new Map();for(const e of ts){const d=ctag(e,'d')||'';if(!d.startsWith('wormstr-tour:'))continue;const a=CLK+':'+e.pubkey+':'+d,o=T.get(a);if(o&&o.at>=e.created_at)continue;let c;try{c=JSON.parse(e.content)}catch(x){continue}
+      if(!c||![4,8].includes(c.size)||!['open','run','gone'].includes(c.st))continue;const g=c.cfg||{};
+      T.set(a,{addr:a,tid:d.slice(13),org:e.pubkey,at:e.created_at,n:cleanTour(c.n)||'?',size:c.size,bo3:c.bo3?1:0,prize:clamp(+c.prize|0,0,1e7),st:c.st,at0:+c.at0||0,
+        players:Array.isArray(c.players)?c.players.slice(0,c.size).map(p=>typeof p==='string'&&/^[0-9a-f]{64}$/.test(p)?p:null):[],ov:c.ov&&typeof c.ov==='object'?c.ov:{},
+        cfg:{map:MAPS.some(m=>m.id===g.map)?g.map:'huerta',per:clamp(g.per|0||3,1,6),hp:[100,150,200].includes(+g.hp)?+g.hp:150,sz:g.sz?1:0,tt:ttOf(g),sd:sdOf(g),btc:g.btc===0?0:1}})}
+    const J=new Map(),last=new Map();for(const e of js){const d=ctag(e,'d')||'';if(!d.startsWith('wormstr-tj:'))continue;const k=e.pubkey+'|'+d;if((last.get(k)||{at:-1}).at>=e.created_at)continue;last.set(k,{at:e.created_at,e})}
+    for(const{e}of last.values()){const a=ctag(e,'a');if(!a||!T.has(a))continue;let c={};try{c=JSON.parse(e.content)||{}}catch(x){}const m=J.get(a)||new Map();m.set(e.pubkey,{at:e.created_at,name:String(c.name||'').slice(0,12),animal:c.animal});J.set(a,m)}
+    const R=[],gs=new Set();for(const e of rs){const c=parse(e);if(!c||c.t!=='result'||!c.tr||!c.w||!c.l||e.pubkey!==c.l.pk||gs.has(c.g))continue;
+      const W=proofId(c.w.proof,c.w.pk)||c.w.pk,L=proofId(c.l.proof,c.l.pk)||c.l.pk;if(!W||!L||W===L)continue;gs.add(c.g);R.push({t:String(c.tr.t),r:c.tr.r|0,m:c.tr.m|0,w:W,l:L,at:e.created_at})}
+    TOURS=T;TJ=J;TRES=R;tourAt=now();wantProf([...new Set([...T.values()].flatMap(t=>[t.org,...t.players.filter(Boolean),...(J.get(t.addr)||new Map()).keys()]))])}
+  catch(e){console.warn('tours',e)}finally{tourBusy=false}renderTours()}
+// el cuadro sale del orden de jugadores publicado al arrancar, de los resultados y de las correcciones del organizador
+function bracket(T){const R=Math.log2(T.size),rounds=[];let cur=T.players.slice();while(cur.length<T.size)cur.push(null);
+  for(let r=0;r<R;r++){const ms=[];for(let m=0;m<cur.length/2;m++){const a=cur[2*m],b=cur[2*m+1],need=r===R-1&&T.bo3?2:1;let wa=0,wb=0,w;
+      if(a&&b)for(const x of TRES)if(x.t===T.addr&&x.r===r&&x.m===m&&x.at>=T.at0){if(x.w===a&&x.l===b)wa++;else if(x.w===b&&x.l===a)wb++}
+      // null = lugar vacío de verdad (pase directo); undefined = espera al ganador de otro partido
+      const ov=T.ov[r+'-'+m];if(ov&&(ov===a||ov===b))w=ov;else if(a&&b===null)w=a;else if(b&&a===null)w=b;else if(a===null&&b===null)w=null;else if(a&&b){if(wa>=need)w=a;else if(wb>=need)w=b}
+      ms.push({r,m,a,b,wa,wb,w,need,k:wa+wb,bye:a===null||b===null})}
+    rounds.push(ms);cur=ms.map(x=>x.w)}
+  return{rounds,champ:T.st==='run'&&cur[0]||null}}
+const tourSt=T=>T.st==='gone'?'gone':T.st==='open'?'open':bracket(T).champ?'done':'run';
+const signups=T=>[...(TJ.get(T.addr)||new Map()).entries()].sort((a,b)=>a[1].at-b[1].at);
+const tName=(T,id)=>{const j=(TJ.get(T.addr)||new Map()).get(id);return profName(id,j&&j.name||short(id))};
+async function pubTour(T,ch){const id=myId();if(!id||T.org!==id)throw new Error('org');const N={...T,...ch},rl=await writeRelays(id);
+  const ev=await signReal({kind:CLK,created_at:Math.max(now(),T.at+1),tags:[['d','wormstr-tour:'+N.tid],['t','wormstr-tour'],['title',N.n],['alt','Wormstr tournament']],
+    content:JSON.stringify({n:N.n,size:N.size,bo3:N.bo3,prize:N.prize,st:N.st,at0:N.at0,players:N.players,ov:N.ov,cfg:N.cfg})});
+  if(ev.pubkey!==id)throw new Error('pubkey');await Promise.any(pool.publish(rl,ev));const a=CLK+':'+id+':wormstr-tour:'+N.tid;TOURS.set(a,{...N,addr:a,org:id,at:ev.created_at});return a}
+async function signUp(T,on){const id=myId();if(!id)throw new Error('login');const rl=await writeRelays(id),prev=(TJ.get(T.addr)||new Map()).get(id);
+  const ev=await signReal({kind:CLK,created_at:Math.max(now(),prev?prev.at+1:0),tags:[['d','wormstr-tj:'+T.tid],['t','wormstr-tj'],...(on?[['a',T.addr]]:[]),['alt','Wormstr tournament sign-up']],content:on?JSON.stringify({name:myInfo().name,animal:oChoice}):''});
+  await Promise.any(pool.publish(rl,ev));const m=TJ.get(T.addr)||new Map();if(on)m.set(id,{at:ev.created_at,name:myInfo().name,animal:oChoice});else m.delete(id);TJ.set(T.addr,m)}
+async function tourDo(fn){if(tourBusy)return;tourBusy=true;tourMsg=tr('clanSaving');renderTours();try{await fn();tourMsg=''}catch(e){console.warn('tour',e);tourMsg=tr(e&&e.message==='reconnect'?'postReconnect':'clanFail')}finally{tourBusy=false;renderTours()}}
+function tourStop(){if(!tourWait)return;clearInterval(tourWait.iv);try{tourWait.sub&&tourWait.sub.close()}catch(e){}tourWait=null}
+// jugar un partido: el de clave menor arma la partida privada y avisa en el canal del partido; el otro espera ese aviso y se une
+function tourPlay(T,x){const me=myId();if(!me||(x.a!==me&&x.b!==me)||x.w)return;if(net){tourMsg=tr('tourInGame');renderTours();return}
+  tourStop();const opp=x.a===me?x.b:x.a,mk=T.tid+'-'+x.r+'-'+x.m+'-'+x.k,tour={t:T.addr,r:x.r,m:x.m,k:x.k,opp,mk};
+  if(me<opp){const gid=hex(NT.generateSecretKey()).slice(0,16),c=T.cfg;net=newNet({gid,host:true,priv:true,rvs:[],np:2,per:c.per,hp:c.hp,sz:c.sz,tt:c.tt,sd:c.sd,btc:c.btc,map:resolveMap(c.map),info:myInfo(),tour});subGame(gid);
+    const beat=async()=>{if(!net||net.gid!==gid||net.started){tourStop();return}pub(await sign(KIND,[['g',mk],['t','wormstr']],{t:'topen',g:gid,...myInfo()}))};beat();tourWait={iv:setInterval(beat,5000),host:1}}
+  else{const sub=pool.subscribe(relays,{kinds:[KIND],'#g':[mk],since:now()-60},{onevent:ev=>{const c=parse(ev);if(!c||c.t!=='topen'||!/^[0-9a-f]{16}$/.test(c.g||'')||net||!tourWait)return;
+      if((proofId(c.proof,ev.pubkey)||ev.pubkey)!==opp)return;tourStop();const g=c.g;net=newNet({gid:g,host:false,hostPk:ev.pubkey,tour});subGame(g);send({t:'join',...myInfo()});tourMsg=tr('tourJoining');renderTours();
+      net.joinT=setTimeout(()=>withNet(()=>{if(net&&net.gid===g&&!net.started){leaveNet(false);tourMsg=tr('noHost');renderTours()}}),15000)}});tourWait={sub}}
+  tourMsg=tr('tourWaiting',tName(T,opp));renderTours()}
+function tourCancel(){tourStop();if(net&&net.tour&&!net.started)leaveNet(false);tourMsg='';renderTours()}
+function renderTours(){const box=$('#tourPane');if(!box)return;const me=myId();let h='';
+  // lo que se estaba escribiendo en el formulario sobrevive a los refrescos de la lista
+  const fd=$('#tourName')&&{n:$('#tourName').value,p:$('#tourPrize').value,s:$('#tourSize .on').dataset.v,b:$('#tourBo3 .on').dataset.v};
+  const T=tourSel&&TOURS.get(tourSel);
+  if(T){const st=tourSt(T),org=T.org===me,su=signups(T),inn=su.some(([id])=>id===me),c=T.cfg,mp=mapInfo(c.map);
+    h+=`<div class="cbox"><div class="row3"><button class="mini" data-tk="back">← ${esc(tr('tourBack'))}</button></div><h4>🏆 ${esc(T.n)}</h4>
+      <div class="note">${esc(tr('tourBy',profName(T.org,short(T.org))))} · ${esc(tr('tourPl',T.size))}${T.bo3?' · '+esc(tr('tourBo3')):''}${T.prize?' · ⚡ '+T.prize+' sats':''}</div>
+      <div class="note">${esc(mp.n)} · ${c.per} ${esc(tr('bugs'))} · ${c.hp} ${esc(tr('hpShort'))} · ${c.tt} s${c.sd?' · ☠ '+c.sd:''}${c.btc?' · 📈📉':''}</div>`;
+    if(st==='gone')h+=`<div class="note">${esc(tr('tourGone'))}</div>`;
+    if(st==='open'){h+=`<b>${esc(tr('tourSigned',su.length,T.size))}</b>`+su.map(([id],i)=>`<div class="note">${i<T.size?'':'⏳ '}${clanImg(clanOf(id))}${esc(tName(T,id))}${id===me?' ('+esc(tr('you'))+')':''}</div>`).join('');
+      h+=`<div class="row3">${me?(inn?`<button class="mini" data-tk="out">${esc(tr('tourOut'))}</button>`:su.length<T.size?`<button class="mini" data-tk="in">${esc(tr('tourIn'))}</button>`:''):`<span class="note">${esc(tr('clanLogin'))}</span>`}
+        ${org?`<button class="mini" data-tk="start"${su.length<2?' disabled':''}>${esc(tr('tourStart'))}</button><button class="mini" data-tk="del">${esc(tr('tourDel'))}</button>`:''}</div>${org&&su.length<T.size?`<div class="note">${esc(tr('tourStartNote'))}</div>`:''}`}
+    if(st==='run'||st==='done'){const B=bracket(T),RN=B.rounds.length;
+      if(B.champ)h+=`<h4 style="color:#ffd23f">🏆 ${esc(tr('tourChamp',tName(T,B.champ)))}</h4>${org&&T.prize&&B.champ!==me?`<div class="row3"><button class="mini" data-tk="prize" data-id="${B.champ}">⚡ ${esc(tr('tourPrize',T.prize))}</button></div>`:''}`;
+      h+=`<div class="brk">`+B.rounds.map((ms,r)=>`<div class="rnd"><b>${esc(tr(r===RN-1?'tourFinal':r===RN-2?'tourSemi':'tourRound',r+1))}</b>`+ms.map(x=>{const pl=(id,n)=>id?`<div class="p${x.w===id?' w':''}${id===me?' me':''}"><span>${clanImg(clanOf(id))}${esc(tName(T,id))}</span><span>${x.need>1?n:x.w===id?'✓':''}</span></div>`:`<div class="p"><span>${esc(x.bye&&r===0?tr('tourBye'):'…')}</span></div>`;
+        const mine=x.a&&x.b&&!x.w&&(x.a===me||x.b===me)&&!B.champ,ow=tourWait&&net&&net.tour&&net.tour.r===x.r&&net.tour.m===x.m;
+        return `<div class="mt">${pl(x.a,x.wa)}${pl(x.b,x.wb)}${mine&&!ow?`<button class="go" data-tk="play" data-r="${x.r}" data-m="${x.m}">▶ ${esc(tr(x.need>1&&x.k?'tourPlayNext':'tourPlay'))}</button>`:''}${org&&x.a&&x.b&&!x.w?`<div class="row3"><button data-tk="ov" data-r="${x.r}" data-m="${x.m}" data-id="${x.a}" title="${esc(tr('tourOvT'))}">✓ ${esc(tName(T,x.a).slice(0,8))}</button><button data-tk="ov" data-r="${x.r}" data-m="${x.m}" data-id="${x.b}" title="${esc(tr('tourOvT'))}">✓ ${esc(tName(T,x.b).slice(0,8))}</button></div>`:''}</div>`}).join('')+`</div>`).join('')+`</div>`;
+      if(org&&!B.champ)h+=`<div class="note">${esc(tr('tourOvNote'))}</div>`}
+    if(tourWait||(net&&net.tour&&!net.started))h+=`<div class="row3"><span class="note dots">${esc(tourMsg)}</span><button class="mini" data-tk="cancel">${esc(tr('cancel'))}</button></div>`;
+    else if(tourMsg)h+=`<div class="note">${esc(tourMsg)}</div>`;
+    h+='</div>';box.innerHTML=h;return}
+  if(me){if(tourForm)h+=`<div class="cbox"><b>${esc(tr('tourNew'))}</b><input type="text" id="tourName" maxlength="32" placeholder="${esc(tr('tourNamePh'))}">
+      <div class="row3"><span class="note">${esc(tr('tourSize'))}</span><div class="seg" id="tourSize"><button class="on" data-v="4">4</button><button data-v="8">8</button></div><span class="note">${esc(tr('tourBo3Q'))}</span><div class="seg wide" id="tourBo3"><button data-v="1">${esc(tr('yes'))}</button><button class="on" data-v="0">${esc(tr('no'))}</button></div></div>
+      <div class="row3"><input type="number" id="tourPrize" min="0" max="10000000" placeholder="${esc(tr('tourPrizePh'))}"></div><div class="note">${esc(tr('tourCfgNote'))}</div>
+      <div class="row3"><button class="mini" data-tk="create">${esc(tr('tourCreate'))}</button><button class="mini" data-tk="noform">${esc(tr('cancel'))}</button></div></div>`;
+    else h+=`<div class="row3"><button class="mini" data-tk="form">＋ ${esc(tr('tourNew'))}</button></div>`}
+  else h+=`<p class="note">${esc(tr('clanLogin'))}</p>`;
+  if(tourMsg)h+=`<p class="note">${esc(tourMsg)}</p>`;
+  const L=[...TOURS.values()].filter(t=>t.st!=='gone').map(t=>({t,s:tourSt(t)})).sort((a,b)=>({open:0,run:1,done:2}[a.s]-{open:0,run:1,done:2}[b.s])||b.t.at-a.t.at).slice(0,30);
+  h+=L.length?L.map(({t,s})=>{const n=signups(t).length,B=s==='done'&&bracket(t);return `<div class="og"><span class="shield">🏆</span><div><b>${esc(t.n)}</b><small>${esc(s==='open'?tr('tourOpenS',Math.min(n,t.size),t.size):s==='run'?tr('tourRunS'):tr('tourDoneS',tName(t,B.champ)))} · ${esc(tr('tourBy',profName(t.org,short(t.org))))}${t.prize?' · ⚡ '+t.prize:''}</small></div><button data-tk="open" data-a="${esc(t.addr)}">${esc(tr('tourSee'))}</button></div>`}).join(''):`<p class="empty">${esc(tr(tourAt?'tourNone':'rankLoading'))}</p>`;
+  box.innerHTML=h;if(fd&&$('#tourName')){$('#tourName').value=fd.n;$('#tourPrize').value=fd.p;for(const[id,v]of[['#tourSize',fd.s],['#tourBo3',fd.b]])for(const o of document.querySelectorAll(id+' button'))o.classList.toggle('on',o.dataset.v===v)}}
+$('#tourPane').addEventListener('click',e=>{const sg=e.target.closest('#tourSize button,#tourBo3 button');if(sg){for(const o of sg.parentNode.querySelectorAll('button'))o.classList.toggle('on',o===sg);return}
+  const b=e.target.closest('button[data-tk]');if(!b)return;const k=b.dataset.tk,T=tourSel&&TOURS.get(tourSel),me=myId();
+  if(k==='form'){tourForm=true;tourMsg='';renderTours();return}if(k==='noform'){tourForm=false;renderTours();return}
+  if(k==='open'){tourSel=b.dataset.a;tourMsg='';renderTours();loadTours(true);return}if(k==='back'){tourSel=null;tourMsg='';renderTours();return}
+  if(k==='cancel'){tourCancel();return}
+  if(k==='create'){const n=cleanTour($('#tourName').value);if(!n){tourMsg=tr('clanNeedName');renderTours();return}
+    const size=+$('#tourSize .on').dataset.v,bo3=+$('#tourBo3 .on').dataset.v,prize=clamp(+$('#tourPrize').value|0,0,1e7),mp=mapSel.O==='imagen'?'huerta':mapSel.O;
+    const N={tid:Math.random().toString(36).slice(2,10),n,size,bo3,prize,st:'open',at0:0,players:[],ov:{},at:0,cfg:{map:mp,per:oPer,hp:oHp,sz:sizeSel.O|0,tt:optSel.O.tt,sd:optSel.O.sd,btc:optSel.O.btc}};
+    tourDo(async()=>{const a=await pubTour({...N,org:me},{});tourForm=false;tourSel=a});return}
+  if(!T)return;
+  if(k==='in'||k==='out'){tourDo(()=>signUp(T,k==='in'));return}
+  if(k==='play'){const B=bracket(T),x=B.rounds[+b.dataset.r]&&B.rounds[+b.dataset.r][+b.dataset.m];if(x)tourPlay(T,x);return}
+  if(k==='prize'){openZap({id:b.dataset.id,name:tName(T,b.dataset.id)});return}
+  if(T.org!==me)return;
+  if(k==='del'){if(confirm(tr('tourDelQ',T.n)))tourDo(()=>pubTour(T,{st:'gone'}));return}
+  if(k==='start'){const su=signups(T).slice(0,T.size).map(([id])=>id);if(su.length<2)return;if(!confirm(tr('tourStartQ',su.length)))return;
+    const rng=mkRng(Math.random()*2**31|0);for(let i=su.length-1;i>0;i--){const j=rng()*(i+1)|0;[su[i],su[j]]=[su[j],su[i]]}
+    // los lugares vacíos (pases directos) quedan repartidos: el i-ésimo juega contra el i+mitad
+    const H=T.size/2,P=[];for(let i=0;i<H;i++){P.push(su[i]||null);P.push(su[i+H]||null)}
+    tourDo(()=>pubTour(T,{st:'run',players:P,at0:now()}));return}
+  if(k==='ov'){const id=b.dataset.id;if(!confirm(tr('tourOvQ',tName(T,id))))return;tourDo(()=>pubTour(T,{ov:{...T.ov,[b.dataset.r+'-'+b.dataset.m]:id}}))}});
+$('#tourBox').addEventListener('toggle',()=>{clearInterval(tourPoll);if($('#tourBox').open){initOnline();renderTours();loadTours(true);loadClans();tourPoll=setInterval(()=>{if(state==='setup')loadTours()},20000)}});
+
+/* ---------- clanes: kind 30078 direccionable. El clan lo publica el capitán (d=wormstr-clan:<id>, nombre y logo de 64×64 en el contenido,
+   una etiqueta p por miembro aceptado y b para los pedidos rechazados). Cada jugador dice a qué clan quiere pertenecer con su propio
+   evento (d=wormstr-myclan, etiqueta a = dirección del clan). Cuenta como miembro solo si están las dos cosas: lo pidió y el capitán lo aceptó. */
+const CLK=30078,CLMAX=30;let CLANS=new Map(),MYCL=new Map(),clanBusy=false,clanAt=0,clanLogo='',clanEdit=false;
+const ctag=(e,k)=>(e.tags.find(t=>t[0]===k)||[])[1];
+const cleanClan=v=>String(v??'').replace(/\s+/g,' ').trim().slice(0,20);
+const okLogo=s=>typeof s==='string'&&s.length<24000&&/^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(s)?s:'';
+const myId=()=>who&&!who.local?(who.id||myPk):null;
+function clanOf(id){const c=id&&MYCL.get(id);if(!c||!c.a)return null;const k=CLANS.get(c.a);return k&&(k.cap===id||k.members.has(id))?k:null}
+const clanImg=k=>k?(k.logo?`<img class="clg" src="${k.logo}" alt="" title="${esc(k.n)}">`:`<span class="clg" title="${esc(k.n)}" style="display:inline-grid;place-items:center;font-size:12px">🛡️</span>`):'';
+const clanPic=k=>k&&k.logo?`<img class="cl" src="${k.logo}" alt="">`:'<span class="shield">🛡️</span>';
+async function loadClans(force){if(!pool||clanBusy||(!force&&now()-clanAt<60))return;clanBusy=true;
+  try{const[ts,cs]=await Promise.all([pool.querySync(relays,{kinds:[CLK],'#t':['wormstr-clan']},{maxWait:5000}),pool.querySync(relays,{kinds:[CLK],'#t':['wormstr-myclan']},{maxWait:5000})]);
+    const T=new Map();for(const e of ts){const d=ctag(e,'d')||'';if(!d.startsWith('wormstr-clan:'))continue;const a=CLK+':'+e.pubkey+':'+d,o=T.get(a);if(o&&o.at>=e.created_at)continue;let c={};try{c=JSON.parse(e.content)||{}}catch(x){}
+      T.set(a,{addr:a,tid:d.slice(13),cap:e.pubkey,n:cleanClan(c.n),logo:okLogo(c.logo),members:new Set(e.tags.filter(t=>t[0]==='p'&&/^[0-9a-f]{64}$/.test(t[1]||'')).map(t=>t[1]).slice(0,CLMAX)),
+        bans:new Map(e.tags.filter(t=>t[0]==='b'&&/^[0-9a-f]{64}$/.test(t[1]||'')).map(t=>[t[1],+t[2]||0])),at:e.created_at})}
+    for(const[a,k]of T)if(!k.n)T.delete(a); // disuelto
+    const C=new Map();for(const e of cs){if(ctag(e,'d')!=='wormstr-myclan')continue;const o=C.get(e.pubkey);if(o&&o.at>=e.created_at)continue;C.set(e.pubkey,{a:ctag(e,'a')||'',at:e.created_at})}
+    // lo publicado recién desde acá puede no haber llegado todavía a los relays
+    for(const[a,k]of CLANS)if(k.local&&(!T.has(a)||T.get(a).at<k.at))T.set(a,k);for(const[id,c]of MYCL)if(c.local&&(!C.has(id)||C.get(id).at<c.at))C.set(id,c);
+    for(const[a,k]of[...T])if(!k.n)T.delete(a);
+    CLANS=T;MYCL=C;clanAt=now();wantProf([...new Set([...T.values()].flatMap(k=>[k.cap,...k.members]))])}catch(e){console.warn('clans',e)}finally{clanBusy=false}
+  renderClans();if(rankData)renderRank();if($('#hud').classList.contains('on'))hud()}
+async function pubClan(tags,content){const id=myId();if(!id)throw new Error('login');const rl=await writeRelays(id);
+  const ev=await signReal({kind:CLK,created_at:Math.max(now(),...[...CLANS.values()].filter(k=>k.cap===id).map(k=>k.at+1),(MYCL.get(id)||{at:0}).at+1),tags,content});
+  if(ev.pubkey!==id)throw new Error('pubkey');await Promise.any(pool.publish(rl,ev));return ev}
+async function saveClan(k){const ev=await pubClan([['d','wormstr-clan:'+k.tid],['t','wormstr-clan'],['title',k.n||'—'],['alt','Wormstr clan'],...[...k.members].map(p=>['p',p]),...[...k.bans].map(([p,t])=>['b',p,String(t)])],k.n?JSON.stringify({n:k.n,logo:k.logo}):'{}');
+  const a=CLK+':'+ev.pubkey+':wormstr-clan:'+k.tid;CLANS.set(a,{...k,addr:a,cap:ev.pubkey,at:ev.created_at,local:1});if(!k.n)CLANS.delete(a);return a}
+async function setMyClan(a){const ev=await pubClan([['d','wormstr-myclan'],['t','wormstr-myclan'],...(a?[['a',a]]:[]),['alt','Wormstr clan membership']],'');MYCL.set(ev.pubkey,{a,at:ev.created_at,local:1})}
+function clanSt(k,arg){const e=$('#clanStat');if(e)e.textContent=k?tr(k,arg):''}
+async function clanDo(fn){if(clanBusy)return;clanBusy=true;clanSt('clanSaving');try{await fn();clanSt('')}catch(e){console.warn('clan',e);clanSt(e&&e.message==='reconnect'?'postReconnect':'clanFail')}finally{clanBusy=false;renderClans();if(rankData)renderRank()}}
+function pendingOf(k){return[...MYCL.entries()].filter(([id,c])=>c.a===k.addr&&id!==k.cap&&!k.members.has(id)&&!(k.bans.get(id)>=c.at)).map(([id])=>id)}
+function renderClans(){const box=$('#clanPane');if(!box)return;const me=myId(),mine=clanOf(me),cl=me&&MYCL.get(me),wait=!mine&&cl&&cl.a&&CLANS.get(cl.a);
+  const nm=id=>esc(profName(id,short(id)));let h='';
+  if(!me)h+=`<p class="note">${esc(tr('clanLogin'))}</p>`;
+  else if(mine&&!clanEdit){const cap=mine.cap===me,pend=cap?pendingOf(mine):[];
+    h+=`<div class="cbox"><h4>${clanPic(mine)}${esc(mine.n)}</h4><div class="note">${esc(tr('clanMembers',1+[...mine.members].filter(x=>x!==mine.cap&&clanOf(x)===mine).length))}</div>`;
+    h+=`<div class="mem"><span>👑 ${nm(mine.cap)}</span></div>`+[...mine.members].filter(x=>x!==mine.cap&&clanOf(x)===mine).map(x=>`<div class="mem"><span>${nm(x)}</span>${cap?`<button data-ck="kick" data-id="${x}">${esc(tr('clanKick'))}</button>`:''}</div>`).join('');
+    if(pend.length)h+=`<b>${esc(tr('clanReqs'))}</b>`+pend.map(x=>`<div class="mem"><span>${nm(x)}</span><button class="ok" data-ck="ok" data-id="${x}">✓ ${esc(tr('clanAccept'))}</button><button data-ck="no" data-id="${x}">✗</button></div>`).join('');
+    h+=`<div class="row3">${cap?`<button class="mini" data-ck="edit">${esc(tr('clanEdit'))}</button><button class="mini" data-ck="del">${esc(tr('clanDel'))}</button>`:`<button class="mini" data-ck="leave">${esc(tr('clanLeave'))}</button>`}</div></div>`}
+  else if(wait&&!clanEdit)h+=`<div class="cbox"><h4>${clanPic(wait)}${esc(wait.n)}</h4><div class="note">${esc(tr(wait.bans.get(me)>=cl.at?'clanRejected':'clanWaiting'))}</div><div class="row3"><button class="mini" data-ck="leave">${esc(tr('clanCancel'))}</button></div></div>`;
+  else{const ed=clanEdit&&mine;h+=`<div class="cbox"><b>${esc(tr(ed?'clanEdit':'clanNew'))}</b><div class="row3"><button class="mini" data-ck="logo" title="${esc(tr('clanLogo'))}">${clanLogo?`<img class="clg" style="width:28px;height:28px;margin:0" src="${clanLogo}" alt="">`:'🖼️'} ${esc(tr('clanLogo'))}</button><input type="text" id="clanName" maxlength="20" placeholder="${esc(tr('clanNamePh'))}" value="${ed?esc(mine.n):''}"></div><div class="row3"><button class="mini" data-ck="${ed?'save':'create'}">${esc(tr(ed?'clanSave':'clanCreate'))}</button>${ed?`<button class="mini" data-ck="noedit">${esc(tr('cancel'))}</button>`:''}</div></div>`}
+  h+=`<p class="note" id="clanStat"></p>`;
+  const list=[...CLANS.values()].map(k=>({k,n:1+[...k.members].filter(x=>x!==k.cap&&clanOf(x)===k).length})).sort((a,b)=>b.n-a.n||a.k.n.localeCompare(b.k.n)).slice(0,40);
+  h+=list.length?list.map(({k,n})=>`<div class="og">${clanPic(k)}<div><b>${esc(k.n)}</b><small>👑 ${nm(k.cap)} · ${esc(tr('clanMembers',n))}</small></div>${me&&!mine&&!wait&&n<CLMAX?`<button data-ck="join" data-a="${esc(k.addr)}">${esc(tr('clanJoin'))}</button>`:''}</div>`).join(''):`<p class="empty">${esc(tr(clanAt?'clanNone':'rankLoading'))}</p>`;
+  box.innerHTML=h}
+$('#clanPane').addEventListener('click',e=>{const b=e.target.closest('button[data-ck]');if(!b)return;const k=b.dataset.ck,me=myId(),mine=clanOf(me);
+  if(k==='logo'){$('#clanLogoIn').click();return}
+  if(k==='edit'){clanEdit=true;clanLogo=mine&&mine.logo||'';renderClans();return}
+  if(k==='noedit'){clanEdit=false;clanLogo='';renderClans();return}
+  if(k==='create'||k==='save'){const n=cleanClan($('#clanName').value);if(!n){clanSt('clanNeedName');return}
+    if(k==='create'&&[...CLANS.values()].some(c=>c.n.toLowerCase()===n.toLowerCase())){clanSt('clanTaken');return}
+    clanDo(async()=>{if(k==='save'){await saveClan({...mine,n,logo:clanLogo||mine.logo})}else{const a=await saveClan({tid:Math.random().toString(36).slice(2,10),n,logo:clanLogo,members:new Set([me]),bans:new Map()});await setMyClan(a)}clanEdit=false;clanLogo=''});return}
+  if(k==='join'){const a=b.dataset.a;clanDo(()=>setMyClan(a));return}
+  if(k==='leave'){if(mine&&!confirm(tr('clanLeaveQ',mine.n)))return;clanDo(async()=>{if(mine&&mine.members.has(me)&&mine.cap!==me){/* el capitán lo saca al ver que se fue */}await setMyClan('')});return}
+  if(k==='del'){if(!mine||!confirm(tr('clanDelQ',mine.n)))return;clanDo(async()=>{await saveClan({...mine,n:'',members:new Set(),bans:new Map()});await setMyClan('')});return}
+  const id=b.dataset.id;if(!mine||mine.cap!==me||!/^[0-9a-f]{64}$/.test(id||''))return;
+  if(k==='ok'){if(mine.members.size>=CLMAX){clanSt('clanFull');return}clanDo(()=>saveClan({...mine,members:new Set([...mine.members,id])}))}
+  else if(k==='no'||k==='kick'){const c=MYCL.get(id),m=new Set(mine.members);m.delete(id);clanDo(()=>saveClan({...mine,members:m,bans:new Map([...mine.bans,[id,c?c.at:now()]])}))}});
+$('#clanLogoIn').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  try{const bm=await createImageBitmap(f),c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),s=Math.min(bm.width,bm.height);g.drawImage(bm,(bm.width-s)/2,(bm.height-s)/2,s,s,0,0,64,64);
+    let u=c.toDataURL('image/webp',.85);if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/png');clanLogo=okLogo(u);renderClans()}catch(x){clanSt('clanBadImg')}});
+$('#clanBox').addEventListener('toggle',()=>{if($('#clanBox').open){initOnline();renderClans();loadClans(true)}});
 // el avatar de Nostr si tiene perfil; si no, el bicho con el que más jugó
+let rankMode='p';
 function renderRank(){if(!rankData)return;const{list,me}=rankData;
+  if(rankMode==='c'){const T=new Map(),add=(k,f)=>{const o=T.get(k.addr)||{k,w:0,l:0};o[f]++;T.set(k.addr,o)};for(const[W,L]of rankData.games){const a=clanOf(W),b=clanOf(L);if(a&&b&&a===b)continue;if(a)add(a,'w');if(b)add(b,'l')}
+    const L=[...T.values()].sort((a,b)=>b.w-a.w||(b.w/(b.w+b.l||1))-(a.w/(a.w+a.l||1))).slice(0,25),mc=clanOf(me);
+    $('#rankList').innerHTML=L.length?L.map((o,i)=>`<div class="rk${mc&&mc.addr===o.k.addr?' me':''}"><b>${i+1}</b>${o.k.logo?`<img class="rav" style="border-radius:8px" src="${o.k.logo}" alt="">`:'<span class="rav" style="display:grid;place-items:center">🛡️</span>'}<div>${esc(o.k.n)}<small>👑 ${esc(profName(o.k.cap,short(o.k.cap)))}</small></div><span>${esc(tr('wl',o.w,o.l))}</span><i></i></div>`).join('')+`<p class="foot">${esc(tr('rankClanNote'))}</p>`:`<p class="empty">${esc(tr(clanAt?'rankNoClans':'rankLoading'))}</p>`;return}
   $('#rankList').innerHTML=list.length?list.map(([id,r],i)=>{const pr=PROF.get(id),pic=pr&&pr.pic;
-    return `<div class="rk${id===me?' me':''}"><b>${i+1}</b>${pic?`<img class="rav" src="${esc(pic)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.className='rav bug';this.src='${PREV[0][r.animal]||PREV[0].lombriz}'">`:`<img class="rav bug" src="${PREV[0][r.animal]||PREV[0].lombriz}" alt="">`}<div>${esc(profName(id,r.name||tr('anon')))}<small>${esc(short(id))}</small></div><span>${esc(tr('wl',r.w,r.l))}</span>${id!==me&&pr&&pr.ln?`<button class="rkzap" data-zap="${esc(id)}" data-nm="${esc(profName(id,r.name||tr('anon')))}" title="${esc(tr('zapTitle'))}" aria-label="${esc(tr('zapTitle'))}">⚡</button>`:'<i></i>'}</div>`}).join('')+`<p class="foot">${esc(tr('rankNote'))}</p>`:'<p class="empty">'+esc(tr('rankEmpty'))+'</p>'}
+    return `<div class="rk${id===me?' me':''}"><b>${i+1}</b>${pic?`<img class="rav" src="${esc(pic)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.className='rav bug';this.src='${PREV[0][r.animal]||PREV[0].lombriz}'">`:`<img class="rav bug" src="${PREV[0][r.animal]||PREV[0].lombriz}" alt="">`}<div>${clanImg(clanOf(id))}${esc(profName(id,r.name||tr('anon')))}<small>${clanOf(id)?esc(clanOf(id).n)+' · ':''}${esc(short(id))}</small></div><span>${esc(tr('wl',r.w,r.l))}</span>${id!==me&&pr&&pr.ln?`<button class="rkzap" data-zap="${esc(id)}" data-nm="${esc(profName(id,r.name||tr('anon')))}" title="${esc(tr('zapTitle'))}" aria-label="${esc(tr('zapTitle'))}">⚡</button>`:'<i></i>'}</div>`}).join('')+`<p class="foot">${esc(tr('rankNote'))}</p>`:'<p class="empty">'+esc(tr('rankEmpty'))+'</p>'}
 $('#rankList').addEventListener('click',e=>{const b=e.target.closest('button[data-zap]');if(b)openZap({id:b.dataset.zap,name:b.dataset.nm})});
 $('#rankBox').addEventListener('toggle',()=>{if($('#rankBox').open){initOnline();loadRank()}});
+for(const b of document.querySelectorAll('#rankSeg button'))b.addEventListener('click',()=>{rankMode=b.dataset.r;for(const o of document.querySelectorAll('#rankSeg button'))o.classList.toggle('on',o===b);if(rankMode==='c')loadClans();renderRank()});
 /* ---------- espectadores ---------- */
 const lives=new Map();
 // el anfitrión avisa en el lobby que la partida está en juego (y lo repite cada 2 min)
@@ -2299,7 +2497,7 @@ if(qs.get('debug'))window.wdbg=()=>({state,turnNo,turnTeam,wi,turn:net&&net.turn
 
 /* ---------- loop ---------- */
 function humanAim(u,dt){const w=WEAP[wi],lock=false;
-  if(u.jet&&(!u.grounded||keys.u)){u.jin={u:keys.u,l:keys.l,r:keys.r};if(keys.l^keys.r)u.facing=keys.r?1:-1;sendMv(u,dt);return}
+  const jf=keys.f&&w.kind==='jet';if(u.jet&&(!u.grounded||keys.u||jf)){u.jin={u:keys.u||jf,l:keys.l,r:keys.r};if(keys.l^keys.r)u.facing=keys.r?1:-1;sendMv(u,dt);return}
   u.jin=null;
   if(u.rope||(u.ropeAir&&!u.grounded)){u.rin={l:keys.l,r:keys.r,u:keys.u,d:keys.d};if(!u.rope){if(keys.u)u.aim=Math.min(1.5,u.aim+dt*1.4);if(keys.d)u.aim=Math.max(-1.5,u.aim-dt*1.4);if(keys.l^keys.r)u.facing=keys.r?1:-1}sendMv(u,dt);return}
   if(w.kind==='target'){const s=420*dt;if(keys.l)tgt.x-=s;if(keys.r)tgt.x+=s;if(keys.u)tgt.y-=s;if(keys.d)tgt.y+=s;tgt.x=clamp(tgt.x,15,W-15);tgt.y=clamp(tgt.y,-200,WATER-10)}
@@ -2319,7 +2517,7 @@ function remoteAim(u,dt){
   else if(endOf()||net.gone.has(curPk()))toSettle();
   else if(net.tgt){const t=net.tgt;follow(u,dt,true);
     if(t.w!==wi&&t.w>=0&&t.w<WEAP.length){wi=t.w;hud()}beamRot=t.ro||0;if(isFinite(t.tx)&&isFinite(t.ty)){tgt.x=t.tx;tgt.y=t.ty}}}
-function step(dt){
+function step(dt){ST+=dt;
   if(jumpPend>0&&(jumpPend-=dt)<=0){jumpPend=0;jump()}
   if(state==='aim'){const u=active,c=ctrl();
     if(u.dead){const l=units.filter(o=>o.team===turnTeam);let nx=null;if(c!=='remote'&&!turnMv&&shotK===0)for(let k=1;k<=l.length&&!nx;k++){const o=l[(l.indexOf(u)+k)%l.length];if(!o.dead&&o.hp>0)nx=o}
@@ -2329,6 +2527,8 @@ function step(dt){
     else if(c==='ai'){if(!charging)timer-=dt;if(timer<=0)toSettle();else aiStep(u,dt)}
     else remoteAim(u,dt)}
   if(evPh&&state==='flying')evStep(dt);
+  // retirada: hasta RETREAT s después del último tiro te podés seguir moviendo aunque el tiro ya haya explotado
+  if(state==='settle'&&!evPh&&active&&!active.dead){const c=ctrl();if(c==='me'&&!turnLost&&ST<retreatEnd)retreat(active,dt);else if(c==='remote'&&net&&!replaying&&ST<retreatEnd+1)follow(active,dt,false)}
   if(state==='flying'&&!evPh&&active&&!active.dead){const c=ctrl();if(c==='me'&&!turnLost&&!projs.some(q=>q.w.kind==='guided'))retreat(active,dt);else if(c==='remote'&&net&&!replaying)follow(active,dt,false)}
   for(const u of units)updateUnit(u,dt);
   for(const p of projs)updateProj(p,dt);
@@ -2338,7 +2538,7 @@ function step(dt){
   if(holdT>0)holdT=Math.max(0,holdT-dt);
   if(state==='settle'){settleT+=dt;const moving=units.some(u=>!u.dead&&(!u.grounded||u.vx));
     if(pend){pend.t-=dt;if(pend.u.dead)pend=null;else if(pend.t<=0){kill(pend.u);pend=null;settleT=0;holdT=Math.max(holdT,.8)}}
-    else if(holdT<=0&&((!moving&&settleT>.7)||settleT>(evPh?10:6))){const dying=units.find(u=>!u.dead&&u.hp<=0);
+    else if(holdT<=0&&(evPh||turnLost||ST>=retreatEnd||!active||active.dead)&&((!moving&&settleT>.7)||settleT>(evPh?10:6))){const dying=units.find(u=>!u.dead&&u.hp<=0);
       // primero se ve al que muere, después explota
       if(dying){pend={u:dying,t:1.2};focusU=dying;dying.doom=1;sfx('die');voice('bye',dying);floatText(dying.x,dying.y-70,tr('bye'),'#ff9b8a')}
       // y al final festeja el que mató
@@ -2398,6 +2598,7 @@ function loop(now){requestAnimationFrame(loop);
   if(state==='setup'){camX=W/2+Math.sin(TT*.15)*500;camY=H*.45;pan.x=pan.y=0}
   camUpdate(dt);
   if(state==='aim'){const tEl=$('#timer'),txt=timer<=0&&net&&!replaying&&ctrl()==='remote'?'⏳'+Math.max(0,Math.ceil(60-net.idle)):String(Math.max(0,Math.ceil(timer))),low=timer<10;if(txt!==lastTxt){tEl.textContent=txt;if(timer<=5&&timer>0)sfx('tick');lastTxt=txt}if(low!==lastLow){tEl.classList.toggle('low',low);lastLow=low}}
+  else if((state==='flying'||state==='settle')&&!evPh&&retreatEnd>ST&&!turnLost){const txt='🏃'+Math.ceil(retreatEnd-ST);if(txt!==lastTxt){$('#timer').textContent=txt;lastTxt=txt}}
   if(power!==lastPow){$('#power').style.width=power*100+'%';lastPow=power}
   pmat.uniforms.uScale.value=renderer.domElement.height/(2*Math.tan(camera.fov*Math.PI/360));
   renderer.render(scene,camera);
