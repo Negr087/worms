@@ -173,6 +173,7 @@ h3{font:400 22px 'Lilita One',sans-serif;margin:20px 0 8px}
 #clanPane{display:grid;gap:8px;margin-top:6px}#clanPane img.cl{width:40px;height:40px;border-radius:10px;object-fit:cover;background:#3a2416}#clanPane .shield{width:40px;height:40px;display:grid;place-items:center;font-size:26px;background:#3a2416;border-radius:10px;flex:none}
 #clanPane .cbox{background:var(--earth);border-radius:12px;padding:10px;display:grid;gap:8px;color:var(--cream)}#clanPane .cbox h4{margin:0;display:flex;align-items:center;gap:8px;font:400 18px 'Lilita One',sans-serif}
 #clanPane .mem{display:flex;align-items:center;gap:8px;font-size:14px}#clanPane .mem span{flex:1}#clanPane .mem button{min-height:30px;padding:4px 10px;border-radius:8px;background:#4a2e1b;color:var(--cream);font:800 13px Nunito,sans-serif}#clanPane .mem button.ok{background:var(--org);color:#2a1606}
+#clanPane input[type=text],#tourPane input[type=text],#tourPane input[type=number]{font:800 16px Nunito,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid #4a2e1b;background:#3a2416;color:var(--cream);outline:none}#clanPane input[type=text]:focus,#tourPane input:focus{border-color:var(--org)}#clanPane input::placeholder,#tourPane input::placeholder{color:var(--muted)}
 #clanPane .row3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#clanPane input[type=text]{flex:1;min-width:140px}#clanPane .note{font-size:13px;color:var(--muted)}
 #waiting{background:var(--earth);border:2px dashed var(--org);border-radius:14px;padding:14px;margin-top:12px;text-align:center}
 #waiting[hidden]{display:none}
@@ -284,7 +285,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <details><summary>Relays</summary><textarea id="relays" spellcheck="false"></textarea><button id="saveRelays" class="mini" data-i18n="saveRelays">Guardar y reconectar</button></details>
       <p id="netStatus" class="foot"></p>
     </div>
-    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.11</p>
+    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.12</p>
   </div>
 </div>
 
@@ -2527,7 +2528,8 @@ function sendMv(u,dt){if(!net)return;net.mvT-=dt;const k=[beamRot,u.jin&&u.jin.u
 function retreat(u,dt){if(u.rope){u.rin={};return}if(keys.l^keys.r)walk(u,keys.r?1:-1,dt);sendMv(u,dt)}
 function follow(u,dt,force){const t=net.tgt;if(!t||(!force&&!u.grounded))return;const k=Math.min(1,dt*10);u.x+=(t.x-u.x)*k;u.y+=(t.y-u.y)*k;u.facing=t.f;u.vx=u.vy=0;u.grounded=true;if(force)u.aim=t.a}
 function remoteAim(u,dt){
-  if(!(net.tgt&&net.tgt.c&&TT-net.tgt.c<4))timer=Math.max(0,timer-dt); // el rival está cargando un disparo: el reloj se congela (como mucho 4 s por si se cortó)if(timer<=0){if(!net.idle&&!replaying)banner(tr('waitP',teams[turnTeam].name),net.spect?'':tr(multi()?'waitOut':'waitWin'));net.idle+=dt;if(net.idle>60&&!replaying){rivalGone();if(!multi()||state==='over')return}}
+  if(!(net.tgt&&net.tgt.c&&TT-net.tgt.c<4))timer=Math.max(0,timer-dt); // el rival está cargando un disparo: el reloj se congela (como mucho 4 s por si se cortó)
+  if(timer<=0){if(!net.idle&&!replaying)banner(tr('waitP',teams[turnTeam].name),net.spect?'':tr(multi()?'waitOut':'waitWin'));net.idle+=dt;if(net.idle>60&&!replaying){rivalGone();if(!multi()||state==='over')return}}
   const sh=net.queue.find(c=>c.n===net.turn&&(c.k|0)===shotK&&c.pk===curPk());
   if(sh){net.queue=net.queue.filter(c=>c!==sh);net.tgt=null;netRp=Array.isArray(sh.rp)&&sh.rp.length===5&&sh.rp.every(v=>isFinite(v))?sh.rp.map(Number):null;if(isFinite(sh.ro))beamRot=+sh.ro;applySnap(sh.snap);wi=clamp(sh.w|0,0,WEAP.length-1);power=clamp(+sh.p||0,0,1);if(isFinite(sh.tx)&&isFinite(sh.ty)){tgt.x=+sh.tx;tgt.y=+sh.ty}hud();fire()}
   else if(endOf()||net.gone.has(curPk()))toSettle();
