@@ -285,7 +285,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <details><summary>Relays</summary><textarea id="relays" spellcheck="false"></textarea><button id="saveRelays" class="mini" data-i18n="saveRelays">Guardar y reconectar</button></details>
       <p id="netStatus" class="foot"></p>
     </div>
-    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.12</p>
+    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.13</p>
   </div>
 </div>
 
@@ -1344,7 +1344,7 @@ function ropeStep(u,dt){const r=u.rope,i=u.rin||{},key=(i.r?1:0)-(i.l?1:0);
 function canJump(u){return(state==='aim'||state==='flying'||(state==='settle'&&!evPh&&ST<retreatEnd&&!turnLost))&&u&&!u.dead&&u.grounded&&!u.rope&&isMine()}
 // como en el clásico: un toque salta para adelante; dos toques seguidos, mortal hacia atrás
 let jumpPend=0;
-function jumpPress(){if(!canJump(active))return;if(jumpPend>0){jumpPend=0;backflip();return}jumpPend=.24}
+function jumpPress(){if(active&&active.rope&&retreating()){ropeLet(active);return}if(!canJump(active))return;if(jumpPend>0){jumpPend=0;backflip();return}jumpPend=.24}
 function jump(){const u=active;if(!canJump(u))return;acted(u);u.vy=-250;u.vx=u.facing*130;u.grounded=false;u.y-=2;sfx('jump')}
 // mortal hacia atrás: más alto y casi vertical, para subir a lugares que el salto normal no alcanza
 function backflip(){const u=active;if(!canJump(u))return;acted(u);u.vy=-345;u.vx=-u.facing*42;u.grounded=false;u.y-=2;u.flipT=.75;u.flipD=u.facing;sfx('flip');voice('hup',u);if(net)net.flip=1}
@@ -1643,7 +1643,7 @@ function applySnap(sn){if(!sn)return;const us=Array.isArray(sn)?sn:sn.u;
   if(Array.isArray(sn.x))sn.x.forEach((v,i)=>{if(teams[i]&&typeof v==='number')teams[i].idx=v|0});if(sn.m===2||sn.m===1)dmgMul=sn.m;
   if(Array.isArray(sn.a))sn.a.forEach((a,i)=>{if(teams[i]&&Array.isArray(a)&&a.length===WEAP.length)teams[i].ammo=a.map(v=>v|0)});
   hud()}
-function toSettle(){for(const u of units){u.rope=null;u.ropeAir=false;u.jet=null;u.jin=null}state='settle';settleT=0;charging=false;openWMenu(false);$('#powerWrap').classList.remove('on')}
+function toSettle(){for(const u of units){if(!(u===active&&!turnLost&&ST<retreatEnd)){u.rope=null;u.ropeAir=false}u.jet=null;u.jin=null}state='settle';settleT=0;charging=false;openWMenu(false);$('#powerWrap').classList.remove('on')}
 function gameOver(i,why){if(net&&!replaying)store.set('wormstr_game',null);state='over';active=null;ai=null;openWMenu(false);hud();
   {const w=teams[i],mine=w&&(net?w.pk===myPk:!w.ai);sfx(i<0||!mine&&(net?!net.spect:teams.some(t=>!t.ai))?'lose':'win');
     if(w)units.filter(u=>!u.dead&&teams[u.team].side===w.side).slice(0,3).forEach((u,k)=>setTimeout(()=>voice('yay',u),350+k*280))}
@@ -1724,6 +1724,7 @@ function prewarm(){const pv=pc;if(!pc)puff(0,-999,{c:0,s:1,l:.01});try{renderer.
 /* ---------- entrada ---------- */
 function press(k){if(keys[k]||paused)return;if(state!=='setup'&&!isMine())return;keys[k]=1;if(k!=='f')pan.x=pan.y=0;
   if(k==='f'&&state==='flying'){const g=projs.find(q=>q.w.kind==='guided'&&!q.puppet&&!q.done);if(g){g.boom=1;return}}
+  if(k==='f'&&active&&active.rope&&retreating()){ropeLet(active);return}
   if(k==='f'&&state==='aim'){if(menuOpen){openWMenu(false);return}if(WEAP[wi].kind==='rope'){ropeFire();return}if(WEAP[wi].kind==='jet'){jetFire();return}if(active&&active.rope&&dropOK(WEAP[wi])){fire();return}if(WEAP[wi].charge){charging=true;power=0;$('#powerWrap').classList.add('on')}else fire()}}
 function release(k){if(!keys[k])return;keys[k]=0;if(k==='f'&&charging&&state==='aim'&&isMine())fire()}
 const KM={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',' ':'f'},KC={KeyA:'l',KeyD:'r',KeyW:'u',KeyS:'d'},keyOf=e=>KM[e.key]||(e.ctrlKey||e.metaKey||e.altKey?null:KC[e.code]);
@@ -2525,7 +2526,12 @@ function sendMv(u,dt){if(!net)return;net.mvT-=dt;const k=[beamRot,u.jin&&u.jin.u
   if(net.mvT<=0&&(k!==net.last||net.flip)){net.mvT=u.rope||u.jet||!u.grounded?.12:.25;net.last=k;const m={t:'mv',n:net.turn,ro:beamRot,u:units.indexOf(u),x:+u.x.toFixed(1),y:+u.y.toFixed(1),f:u.facing,a:+u.aim.toFixed(3),w:wi,tx:tgt.x|0,ty:tgt.y|0};if(charging)m.c=1;
     if(u.rope){m.rx=+u.rope.ax.toFixed(1);m.ry=+u.rope.ay.toFixed(1)}if(u.jet&&u.jin&&u.jin.u)m.j=1;if(net.flip){m.fl=1;net.flip=0}send(m,true)}}
 // mientras vuela lo que disparaste podés escapar caminando o saltando
-function retreat(u,dt){if(u.rope){u.rin={};return}if(keys.l^keys.r)walk(u,keys.r?1:-1,dt);sendMv(u,dt)}
+function retreat(u,dt){if(u.rope||(u.ropeAir&&!u.grounded)){u.rin={l:keys.l,r:keys.r,u:keys.u,d:keys.d};if(!u.rope&&(keys.l^keys.r))u.facing=keys.r?1:-1;sendMv(u,dt);return}if(keys.l^keys.r)walk(u,keys.r?1:-1,dt);sendMv(u,dt)}
+// colgado de la soga después de soltar algo: Fuego o Saltar te suelta
+const retreating=()=>!turnLost&&!evPh&&active&&!active.dead&&ctrl()==='me'&&(state==='flying'&&!projs.some(q=>q.w.kind==='guided')||state==='settle'&&ST<retreatEnd);
+function ropeLet(u){u.rope=null;u.ropeAir=true;u.vy-=40;u.rin={};sfx('jump');if(net)net.mvT=0}
+// el rival escapándose: si va colgado de la soga se copia la soga y la posición; si se soltó, se suelta acá también
+function followRet(u,dt){const t=net.tgt;if(t&&u.rope){if(t.rx==null){u.rope=null;u.ropeAir=true}else{u.rope.ax=t.rx;u.rope.ay=t.ry;u.rope.len=Math.max(22,Math.hypot(t.x-t.rx,t.y-14-t.ry));follow(u,dt,true);u.grounded=false;return}}follow(u,dt,false)}
 function follow(u,dt,force){const t=net.tgt;if(!t||(!force&&!u.grounded))return;const k=Math.min(1,dt*10);u.x+=(t.x-u.x)*k;u.y+=(t.y-u.y)*k;u.facing=t.f;u.vx=u.vy=0;u.grounded=true;if(force)u.aim=t.a}
 function remoteAim(u,dt){
   if(!(net.tgt&&net.tgt.c&&TT-net.tgt.c<4))timer=Math.max(0,timer-dt); // el rival está cargando un disparo: el reloj se congela (como mucho 4 s por si se cortó)
@@ -2546,8 +2552,9 @@ function step(dt){ST+=dt;
     else remoteAim(u,dt)}
   if(evPh&&state==='flying')evStep(dt);
   // retirada: hasta RETREAT s después del último tiro te podés seguir moviendo aunque el tiro ya haya explotado
-  if(state==='settle'&&!evPh&&active&&!active.dead){const c=ctrl();if(c==='me'&&!turnLost&&ST<retreatEnd)retreat(active,dt);else if(c==='remote'&&net&&!replaying&&ST<retreatEnd+1)follow(active,dt,false)}
-  if(state==='flying'&&!evPh&&active&&!active.dead){const c=ctrl();if(c==='me'&&!turnLost&&!projs.some(q=>q.w.kind==='guided'))retreat(active,dt);else if(c==='remote'&&net&&!replaying)follow(active,dt,false)}
+  if(state==='settle'&&active&&active.rope&&(evPh||turnLost||ST>=retreatEnd)){active.rope=null;active.ropeAir=true} // se terminó la retirada: se suelta de la soga
+  if(state==='settle'&&!evPh&&active&&!active.dead){const c=ctrl();if(c==='me'&&!turnLost&&ST<retreatEnd)retreat(active,dt);else if(c==='remote'&&net&&!replaying&&ST<retreatEnd+1)followRet(active,dt)}
+  if(state==='flying'&&!evPh&&active&&!active.dead){const c=ctrl();if(c==='me'&&!turnLost&&!projs.some(q=>q.w.kind==='guided'))retreat(active,dt);else if(c==='remote'&&net&&!replaying)followRet(active,dt)}
   for(const u of units)updateUnit(u,dt);
   for(const p of projs)updateProj(p,dt);
   projs=projs.filter(p=>{if(p.done)scene.remove(p.mesh);return!p.done});
@@ -2589,7 +2596,7 @@ function loop(now){requestAnimationFrame(loop);
     animUnit(u,dt)}
   const w=WEAP[wi],showAim=state==='aim'&&active&&!active.dead,showT=showAim&&w.kind==='target';
   arrow.visible=!!showAim;ret.visible=!!showAim&&!showT&&w.kind!=='melee'&&w.kind!=='drop'&&w.kind!=='walk';tmark.visible=!!showT;beamG.visible=!!showT&&w.sub==='beam';
-  {const u=active,rt=net&&net.tgt&&ctrl()==='remote'&&state==='aim'&&net.tgt.rx!=null?{ax:net.tgt.rx,ay:net.tgt.ry}:null,r=u&&!u.dead&&(u.rope||rt);ropeLine.visible=!!r&&(state==='aim'||state==='flying');
+  {const u=active,rt=net&&net.tgt&&ctrl()==='remote'&&state==='aim'&&net.tgt.rx!=null?{ax:net.tgt.rx,ay:net.tgt.ry}:null,r=u&&!u.dead&&(u.rope||rt);ropeLine.visible=!!r&&(state==='aim'||state==='flying'||state==='settle');
     if(ropeLine.visible){const x0=r.ax,y0=H-r.ay,x1=u.obj.position.x,y1=u.obj.position.y+16,L=Math.hypot(x1-x0,y1-y0);ropeLine.position.set((x0+x1)/2,(y0+y1)/2,5);ropeLine.scale.set(L,2.4,1);ropeLine.rotation.z=Math.atan2(y1-y0,x1-x0)}
     const h=showAim&&w.kind==='rope'&&isMine()&&!u.rope&&ropeHit(u);ropeMark.visible=!!h;if(h)ropeMark.position.set(h.x,H-h.y,12)}
   // línea de puntería: puntos desde el bicho hacia donde apunta (más largos cuanto más carga)
