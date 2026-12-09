@@ -155,7 +155,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .pl.solo{--tc:#f7931a}
 h3{font:400 22px 'Lilita One',sans-serif;margin:20px 0 8px}
 #openList{display:grid;gap:8px}
-.og{display:flex;align-items:center;gap:10px;background:var(--earth);border-radius:12px;padding:8px 10px}
+.og{display:flex;align-items:center;gap:10px;background:var(--earth);border-radius:12px;padding:8px 10px}.clk{cursor:pointer}.og.clk:hover,.og.open{outline:2px solid #4a2e1b}.cmem{background:#2f1c10;border-radius:10px;padding:2px 6px;margin:-4px 0 2px 18px}.cmem .rk:last-child{border-bottom:0}
 .og.old{opacity:.8}.og.old small{color:var(--cream)}.og img{width:40px;height:40px}.og div{flex:1}.og b{display:block}.og small{color:var(--muted);font-size:13px}
 .og button{background:var(--org);color:#2a1606;border-radius:10px;padding:8px 14px;font:400 17px 'Lilita One',sans-serif;min-height:42px}
 .empty{color:var(--muted);font-size:14px;padding:6px 2px}
@@ -284,7 +284,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <details><summary>Relays</summary><textarea id="relays" spellcheck="false"></textarea><button id="saveRelays" class="mini" data-i18n="saveRelays">Guardar y reconectar</button></details>
       <p id="netStatus" class="foot"></p>
     </div>
-    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.10</p>
+    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.11</p>
   </div>
 </div>
 
@@ -1906,7 +1906,7 @@ async function fetchProfs(){profT=null;const ids=[...profQ];profQ.clear();if(!id
   try{const evs=await pool.querySync(relays,{kinds:[0],authors:ids},{maxWait:2500}),best=new Map();
     for(const e of evs)if(ids.includes(e.pubkey)&&(!best.has(e.pubkey)||best.get(e.pubkey).created_at<e.created_at))best.set(e.pubkey,e);
     for(const[id,e]of best){const m=parse(e);if(!m)continue;const pic=typeof m.picture==='string'&&/^https:\/\/\S+$/.test(m.picture)?m.picture:null,nm=String(m.display_name||m.name||'').trim().slice(0,20)||null,ln=!!(m.lud16||m.lud06);if(pic||nm||ln)PROF.set(id,{pic,nm,ln})}}catch(e){}
-  if(state!=='setup')hud();renderOpens();renderChat();renderRank()}
+  if(state!=='setup')hud();renderOpens();renderChat();renderRank();if(clanOpen)renderClans()}
 const avImg=(id,cls='av')=>{const p=PROF.get(id);return p&&p.pic?`<img class="${cls}" src="${esc(p.pic)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''};
 const profName=(id,fb)=>{const p=PROF.get(id);return p&&p.nm||fb};
 function guestKey(){let sk=null;try{sk=localStorage.getItem('wormstr_sk')}catch(e){}
@@ -2126,7 +2126,7 @@ async function loadRank(){if(!pool||rankBusy)return;rankBusy=true;$('#rankList')
     const W=who_(c.w),L=who_(c.l);if(!W||!L)continue;gl.push([W,L]);
     for(const[id,o,k]of[[W,c.w,'w'],[L,c.l,'l']]){const r=st.get(id)||{w:0,l:0,name:'',animal:o.animal};r[k]++;if(o.name)r.name=String(o.name).slice(0,12);if(o.animal)r.animal=o.animal;st.set(id,r)}}
   const me=who&&who.id||myPk,list=[...st.entries()].sort((a,b)=>b[1].w-a[1].w||(b[1].w/(b[1].w+b[1].l))-(a[1].w/(a[1].w+a[1].l))).slice(0,25);
-  rankData={list,me,games:gl};wantProf(list.map(([id])=>id));renderRank();rankBusy=false;loadClans()}
+  rankData={list,me,games:gl,all:st};wantProf(list.map(([id])=>id));renderRank();rankBusy=false;loadClans()}
 let rankData=null;
 /* ---------- torneos de eliminación directa (4 u 8 jugadores; la final puede ser al mejor de 3).
    El torneo lo publica el organizador (kind 30078, d=wormstr-tour:<id>): nombre, tamaño, configuración de partida, premio, estado, y al arrancar
@@ -2266,6 +2266,15 @@ async function setMyClan(a){const ev=await pubClan([['d','wormstr-myclan'],['t',
 function clanSt(k,arg){const e=$('#clanStat');if(e)e.textContent=k?tr(k,arg):''}
 async function clanDo(fn){if(clanBusy)return;clanBusy=true;clanSt('clanSaving');try{await fn();clanSt('')}catch(e){console.warn('clan',e);clanSt(e&&e.message==='reconnect'?'postReconnect':'clanFail')}finally{clanBusy=false;renderClans();if(rankData)renderRank()}}
 function pendingOf(k){return[...MYCL.entries()].filter(([id,c])=>c.a===k.addr&&id!==k.cap&&!k.members.has(id)&&!(k.bans.get(id)>=c.at)).map(([id])=>id)}
+// integrantes de un clan (el capitán primero), con el mismo formato que el ranking: avatar, nombre y ganadas/perdidas
+let clanOpen='',rankOpen='';
+const clanMates=k=>[k.cap,...[...k.members].filter(x=>x!==k.cap&&clanOf(x)===k)];
+function memRows(k){const st=rankData&&rankData.all,me=myId()||myPk;
+  const L=clanMates(k).map(id=>({id,r:st&&st.get(id)||{w:0,l:0,name:'',animal:'lombriz'}})).sort((a,b)=>(b.id===k.cap)-(a.id===k.cap)||b.r.w-a.r.w||a.r.l-b.r.l);
+  return'<div class="cmem">'+L.map(({id,r})=>{const pr=PROF.get(id),pic=pr&&pr.pic,bug=PREV[0][r.animal]||PREV[0].lombriz,nm=profName(id,r.name||short(id));
+    return`<div class="rk${id===me?' me':''}"><b>${id===k.cap?'👑':''}</b>${pic?`<img class="rav" src="${esc(pic)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.className='rav bug';this.src='${bug}'">`:`<img class="rav bug" src="${bug}" alt="">`}<div>${esc(nm)}<small>${esc(short(id))}</small></div><span>${rankData?esc(tr('wl',r.w,r.l)):''}</span>${id!==me&&pr&&pr.ln?`<button class="rkzap" data-zap="${esc(id)}" data-nm="${esc(nm)}" title="${esc(tr('zapTitle'))}" aria-label="${esc(tr('zapTitle'))}">⚡</button>`:'<i></i>'}</div>`}).join('')+'</div>'}
+// abrir la lista de un clan: si el ranking no se cargó todavía, se carga para tener las partidas de cada uno
+function needRank(){if(!rankData&&!rankBusy)loadRank().then(()=>{renderClans()})}
 function renderClans(){const box=$('#clanPane');if(!box)return;const me=myId(),mine=clanOf(me),cl=me&&MYCL.get(me),wait=!mine&&cl&&cl.a&&CLANS.get(cl.a);
   const nm=id=>esc(profName(id,short(id)));let h='';
   if(!me)h+=`<p class="note">${esc(tr('clanLogin'))}</p>`;
@@ -2278,9 +2287,10 @@ function renderClans(){const box=$('#clanPane');if(!box)return;const me=myId(),m
   else{const ed=clanEdit&&mine;h+=`<div class="cbox"><b>${esc(tr(ed?'clanEdit':'clanNew'))}</b><div class="row3"><button class="mini" data-ck="logo" title="${esc(tr('clanLogo'))}">${clanLogo?`<img class="clg" style="width:28px;height:28px;margin:0" src="${clanLogo}" alt="">`:'🖼️'} ${esc(tr('clanLogo'))}</button><input type="text" id="clanName" maxlength="20" placeholder="${esc(tr('clanNamePh'))}" value="${ed?esc(mine.n):''}"></div><div class="row3"><button class="mini" data-ck="${ed?'save':'create'}">${esc(tr(ed?'clanSave':'clanCreate'))}</button>${ed?`<button class="mini" data-ck="noedit">${esc(tr('cancel'))}</button>`:''}</div></div>`}
   h+=`<p class="note" id="clanStat"></p>`;
   const list=[...CLANS.values()].map(k=>({k,n:1+[...k.members].filter(x=>x!==k.cap&&clanOf(x)===k).length})).sort((a,b)=>b.n-a.n||a.k.n.localeCompare(b.k.n)).slice(0,40);
-  h+=list.length?list.map(({k,n})=>`<div class="og">${clanPic(k)}<div><b>${esc(k.n)}</b><small>👑 ${nm(k.cap)} · ${esc(tr('clanMembers',n))}</small></div>${me&&!mine&&!wait&&n<CLMAX?`<button data-ck="join" data-a="${esc(k.addr)}">${esc(tr('clanJoin'))}</button>`:''}</div>`).join(''):`<p class="empty">${esc(tr(clanAt?'clanNone':'rankLoading'))}</p>`;
+  h+=list.length?list.map(({k,n})=>`<div class="og clk${clanOpen===k.addr?' open':''}" data-open="${esc(k.addr)}">${clanPic(k)}<div><b>${esc(k.n)}</b><small>👑 ${nm(k.cap)} · ${esc(tr('clanMembers',n))} ${clanOpen===k.addr?'▾':'▸'}</small></div>${me&&!mine&&!wait&&n<CLMAX?`<button data-ck="join" data-a="${esc(k.addr)}">${esc(tr('clanJoin'))}</button>`:''}</div>${clanOpen===k.addr?memRows(k):''}`).join(''):`<p class="empty">${esc(tr(clanAt?'clanNone':'rankLoading'))}</p>`;
   const ni=$('#clanName'),typed=ni&&ni.value,st=$('#clanStat')&&$('#clanStat').textContent;box.innerHTML=h;const n2=$('#clanName');if(n2&&typed)n2.value=typed;if(st)$('#clanStat').textContent=st}
-$('#clanPane').addEventListener('click',e=>{const b=e.target.closest('button[data-ck]');if(!b)return;const k=b.dataset.ck,me=myId(),mine=clanOf(me);
+$('#clanPane').addEventListener('click',e=>{const z=e.target.closest('button[data-zap]');if(z){openZap({id:z.dataset.zap,name:z.dataset.nm});return}
+  const b=e.target.closest('button[data-ck]');if(!b){const o=e.target.closest('[data-open]');if(o){clanOpen=clanOpen===o.dataset.open?'':o.dataset.open;if(clanOpen)needRank();renderClans()}return}const k=b.dataset.ck,me=myId(),mine=clanOf(me);
   if(k==='logo'){$('#clanLogoIn').click();return}
   if(k==='edit'){clanEdit=true;clanLogo=mine&&mine.logo||'';renderClans();return}
   if(k==='noedit'){clanEdit=false;clanLogo='';renderClans();return}
@@ -2308,10 +2318,10 @@ let rankMode='p';
 function renderRank(){if(!rankData)return;const{list,me}=rankData;
   if(rankMode==='c'){const T=new Map(),add=(k,f)=>{const o=T.get(k.addr)||{k,w:0,l:0};o[f]++;T.set(k.addr,o)};for(const[W,L]of rankData.games){const a=clanOf(W),b=clanOf(L);if(a&&b&&a===b)continue;if(a)add(a,'w');if(b)add(b,'l')}
     const L=[...T.values()].sort((a,b)=>b.w-a.w||(b.w/(b.w+b.l||1))-(a.w/(a.w+a.l||1))).slice(0,25),mc=clanOf(me);
-    $('#rankList').innerHTML=L.length?L.map((o,i)=>`<div class="rk${mc&&mc.addr===o.k.addr?' me':''}"><b>${i+1}</b>${o.k.logo?`<img class="rav" style="border-radius:8px" src="${o.k.logo}" alt="">`:'<span class="rav" style="display:grid;place-items:center">🛡️</span>'}<div>${esc(o.k.n)}<small>👑 ${esc(profName(o.k.cap,short(o.k.cap)))}</small></div><span>${esc(tr('wl',o.w,o.l))}</span><i></i></div>`).join('')+`<p class="foot">${esc(tr('rankClanNote'))}</p>`:`<p class="empty">${esc(tr(clanAt?'rankNoClans':'rankLoading'))}</p>`;return}
+    $('#rankList').innerHTML=L.length?L.map((o,i)=>`<div class="rk clk${mc&&mc.addr===o.k.addr?' me':''}" data-open="${esc(o.k.addr)}"><b>${i+1}</b>${o.k.logo?`<img class="rav" style="border-radius:8px" src="${o.k.logo}" alt="">`:'<span class="rav" style="display:grid;place-items:center">🛡️</span>'}<div>${esc(o.k.n)}<small>👑 ${esc(profName(o.k.cap,short(o.k.cap)))} · ${esc(tr('clanMembers',clanMates(o.k).length))} ${rankOpen===o.k.addr?'▾':'▸'}</small></div><span>${esc(tr('wl',o.w,o.l))}</span><i></i></div>${rankOpen===o.k.addr?memRows(o.k):''}`).join('')+`<p class="foot">${esc(tr('rankClanNote'))}</p>`:`<p class="empty">${esc(tr(clanAt?'rankNoClans':'rankLoading'))}</p>`;return}
   $('#rankList').innerHTML=list.length?list.map(([id,r],i)=>{const pr=PROF.get(id),pic=pr&&pr.pic;
     return `<div class="rk${id===me?' me':''}"><b>${i+1}</b>${pic?`<img class="rav" src="${esc(pic)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.className='rav bug';this.src='${PREV[0][r.animal]||PREV[0].lombriz}'">`:`<img class="rav bug" src="${PREV[0][r.animal]||PREV[0].lombriz}" alt="">`}<div>${clanImg(clanOf(id))}${esc(profName(id,r.name||tr('anon')))}<small>${clanOf(id)?esc(clanOf(id).n)+' · ':''}${esc(short(id))}</small></div><span>${esc(tr('wl',r.w,r.l))}</span>${id!==me&&pr&&pr.ln?`<button class="rkzap" data-zap="${esc(id)}" data-nm="${esc(profName(id,r.name||tr('anon')))}" title="${esc(tr('zapTitle'))}" aria-label="${esc(tr('zapTitle'))}">⚡</button>`:'<i></i>'}</div>`}).join('')+`<p class="foot">${esc(tr('rankNote'))}</p>`:'<p class="empty">'+esc(tr('rankEmpty'))+'</p>'}
-$('#rankList').addEventListener('click',e=>{const b=e.target.closest('button[data-zap]');if(b)openZap({id:b.dataset.zap,name:b.dataset.nm})});
+$('#rankList').addEventListener('click',e=>{const b=e.target.closest('button[data-zap]');if(b){openZap({id:b.dataset.zap,name:b.dataset.nm});return}const o=e.target.closest('[data-open]');if(o){rankOpen=rankOpen===o.dataset.open?'':o.dataset.open;renderRank()}});
 $('#rankBox').addEventListener('toggle',()=>{if($('#rankBox').open){initOnline();loadRank()}});
 for(const b of document.querySelectorAll('#rankSeg button'))b.addEventListener('click',()=>{rankMode=b.dataset.r;for(const o of document.querySelectorAll('#rankSeg button'))o.classList.toggle('on',o===b);if(rankMode==='c')loadClans();renderRank()});
 /* ---------- espectadores ---------- */
