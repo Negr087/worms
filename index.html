@@ -286,7 +286,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <details><summary>Relays</summary><textarea id="relays" spellcheck="false"></textarea><button id="saveRelays" class="mini" data-i18n="saveRelays">Guardar y reconectar</button></details>
       <p id="netStatus" class="foot"></p>
     </div>
-    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.14</p>
+    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.15</p>
   </div>
 </div>
 
@@ -1655,7 +1655,7 @@ function gameOver(i,why){if(net&&!replaying)store.set('wormstr_game',null);state
   $('#again').hidden=!!net;$('#back').textContent=tr(net?'backLobby':'changeBugs');
   rmOffer=null;$('#rematch').hidden=!net||net.spect||!!(net.cfg&&net.cfg.tour);$('#rematch').disabled=false;$('#rematch').textContent=tr('again');$('#rematchTxt').hidden=true;
   if(rmEarly&&net&&!net.spect&&teams.some(t=>t.pk===rmEarly.pk)){rmOffer={g:rmEarly.g,pk:rmEarly.pk};$('#rematch').textContent=tr('rmAccept');$('#rematchTxt').textContent=tr('rmOffer',String(rmEarly.name||tr('rival')).slice(0,12));$('#rematchTxt').hidden=false}rmEarly=null;
-  if(net&&!replaying&&!net.spect){clearInterval(net.live);if(net.host)sendLobby({t:'done',g:net.gid});const me=teams.findIndex(t=>t.pk===myPk);if(i>=0&&me>=0&&i!==me)publishResult(i,me)}
+  if(net&&!replaying&&!net.spect){clearInterval(net.live);sendLobby({t:'done',g:net.gid});const me=teams.findIndex(t=>t.pk===myPk);if(i>=0&&me>=0&&i!==me)publishResult(i,me)}
   setTimeout(()=>$('#over').classList.add('on'),900)}
 function rivalGone(){if(state==='over'||!net)return;if(multi()){if(!net.gone.has(curPk()))netSurr(turnTeam,net.turn,true);return}if(net.spect){gameOver(-1,tr('inactive'));return}banner(tr('noResp'),tr('yours'));gameOver(teams.findIndex(t=>t.pk===myPk),tr('disc'))}
 function clearWorld(){for(const u of units)scene.remove(u.obj);for(const p of projs)scene.remove(p.mesh);for(const g of graves)scene.remove(g.g);for(const c of crates)scene.remove(c.m);for(const p of props)scene.remove(p.m);for(const f of floats){scene.remove(f.s);f.s.material.map.dispose()}
@@ -1757,7 +1757,7 @@ let paused=false;
 function openPause(){if(state==='setup'||state==='over')return;openWMenu(false);$('#emoBar').classList.remove('on');for(const k in keys)keys[k]=0;charging=false;power=0;$('#powerWrap').classList.remove('on');
   paused=!net;$('#pauseSub').textContent=tr(!net?'pausedLocal':net.spect?'pausedSpect':'pausedNet');$('#leaveGame').textContent=tr(net&&net.spect?'stopWatching':'leaveGame');$('#pause').classList.add('on')}
 function closePause(){paused=false;last=performance.now();$('#pause').classList.remove('on')}
-function quitGame(){if(net&&net.started&&!net.spect&&state!=='over'&&!replaying&&!multi()){const me=teams.findIndex(t=>t.pk===myPk);if(me>=0)publishResult(1-me,me);if(net.host){clearInterval(net.live);sendLobby({t:'done',g:net.gid})}}leaveNet(true);state='setup';active=null;ai=null;openWMenu(false);$('#hud').classList.remove('on');$('#setup').classList.add('on');fgNet()}
+function quitGame(){if(net&&net.started&&!net.spect&&state!=='over'&&!replaying&&!multi()){const me=teams.findIndex(t=>t.pk===myPk);if(me>=0)publishResult(1-me,me);clearInterval(net.live);sendLobby({t:'done',g:net.gid})}leaveNet(true);state='setup';active=null;ai=null;openWMenu(false);$('#hud').classList.remove('on');$('#setup').classList.add('on');fgNet()}
 $('#quit').addEventListener('click',openPause);
 /* ---------- bandera blanca: rendirse ----------
    local: se rinde el equipo que tiene el turno (si lo maneja una persona); online: el tuyo, en cualquier momento.
@@ -1983,7 +1983,7 @@ $('#rmCopy').addEventListener('click',async()=>{try{await navigator.clipboard.wr
 document.addEventListener('visibilitychange',()=>{const p=store.get('wormstr_rmpend');if(!document.hidden&&p&&!p.bp&&pool&&!$('#remote').hidden)rmListen(p)});
 async function pub(ev){try{await Promise.any(pool.publish(relays,ev))}catch(e){nstat(tr('pubFail'))}}
 async function sign(kind,tags,c){return signer({kind,created_at:now(),tags,content:JSON.stringify(c)})}
-async function send(c,eph){if(!net||net.spect)return;pub(await sign(eph?EKIND:KIND,[['g',net.gid],['t','wormstr']],c))}
+async function send(c,eph){if(!net||net.spect)return;if(!eph)net.act=Date.now();pub(await sign(eph?EKIND:KIND,[['g',net.gid],['t','wormstr']],c))}
 async function sendLobby(c){pub(await sign(KIND,[['g',c.g],['t','wormstr-open']],c))}
 function initOnline(){
   if(pool)return;
@@ -1996,8 +1996,8 @@ function subLobby(){if(lobbySub)lobbySub.close();opens.clear();olds.clear();live
     if(c.t==='open'&&c.v!==PROTO){if(typeof c.v==='number'&&!(closed.get(c.g)>=ev.created_at)&&!(olds.get(c.g)?.at>ev.created_at))olds.set(c.g,{pk:ev.pubkey,id:proofId(c.proof,ev.pubkey),name:String(c.name||tr('anon')).slice(0,12),animal:c.animal,v:c.v,np:clamp(c.np|0||2,2,4),k:clamp(c.k|0||1,1,4),at:ev.created_at})}
     else if(c.t==='open'){if(!(closed.get(c.g)>=ev.created_at)&&!(opens.get(c.g)?.at>ev.created_at))opens.set(c.g,{pk:ev.pubkey,id:proofId(c.proof,ev.pubkey),name:String(c.name||tr('anon')).slice(0,12),animal:c.animal,per:c.per|0,hp:hpOf(c),sz:c.sz===1?1:0,tt:ttOf(c),sd:sdOf(c),map:c.map,np:clamp(c.np|0||2,2,4),k:clamp(c.k|0||1,1,4),at:ev.created_at})}
     else if(c.t==='close'&&(opens.get(c.g)||olds.get(c.g))?.pk===ev.pubkey){closed.set(c.g,ev.created_at);opens.delete(c.g);olds.delete(c.g)}
-    else if(c.t==='live'&&c.v===PROTO&&Array.isArray(c.players)&&!(closed.get('L'+c.g)>=ev.created_at)&&!(lives.get(c.g)?.at>ev.created_at)){if(c.players.some(p=>p&&p.pk===ev.pubkey))lives.set(c.g,{pk:ev.pubkey,players:c.players.slice(0,4).map(p=>({name:String(p&&p.name||'?'),animal:p&&p.animal,pk:p&&p.pk})),map:c.map,per:c.per|0,at:ev.created_at})}
-    else if(c.t==='done'&&lives.get(c.g)?.pk===ev.pubkey){closed.set('L'+c.g,ev.created_at);lives.delete(c.g)}
+    else if(c.t==='live'&&c.v===PROTO&&Array.isArray(c.players)&&!(closed.get('L'+c.g)>=ev.created_at)&&!(lives.get(c.g)?.at>ev.created_at)&&!c.players.some(p=>p&&closed.get('D'+c.g)?.has(p.pk))){if(c.players.some(p=>p&&p.pk===ev.pubkey))lives.set(c.g,{pk:ev.pubkey,players:c.players.slice(0,4).map(p=>({name:String(p&&p.name||'?'),animal:p&&p.animal,pk:p&&p.pk})),map:c.map,per:c.per|0,at:ev.created_at})}
+    else if(c.t==='done'){const d=closed.get('D'+c.g)||new Set();d.add(ev.pubkey);closed.set('D'+c.g,d);const o=lives.get(c.g);if(o&&(o.pk===ev.pubkey||o.players.some(p=>p.pk===ev.pubkey)))lives.delete(c.g)}
     renderOpens()}});
   setTimeout(()=>{if(!opens.size&&!olds.size)renderOpens(true);let ok=false;try{ok=[...pool.listConnectionStatus().values()].some(Boolean)}catch(e){ok=true}
     if(!ok)nstat(tr('noRelay'))},5000)}
@@ -2057,7 +2057,7 @@ async function joinGame(gid){fgNet();
   subGame(gid);await send({t:'join',...myInfo()});nstat(tr('askedJoin',o.name));
   net.joinT=setTimeout(()=>withNet(()=>{if(net&&net.gid===gid&&!net.started){leaveNet(false);closed.set(gid,now());opens.delete(gid);renderOpens();nstat(tr('noHost'))}}),15000)}
 function onGame(ev){
-  if(!net||seen.has(ev.id)||ev.pubkey===myPk)return;seen.add(ev.id);const c=parse(ev);if(!c)return;
+  if(!net||seen.has(ev.id)||ev.pubkey===myPk)return;seen.add(ev.id);const c=parse(ev);if(!c)return;if(ev.kind===KIND)net.act=Date.now();
   if(c.t==='chat'){onChat(ev,c);return}
   if(c.t==='zap'){onZap(ev,c);return}
   if(c.t==='rematch'&&typeof c.g==='string'&&/^[0-9a-f]{16}$/.test(c.g)&&state!=='over'&&net.started&&!net.spect&&teams.some(t=>t.pk===ev.pubkey)){if(!rmEarly||ev.pubkey<rmEarly.pk)rmEarly={g:c.g,pk:ev.pubkey,name:c.name};return}
@@ -2338,7 +2338,8 @@ for(const b of document.querySelectorAll('#rankSeg button'))b.addEventListener('
 const lives=new Map();
 // el anfitrión avisa en el lobby que la partida está en juego (y lo repite cada 2 min)
 function liveBeat(cfg){const g=net.gid,msg={t:'live',v:PROTO,g,map:cfg.map,per:cfg.per,players:cfg.players.map(p=>({name:p.name,animal:p.animal,pk:p.pk}))};sendLobby(msg);
-  net.live=setInterval(()=>{if(net&&net.gid===g&&state!=='over')sendLobby(msg)},120000)}
+  // si hace 4 minutos que no pasa nada en la partida (alguien se colgó) se deja de anunciar, así no queda "en juego" para siempre
+  net.act=Date.now();net.live=setInterval(()=>{if(net&&net.gid===g&&state!=='over'&&Date.now()-(net.act||0)<240000)sendLobby(msg)},120000)}
 function renderLives(){const list=[...lives.entries()].filter(([g,o])=>now()-o.at<300&&!o.players.some(p=>p.pk===myPk)).sort((a,b)=>b[1].at-a[1].at);
   $('#liveList').innerHTML=list.length?list.map(([g,o])=>{const mp=mapInfo(o.map);
     return `<div class="og"><img src="${PREV[0][(o.players[0]||{}).animal]||PREV[0].lombriz}" alt=""><div><b>${o.players.map(p=>esc(profName(p.pk,String(p.name||'?').slice(0,12)))).join(' vs ')}</b><small>${esc(mp.n)} · ${clamp(o.per,1,6)} ${esc(tr('bugs'))}</small></div><button data-w="${esc(g)}">${esc(tr('watch'))}</button></div>`}).join(''):'<p class="empty">'+esc(tr('noLive'))+'</p>'}
