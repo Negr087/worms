@@ -292,7 +292,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <details><summary>Relays</summary><textarea id="relays" spellcheck="false"></textarea><button id="saveRelays" class="mini" data-i18n="saveRelays">Guardar y reconectar</button></details>
       <p id="netStatus" class="foot"></p>
     </div>
-    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.16</p>
+    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.17</p>
   </div>
 </div>
 
@@ -378,8 +378,8 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
 </div>
 <div id="err" data-i18n="err">No se pudo cargar el motor 3D. Revisá la conexión y recargá.</div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/nostr-tools@2.26.1/lib/nostr.bundle.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/nostr-tools@2.26.1/lib/nostr.bundle.js" integrity="sha384-D8Bzoji0df4BR2UbmYjxB25KE95oOF3dPnVjanmaFhHkJNILV7WTuLNYwa4UjDZe" crossorigin="anonymous"></script>
 <script>
 {
 /* ---------- idioma ---------- */
@@ -2030,7 +2030,7 @@ const proofId=(p,pk)=>{try{if(p&&p.kind===PROOF_KIND&&Array.isArray(p.tags)&&p.t
 function useRemote(sv){const b=unhex(sv.sk),pk=NT.getPublicKey(b);if(proofId(sv.proof,pk)!==sv.id){store.set('wormstr_remote',null);return false}
   myPk=pk;signer=t=>Promise.resolve(NT.finalizeEvent(t,b));who={local:false,id:sv.id,proof:sv.proof,name:null};renderWho();nstat('');$('#avatar').removeAttribute('src');loadProfile(sv.id);return true}
 let n46=null,rmSub=null,rmUri='';
-const n46lib=async()=>n46||(n46=await import('https://cdn.jsdelivr.net/npm/nostr-tools@2.26.1/nip46/+esm'));
+const n46lib=async()=>n46||(n46=await import('./vendor/nip46.mjs'));
 const loadScript=src=>new Promise((ok,ko)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=ko;document.head.appendChild(e)});
 function rmStat(t,retry){$('#rmStat').textContent=t;$('#rmRetry').hidden=!retry;if(!/^rmAuth/.test(t))$('#rmAuth').hidden=true}
 function rmAuth(url){if(!/^https:\/\//.test(url))return;$('#rmStat').textContent=tr('rmAuth');const a=$('#rmAuth');a.href=url;a.hidden=false}
@@ -2479,11 +2479,23 @@ async function doPost(){const txt=$('#postTxt').value.trim();if(!txt||!canPost()
 /* ---------- billetera (NWC, NIP-47) y zaps (NIP-57) ---------- */
 // la conexión se guarda por identidad, solo en este navegador
 const nwcAll=()=>store.get('wormstr_nwc')||{},nwcId=()=>who&&!who.local?(who.id||myPk):null,nwcUri=()=>{const id=nwcId();return id&&nwcAll()[id]||null};
+// Cifrado de los pedidos: NIP-44 si la billetera lo anuncia en su evento de información (kind 13194, etiqueta "encryption"),
+// si no, NIP-04 (el de siempre, que entienden todas). Lo que anuncia cada billetera se recuerda mientras dure la sesión.
+const nwcEnc=new Map();
+function nwcScheme(rl,pk){if(nwcEnc.has(pk))return Promise.resolve(nwcEnc.get(pk));
+  return new Promise(ok=>{let info=null,done=false;const fin=()=>{if(done)return;done=true;clearTimeout(to);try{sub.close()}catch(e){}
+      const tg=info&&info.tags.find(t=>t[0]==='encryption'),v=tg&&String(tg[1]||'').split(/\s+/).includes('nip44_v2')?'nip44':'nip04';if(info)nwcEnc.set(pk,v);ok(v)},
+    to=setTimeout(fin,4000),sub=rl.subscribe([{kinds:[13194],authors:[pk],limit:1}],{onevent:e=>{if(!info||e.created_at>info.created_at)info=e},oneose:fin})})}
 async function nwcReq(uri,method,params,ms=60000){const c=NT.nip47.parseConnectionString(uri),sk=NT.utils.hexToBytes(c.secret);
-  const ev=NT.finalizeEvent({kind:23194,created_at:now(),tags:[['p',c.pubkey]],content:await NT.nip04.encrypt(c.secret,c.pubkey,JSON.stringify({method,params}))},sk);
   const rl=await NT.Relay.connect(c.relay);
-  try{return await new Promise((ok,ko)=>{const to=setTimeout(()=>ko(new Error('timeout')),ms);
-    rl.subscribe([{kinds:[23195],authors:[c.pubkey],'#e':[ev.id]}],{onevent:async e=>{try{const m=JSON.parse(await NT.nip04.decrypt(c.secret,c.pubkey,e.content));clearTimeout(to);ok(m)}catch(x){}}});
+  try{const enc=await nwcScheme(rl,c.pubkey),ck=()=>NT.nip44.getConversationKey(sk,c.pubkey),body=JSON.stringify({method,params});
+    const ev=NT.finalizeEvent({kind:23194,created_at:now(),tags:[['p',c.pubkey],...(enc==='nip44'?[['encryption','nip44_v2']]:[])],
+      content:enc==='nip44'?NT.nip44.encrypt(body,ck()):await NT.nip04.encrypt(c.secret,c.pubkey,body)},sk);
+    // la respuesta viene con el mismo cifrado del pedido; si no se puede leer así, se prueba con el otro por las dudas
+    const open=async t=>{if(enc==='nip44')try{return NT.nip44.decrypt(t,ck())}catch(e){return await NT.nip04.decrypt(c.secret,c.pubkey,t)}
+      try{return await NT.nip04.decrypt(c.secret,c.pubkey,t)}catch(e){return NT.nip44.decrypt(t,ck())}};
+    return await new Promise((ok,ko)=>{const to=setTimeout(()=>ko(new Error('timeout')),ms);
+    rl.subscribe([{kinds:[23195],authors:[c.pubkey],'#e':[ev.id]}],{onevent:async e=>{try{const m=JSON.parse(await open(e.content));clearTimeout(to);ok(m)}catch(x){}}});
     rl.publish(ev).catch(x=>{clearTimeout(to);ko(x)})})}finally{try{rl.close()}catch(e){}}}
 function openSet(){const on=!!nwcId(),acc=!!who&&!who.local;$('#setAcc').hidden=!acc;if(acc)$('#setWho').textContent=tr('accIn',(n=>n?n+' · ':'')(profName(who.id||myPk,''))+short(who.id||myPk));$('#nwcIn').value='';$('#nwcIn').disabled=!on;$('#nwcGo').disabled=!on;$('#nwcOff').hidden=!nwcUri();$('#nwcStat').textContent=!on?tr('nwcNeedLogin'):nwcUri()?tr('nwcOn'):'';$('#setM').classList.add('on')}
 async function nwcConnect(){const uri=$('#nwcIn').value.trim(),id=nwcId();if(!id)return;let ok=false;try{const c=NT.nip47.parseConnectionString(uri);ok=!!(c&&c.pubkey&&c.relay&&c.secret)}catch(e){}
