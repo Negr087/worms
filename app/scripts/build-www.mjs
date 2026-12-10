@@ -24,6 +24,7 @@ fs.copyFileSync(nm('nostr-tools/lib/nostr.bundle.js'),path.join(WWW,'vendor/nost
 await build({stdin:{contents:"export * from 'nostr-tools/nip46'",resolveDir:APP},bundle:true,format:'esm',minify:true,outfile:path.join(WWW,'vendor/nip46.mjs'),logLevel:'warning'});
 // la web usa la misma copia (vendor/nip46.mjs en la raíz del repo): así el login con firmador remoto no baja código de un CDN
 fs.mkdirSync(path.join(ROOT,'vendor'),{recursive:true});fs.copyFileSync(path.join(WWW,'vendor/nip46.mjs'),path.join(ROOT,'vendor/nip46.mjs'));
+fs.copyFileSync(path.join(ROOT,'vendor/qrcode.js'),path.join(WWW,'vendor/qrcode.js'));
 fs.cpSync(path.join(APP,'assets/fonts'),path.join(WWW,'vendor/fonts'),{recursive:true});
 fs.copyFileSync(path.join(APP,'assets/app.js'),path.join(WWW,'app.js'));
 fs.cpSync(path.join(ROOT,'icons'),path.join(WWW,'icons'),{recursive:true,filter:s=>!s.endsWith('og.png')});

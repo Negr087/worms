@@ -18,6 +18,7 @@
   function back(){
     if(on('#updM'))return closeUpd();
     const rm=$('#remote');if(rm&&!rm.hidden)return click('#rmCancel');
+    if(on('#acctM'))return click('#acClose');
     if(on('#setM'))return click('#setClose');
     if(on('#zapM'))return click('#zapClose');
     if(on('#post'))return click('#postCancel');
