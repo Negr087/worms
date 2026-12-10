@@ -110,6 +110,7 @@ Q (o el botón del arma) abre el menú. Cada arma muestra su tecla: 1-9 y 0 elig
 | Bombardeo | Elegís un punto (flechas o tocando el mapa) y caen 5 bombas. No anda en la Cueva. |
 | Teletransporte | Elegís un lugar libre y aparecés ahí. |
 | Ramita | Pone una viga de madera donde apuntás. R (o ⟳) la gira 15° antes de ponerla; Shift+R para el otro lado. |
+| Molotov | Se carga y se tira; se rompe al tocar algo (radio 20, hasta 12 de daño) y desparrama llamas que caen, se quedan en el piso unos 5 s y le sacan 4 de energía cada medio segundo a cualquier bicho que esté encima (también al tuyo). Hay 1 por partida y sale en cajas. |
 | Naranja | Solo de cajas. Se carga y se tira como la granada, rebota, y a los 3 s explota más fuerte que una granada (radio 64, hasta 70 de daño). Además tira 4 gajos que explotan al tocar algo. |
 | Jetpack | Solo de cajas. Fuego lo prende: ↑ o mantener Fuego (en el celu, ▲ o Fuego) empuja hacia arriba, ← → de costado. El combustible (5 s) solo se gasta mientras empujás y se ve en el botón del arma; si se acaba, caés, y un golpe fuerte saca vida y termina el turno. No gasta el turno: podés volar, aterrizar y después disparar. |
 | Soga | Fuego la tira y se engancha; ← → te balancean (empujá hacia donde vas para tomar impulso), ↑ ↓ la acortan o alargan. Funciona como un péndulo: al acortarla girás más rápido, así que bombeando y acortando al pasar por abajo podés pasar por encima del enganche y dar vueltas completas. Al soltarla salís con la velocidad que llevabas. Fuego de nuevo la suelta, y en el aire la podés volver a tirar. Un anillo verde muestra dónde se engancharía. No gasta el turno: al bajar podés elegir otra arma. **Colgado** podés elegir granada, dinamita u otra arma que se suelte, y Fuego la deja caer con la velocidad del balanceo; seguís colgado. |
@@ -135,13 +136,13 @@ Cada bicho tiene además un **arma especial**:
 | Oruga | Capullo: bomba pesada que no rebota. |
 | Mariposa | Vuelo: aparecés donde elegís. |
 
-Los personajes son sprites PNG transparentes: los originales están en `sprites/` y las versiones al 40% que usa el juego en `sprites/game/`. Cada bicho lleva un contorno del color de su equipo.
+Los personajes son sprites PNG transparentes: los originales están en `sprites/` y las versiones al 40% que usa el juego en `sprites/game/`. Cada bicho lleva un contorno del color de su equipo. En el mapa de Navidad, y en todos los mapas del 1 de diciembre al 6 de enero, los bichos llevan gorro de Papá Noel arriba del casco.
 
 **Muertes en cámara:** cuando un bicho muere la cámara se queda con él. Si cae al agua se lo ve patalear y hundirse; si se queda sin vida, tiembla un segundo antes de explotar. Al final la cámara vuelve con el que disparó, que festeja si mató a alguien del otro equipo.
 
 Cuando una explosión o un golpe tira a un bicho con fuerza, al caer **se desliza** por el suelo hasta frenar (más en bajada, menos en subida) y puede terminar en el agua.
 
-Desde el turno 3 pueden caer **cajas** en paracaídas: vida (+30, blanca con cruz), munición de un arma (de madera; la naranja y el jetpack solo salen así, y caen más seguido) o herramientas (azules: +15 s de turno o doble daño en el próximo tiro). Si una explosión le pega a una caja de madera o azul, la caja explota también. Solo caen donde hay tierra, nunca directo al agua. Desde el turno 21 (o el que se haya elegido) hay **muerte súbita** y el agua sube al final de cada ronda, cuando jugaron todos los equipos.
+Desde el turno 3 pueden caer **cajas** en paracaídas: vida (+30, blanca con cruz), munición de un arma (de madera; la naranja y el jetpack solo salen así, y caen más seguido) o herramientas (azules: +15 s de turno o doble daño en el próximo tiro). Si una explosión le pega a una caja de madera o azul, la caja explota también. Solo caen donde hay tierra, nunca directo al agua. Desde el turno 21 (o el que se haya elegido) hay **muerte súbita** y el agua sube al final de cada ronda, cuando jugaron todos los equipos: la cámara baja a mostrarla mientras sube de a poco y aparece el aviso "¡Sube el agua!" (o la lava, la sopa o el vacío, según el mapa).
 
 ## Sonido
 
@@ -153,7 +154,7 @@ Todo el audio se genera con Web Audio, salvo las frases de la botonera (ver abaj
 
 ## Mapas
 
-Huerta, Hormiguero (túneles), Montaña, Cueva (con techo), Archipiélago, Basural (latas y tablones), Volcán (el agua es lava), Luna (poca gravedad, sin viento y abajo el vacío), Puerto pirata (acantilado con muelle, un barco encallado y una cueva escondida), Cocina (pan, queso y torta para pararse, cubiertos flotando y sopa en vez de agua) o al azar.
+Huerta, Hormiguero (túneles), Montaña, Cueva (con techo), Archipiélago, Basural (latas y tablones), Volcán (el agua es lava), Luna (poca gravedad, sin viento y abajo el vacío), Puerto pirata (acantilado con muelle, un barco encallado y una cueva escondida), Cocina (pan, queso y torta para pararse, cubiertos flotando y sopa en vez de agua), Navidad (noche nevada con regalos gigantes, bastones de caramelo flotando, luces de colores, arbolitos y muñecos de nieve, con Jingle Bells de música) o al azar.
 
 **Tamaño:** Normal (2000×1000) o Grande (3000×1300, más lugar para 3-4 equipos o muchos bichos). Se elige al armar la partida, también online. Los mapas de imagen siempre son Normal.
 
@@ -175,7 +176,7 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 
 | Kind | `t` | Quién | Qué lleva |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 16), nombre, bicho, bichos por equipo, energía (`hp`), mapa, tamaño (`sz`: 0 normal, 1 grande), segundos de turno (`tt`), turno de muerte súbita (`sd`, 0 = nunca), jugadores (`np`), cuántos entraron (`k`, `pl`) |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 17), nombre, bicho, bichos por equipo, energía (`hp`), mapa, tamaño (`sz`: 0 normal, 1 grande), segundos de turno (`tt`), turno de muerte súbita (`sd`, 0 = nunca), jugadores (`np`), cuántos entraron (`k`, `pl`) |
 | 7171 + tag `t=wormstr-open` | `close` | host | saca la partida del lobby |
 | 7171 | `join` | invitado | nombre, bicho, `names` (nombres de sus bichos), `proof` opcional (también va en `open`) |
 | 7171 | `start` | host | `cfg`: seed, mapa, jugadores con pubkey, quién arranca, `btc` (modo Bitcoin, 1 o 0); con mapa de imagen, `img` (la máscara reducida a la mitad, en tramos aire/tierra y base64) |

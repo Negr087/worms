@@ -110,6 +110,7 @@ Q (or the weapon button) opens the menu. Every weapon shows its key: 1-9 and 0 p
 | Air strike | Pick a spot (arrow keys or tap the map) and 5 bombs fall. Not available in the Cave. |
 | Teleport | Pick a free spot and appear there. |
 | Twig | Places a wooden beam where you aim. R (or ⟳) rotates it 15° before placing it; Shift+R turns it the other way. |
+| Molotov | Charged and thrown; it breaks on impact (radius 20, up to 12 damage) and spills flames that fall, stay on the ground for about 5 s and take 4 health every half second from any bug standing on them (yours too). You get 1 per game and it also comes in crates. |
 | Orange | Only from crates. It is charged and thrown like the grenade, bounces, and after 3 s blows up harder than a grenade (radius 64, up to 70 damage). It also throws 4 segments that explode on impact. |
 | Jetpack | Only from crates. Fire turns it on: ↑ or holding Fire (on the phone, ▲ or Fire) thrusts up, ← → sideways. Fuel (5 s) is only used while thrusting and is shown on the weapon button; when it runs out you fall, and a hard landing hurts and ends the turn. It does not use up your turn: you can fly, land and then shoot. |
 | Ninja rope | Fire shoots it and it hooks on; ← → swing (push the way you're going to build momentum), ↑ ↓ shorten or lengthen it. It works like a pendulum: shortening it makes you spin faster, so by pumping and shortening as you pass the bottom you can go over the anchor and do full loops. Letting go keeps the speed you had. Fire again lets go, and in the air you can shoot it again. A green ring shows where it would hook. It does not use up your turn: once down you can pick another weapon. **While hanging** you can pick a grenade, dynamite or any other droppable weapon and Fire drops it with the swing's speed; you keep hanging. |
@@ -135,13 +136,13 @@ Each bug also has a **special weapon**:
 | Caterpillar | Cocoon: a heavy bomb that does not bounce. |
 | Butterfly | Flight: appear where you pick. |
 
-The characters are transparent PNG sprites: the originals are in `sprites/` and the 40% versions the game uses are in `sprites/game/`. Each bug has an outline in its team color.
+The characters are transparent PNG sprites: the originals are in `sprites/` and the 40% versions the game uses are in `sprites/game/`. Each bug has an outline in its team color. On the Christmas map, and on every map from December 1 to January 6, the bugs wear a Santa hat on top of their helmet.
 
 **Deaths on camera:** when a bug dies the camera stays with it. If it falls in the water you see it splash about and sink; if it runs out of health it shakes for a second before it blows up. Then the camera goes back to the shooter, who celebrates if they killed someone on the other team.
 
 When an explosion or a hit sends a bug flying hard, it **slides** along the ground after landing until it stops (further downhill, less uphill) and may end up in the water.
 
-From turn 3, **crates** may parachute in: health (+30, white with a cross), ammo for a weapon (wooden; the orange and the jetpack only come this way and drop more often) or tools (blue: +15 s of turn time or double damage on the next shot). If an explosion hits a wooden or blue crate, the crate blows up too. They only drop where there is ground, never straight into the water. From turn 21 (or whatever was set up) there is **sudden death** and the water rises at the end of every round, once all teams have played.
+From turn 3, **crates** may parachute in: health (+30, white with a cross), ammo for a weapon (wooden; the orange and the jetpack only come this way and drop more often) or tools (blue: +15 s of turn time or double damage on the next shot). If an explosion hits a wooden or blue crate, the crate blows up too. They only drop where there is ground, never straight into the water. From turn 21 (or whatever was set up) there is **sudden death** and the water rises at the end of every round, once all teams have played: the camera goes down to show it rising little by little and a big "The water is rising!" warning appears (or the lava, the soup or the void, depending on the map).
 
 ## Sound
 
@@ -153,7 +154,7 @@ All audio is generated with Web Audio, except the soundboard phrases (see below)
 
 ## Maps
 
-Garden, Anthill (tunnels), Mountain, Cave (with a ceiling), Archipelago, Junkyard (cans and planks), Volcano (the water is lava), Moon (low gravity, no wind, and the void below), Pirate Cove (cliff with a pier, a stranded ship and a hidden cave), Kitchen (bread, cheese and cake to stand on, floating cutlery, and soup instead of water) or random.
+Garden, Anthill (tunnels), Mountain, Cave (with a ceiling), Archipelago, Junkyard (cans and planks), Volcano (the water is lava), Moon (low gravity, no wind, and the void below), Pirate Cove (cliff with a pier, a stranded ship and a hidden cave), Kitchen (bread, cheese and cake to stand on, floating cutlery, and soup instead of water), Christmas (a snowy night with giant presents, floating candy canes, colored lights, little trees and snowmen, with Jingle Bells as its music) or random.
 
 **Size:** Normal (2000×1000) or Large (3000×1300, more room for 3-4 teams or many bugs). It is chosen when setting up the game, online too. Image maps are always Normal.
 
@@ -175,7 +176,7 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 
 | Kind | `t` | Who | What it carries |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 16), name, bug, bugs per team, health (`hp`), map, size (`sz`: 0 normal, 1 large), turn seconds (`tt`), sudden death turn (`sd`, 0 = never), players (`np`), joined so far (`k`, `pl`) |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 17), name, bug, bugs per team, health (`hp`), map, size (`sz`: 0 normal, 1 large), turn seconds (`tt`), sudden death turn (`sd`, 0 = never), players (`np`), joined so far (`k`, `pl`) |
 | 7171 + tag `t=wormstr-open` | `close` | host | removes the game from the lobby |
 | 7171 | `join` | guest | name, bug, `names` (their bug names), optional `proof` (also sent in `open`) |
 | 7171 | `start` | host | `cfg`: seed, map, players with pubkey, who goes first, `btc` (Bitcoin mode, 1 or 0); with an image map, `img` (the mask at half size, as air/ground runs in base64) |
