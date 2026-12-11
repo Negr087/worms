@@ -2584,7 +2584,7 @@ async function openPost(kind){initOnline();if(!pool)return;postCtx={kind,tags:[[
     let rv=net?(teams.find(t=>t.pk!==myPk)||{}).name:tr('cpu');const m=net&&await rivalMention();if(m){rv='nostr:'+m.npub;postCtx.tags.push(['p',m.id])}
     $('#postTxt').value=tr(won===myT?'postWin':'postLose',rv||tr('rival'),PLUR[t.animal]||'',turnNo)}
   $('#post').classList.add('on')}
-async function signReal(ev){if(who&&who.acct)return signer(ev);
+async function signReal(ev){if(!ev.tags.some(t=>t[0]==='client'))ev={...ev,tags:[...ev.tags,['client','Wormstr']]};if(who&&who.acct)return signer(ev);
   if(store.get('wormstr_ext')&&window.nostr)return window.nostr.signEvent(ev);
   const sv=store.get('wormstr_remote');if(!sv||!sv.bp)throw new Error('reconnect');
   $('#postStat').textContent=tr('postRemote');const m=await n46lib(),s=m.BunkerSigner.fromBunker(unhex(sv.sk),sv.bp,{pool,timeout:120000,onauth:u=>window.open(u,'_blank')});
