@@ -1,7 +1,7 @@
 {
   "name": "wormstr-app",
   "private": true,
-  "version": "1.0.19",
+  "version": "1.0.20",
   "description": "App Android de Wormstr: empaqueta el index.html del repo con Capacitor",
   "scripts": {
     "www": "node scripts/build-www.mjs",
@@ -13,7 +13,8 @@
   "dependencies": {
     "@capacitor/android": "^9.1.0",
     "@capacitor/app": "^9.0.2",
-    "@capacitor/core": "^9.1.0"
+    "@capacitor/core": "^9.1.0",
+    "@capacitor/local-notifications": "^9.0.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^9.1.0",
