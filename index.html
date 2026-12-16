@@ -165,6 +165,14 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .keybox{display:flex;gap:8px;align-items:center;background:#3a2416;border:2px solid #4a2e1b;border-radius:10px;padding:8px 10px;margin:10px 0}.keybox code{flex:1;font:600 13px ui-monospace,monospace;overflow-wrap:anywhere;color:var(--cream)}
 #acQr{background:#fff;border-radius:10px;width:min(220px,64vw);margin:6px auto;line-height:0}#acQr:empty{display:none}#acQr svg{width:100%;height:auto}
 #acctNag{border-color:var(--org)}
+#achNew{margin:8px 0 0;font-weight:800;color:#ffd54a}
+.achHead{margin:6px 0;font-weight:800}.achHead small{color:var(--muted);font-weight:600}
+.achGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.ach{display:grid;grid-template-columns:34px 1fr;gap:6px;align-items:center;padding:6px;border-radius:10px;background:#3a2416;border:1px solid #5a3a22;text-align:left}
+.ach>div{min-width:0}.ach i{font-style:normal;font-size:26px;text-align:center}.ach b{display:block;font-size:13px}.ach small{display:block;color:var(--muted);font-size:11px;line-height:1.2}
+.ach.off{opacity:.45}.ach.off i{filter:grayscale(1)}.ach.on{border-color:#c9a227;background:#4a3214}
+.ach .abar{height:4px;border-radius:2px;background:#2a1a0e;margin-top:3px;overflow:hidden}.ach .abar span{display:block;height:100%;background:var(--org)}
+.rkAch{padding:4px 6px 8px 40px;font-size:20px;letter-spacing:2px;border-bottom:1px solid #4a2e1b}.rkAch small{display:block;font-size:12px;letter-spacing:0;color:var(--muted)}
 .solo{border:2px solid var(--org);margin-bottom:4px}.solo label{color:var(--org)}
 .pl.solo{--tc:#f7931a}
 h3{font:400 22px 'Lilita One',sans-serif;margin:20px 0 8px}
@@ -296,11 +304,12 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <div id="liveList"><p class="empty" data-i18n="noLive">Nadie está jugando ahora.</p></div>
       <details id="tourBox"><summary data-i18n="tours">Torneos 🏆</summary><div id="tourPane"></div></details>
       <details id="clanBox"><summary data-i18n="clans">Clanes 🛡️</summary><div id="clanPane"></div><input type="file" id="clanLogoIn" accept="image/*" hidden></details>
+      <details id="achBox"><summary data-i18n="achTitle">Logros 🏅</summary><div id="achPane"></div></details>
       <details id="rankBox"><summary data-i18n="ranking">Ranking</summary><div class="seg wide" id="rankSeg" style="margin-top:6px;display:inline-flex"><button class="on" data-r="p" data-i18n="rankPlayers">Jugadores</button><button data-r="c" data-i18n="clanWord">Clanes</button></div><div id="rankList"></div></details>
       <details><summary>Relays</summary><textarea id="relays" spellcheck="false"></textarea><button id="saveRelays" class="mini" data-i18n="saveRelays">Guardar y reconectar</button></details>
       <p id="netStatus" class="foot"></p>
     </div>
-    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.20</p>
+    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.21</p>
   </div>
 </div>
 
@@ -420,6 +429,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
     <p id="rematchTxt" class="sub" hidden></p>
     <button id="postRes" class="ghost" data-i18n="postBtn">Publicar en Nostr</button>
     <button id="acctNag" class="ghost" hidden></button>
+    <p id="achNew" hidden></p>
     <button id="back" class="ghost">Cambiar bichos</button>
   </div>
 </div>
@@ -450,6 +460,11 @@ const LANGS={
     remote:'Firmador remoto',rmHelp:'Escaneá el código con Amber, Primal, nsec.app u otro firmador NIP-46. Si el firmador está en este celular, tocá «Abrir app firmadora».',rmOpen:'Abrir app firmadora',rmCopy:'Copiar código',rmCopied:'¡Copiado!',rmBunker:'…o pegá un bunker:// (o nombre@dominio)',rmConnect:'Conectar',rmRetry:'Reintentar',rmAuthGo:'Autorizar',
     rmLoading:'Preparando…',rmWait:'Esperando que aceptes en el firmador…',rmProof:'Conectado. Aprobá la firma de la clave de juego en tu firmador…',rmFail:'No se pudo conectar con el firmador.',rmBad:'Eso no parece un bunker:// válido.',rmAuth:'El firmador pide que autorices en su página:',viaRemote:' · firmador remoto',proofTxt:'Wormstr: esta clave de sesión juega en mi nombre',
     liveGames:'En juego',noLive:'Nadie está jugando ahora.',watch:'Mirar',watching:'Mirando',spectTitle:'Modo espectador',inactive:'La partida quedó inactiva.',loadingGame:'Bajando la partida…',
+    achTitle:'Logros 🏅',achOf:(a,b)=>a+' de '+b,achNote:'Salen de los resultados de las partidas online que publica el que pierde, así que cualquiera los puede verificar.',achNew:'🏅 ¡Nuevo logro!',achNone:'Sin logros todavía.',achCount:n=>'🏅 '+n,
+    ach_first:['Primera victoria','Ganá una partida online.'],ach_vet:['Veterano','Jugá 10 partidas online.'],ach_w10:['Diez victorias','Ganá 10 partidas.'],ach_w50:['Leyenda','Ganá 50 partidas.'],
+    ach_s3:['En racha','Ganá 3 partidas seguidas.'],ach_s5:['Imparable','Ganá 5 partidas seguidas.'],ach_riv:['Cazador','Ganale a 5 jugadores distintos.'],ach_rev:['Revancha','Ganale a alguien que te había ganado.'],
+    ach_clean:['Impecable','Ganá sin perder ningún bicho (2 o más por equipo).'],ach_clutch:['Último en pie','Ganá con un solo bicho vivo (3 o más por equipo).'],ach_fast:['Relámpago','Ganá en 8 turnos o menos.'],
+    ach_banana:['Bananero','Terminá una partida con la banana.'],ach_maps:['Trotamundos','Ganá en 5 mapas distintos.'],ach_btc:['Bitcoiner','Ganá en el mapa Bitcoin.'],ach_nostr:['Nostrich','Ganá en el mapa Nostr.'],ach_champ:['Campeón','Ganá un torneo.'],
     ranking:'Ranking',rankLoading:'Buscando resultados…',rankEmpty:'Todavía no hay partidas terminadas.',rankNote:'Cuenta las derrotas firmadas por el que perdió.',wl:(w,l)=>w+' G · '+l+' P',
     rmSent:'Revancha ofrecida, esperando respuesta…',rmOffer:n=>n+' quiere la revancha',rmAccept:'Aceptar revancha',rmJoining:'Uniéndote a la revancha…',rmNo:'El rival no respondió.',
     postBtn:'Publicar en Nostr',postTitle:'Publicar en Nostr',postGo:'Publicar',postSigning:'Firmando…',postRemote:'Aprobá la publicación en tu firmador…',postOk:'¡Publicado!',postSee:'Ver la nota',postFail:'No se pudo publicar.',postNeedLogin:'Para publicar, creá tu cuenta o entrá con una extensión o un firmador remoto (pestaña Online).',postReconnect:'Volvé a conectar el firmador remoto para poder publicar.',postNote:n=>'Se publica como nota pública en '+n+' relays.',
@@ -501,6 +516,11 @@ const LANGS={
     remote:'Remote signer',rmHelp:'Scan the code with Amber, Primal, nsec.app or another NIP-46 signer. If the signer is on this phone, tap “Open signer app”.',rmOpen:'Open signer app',rmCopy:'Copy code',rmCopied:'Copied!',rmBunker:'…or paste a bunker:// (or name@domain)',rmConnect:'Connect',rmRetry:'Retry',rmAuthGo:'Authorize',
     rmLoading:'Getting ready…',rmWait:'Waiting for you to accept in the signer…',rmProof:'Connected. Approve signing the game key in your signer…',rmFail:'Could not connect to the signer.',rmBad:"That doesn't look like a valid bunker://.",rmAuth:'The signer asks you to authorize on its page:',viaRemote:' · remote signer',proofTxt:'Wormstr: this session key plays on my behalf',
     liveGames:'Live now',noLive:'Nobody is playing right now.',watch:'Watch',watching:'Watching',spectTitle:'Spectator mode',inactive:'The game went idle.',loadingGame:'Downloading the game…',
+    achTitle:'Achievements 🏅',achOf:(a,b)=>a+' of '+b,achNote:'They come from the online game results posted by the loser, so anyone can verify them.',achNew:'🏅 New achievement!',achNone:'No achievements yet.',achCount:n=>'🏅 '+n,
+    ach_first:['First win','Win an online game.'],ach_vet:['Veteran','Play 10 online games.'],ach_w10:['Ten wins','Win 10 games.'],ach_w50:['Legend','Win 50 games.'],
+    ach_s3:['On a roll','Win 3 games in a row.'],ach_s5:['Unstoppable','Win 5 games in a row.'],ach_riv:['Hunter','Beat 5 different players.'],ach_rev:['Payback','Beat someone who had beaten you.'],
+    ach_clean:['Flawless','Win without losing a bug (2 or more per team).'],ach_clutch:['Last one standing','Win with a single bug alive (3 or more per team).'],ach_fast:['Lightning','Win in 8 turns or fewer.'],
+    ach_banana:['Banana split','Finish a game with the banana bomb.'],ach_maps:['Globetrotter','Win on 5 different maps.'],ach_btc:['Bitcoiner','Win on the Bitcoin map.'],ach_nostr:['Nostrich','Win on the Nostr map.'],ach_champ:['Champion','Win a tournament.'],
     ranking:'Leaderboard',rankLoading:'Looking for results…',rankEmpty:'No finished games yet.',rankNote:'Counts losses signed by the player who lost.',wl:(w,l)=>w+' W · '+l+' L',
     rmSent:'Rematch offered, waiting for an answer…',rmOffer:n=>n+' wants a rematch',rmAccept:'Accept rematch',rmJoining:'Joining the rematch…',rmNo:'The opponent did not answer.',
     postBtn:'Post on Nostr',postTitle:'Post on Nostr',postGo:'Post',postSigning:'Signing…',postRemote:'Approve the post in your signer…',postOk:'Posted!',postSee:'See the note',postFail:'Could not post.',postNeedLogin:'To post, create an account or log in with an extension or a remote signer (Online tab).',postReconnect:'Connect your remote signer again to be able to post.',postNote:n=>'It is posted as a public note on '+n+' relays.',
@@ -1704,7 +1724,7 @@ function doWeapon(u,w,rp){
 }
 // colgado de la soga se pueden soltar granadas y dinamita: el bicho sigue balanceándose (igual en todos lados: se manda la soga y la velocidad)
 const dropOK=w=>w.kind==='proj'&&!!w.fuse||w.kind==='drop';let netRp=null;
-function fire(){const u=active,w=WEAP[wi],t=teams[u.team];if(w.kind==='rope'||w.kind==='jet')return;acted(u);
+function fire(){const u=active,w=WEAP[wi],t=teams[u.team];if(w.kind==='rope'||w.kind==='jet')return;acted(u);t.lastW=w.id;
   let rp=null;if(ctrl()==='remote')rp=netRp;else if(u.rope&&dropOK(w))rp=[+u.rope.ax.toFixed(1),+u.rope.ay.toFixed(1),+u.rope.len.toFixed(1),+u.vx.toFixed(1),+u.vy.toFixed(1)];netRp=null;
   if(u.rope&&!rp){u.rope=null;u.vx=u.vy=0}u.jet=null;
   if(isMine()&&w.kind==='target'&&!targetOk(w)){floatText(tgt.x,tgt.y-24,tr('noFit'),'#ff5a4e');charging=false;power=0;$('#powerWrap').classList.remove('on');return}
@@ -1900,7 +1920,7 @@ function applySnap(sn){if(!sn)return;const us=Array.isArray(sn)?sn:sn.u;
   if(Array.isArray(sn.a))sn.a.forEach((a,i)=>{if(teams[i]&&Array.isArray(a)&&a.length===WEAP.length)teams[i].ammo=a.map(v=>v|0)});
   hud()}
 function toSettle(){for(const u of units){if(!(u===active&&!turnLost&&ST<retreatEnd)){u.rope=null;u.ropeAir=false}u.jet=null;u.jin=null}state='settle';settleT=0;charging=false;openWMenu(false);$('#powerWrap').classList.remove('on')}
-function gameOver(i,why){if(net&&!replaying)store.set('wormstr_game',null);state='over';active=null;ai=null;openWMenu(false);hud();
+function gameOver(i,why){$('#achNew').hidden=true;if(net&&!replaying)store.set('wormstr_game',null);state='over';active=null;ai=null;openWMenu(false);hud();
   {const w=teams[i],mine=w&&(net?w.pk===myPk:!w.ai);sfx(i<0||!mine&&(net?!net.spect:teams.some(t=>!t.ai))?'lose':'win');
     if(w)units.filter(u=>!u.dead&&teams[u.team].side===w.side).slice(0,3).forEach((u,k)=>setTimeout(()=>voice('yay',u),350+k*280))}
   const allyWin=i>=0&&teams.filter(t=>t.side===teams[i].side).length>1;
@@ -1910,7 +1930,7 @@ function gameOver(i,why){if(net&&!replaying)store.set('wormstr_game',null);state
   {const n=$('#acctNag'),a=ACC(),k=!net||net.spect||!who?'':who.local?'overJoin':who.acct&&!(a&&a.saved)?'overNag':'';n.hidden=!k;if(k)n.textContent=tr(k)}
   rmOffer=null;$('#rematch').hidden=!net||net.spect||!!(net.cfg&&net.cfg.tour);$('#rematch').disabled=false;$('#rematch').textContent=tr('again');$('#rematchTxt').hidden=true;
   if(rmEarly&&net&&!net.spect&&teams.some(t=>t.pk===rmEarly.pk)){rmOffer={g:rmEarly.g,pk:rmEarly.pk};$('#rematch').textContent=tr('rmAccept');$('#rematchTxt').textContent=tr('rmOffer',String(rmEarly.name||tr('rival')).slice(0,12));$('#rematchTxt').hidden=false}rmEarly=null;
-  if(net&&!replaying&&!net.spect){clearInterval(net.live);sendLobby({t:'done',g:net.gid});const me=teams.findIndex(t=>t.pk===myPk);if(i>=0&&me>=0&&i!==me)publishResult(i,me)}
+  if(net&&!replaying&&!net.spect){clearInterval(net.live);sendLobby({t:'done',g:net.gid});const me=teams.findIndex(t=>t.pk===myPk);if(i>=0&&me>=0&&i!==me)publishResult(i,me,!!why);else if(i>=0&&me>=0)achSoon()}
   setTimeout(()=>$('#over').classList.add('on'),900)}
 function rivalGone(){if(state==='over'||!net)return;if(multi()){if(!net.gone.has(curPk()))netSurr(turnTeam,net.turn,true);return}if(net.spect){gameOver(-1,tr('inactive'));return}banner(tr('noResp'),tr('yours'));gameOver(teams.findIndex(t=>t.pk===myPk),tr('disc'))}
 function clearWorld(){for(const u of units)scene.remove(u.obj);for(const p of projs)scene.remove(p.mesh);for(const g of graves)scene.remove(g.g);for(const c of crates)scene.remove(c.m);for(const p of props)scene.remove(p.m);for(const f of floats){scene.remove(f.s);f.s.material.map.dispose()}
@@ -2014,7 +2034,7 @@ let paused=false;
 function openPause(){if(state==='setup'||state==='over')return;openWMenu(false);$('#emoBar').classList.remove('on');for(const k in keys)keys[k]=0;charging=false;power=0;$('#powerWrap').classList.remove('on');
   paused=!net;$('#pauseSub').textContent=tr(!net?'pausedLocal':net.spect?'pausedSpect':'pausedNet');$('#leaveGame').textContent=tr(net&&net.spect?'stopWatching':'leaveGame');$('#pause').classList.add('on')}
 function closePause(){paused=false;last=performance.now();$('#pause').classList.remove('on')}
-function quitGame(){if(net&&net.started&&!net.spect&&state!=='over'&&!replaying&&!multi()){const me=teams.findIndex(t=>t.pk===myPk);if(me>=0)publishResult(1-me,me);clearInterval(net.live);sendLobby({t:'done',g:net.gid})}leaveNet(true);state='setup';active=null;ai=null;openWMenu(false);$('#hud').classList.remove('on');$('#setup').classList.add('on');fgNet()}
+function quitGame(){if(net&&net.started&&!net.spect&&state!=='over'&&!replaying&&!multi()){const me=teams.findIndex(t=>t.pk===myPk);if(me>=0)publishResult(1-me,me,1);clearInterval(net.live);sendLobby({t:'done',g:net.gid})}leaveNet(true);state='setup';active=null;ai=null;openWMenu(false);$('#hud').classList.remove('on');$('#setup').classList.add('on');fgNet()}
 $('#quit').addEventListener('click',openPause);
 /* ---------- bandera blanca: rendirse ----------
    local: se rinde el equipo que tiene el turno (si lo maneja una persona); online: el tuyo, en cualquier momento.
@@ -2393,7 +2413,7 @@ function onGame(ev){
     net.started=true;clearTimeout(net.joinT);startGame(cfg);return}
   if(!net.started)return;
   if(c.t==='quit'&&multi()){const ti=teams.findIndex(t=>t.pk===ev.pubkey);if(ti>=0&&state!=='over')netSurr(ti,typeof c.n==='number'?c.n:net.turn,true);return}
-  if(c.t==='quit'){store.set('wormstr_game',null);if(net.spect){closed.set('L'+net.gid,now());lives.delete(net.gid)}if(net.host&&!net.spect){clearInterval(net.live);sendLobby({t:'done',g:net.gid})}banner(tr('rivalLeft'),tr('gameEnded'));setTimeout(()=>{leaveNet(false);state='setup';active=null;$('#hud').classList.remove('on');$('#setup').classList.add('on')},2200);return}
+  if(c.t==='quit'){store.set('wormstr_game',null);if(!net.spect)achSoon();if(net.spect){closed.set('L'+net.gid,now());lives.delete(net.gid)}if(net.host&&!net.spect){clearInterval(net.live);sendLobby({t:'done',g:net.gid})}banner(tr('rivalLeft'),tr('gameEnded'));setTimeout(()=>{leaveNet(false);state='setup';active=null;$('#hud').classList.remove('on');$('#setup').classList.add('on')},2200);return}
   if(!teams.some(t=>t.pk===ev.pubkey))return;
   if(c.t==='surr'){const ti=teams.findIndex(t=>t.pk===ev.pubkey);if(ti>=0&&state!=='over'){if(multi())netSurr(ti,typeof c.n==='number'?c.n:net.turn,false);else surrender(ti)}return}
   if(c.t==='bye'){if(state==='over'&&!net.spect){(net.byes=net.byes||new Set()).add(ev.pubkey);const nm=(teams.find(t=>t.pk===ev.pubkey)||{}).name||'?';
@@ -2434,19 +2454,50 @@ function acceptRematch(o){const old=net;if(old){clearInterval(old.hb);clearInter
   $('#rematch').disabled=true;$('#rematchTxt').textContent=tr('rmJoining');$('#rematchTxt').hidden=false;
   net.joinT=setTimeout(()=>{if(net&&net.gid===o.g&&!net.started){$('#rematchTxt').textContent=tr('rmNo');$('#rematch').disabled=false}},20000)}
 $('#rematch').addEventListener('click',offerRematch);
+/* ---------- logros: salen de los resultados firmados por el que perdió (los mismos del ranking), así cualquiera los puede recalcular.
+   Desde el protocolo 18 el resultado trae bichos por equipo (per), bichos vivos del ganador (wb), mapa, última arma del ganador (lw) y q=1 si fue por rendición o abandono. ---------- */
+const ACH=[['first','🥇',s=>[s.w,1]],['vet','🎮',s=>[s.n,10]],['w10','🏅',s=>[s.w,10]],['w50','👑',s=>[s.w,50]],['s3','🔥',s=>[s.best,3]],['s5','⚡',s=>[s.best,5]],
+  ['riv','🎯',s=>[s.beat.size,5]],['rev','😤',s=>[s.rev,1]],['clean','✨',s=>[s.clean,1]],['clutch','💪',s=>[s.clutch,1]],['fast','⏱️',s=>[s.fast,1]],['banana','🍌',s=>[s.banana,1]],
+  ['maps','🗺️',s=>[s.maps.size,5]],['btc','🪙',s=>[s.maps.has('bitcoin')?1:0,1]],['nostr','🟣',s=>[s.maps.has('nostr')?1:0,1]],['champ','🏆',s=>[s.champ,1]]];
+function achStats(id){const s={n:0,w:0,cur:0,best:0,beat:new Set(),lostTo:new Set(),rev:0,clean:0,clutch:0,fast:0,banana:0,maps:new Set(),champ:0};
+  for(const{W,L,c}of rankData&&rankData.res||[]){if(W!==id&&L!==id)continue;s.n++;
+    if(L===id){s.cur=0;s.lostTo.add(W);continue}
+    s.w++;s.cur++;s.best=Math.max(s.best,s.cur);if(s.lostTo.has(L))s.rev++;s.beat.add(L);
+    const per=c.per|0,wb=c.wb|0,ok=!c.q&&per>0;
+    if(ok&&per>=2&&wb===per)s.clean++;if(ok&&per>=3&&wb===1)s.clutch++;if(!c.q&&typeof c.turns==='number'&&c.turns>0&&c.turns<=8)s.fast++;
+    if(!c.q&&c.lw==='banana')s.banana++;if(typeof c.map==='string'&&MAPS.some(m=>m.id===c.map))s.maps.add(c.map)}
+  for(const T of TOURS.values())if(T.st!=='gone'&&bracket(T).champ===id)s.champ++;
+  return s}
+const achMemo=new Map();
+function achOf(id){if(!rankData)return[];const k=rankData.res.length+'|'+tourAt;const m=achMemo.get(id);if(m&&m.k===k)return m.v;
+  const s=achStats(id),v=ACH.filter(a=>{const[x,n]=a[2](s);return x>=n}).map(a=>a[0]);achMemo.set(id,{k,v});return v}
+const achName=k=>tr('ach_'+k)[0];
+function achRow(id){const got=achOf(id);return`<div class="rkAch">${got.length?ACH.filter(a=>got.includes(a[0])).map(a=>`<span title="${esc(achName(a[0]))}">${a[1]}</span>`).join(''):''}<small>${esc(got.length?got.map(achName).join(' · '):tr('achNone'))}</small></div>`}
+function renderAch(){const box=$('#achPane');if(!box)return;if(!rankData){box.innerHTML=`<p class="empty dots">${esc(tr('rankLoading'))}</p>`;return}
+  const id=rankData.me,s=achStats(id),got=achOf(id);
+  box.innerHTML=`<p class="achHead">${esc(tr('achOf',got.length,ACH.length))} <small>· ${esc(tr('wl',s.w,s.n-s.w))}</small></p><div class="achGrid">`+ACH.map(([k,ic,f])=>{const[x,n]=f(s),on=x>=n,[nm,d]=tr('ach_'+k);
+    return`<div class="ach ${on?'on':'off'}"><i>${ic}</i><div><b>${esc(nm)}</b><small>${esc(d)}</small>${!on&&n>1?`<div class="abar"><span style="width:${Math.round(100*Math.min(x,n)/n)}%"></span></div>`:''}</div></div>`}).join('')+`</div><p class="foot">${esc(tr('achNote'))}</p>`}
+// avisa los logros nuevos (comparando con los que ya había visto este dispositivo para esa identidad)
+function achCheck(){if(!rankData)return;const id=rankData.me;if(!id)return;const key='wormstr_ach_'+id.slice(0,16),got=achOf(id),old=store.get(key);
+  store.set(key,got);if($('#achBox')&&$('#achBox').open)renderAch();if(!Array.isArray(old))return;
+  const nw=got.filter(k=>!old.includes(k));if(!nw.length)return;const t=nw.map(k=>ACH.find(a=>a[0]===k)[1]+' '+achName(k)).join(' · ');
+  if($('#over').classList.contains('on')||state==='over'){const p=$('#achNew');p.textContent=tr('achNew')+' '+t;p.hidden=false}else banner(tr('achNew'),t);sfx('win')}
+// el ganador espera a que el que perdió publique el resultado y recalcula
+function achSoon(){if(!pool)return;setTimeout(()=>{if(!rankBusy)loadRank()},6000)}
+$('#achBox').addEventListener('toggle',()=>{if($('#achBox').open){initOnline();renderAch();Promise.resolve(loadTours()).then(()=>{renderAch();if(rankData)achCheck()});if(!rankBusy)loadRank()}});
 /* ---------- ranking: cada derrota la publica (y firma) el que perdió ---------- */
-function publishResult(wi_,li){if(!net||!net.cfg)return;const P=net.cfg.players||[],side=i=>{const p=P[i]||{},o={pk:p.pk,name:String(p.name||'').slice(0,12),animal:p.animal};if(p.proof)o.proof=p.proof;return o};
+function publishResult(wi_,li,q){if(!net||!net.cfg)return;const P=net.cfg.players||[],side=i=>{const p=P[i]||{},o={pk:p.pk,name:String(p.name||'').slice(0,12),animal:p.animal};if(p.proof)o.proof=p.proof;return o};
   const tu=net.cfg.tour&&typeof net.cfg.tour.t==='string'?net.cfg.tour:null;
-  sign(KIND,[['t','wormstr-result'],...(tu?[['t','wormstr-tres']]:[]),['g',net.gid]],{t:'result',v:PROTO,g:net.gid,w:side(wi_),l:side(li),turns:turnNo,...(tu?{tr:tu}:{})}).then(pub);if(tu)setTimeout(()=>loadTours(true),3000)}
+  sign(KIND,[['t','wormstr-result'],...(tu?[['t','wormstr-tres']]:[]),['g',net.gid]],{t:'result',v:PROTO,g:net.gid,w:side(wi_),l:side(li),turns:turnNo,per:net.cfg.per|0,wb:units.filter(u=>u.team===wi_&&!u.dead).length,map:String(net.cfg.map||'').slice(0,16),...(teams[wi_]&&teams[wi_].lastW?{lw:teams[wi_].lastW}:{}),...(q?{q:1}:{}),...(tu?{tr:tu}:{})}).then(pub);if(tu)setTimeout(()=>loadTours(true),3000)}
 let rankBusy=false;
 async function loadRank(){if(!pool||rankBusy)return;rankBusy=true;$('#rankList').innerHTML='<p class="empty dots">'+esc(tr('rankLoading'))+'</p>';
   let evs=[];try{evs=await pool.querySync(relays,{kinds:[KIND],'#t':['wormstr-result'],limit:1000},{maxWait:5000})}catch(e){}
-  const st=new Map(),games=new Set(),gl=[],who_=(o)=>{if(!o||typeof o.pk!=='string')return null;return proofId(o.proof,o.pk)||o.pk};
+  const st=new Map(),games=new Set(),gl=[],res=[],who_=(o)=>{if(!o||typeof o.pk!=='string')return null;return proofId(o.proof,o.pk)||o.pk};
   for(const ev of evs.sort((a,b)=>a.created_at-b.created_at)){const c=parse(ev);if(!c||c.t!=='result'||!c.l||!c.w||ev.pubkey!==c.l.pk||c.w.pk===c.l.pk||games.has(c.g+'|'+c.l.pk))continue;games.add(c.g+'|'+c.l.pk);
-    const W=who_(c.w),L=who_(c.l);if(!W||!L)continue;gl.push([W,L]);
+    const W=who_(c.w),L=who_(c.l);if(!W||!L)continue;gl.push([W,L]);res.push({W,L,c});
     for(const[id,o,k]of[[W,c.w,'w'],[L,c.l,'l']]){const r=st.get(id)||{w:0,l:0,name:'',animal:o.animal};r[k]++;if(o.name)r.name=String(o.name).slice(0,12);if(o.animal)r.animal=o.animal;st.set(id,r)}}
   const me=who&&who.id||myPk,list=[...st.entries()].sort((a,b)=>b[1].w-a[1].w||(b[1].w/(b[1].w+b[1].l))-(a[1].w/(a[1].w+a[1].l))).slice(0,25);
-  rankData={list,me,games:gl,all:st};wantProf(list.map(([id])=>id));renderRank();rankBusy=false;loadClans()}
+  rankData={list,me,games:gl,all:st,res};wantProf(list.map(([id])=>id));renderRank();rankBusy=false;loadClans();achCheck()}
 let rankData=null;
 /* ---------- torneos de eliminación directa (4 u 8 jugadores; la final puede ser al mejor de 3).
    El torneo lo publica el organizador (kind 30078, d=wormstr-tour:<id>): nombre, tamaño, configuración de partida, premio, estado, y al arrancar
@@ -2640,7 +2691,7 @@ function renderRank(){if(!rankData)return;const{list,me}=rankData;
     const L=[...T.values()].sort((a,b)=>b.w-a.w||(b.w/(b.w+b.l||1))-(a.w/(a.w+a.l||1))).slice(0,25),mc=clanOf(me);
     $('#rankList').innerHTML=L.length?L.map((o,i)=>`<div class="rk clk${mc&&mc.addr===o.k.addr?' me':''}" data-open="${esc(o.k.addr)}"><b>${i+1}</b>${o.k.logo?`<img class="rav" style="border-radius:8px" src="${o.k.logo}" alt="">`:'<span class="rav" style="display:grid;place-items:center">🛡️</span>'}<div>${esc(o.k.n)}<small>👑 ${esc(profName(o.k.cap,short(o.k.cap)))} · ${esc(tr('clanMembers',clanMates(o.k).length))} ${rankOpen===o.k.addr?'▾':'▸'}</small></div><span>${esc(tr('wl',o.w,o.l))}</span><i></i></div>${rankOpen===o.k.addr?memRows(o.k):''}`).join('')+`<p class="foot">${esc(tr('rankClanNote'))}</p>`:`<p class="empty">${esc(tr(clanAt?'rankNoClans':'rankLoading'))}</p>`;return}
   $('#rankList').innerHTML=list.length?list.map(([id,r],i)=>{const pr=PROF.get(id),pic=pr&&pr.pic;
-    return `<div class="rk${id===me?' me':''}"><b>${i+1}</b>${pic?`<img class="rav" src="${esc(pic)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.className='rav bug';this.src='${PREV[0][r.animal]||PREV[0].lombriz}'">`:`<img class="rav bug" src="${PREV[0][r.animal]||PREV[0].lombriz}" alt="">`}<div>${clanImg(clanOf(id))}${esc(profName(id,r.name||tr('anon')))}<small>${clanOf(id)?esc(clanOf(id).n)+' · ':''}${esc(short(id))}</small></div><span>${esc(tr('wl',r.w,r.l))}</span>${id!==me&&pr&&pr.ln?`<button class="rkzap" data-zap="${esc(id)}" data-nm="${esc(profName(id,r.name||tr('anon')))}" title="${esc(tr('zapTitle'))}" aria-label="${esc(tr('zapTitle'))}">⚡</button>`:'<i></i>'}</div>`}).join('')+`<p class="foot">${esc(tr('rankNote'))}</p>`:'<p class="empty">'+esc(tr('rankEmpty'))+'</p>'}
+    return `<div class="rk clk${id===me?' me':''}" data-open="${esc(id)}"><b>${i+1}</b>${pic?`<img class="rav" src="${esc(pic)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.className='rav bug';this.src='${PREV[0][r.animal]||PREV[0].lombriz}'">`:`<img class="rav bug" src="${PREV[0][r.animal]||PREV[0].lombriz}" alt="">`}<div>${clanImg(clanOf(id))}${esc(profName(id,r.name||tr('anon')))}<small>${clanOf(id)?esc(clanOf(id).n)+' · ':''}${esc(short(id))}${(n=>n?' · '+esc(tr('achCount',n)):'')(achOf(id).length)}</small></div><span>${esc(tr('wl',r.w,r.l))}</span>${id!==me&&pr&&pr.ln?`<button class="rkzap" data-zap="${esc(id)}" data-nm="${esc(profName(id,r.name||tr('anon')))}" title="${esc(tr('zapTitle'))}" aria-label="${esc(tr('zapTitle'))}">⚡</button>`:'<i></i>'}</div>${rankOpen===id?achRow(id):''}`}).join('')+`<p class="foot">${esc(tr('rankNote'))}</p>`:'<p class="empty">'+esc(tr('rankEmpty'))+'</p>'}
 $('#rankList').addEventListener('click',e=>{const b=e.target.closest('button[data-zap]');if(b){openZap({id:b.dataset.zap,name:b.dataset.nm});return}const o=e.target.closest('[data-open]');if(o){rankOpen=rankOpen===o.dataset.open?'':o.dataset.open;renderRank()}});
 $('#rankBox').addEventListener('toggle',()=>{if($('#rankBox').open){initOnline();loadRank()}});
 for(const b of document.querySelectorAll('#rankSeg button'))b.addEventListener('click',()=>{rankMode=b.dataset.r;for(const o of document.querySelectorAll('#rankSeg button'))o.classList.toggle('on',o===b);if(rankMode==='c')loadClans();renderRank()});
