@@ -5,7 +5,8 @@
 // No guarda estado: lo que ya entregó lo lee de sus propios eventos en los relays.
 // Variables: BADGE_NSEC (clave del bot, nsec o hex; secreto de GitHub), RELAYS (opcional, separados por coma),
 // SITE (dónde están las imágenes), DRY_RUN=1 (calcula y muestra, pero no publica).
-import {SimplePool} from 'nostr-tools/pool';
+import {SimplePool, useWebSocketImplementation} from 'nostr-tools/pool';
+import WebSocket from 'ws';
 import {finalizeEvent, getPublicKey} from 'nostr-tools/pure';
 import * as nip19 from 'nostr-tools/nip19';
 import {KIND, CLK, BADGES, results, tournaments, stats, earned} from './rules.mjs';
@@ -22,6 +23,8 @@ function secret() {
   if (/^[0-9a-f]{64}$/i.test(v)) return Uint8Array.from(v.match(/../g).map(h => parseInt(h, 16)));
   throw new Error('BADGE_NSEC inválida');
 }
+// el WebSocket que trae Node entra en un bucle cuando un relay falla al conectar; ws no
+useWebSocketImplementation(WebSocket);
 const sk = secret(), PK = getPublicKey(sk);
 const pool = new SimplePool();
 const now = () => Math.floor(Date.now() / 1000);
