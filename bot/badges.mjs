@@ -11,7 +11,7 @@ import {finalizeEvent, getPublicKey} from 'nostr-tools/pure';
 import * as nip19 from 'nostr-tools/nip19';
 import {KIND, CLK, BADGES, results, tournaments, stats, earned} from './rules.mjs';
 
-const RELAYS = (process.env.RELAYS || 'wss://relay.damus.io,wss://nos.lol,wss://relay.primal.net,wss://relay.nostr.band').split(',').map(s => s.trim()).filter(Boolean);
+const RELAYS = (process.env.RELAYS || 'wss://relay.damus.io,wss://nos.lol,wss://relay.primal.net').split(',').map(s => s.trim()).filter(Boolean);
 const SITE = (process.env.SITE || 'https://wormstr.vercel.app').replace(/\/$/, '');
 const DRY = process.env.DRY_RUN === '1';
 const PREFIX = 'wormstr-';
@@ -24,7 +24,9 @@ function secret() {
   throw new Error('BADGE_NSEC inválida');
 }
 // el WebSocket que trae Node entra en un bucle cuando un relay falla al conectar; ws no
-useWebSocketImplementation(WebSocket);
+// y si un relay tarda, nostr-tools cierra la conexión antes de abrirse: ws emite un error que hay que escuchar para que no tire abajo el proceso
+class SafeWebSocket extends WebSocket { constructor(...a) { super(...a); this.on('error', () => { }) } }
+useWebSocketImplementation(SafeWebSocket);
 const sk = secret(), PK = getPublicKey(sk);
 const pool = new SimplePool();
 const now = () => Math.floor(Date.now() / 1000);
