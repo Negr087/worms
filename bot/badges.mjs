@@ -30,7 +30,7 @@ useWebSocketImplementation(SafeWebSocket);
 const sk = secret(), PK = getPublicKey(sk);
 const pool = new SimplePool();
 const now = () => Math.floor(Date.now() / 1000);
-const log = (...a) => console.log(...a);
+const log = (...a) => console.log(...a), sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function query(filter, maxWait = 8000) { return pool.querySync(RELAYS, filter, {maxWait}) }
 // trae todo lo que haya, de a páginas hacia atrás
@@ -50,6 +50,8 @@ async function publish(tpl) {
   if (DRY) { log('  (prueba) no se publica kind', ev.kind); return ev }
   const rs = await Promise.allSettled(pool.publish(RELAYS, ev));
   const ok = rs.filter(r => r.status === 'fulfilled').length;
+  rs.forEach((r, i) => { if (r.status !== 'fulfilled') log(`  ${RELAYS[i]} no aceptó kind ${ev.kind}: ${r.reason && r.reason.message || r.reason}`) });
+  await sleep(250);
   if (!ok) throw new Error('Ningún relay aceptó el evento kind ' + ev.kind + ': ' + rs.map(r => r.reason && r.reason.message || r.reason).join(' | '));
   return ev;
 }
@@ -117,6 +119,29 @@ async function main() {
     n += chunk.length;
   }
   log(n ? `Listo: ${n} insignias entregadas.` : 'Listo: nada nuevo para entregar.');
+  await heal();
+}
+
+// si algún relay rechazó o perdió eventos del bot (por ejemplo por límite de publicación), se los vuelve a mandar de a poco
+async function heal() {
+  if (DRY) return;
+  const per = new Map(), all = new Map(), key = e => e.kind === 8 ? e.id : e.kind + ':' + (tag(e, 'd') || '');
+  for (const r of RELAYS) {
+    const evs = await pool.querySync([r], {kinds: [0, 30009, 8], authors: [PK]}, {maxWait: 6000}).catch(() => []);
+    per.set(r, new Set(evs.map(e => e.id)));
+    for (const e of evs) { const k = key(e), o = all.get(k); if (!o || o.created_at < e.created_at) all.set(k, e) }
+  }
+  let sent = 0;
+  // de a poco y con tope por corrida: los relays con límite de publicación (damus) bloquean un rato si se los apura; corre cada 15 minutos y se completa solo
+  for (const r of RELAYS) {
+    const miss = [...all.values()].filter(e => !per.get(r).has(e.id)).sort((a, b) => a.kind - b.kind).slice(0, 15);
+    for (const e of miss) {
+      try { await Promise.any(pool.publish([r], e)); sent++ }
+      catch (x) { const m = x.errors ? x.errors.map(y => y.message || y).join(' | ') : String(x); log(`  ${r} no aceptó kind ${e.kind}: ${m}`); if (/rate|ban|limit/i.test(m)) break }
+      await sleep(1500);
+    }
+  }
+  if (sent) log(`Reenviados ${sent} eventos a relays a los que les faltaban.`);
 }
 
 main().then(() => { pool.close(RELAYS); process.exit(0) }, e => { console.error(e); try { pool.close(RELAYS) } catch (x) { } process.exit(1) });
