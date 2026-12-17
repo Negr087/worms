@@ -1,0 +1,13 @@
+{
+  "name": "wormstr-badges-bot",
+  "private": true,
+  "type": "module",
+  "description": "Entrega las insignias NIP-58 de Wormstr",
+  "scripts": {
+    "start": "node badges.mjs",
+    "dry": "DRY_RUN=1 node badges.mjs"
+  },
+  "dependencies": {
+    "nostr-tools": "2.26.1"
+  }
+}

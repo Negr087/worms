@@ -168,11 +168,11 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 #achNew{margin:8px 0 0;font-weight:800;color:#ffd54a}
 .achHead{margin:6px 0;font-weight:800}.achHead small{color:var(--muted);font-weight:600}
 .achGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
-.ach{display:grid;grid-template-columns:34px 1fr;gap:6px;align-items:center;padding:6px;border-radius:10px;background:#3a2416;border:1px solid #5a3a22;text-align:left}
-.ach>div{min-width:0}.ach i{font-style:normal;font-size:26px;text-align:center}.ach b{display:block;font-size:13px}.ach small{display:block;color:var(--muted);font-size:11px;line-height:1.2}
-.ach.off{opacity:.45}.ach.off i{filter:grayscale(1)}.ach.on{border-color:#c9a227;background:#4a3214}
+.ach{display:grid;grid-template-columns:56px 1fr;gap:6px;align-items:center;padding:6px;border-radius:10px;background:#3a2416;border:1px solid #5a3a22;text-align:left}
+.ach>div{min-width:0}.ach img{width:56px;height:56px;display:block}.ach b{display:block;font-size:13px}.ach small{display:block;color:var(--muted);font-size:11px;line-height:1.2}
+.ach.off{opacity:.45}.ach.off img{filter:grayscale(1) brightness(.75)}.ach small.achN{color:#8fd86a;font-weight:800}.ach.on{border-color:#c9a227;background:#4a3214}
 .ach .abar{height:4px;border-radius:2px;background:#2a1a0e;margin-top:3px;overflow:hidden}.ach .abar span{display:block;height:100%;background:var(--org)}
-.rkAch{padding:4px 6px 8px 40px;font-size:20px;letter-spacing:2px;border-bottom:1px solid #4a2e1b}.rkAch small{display:block;font-size:12px;letter-spacing:0;color:var(--muted)}
+.rkAch img{width:34px;height:34px;margin-right:2px;vertical-align:middle}.rkAch{padding:4px 6px 8px 40px;border-bottom:1px solid #4a2e1b}.rkAch small{display:block;font-size:12px;letter-spacing:0;color:var(--muted)}
 .solo{border:2px solid var(--org);margin-bottom:4px}.solo label{color:var(--org)}
 .pl.solo{--tc:#f7931a}
 h3{font:400 22px 'Lilita One',sans-serif;margin:20px 0 8px}
@@ -304,12 +304,12 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <div id="liveList"><p class="empty" data-i18n="noLive">Nadie está jugando ahora.</p></div>
       <details id="tourBox"><summary data-i18n="tours">Torneos 🏆</summary><div id="tourPane"></div></details>
       <details id="clanBox"><summary data-i18n="clans">Clanes 🛡️</summary><div id="clanPane"></div><input type="file" id="clanLogoIn" accept="image/*" hidden></details>
-      <details id="achBox"><summary data-i18n="achTitle">Logros 🏅</summary><div id="achPane"></div></details>
+      <details id="achBox"><summary data-i18n="achTitle">Insignias 🏅</summary><div id="achPane"></div></details>
       <details id="rankBox"><summary data-i18n="ranking">Ranking</summary><div class="seg wide" id="rankSeg" style="margin-top:6px;display:inline-flex"><button class="on" data-r="p" data-i18n="rankPlayers">Jugadores</button><button data-r="c" data-i18n="clanWord">Clanes</button></div><div id="rankList"></div></details>
       <details><summary>Relays</summary><textarea id="relays" spellcheck="false"></textarea><button id="saveRelays" class="mini" data-i18n="saveRelays">Guardar y reconectar</button></details>
       <p id="netStatus" class="foot"></p>
     </div>
-    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.21</p>
+    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.22</p>
   </div>
 </div>
 
@@ -460,7 +460,8 @@ const LANGS={
     remote:'Firmador remoto',rmHelp:'Escaneá el código con Amber, Primal, nsec.app u otro firmador NIP-46. Si el firmador está en este celular, tocá «Abrir app firmadora».',rmOpen:'Abrir app firmadora',rmCopy:'Copiar código',rmCopied:'¡Copiado!',rmBunker:'…o pegá un bunker:// (o nombre@dominio)',rmConnect:'Conectar',rmRetry:'Reintentar',rmAuthGo:'Autorizar',
     rmLoading:'Preparando…',rmWait:'Esperando que aceptes en el firmador…',rmProof:'Conectado. Aprobá la firma de la clave de juego en tu firmador…',rmFail:'No se pudo conectar con el firmador.',rmBad:'Eso no parece un bunker:// válido.',rmAuth:'El firmador pide que autorices en su página:',viaRemote:' · firmador remoto',proofTxt:'Wormstr: esta clave de sesión juega en mi nombre',
     liveGames:'En juego',noLive:'Nadie está jugando ahora.',watch:'Mirar',watching:'Mirando',spectTitle:'Modo espectador',inactive:'La partida quedó inactiva.',loadingGame:'Bajando la partida…',
-    achTitle:'Logros 🏅',achOf:(a,b)=>a+' de '+b,achNote:'Salen de los resultados de las partidas online que publica el que pierde, así que cualquiera los puede verificar.',achNew:'🏅 ¡Nuevo logro!',achNone:'Sin logros todavía.',achCount:n=>'🏅 '+n,
+    achTitle:'Insignias 🏅',achOf:(a,b)=>a+' de '+b,achNote:'Salen de los resultados de las partidas online que publica el que pierde, así que cualquiera las puede verificar.',achNew:'🏅 ¡Nueva insignia!',achNone:'Sin insignias todavía.',achCount:n=>'🏅 '+n,
+    achNostr:'✓ en Nostr',achShow:n=>'🏅 Mostrar en mi perfil de Nostr ('+n+')',achShowing:'Firmando…',achShown:'¡Listo! Ya están en tu perfil (se ven en los clientes que muestran insignias).',achShowFail:'No se pudo publicar.',achBot:'El bot oficial las entrega en Nostr cada 15 minutos a las cuentas con perfil.',
     ach_first:['Primera victoria','Ganá una partida online.'],ach_vet:['Veterano','Jugá 10 partidas online.'],ach_w10:['Diez victorias','Ganá 10 partidas.'],ach_w50:['Leyenda','Ganá 50 partidas.'],
     ach_s3:['En racha','Ganá 3 partidas seguidas.'],ach_s5:['Imparable','Ganá 5 partidas seguidas.'],ach_riv:['Cazador','Ganale a 5 jugadores distintos.'],ach_rev:['Revancha','Ganale a alguien que te había ganado.'],
     ach_clean:['Impecable','Ganá sin perder ningún bicho (2 o más por equipo).'],ach_clutch:['Último en pie','Ganá con un solo bicho vivo (3 o más por equipo).'],ach_fast:['Relámpago','Ganá en 8 turnos o menos.'],
@@ -516,7 +517,8 @@ const LANGS={
     remote:'Remote signer',rmHelp:'Scan the code with Amber, Primal, nsec.app or another NIP-46 signer. If the signer is on this phone, tap “Open signer app”.',rmOpen:'Open signer app',rmCopy:'Copy code',rmCopied:'Copied!',rmBunker:'…or paste a bunker:// (or name@domain)',rmConnect:'Connect',rmRetry:'Retry',rmAuthGo:'Authorize',
     rmLoading:'Getting ready…',rmWait:'Waiting for you to accept in the signer…',rmProof:'Connected. Approve signing the game key in your signer…',rmFail:'Could not connect to the signer.',rmBad:"That doesn't look like a valid bunker://.",rmAuth:'The signer asks you to authorize on its page:',viaRemote:' · remote signer',proofTxt:'Wormstr: this session key plays on my behalf',
     liveGames:'Live now',noLive:'Nobody is playing right now.',watch:'Watch',watching:'Watching',spectTitle:'Spectator mode',inactive:'The game went idle.',loadingGame:'Downloading the game…',
-    achTitle:'Achievements 🏅',achOf:(a,b)=>a+' of '+b,achNote:'They come from the online game results posted by the loser, so anyone can verify them.',achNew:'🏅 New achievement!',achNone:'No achievements yet.',achCount:n=>'🏅 '+n,
+    achTitle:'Badges 🏅',achOf:(a,b)=>a+' of '+b,achNote:'They come from the online game results posted by the loser, so anyone can verify them.',achNew:'🏅 New badge!',achNone:'No badges yet.',achCount:n=>'🏅 '+n,
+    achNostr:'✓ on Nostr',achShow:n=>'🏅 Show on my Nostr profile ('+n+')',achShowing:'Signing…',achShown:'Done! They are on your profile (visible in clients that show badges).',achShowFail:'Could not publish.',achBot:'The official bot awards them on Nostr every 15 minutes to accounts with a profile.',
     ach_first:['First win','Win an online game.'],ach_vet:['Veteran','Play 10 online games.'],ach_w10:['Ten wins','Win 10 games.'],ach_w50:['Legend','Win 50 games.'],
     ach_s3:['On a roll','Win 3 games in a row.'],ach_s5:['Unstoppable','Win 5 games in a row.'],ach_riv:['Hunter','Beat 5 different players.'],ach_rev:['Payback','Beat someone who had beaten you.'],
     ach_clean:['Flawless','Win without losing a bug (2 or more per team).'],ach_clutch:['Last one standing','Win with a single bug alive (3 or more per team).'],ach_fast:['Lightning','Win in 8 turns or fewer.'],
@@ -2454,34 +2456,60 @@ function acceptRematch(o){const old=net;if(old){clearInterval(old.hb);clearInter
   $('#rematch').disabled=true;$('#rematchTxt').textContent=tr('rmJoining');$('#rematchTxt').hidden=false;
   net.joinT=setTimeout(()=>{if(net&&net.gid===o.g&&!net.started){$('#rematchTxt').textContent=tr('rmNo');$('#rematch').disabled=false}},20000)}
 $('#rematch').addEventListener('click',offerRematch);
-/* ---------- logros: salen de los resultados firmados por el que perdió (los mismos del ranking), así cualquiera los puede recalcular.
-   Desde el protocolo 18 el resultado trae bichos por equipo (per), bichos vivos del ganador (wb), mapa, última arma del ganador (lw) y q=1 si fue por rendición o abandono. ---------- */
+/* ---------- insignias (son también los logros): salen de los resultados firmados por el que perdió (los mismos del ranking), así cualquiera las puede recalcular.
+   Desde el protocolo 18 el resultado trae bichos por equipo (per), bichos vivos del ganador (wb), mapa, última arma del ganador (lw) y q=1 si fue por rendición o abandono.
+   Las reglas son las mismas que usa el bot de bot/rules.mjs, que las entrega en Nostr (NIP-58) firmadas con su clave: si cambia una, hay que cambiar la otra. ---------- */
+const BADGE_PK=(qs.get('debug')&&qs.get('badgepk'))||'3f59eb6a7981adaac387de6ffe5add5f5691f9e39a829f41662cf9e009a537f0',BADGE_D='wormstr-',PAIR_DAY_MAX=3;
 const ACH=[['first','🥇',s=>[s.w,1]],['vet','🎮',s=>[s.n,10]],['w10','🏅',s=>[s.w,10]],['w50','👑',s=>[s.w,50]],['s3','🔥',s=>[s.best,3]],['s5','⚡',s=>[s.best,5]],
   ['riv','🎯',s=>[s.beat.size,5]],['rev','😤',s=>[s.rev,1]],['clean','✨',s=>[s.clean,1]],['clutch','💪',s=>[s.clutch,1]],['fast','⏱️',s=>[s.fast,1]],['banana','🍌',s=>[s.banana,1]],
   ['maps','🗺️',s=>[s.maps.size,5]],['btc','🪙',s=>[s.maps.has('bitcoin')?1:0,1]],['nostr','🟣',s=>[s.maps.has('nostr')?1:0,1]],['champ','🏆',s=>[s.champ,1]]];
-function achStats(id){const s={n:0,w:0,cur:0,best:0,beat:new Set(),lostTo:new Set(),rev:0,clean:0,clutch:0,fast:0,banana:0,maps:new Set(),champ:0};
-  for(const{W,L,c}of rankData&&rankData.res||[]){if(W!==id&&L!==id)continue;s.n++;
-    if(L===id){s.cur=0;s.lostTo.add(W);continue}
-    s.w++;s.cur++;s.best=Math.max(s.best,s.cur);if(s.lostTo.has(L))s.rev++;s.beat.add(L);
+function achStats(id){const s={n:0,w:0,cur:0,best:0,beat:new Set(),lostTo:new Set(),rev:0,clean:0,clutch:0,fast:0,banana:0,maps:new Set(),champ:0},pair=new Map();
+  for(const{W,L,c,at}of rankData&&rankData.res||[]){if(W!==id&&L!==id)continue;
+    if(L===id){s.n++;s.cur=0;s.lostTo.add(W);continue}
+    // más de 3 victorias contra el mismo rival en un día (UTC) no cuentan para las insignias: frena el farmeo con cuentas propias
+    const pk_=L+'|'+Math.floor(at/86400),np=(pair.get(pk_)||0)+1;pair.set(pk_,np);if(np>PAIR_DAY_MAX)continue;
+    s.n++;s.w++;s.cur++;s.best=Math.max(s.best,s.cur);if(s.lostTo.has(L))s.rev++;s.beat.add(L);
     const per=c.per|0,wb=c.wb|0,ok=!c.q&&per>0;
     if(ok&&per>=2&&wb===per)s.clean++;if(ok&&per>=3&&wb===1)s.clutch++;if(!c.q&&typeof c.turns==='number'&&c.turns>0&&c.turns<=8)s.fast++;
     if(!c.q&&c.lw==='banana')s.banana++;if(typeof c.map==='string'&&MAPS.some(m=>m.id===c.map))s.maps.add(c.map)}
   for(const T of TOURS.values())if(T.st!=='gone'&&bracket(T).champ===id)s.champ++;
   return s}
+// entregas del bot oficial (kind 8): jugador → insignia → id del evento de entrega
+const AWD=new Map();let awdAt=0,myPB=null;
+async function loadAwards(ids){if(!BADGE_PK||!pool||!ids.length)return;
+  try{const evs=await pool.querySync(relays,{kinds:[8],authors:[BADGE_PK],'#p':ids.slice(0,60)},{maxWait:4000}),pre='30009:'+BADGE_PK+':'+BADGE_D;
+    for(const e of evs.sort((a,b)=>a.created_at-b.created_at)){const a=ctag(e,'a')||'';if(!a.startsWith(pre))continue;const k=a.slice(pre.length);if(!ACH.some(x=>x[0]===k))continue;
+      for(const t of e.tags)if(t[0]==='p'&&ids.includes(t[1])){const m=AWD.get(t[1])||new Map();if(!m.has(k))m.set(k,e.id);AWD.set(t[1],m)}}
+    awdAt=now()}catch(e){console.warn('insignias',e)}}
+// las insignias que tu perfil de Nostr ya muestra (kind 30008, d=profile_badges)
+async function loadMyPB(id){if(!BADGE_PK||!pool||!id)return;try{const evs=await pool.querySync(relays,{kinds:[30008],authors:[id],'#d':['profile_badges']},{maxWait:4000});
+  myPB=evs.reduce((a,e)=>!a||e.created_at>a.created_at?e:a,null)||{tags:[],created_at:0,none:1}}catch(e){}}
 const achMemo=new Map();
-function achOf(id){if(!rankData)return[];const k=rankData.res.length+'|'+tourAt;const m=achMemo.get(id);if(m&&m.k===k)return m.v;
-  const s=achStats(id),v=ACH.filter(a=>{const[x,n]=a[2](s);return x>=n}).map(a=>a[0]);achMemo.set(id,{k,v});return v}
-const achName=k=>tr('ach_'+k)[0];
-function achRow(id){const got=achOf(id);return`<div class="rkAch">${got.length?ACH.filter(a=>got.includes(a[0])).map(a=>`<span title="${esc(achName(a[0]))}">${a[1]}</span>`).join(''):''}<small>${esc(got.length?got.map(achName).join(' · '):tr('achNone'))}</small></div>`}
+function achOf(id){if(!rankData)return[];const k=rankData.res.length+'|'+tourAt+'|'+awdAt;const m=achMemo.get(id);if(m&&m.k===k)return m.v;
+  const s=achStats(id),aw=AWD.get(id),v=ACH.filter(a=>{const[x,n]=a[2](s);return x>=n||aw&&aw.has(a[0])}).map(a=>a[0]);achMemo.set(id,{k,v});return v}
+const achName=k=>tr('ach_'+k)[0],achImg=k=>'badges/mini/'+k+'.webp';
+function achRow(id){const got=achOf(id);return`<div class="rkAch">${got.length?ACH.filter(a=>got.includes(a[0])).map(a=>`<img src="${achImg(a[0])}" alt="" title="${esc(achName(a[0]))}" loading="lazy">`).join(''):''}<small>${esc(got.length?got.map(achName).join(' · '):tr('achNone'))}</small></div>`}
+const pbHas=k=>!!myPB&&myPB.tags.some(t=>t[0]==='a'&&t[1]==='30009:'+BADGE_PK+':'+BADGE_D+k);
 function renderAch(){const box=$('#achPane');if(!box)return;if(!rankData){box.innerHTML=`<p class="empty dots">${esc(tr('rankLoading'))}</p>`;return}
-  const id=rankData.me,s=achStats(id),got=achOf(id);
-  box.innerHTML=`<p class="achHead">${esc(tr('achOf',got.length,ACH.length))} <small>· ${esc(tr('wl',s.w,s.n-s.w))}</small></p><div class="achGrid">`+ACH.map(([k,ic,f])=>{const[x,n]=f(s),on=x>=n,[nm,d]=tr('ach_'+k);
-    return`<div class="ach ${on?'on':'off'}"><i>${ic}</i><div><b>${esc(nm)}</b><small>${esc(d)}</small>${!on&&n>1?`<div class="abar"><span style="width:${Math.round(100*Math.min(x,n)/n)}%"></span></div>`:''}</div></div>`}).join('')+`</div><p class="foot">${esc(tr('achNote'))}</p>`}
-// avisa los logros nuevos (comparando con los que ya había visto este dispositivo para esa identidad)
+  const id=rankData.me,s=achStats(id),got=achOf(id),aw=AWD.get(id)||new Map(),r=rankData.all.get(id)||{w:0,l:0},st=$('#achStat')&&$('#achStat').textContent;
+  const missing=[...aw.keys()].filter(k=>!pbHas(k));
+  box.innerHTML=`<p class="achHead">${esc(tr('achOf',got.length,ACH.length))} <small>· ${esc(tr('wl',r.w,r.l))}</small></p><div class="achGrid">`+ACH.map(([k,ic,f])=>{const[x,n]=f(s),on=got.includes(k),[nm,d]=tr('ach_'+k);
+    return`<div class="ach ${on?'on':'off'}"><img src="${achImg(k)}" alt="" loading="lazy"><div><b>${esc(nm)}</b><small>${esc(d)}</small>${aw.has(k)?`<small class="achN">${esc(tr('achNostr'))}</small>`:''}${!on&&n>1?`<div class="abar"><span style="width:${Math.round(100*Math.min(x,n)/n)}%"></span></div>`:''}</div></div>`}).join('')+`</div>`+
+    (BADGE_PK&&canPost()&&missing.length&&myPB?`<button class="mini" id="achShow" style="margin-top:10px">${esc(tr('achShow',missing.length))}</button>`:'')+`<p class="note" id="achStat"></p><p class="foot">${esc(tr('achNote'))}${BADGE_PK?' '+esc(tr('achBot')):''}</p>`;
+  if(st)$('#achStat').textContent=st}
+// publica (o completa) tu lista de insignias del perfil con las que te entregó el bot, sin tocar las que ya tenías de otros
+async function showBadges(){const id=myId(),aw=AWD.get(id);if(!id||!aw||!canPost())return;const b=$('#achShow');if(b)b.disabled=true;$('#achStat').textContent=tr('achShowing');
+  try{await loadMyPB(id);const tags=(myPB.tags||[]).filter(t=>t[0]!=='d'&&t[0]!=='client'),add=[];
+    for(const[a]of ACH)if(aw.has(a)&&!pbHas(a))add.push(['a','30009:'+BADGE_PK+':'+BADGE_D+a],['e',aw.get(a)]);
+    const ev=await signReal({kind:30008,created_at:Math.max(now(),(myPB.created_at||0)+1),tags:[['d','profile_badges'],...tags,...add],content:''});
+    if(ev.pubkey!==id)throw new Error('pubkey');const rl=await writeRelays(id);await Promise.any(pool.publish(rl,ev));myPB=ev;renderAch();$('#achStat').textContent=tr('achShown')}
+  catch(e){console.warn('insignias perfil',e);$('#achStat').textContent=tr(e&&e.message==='reconnect'?'postReconnect':'achShowFail');if(b)b.disabled=false}}
+$('#achPane').addEventListener('click',e=>{if(e.target.closest('#achShow'))showBadges()});
+// avisa las insignias nuevas (comparando con las que ya había visto este dispositivo para esa identidad)
 function achCheck(){if(!rankData)return;const id=rankData.me;if(!id)return;const key='wormstr_ach_'+id.slice(0,16),got=achOf(id),old=store.get(key);
   store.set(key,got);if($('#achBox')&&$('#achBox').open)renderAch();if(!Array.isArray(old))return;
   const nw=got.filter(k=>!old.includes(k));if(!nw.length)return;const t=nw.map(k=>ACH.find(a=>a[0]===k)[1]+' '+achName(k)).join(' · ');
-  if($('#over').classList.contains('on')||state==='over'){const p=$('#achNew');p.textContent=tr('achNew')+' '+t;p.hidden=false}else banner(tr('achNew'),t);sfx('win')}
+  if($('#over').classList.contains('on')||state==='over'){const p=$('#achNew');p.innerHTML=esc(tr('achNew'))+'<br>'+nw.map(k=>`<img src="${achImg(k)}" alt="" width="72" height="72" style="margin:6px 3px 0">`).join('')+'<br>'+esc(nw.map(achName).join(' · '));p.hidden=false}else banner(tr('achNew'),t);sfx('win')}
 // el ganador espera a que el que perdió publique el resultado y recalcula
 function achSoon(){if(!pool)return;setTimeout(()=>{if(!rankBusy)loadRank()},6000)}
 $('#achBox').addEventListener('toggle',()=>{if($('#achBox').open){initOnline();renderAch();Promise.resolve(loadTours()).then(()=>{renderAch();if(rankData)achCheck()});if(!rankBusy)loadRank()}});
@@ -2494,10 +2522,11 @@ async function loadRank(){if(!pool||rankBusy)return;rankBusy=true;$('#rankList')
   let evs=[];try{evs=await pool.querySync(relays,{kinds:[KIND],'#t':['wormstr-result'],limit:1000},{maxWait:5000})}catch(e){}
   const st=new Map(),games=new Set(),gl=[],res=[],who_=(o)=>{if(!o||typeof o.pk!=='string')return null;return proofId(o.proof,o.pk)||o.pk};
   for(const ev of evs.sort((a,b)=>a.created_at-b.created_at)){const c=parse(ev);if(!c||c.t!=='result'||!c.l||!c.w||ev.pubkey!==c.l.pk||c.w.pk===c.l.pk||games.has(c.g+'|'+c.l.pk))continue;games.add(c.g+'|'+c.l.pk);
-    const W=who_(c.w),L=who_(c.l);if(!W||!L)continue;gl.push([W,L]);res.push({W,L,c});
+    const W=who_(c.w),L=who_(c.l);if(!W||!L)continue;gl.push([W,L]);res.push({W,L,c,at:ev.created_at});
     for(const[id,o,k]of[[W,c.w,'w'],[L,c.l,'l']]){const r=st.get(id)||{w:0,l:0,name:'',animal:o.animal};r[k]++;if(o.name)r.name=String(o.name).slice(0,12);if(o.animal)r.animal=o.animal;st.set(id,r)}}
   const me=who&&who.id||myPk,list=[...st.entries()].sort((a,b)=>b[1].w-a[1].w||(b[1].w/(b[1].w+b[1].l))-(a[1].w/(a[1].w+a[1].l))).slice(0,25);
-  rankData={list,me,games:gl,all:st,res};wantProf(list.map(([id])=>id));renderRank();rankBusy=false;loadClans();achCheck()}
+  rankData={list,me,games:gl,all:st,res};wantProf(list.map(([id])=>id));renderRank();rankBusy=false;loadClans();achCheck();
+  if(BADGE_PK){await Promise.all([loadAwards([...new Set([me,...list.map(([id])=>id)])]),myId()?loadMyPB(myId()):0]);renderRank();achCheck();if($('#achBox').open)renderAch()}}
 let rankData=null;
 /* ---------- torneos de eliminación directa (4 u 8 jugadores; la final puede ser al mejor de 3).
    El torneo lo publica el organizador (kind 30078, d=wormstr-tour:<id>): nombre, tamaño, configuración de partida, premio, estado, y al arrancar

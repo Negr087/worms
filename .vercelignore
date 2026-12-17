@@ -1,2 +1,6 @@
 # la app Android no se publica en la web
 app/
+# el bot de insignias y el generador de imágenes no van a la web
+bot/
+tools/
+.github/

@@ -4,3 +4,6 @@ Screenshot_*.png
 
 # video de promoción (pesado; no va al repo ni a la web)
 demo.mp4
+
+# dependencias del bot de insignias
+bot/node_modules/

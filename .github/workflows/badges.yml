@@ -1,0 +1,39 @@
+# Entrega las insignias de Wormstr (NIP-58) cada 15 minutos. La clave del bot va en el secreto BADGE_NSEC del repo.
+name: Insignias
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: 'Solo calcular, sin publicar'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: badges
+  cancel-in-progress: false
+
+jobs:
+  badges:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: bot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: bot/package-lock.json
+      - run: npm ci
+      - run: node badges.mjs
+        env:
+          BADGE_NSEC: ${{ secrets.BADGE_NSEC }}
+          DRY_RUN: ${{ inputs.dry && '1' || '' }}
