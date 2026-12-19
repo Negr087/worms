@@ -92,7 +92,7 @@ Q (o el botón del arma) abre el menú. Cada arma muestra su tecla: 1-9 y 0 elig
 
 **Controles:** ← → o A D caminar · ↑ ↓ o W S apuntar · Espacio disparar (mantener carga) · Enter saltar · Enter dos veces seguidas: mortal hacia atrás (salta más alto y casi vertical; también con Borrar) · Q armas · R / Shift+R girar la ramita · Tab cambiar de bicho · Escape pausa. **Con mouse:** mover apunta (o mueve la mira de las armas de punto), clic dispara y mantenerlo carga, clic derecho arrastrando mueve la cámara y la rueda hace zoom. En el celular hay botones en pantalla; tocar "Saltar" dos veces hace la mortal.
 
-**Escaparse:** después del último tiro tenés 3 segundos (el reloj muestra 🏃) para alejarte caminando o saltando, aunque el tiro ya haya explotado; con armas de mecha, como la dinamita, también podés moverte hasta que explote. Si soltaste algo colgado de la soga, seguís manejándola (subir, bajar, hamacarte) y te soltás con Fuego o Saltar; al terminarse el tiempo te soltás solo. Si un bicho sale volando y choca con otro, se lo lleva puesto.
+**Escaparse:** después del último tiro tenés 3 segundos (el reloj muestra 🏃) para alejarte caminando o saltando, aunque el tiro ya haya explotado; con armas de mecha, como la dinamita, también podés moverte hasta que explote. Si soltaste algo colgado de la soga, seguís manejándola (subir, bajar, hamacarte) y te soltás con Fuego o Saltar; al terminarse el tiempo te soltás solo. Si un bicho sale volando y choca con otro, se lo lleva puesto; ese puede chocar a un tercero, pero dos bichos no se vuelven a chocar entre ellos hasta separarse.
 
 **Cambiar de bicho:** en tu turno, antes de disparar, Tab (o el botón ⇄) pasa el control a otro bicho de tu equipo. Cada equipo tiene **2 cambios** por partida. Rotar para elegir a cuál pasar es gratis; el cambio se gasta recién cuando el bicho elegido hace algo (camina, salta, usa la soga o la mochila, o dispara). Si después querés pasar a otro, gastás otro cambio, así que no se puede acomodar a todo el equipo en un turno. El turno siguiente sigue desde el bicho que elegiste. Si el bicho al que le tocaba muere antes de que hagas nada (por ejemplo, se termina de caer al agua), juega el siguiente de tu equipo y no perdés el turno. Cuando un equipo se queda sin bichos, al lado de su barra aparece una 💀.
 
@@ -110,11 +110,13 @@ Q (o el botón del arma) abre el menú. Cada arma muestra su tecla: 1-9 y 0 elig
 |---|---|
 | Bazuca | Se carga con Espacio, la afecta el viento, explota al tocar algo. |
 | Granada | Se carga, rebota y explota a los 3 s. |
-| Escopeta | Tiro directo, dos disparos por turno. Pega en cualquier parte del cuerpo del bicho, y entre los dos tiros podés caminar o saltar. |
+| Escopeta | Tiro directo, dos disparos por turno. Cada disparo son 5 perdigones en abanico: de cerca pegan todos, de lejos se abren. Pegan en cualquier parte del cuerpo del bicho y empujan poco; entre los dos tiros podés caminar o saltar. |
+| Ametralladora | Una por partida (más en cajas). Una ráfaga de 12 balas seguidas, derechas y sin gravedad, que se abren un poco. Cada bala hace poco daño y casi no empuja. |
 | Bellota racimo | Como la granada, pero se parte en 5 fragmentos. |
 | Dinamita | Se suelta a los pies; 4 s y explosión grande. |
 | Cachetazo | Golpe cuerpo a cuerpo que tira lejos. Durante 0,1 s los dos bichos no chocan, así el que pega no sale volando. |
 | Bombardeo | Elegís un punto (flechas o tocando el mapa) y caen 5 bombas. No anda en la Cueva. |
+| Lluvia de minas | Una por partida (más en cajas). Elegís un punto y pasa un avión que suelta 5 minas. Rebotan, y donde quedan quietas pasan a ser minas comunes: si quedan cerca de un bicho se activan. No anda en la Cueva. |
 | Teletransporte | Elegís un lugar libre y aparecés ahí. |
 | Ramita | Pone una viga de madera donde apuntás. R (o ⟳) la gira 15° antes de ponerla; Shift+R para el otro lado. |
 | Molotov | Se carga y se tira; se rompe al tocar algo (radio 20, hasta 12 de daño) y desparrama llamas que caen, se quedan en el piso unos 5 s y le sacan 4 de energía cada medio segundo a cualquier bicho que esté encima (también al tuyo). Cada quemada hace saltar al bicho para el lado contrario al fuego, así que al borde lo podés tirar al agua. Hay 1 por partida y sale en cajas. |
@@ -126,6 +128,7 @@ Q (o el botón del arma) abre el menú. Cada arma muestra su tecla: 1-9 y 0 elig
 | Cohete teledirigido | Uno por partida (más en cajas). Elegís el punto con la mira y Fuego lo lanza hacia arriba; a los 0,35 s se orienta solo hacia el punto y va derecho, sin que lo afecten la gravedad ni el viento (radio 50, hasta 52 de daño). |
 | Paracaídas | Dos por partida. Fuego en el aire lo abre en el acto; en el piso lo deja armado y se abre solo cuando empezás a caer rápido, así podés tirarte de lo alto sin lastimarte. No gasta el turno. |
 | Congelar | Uno por partida. Con la mira elegís uno de tus bichos (arranca sobre el que está jugando) y queda en un bloque de hielo hasta tu próximo turno: no recibe daño ni sale despedido (un golpe cuerpo a cuerpo le saca 1 de vida). Termina el turno. |
+| Kamikaze | Uno por partida (más en cajas). El bicho sale volando derecho hacia donde apunta y explota al chocar con el terreno o con otro bicho, o a los 1,4 s (radio 80, hasta 75 de daño). El kamikaze muere en la explosión. |
 | Pasar (saltar la cuerda) | Ilimitada. El bicho salta la cuerda 3 segundos y el turno pasa al siguiente. |
 
 Cada bicho tiene además un **arma especial**:
@@ -190,7 +193,7 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 
 | Kind | `t` | Quién | Qué lleva |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 19), nombre, bicho, bichos por equipo, energía (`hp`), mapa, tamaño (`sz`: 0 normal, 1 grande), segundos de turno (`tt`), turno de muerte súbita (`sd`, 0 = nunca), jugadores (`np`), cuántos entraron (`k`, `pl`) |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 20), nombre, bicho, bichos por equipo, energía (`hp`), mapa, tamaño (`sz`: 0 normal, 1 grande), segundos de turno (`tt`), turno de muerte súbita (`sd`, 0 = nunca), jugadores (`np`), cuántos entraron (`k`, `pl`) |
 | 7171 + tag `t=wormstr-open` | `close` | host | saca la partida del lobby |
 | 7171 | `join` | invitado | nombre, bicho, `names` (nombres de sus bichos), `proof` opcional (también va en `open`) |
 | 7171 | `start` | host | `cfg`: seed, mapa, jugadores con pubkey, quién arranca, `btc` (modo Bitcoin, 1 o 0); con mapa de imagen, `img` (la máscara reducida a la mitad, en tramos aire/tierra y base64) |

@@ -92,7 +92,7 @@ Q (or the weapon button) opens the menu. Every weapon shows its key: 1-9 and 0 p
 
 **Controls:** ← → or A D walk · ↑ ↓ or W S aim · Space fire (hold to charge) · Enter jump · Enter twice quickly: backflip (higher and almost vertical; Backspace also works) · Q weapons · R / Shift+R rotate the twig · Tab switch bug · Escape pause. **With a mouse:** moving aims (or moves the marker of point weapons), click fires and holding charges, right-drag moves the camera and the wheel zooms. On phones there are on-screen buttons; tapping "Jump" twice does a backflip.
 
-**Getting away:** after your last shot you have 3 seconds (the clock shows 🏃) to walk or jump away, even if the shot already exploded; with fuse weapons such as dynamite you can also move until it goes off. If you dropped something while hanging from the ninja rope you keep control of the rope (climb, lower, swing) and let go with Fire or Jump; when the time runs out you let go automatically. A bug sent flying that hits another one knocks it along.
+**Getting away:** after your last shot you have 3 seconds (the clock shows 🏃) to walk or jump away, even if the shot already exploded; with fuse weapons such as dynamite you can also move until it goes off. If you dropped something while hanging from the ninja rope you keep control of the rope (climb, lower, swing) and let go with Fire or Jump; when the time runs out you let go automatically. A bug sent flying that hits another one knocks it along; that one can hit a third, but the same two bugs do not hit each other again until they separate.
 
 **Switching bugs:** on your turn, before firing, Tab (or the ⇄ button) moves control to another bug on your team. Each team gets **2 switches** per game. Cycling to choose which bug is free; the switch is spent once the chosen bug does something (walks, jumps, uses the rope or the jetpack, or fires). Switching again after that spends another one, so you can't rearrange the whole team in one turn. The next turn continues from the bug you picked. If the bug whose turn it is dies before you do anything (say it finishes falling into the water), the next bug on your team plays and you don't lose the turn. When a team has no bugs left, a 💀 shows next to its bar.
 
@@ -110,11 +110,13 @@ Q (or the weapon button) opens the menu. Every weapon shows its key: 1-9 and 0 p
 |---|---|
 | Bazooka | Charge with Space, affected by wind, explodes on contact. |
 | Grenade | Charge it; it bounces and explodes after 3 s. |
-| Shotgun | Direct shot, two shots per turn. It hits anywhere on the bug's body, and between the two shots you can walk or jump. |
+| Shotgun | Direct shot, two shots per turn. Each shot is 5 pellets in a fan: up close they all hit, far away they spread. They hit anywhere on the bug's body and push only a little; between the two shots you can walk or jump. |
+| Machine gun | One per game (more from crates). A burst of 12 bullets in a row, straight and unaffected by gravity, spreading a little. Each bullet does little damage and barely pushes. |
 | Cluster acorn | Like the grenade, but splits into 5 fragments. |
 | Dynamite | Dropped at your feet; 4 s and a big blast. |
 | Slap | Melee hit that sends bugs flying. For 0.1 s the two bugs don't collide, so the attacker doesn't fly off too. |
 | Air strike | Pick a spot (arrow keys or tap the map) and 5 bombs fall. Not available in the Cave. |
+| Mine drop | One per game (more from crates). Pick a spot and a plane flies over dropping 5 mines. They bounce, and where they come to rest they become regular mines: if they end up near a bug they arm. Not available in the Cave. |
 | Teleport | Pick a free spot and appear there. |
 | Twig | Places a wooden beam where you aim. R (or ⟳) rotates it 15° before placing it; Shift+R turns it the other way. |
 | Molotov | Charged and thrown; it breaks on impact (radius 20, up to 12 damage) and spills flames that fall, stay on the ground for about 5 s and take 4 health every half second from any bug standing on them (yours too). Each burn makes the bug hop away from the fire, so near an edge you can knock it into the water. You get 1 per game and it also comes in crates. |
@@ -126,6 +128,7 @@ Q (or the weapon button) opens the menu. Every weapon shows its key: 1-9 and 0 p
 | Homing missile | One per game (more from crates). Pick the point with the crosshair and Fire launches it upwards; after 0.35 s it turns towards the point on its own and flies straight, unaffected by gravity or wind (radius 50, up to 52 damage). |
 | Parachute | Two per game. Fire in the air opens it at once; on the ground it arms it and it opens by itself when you start falling fast, so you can jump from high up without getting hurt. It does not use up your turn. |
 | Freeze | One per game. Use the crosshair to pick one of your bugs (it starts on the one playing); it stays in a block of ice until your next turn: it takes no damage and is not knocked back (a melee hit takes 1 health). Ends the turn. |
+| Kamikaze | One per game (more from crates). The bug flies straight where it is aiming and explodes when it hits the ground or another bug, or after 1.4 s (radius 80, up to 75 damage). The kamikaze dies in the explosion. |
 | Skip (jump rope) | Unlimited. The bug skips rope for 3 seconds and the turn passes to the next player. |
 
 Each bug also has a **special weapon**:
@@ -190,7 +193,7 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 
 | Kind | `t` | Who | What it carries |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 19), name, bug, bugs per team, health (`hp`), map, size (`sz`: 0 normal, 1 large), turn seconds (`tt`), sudden death turn (`sd`, 0 = never), players (`np`), joined so far (`k`, `pl`) |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 20), name, bug, bugs per team, health (`hp`), map, size (`sz`: 0 normal, 1 large), turn seconds (`tt`), sudden death turn (`sd`, 0 = never), players (`np`), joined so far (`k`, `pl`) |
 | 7171 + tag `t=wormstr-open` | `close` | host | removes the game from the lobby |
 | 7171 | `join` | guest | name, bug, `names` (their bug names), optional `proof` (also sent in `open`) |
 | 7171 | `start` | host | `cfg`: seed, map, players with pubkey, who goes first, `btc` (Bitcoin mode, 1 or 0); with an image map, `img` (the mask at half size, as air/ground runs in base64) |
