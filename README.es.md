@@ -102,6 +102,10 @@ Q (o el botón del arma) abre el menú. Cada arma muestra su tecla: 1-9 y 0 elig
 
 **Fuera del mapa:** cuando un bicho sale despedido del mapa, una flecha en el borde de la pantalla lo señala y muestra a qué distancia está, en metros o kilómetros (10 px = 1 m).
 
+**Obstáculos:** cada mapa trae minas y barriles de aceite repartidos al azar (4 minas y 3 barriles, o 6 y 4 en mapas grandes). Una mina se arma cuando un bicho pasa cerca y explota a los 1,6 s (radio 40, hasta 30 de daño). Un barril explota si le llega una explosión y deja el piso en llamas. Una explosión cerca de una mina o un barril lo hace explotar enseguida, así que se pueden encadenar. La compu en difícil no pisa minas: las salta o se frena antes; en fácil no las ve.
+
+**Panel de armas en el celular:** si no entra en la pantalla se puede desplazar con el dedo; en pantallas bajas (celular acostado) los botones son más chicos y hay 5 columnas.
+
 | Arma | Cómo se usa |
 |---|---|
 | Bazuca | Se carga con Espacio, la afecta el viento, explota al tocar algo. |
@@ -119,6 +123,10 @@ Q (o el botón del arma) abre el menú. Cada arma muestra su tecla: 1-9 y 0 elig
 | Jetpack | Solo de cajas. Fuego lo prende: ↑ o mantener Fuego (en el celu, ▲ o Fuego) empuja hacia arriba, ← → de costado. El combustible (5 s) solo se gasta mientras empujás y se ve en el botón del arma; si se acaba, caés, y un golpe fuerte saca vida y termina el turno. No gasta el turno: podés volar, aterrizar y después disparar. |
 | Soga | Fuego la tira y se engancha; ← → te balancean (empujá hacia donde vas para tomar impulso), ↑ ↓ la acortan o alargan. Funciona como un péndulo: al acortarla girás más rápido, así que bombeando y acortando al pasar por abajo podés pasar por encima del enganche y dar vueltas completas. Al soltarla salís con la velocidad que llevabas. Fuego de nuevo la suelta, y en el aire la podés volver a tirar. Un anillo verde muestra dónde se engancharía. No gasta el turno: al bajar podés elegir otra arma. **Colgado** podés elegir granada, dinamita u otra arma que se suelte, y Fuego la deja caer con la velocidad del balanceo; seguís colgado. |
 | Tejón volador | Uno por partida (más en cajas). Sale como la bazuca, pero vuela solo durante 7 s: ← → lo dirigen y Fuego de nuevo lo hace explotar en el aire (radio 62, hasta 60 de daño). Si se queda sin combustible cae y explota al chocar. |
+| Cohete teledirigido | Uno por partida (más en cajas). Elegís el punto con la mira y Fuego lo lanza hacia arriba; a los 0,35 s se orienta solo hacia el punto y va derecho, sin que lo afecten la gravedad ni el viento (radio 50, hasta 52 de daño). |
+| Paracaídas | Dos por partida. Fuego en el aire lo abre en el acto; en el piso lo deja armado y se abre solo cuando empezás a caer rápido, así podés tirarte de lo alto sin lastimarte. No gasta el turno. |
+| Congelar | Uno por partida. Con la mira elegís uno de tus bichos (arranca sobre el que está jugando) y queda en un bloque de hielo hasta tu próximo turno: no recibe daño ni sale despedido (un golpe cuerpo a cuerpo le saca 1 de vida). Termina el turno. |
+| Pasar (saltar la cuerda) | Ilimitada. El bicho salta la cuerda 3 segundos y el turno pasa al siguiente. |
 
 Cada bicho tiene además un **arma especial**:
 
@@ -182,7 +190,7 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 
 | Kind | `t` | Quién | Qué lleva |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 18), nombre, bicho, bichos por equipo, energía (`hp`), mapa, tamaño (`sz`: 0 normal, 1 grande), segundos de turno (`tt`), turno de muerte súbita (`sd`, 0 = nunca), jugadores (`np`), cuántos entraron (`k`, `pl`) |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 19), nombre, bicho, bichos por equipo, energía (`hp`), mapa, tamaño (`sz`: 0 normal, 1 grande), segundos de turno (`tt`), turno de muerte súbita (`sd`, 0 = nunca), jugadores (`np`), cuántos entraron (`k`, `pl`) |
 | 7171 + tag `t=wormstr-open` | `close` | host | saca la partida del lobby |
 | 7171 | `join` | invitado | nombre, bicho, `names` (nombres de sus bichos), `proof` opcional (también va en `open`) |
 | 7171 | `start` | host | `cfg`: seed, mapa, jugadores con pubkey, quién arranca, `btc` (modo Bitcoin, 1 o 0); con mapa de imagen, `img` (la máscara reducida a la mitad, en tramos aire/tierra y base64) |

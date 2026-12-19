@@ -102,6 +102,10 @@ Q (or the weapon button) opens the menu. Every weapon shows its key: 1-9 and 0 p
 
 **Off the map:** when a bug is blown off the map, an arrow on the edge of the screen points to it and shows how far it is, in meters or kilometers (10 px = 1 m).
 
+**Obstacles:** every map has mines and oil barrels placed at random (4 mines and 3 barrels, or 6 and 4 on large maps). A mine arms when a bug comes close and goes off 1.6 s later (radius 40, up to 30 damage). A barrel explodes when an explosion reaches it and sets the ground on fire. An explosion near a mine or barrel sets it off right away, so they can chain. The hard CPU doesn't step on mines: it jumps over them or stops before them; the easy one doesn't notice them.
+
+**Weapons panel on phones:** if it doesn't fit on the screen you can scroll it with your finger; on short screens (phone in landscape) the buttons are smaller and there are 5 columns.
+
 | Weapon | How it works |
 |---|---|
 | Bazooka | Charge with Space, affected by wind, explodes on contact. |
@@ -119,6 +123,10 @@ Q (or the weapon button) opens the menu. Every weapon shows its key: 1-9 and 0 p
 | Jetpack | Only from crates. Fire turns it on: ↑ or holding Fire (on the phone, ▲ or Fire) thrusts up, ← → sideways. Fuel (5 s) is only used while thrusting and is shown on the weapon button; when it runs out you fall, and a hard landing hurts and ends the turn. It does not use up your turn: you can fly, land and then shoot. |
 | Ninja rope | Fire shoots it and it hooks on; ← → swing (push the way you're going to build momentum), ↑ ↓ shorten or lengthen it. It works like a pendulum: shortening it makes you spin faster, so by pumping and shortening as you pass the bottom you can go over the anchor and do full loops. Letting go keeps the speed you had. Fire again lets go, and in the air you can shoot it again. A green ring shows where it would hook. It does not use up your turn: once down you can pick another weapon. **While hanging** you can pick a grenade, dynamite or any other droppable weapon and Fire drops it with the swing's speed; you keep hanging. |
 | Flying honey badger | One per game (more from crates). Launched like the bazooka, but flies on its own for 7 s: ← → steer it and Fire again blows it up in the air (radius 62, up to 60 damage). If it runs out of fuel it falls and explodes on impact. |
+| Homing missile | One per game (more from crates). Pick the point with the crosshair and Fire launches it upwards; after 0.35 s it turns towards the point on its own and flies straight, unaffected by gravity or wind (radius 50, up to 52 damage). |
+| Parachute | Two per game. Fire in the air opens it at once; on the ground it arms it and it opens by itself when you start falling fast, so you can jump from high up without getting hurt. It does not use up your turn. |
+| Freeze | One per game. Use the crosshair to pick one of your bugs (it starts on the one playing); it stays in a block of ice until your next turn: it takes no damage and is not knocked back (a melee hit takes 1 health). Ends the turn. |
+| Skip (jump rope) | Unlimited. The bug skips rope for 3 seconds and the turn passes to the next player. |
 
 Each bug also has a **special weapon**:
 
@@ -182,7 +190,7 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 
 | Kind | `t` | Who | What it carries |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 18), name, bug, bugs per team, health (`hp`), map, size (`sz`: 0 normal, 1 large), turn seconds (`tt`), sudden death turn (`sd`, 0 = never), players (`np`), joined so far (`k`, `pl`) |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 19), name, bug, bugs per team, health (`hp`), map, size (`sz`: 0 normal, 1 large), turn seconds (`tt`), sudden death turn (`sd`, 0 = never), players (`np`), joined so far (`k`, `pl`) |
 | 7171 + tag `t=wormstr-open` | `close` | host | removes the game from the lobby |
 | 7171 | `join` | guest | name, bug, `names` (their bug names), optional `proof` (also sent in `open`) |
 | 7171 | `start` | host | `cfg`: seed, map, players with pubkey, who goes first, `btc` (Bitcoin mode, 1 or 0); with an image map, `img` (the mask at half size, as air/ground runs in base64) |
