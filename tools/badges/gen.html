@@ -24,7 +24,11 @@ const BADGES=[
   {id:'maps',bug:'abeja',tier:'silver',scene:'globe',glow:'#bff0ff'},
   {id:'btc',bug:'escorpion',tier:'gold',scene:'bitcoin',glow:'#ffc04a'},
   {id:'nostr',bug:'avestruz',tier:'gold',scene:'nostr',glow:'#d08aff'},
-  {id:'champ',bug:'lombriz',tier:'legend',scene:'trophy',bug2:'avestruz',glow:'#ffe680'}];
+  {id:'champ',bug:'lombriz',tier:'legend',scene:'trophy',bug2:'avestruz',glow:'#ffe680'},
+  {id:'zap1',bug:'hormiga',tier:'bronze',scene:'zapout',glow:'#ffd84a'},
+  {id:'zapd',bug:'caracol',tier:'bronze',scene:'zapin',glow:'#fff0a0'},
+  {id:'zap5',bug:'abeja',tier:'silver',scene:'zaprain',glow:'#ffc04a'},
+  {id:'fans',bug:'mosquito',tier:'gold',scene:'crowd',glow:'#ffb0ff'}];
 let rs=1;const rnd=()=>(rs=(rs*16807)%2147483647)/2147483647,seed=n=>{rs=Math.max(1,Math.floor(Math.abs(n))%2147483646)};
 const img=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.src=src});
 const P=Math.PI*2;
@@ -117,8 +121,31 @@ function target(g,x,y,r){g.beginPath();g.ellipse(x,y+r*.06,r+10,r+10,0,0,P);g.fi
 function firework(g,x,y,r,col){g.save();g.globalCompositeOperation='lighter';for(let k=0;k<16;k++){const t=k/16*P;g.beginPath();g.moveTo(x+Math.cos(t)*r*.2,y+Math.sin(t)*r*.2);g.lineTo(x+Math.cos(t)*r,y+Math.sin(t)*r);
   g.lineWidth=7;g.strokeStyle=col;g.globalAlpha=.35;g.stroke();g.lineWidth=2.5;g.strokeStyle='#fff';g.globalAlpha=.9;g.stroke();glowDot(g,x+Math.cos(t)*r,y+Math.sin(t)*r,10,col,.9)}g.restore()}
 function confetti(g,n){seed(n);for(let i=0;i<n;i++){g.save();g.translate(rnd()*S,rnd()*S*.75);g.rotate(rnd()*P);g.fillStyle=['#ff4a6a','#ffd84a','#4ad8ff','#8aff6a','#d07aff'][i%5];g.fillRect(-7,-3,14,6);g.restore()}}
+/* rayo apuntando hacia un ángulo (0 = para abajo) */
+function boltAt(g,x,y,a,s,core,glow){g.save();g.translate(x,y);g.rotate(a);bolt(g,0,0,s,core,glow);g.restore()}
 /* ---------- escenas ---------- */
 const SCENE={
+  // zapeaste: rayos que salen del bicho y monedas que vuelan
+  zapout(g){sky(g,['#140a3a','#4a1a8a','#c04ad0','#ffb04a']);stars(g,40,420,.6);bloom(g,C,610,420,'#ffd84a',.75);rays(g,C,620,20,'#fff0a0',.26);
+    for(const a of[-1.2,-.62,0,.62,1.2])boltAt(g,C+Math.sin(a)*60,560-Math.cos(a)*40,Math.PI+a,.78,'#fff6c0','#ffd84a');
+    coin(g,175,300,52,.35);coin(g,850,280,58,-.3);coin(g,300,140,34,.1);coin(g,735,130,30,-.2);
+    for(const[x,y,r]of[[120,470,18],[910,450,20],[520,90,22]])sparkle(g,x,y,r,'#fff0a0');ridge(g,700,40,'#5a2a8a','#2a0a4a',21,2);terrain(g,800,{grass:['#d0a0ff','#6a2aa8'],dirt:['#4a2a5a','#1a0a20'],rock:['#8a7a9a','#3a2a4a']})},
+  // te zaparon: un rayo enorme baja del cielo y llueven monedas
+  zapin(g){sky(g,['#05061a','#141a4a','#3a2a7a','#8a5aa0']);stars(g,90,620);cloud(g,200,120,1.4,'#5a5a88','#1a1a38');cloud(g,820,100,1.5,'#5a5a88','#1a1a38');
+    boltAt(g,C+60,40,.08,1.45,'#fffbe0','#ffd84a');bloom(g,C,790,300,'#ffd84a',.85);embers(g,50,'#ffd84a');
+    coin(g,190,420,44,.4);coin(g,840,390,48,-.4);coin(g,280,250,30,.2);coin(g,760,240,28,-.1);
+    ridge(g,700,50,'#2a2a5a','#0a0a28',22,2);terrain(g,800,{grass:['#7ac86a','#1a4a2a']})},
+  // generoso: lluvia de monedas y rayos para todos lados
+  zaprain(g){sky(g,['#2a1000','#8a3a00','#f7931a','#ffe0a0']);bloom(g,C,330,420,'#ffc04a',.8);rays(g,C,330,24,'#fff0c0',.3);
+    seed(31);for(let i=0;i<11;i++){const x=90+rnd()*840,y=80+rnd()*470,r=26+rnd()*34;coin(g,x,y,r,(rnd()-.5)*.8)}
+    boltAt(g,150,120,-.25,.62,'#fff6c0','#ffe070');boltAt(g,880,110,.25,.62,'#fff6c0','#ffe070');
+    for(const[x,y,r]of[[230,560,16],[800,560,18],[520,70,22]])sparkle(g,x,y,r,'#fff8c0');terrain(g,800,{grass:['#ffd23a','#b86a00'],dirt:['#7a4a1a','#2a1404']})},
+  // el preferido del público: escenario con reflectores, rayos desde los costados, fuegos artificiales y papelitos
+  crowd(g){sky(g,['#0a0220','#2a0a5a','#8a2ab0','#ff7ad0']);stars(g,60,520);
+    blur(g,14,()=>{g.globalCompositeOperation='lighter';for(const[x,a]of[[80,-.45],[944,.45],[300,-.15],[724,.15]]){g.save();g.translate(x,1000);g.rotate(a);g.fillStyle=lin(g,0,0,0,-900,['#ffffff55','#ffffff00']);g.beginPath();g.moveTo(-30,0);g.lineTo(30,0);g.lineTo(160,-950);g.lineTo(-160,-950);g.fill();g.restore()}});
+    for(const[x,y,r,c]of[[190,190,80,'#ffd84a'],[830,170,92,'#5ad8ff'],[520,90,56,'#ff5a8a']])firework(g,x,y,r,c);
+    boltAt(g,40,330,-1.05,.7,'#fff6c0','#ffd84a');boltAt(g,984,330,1.05,.7,'#fff6c0','#ffd84a');confetti(g,60);
+    ridge(g,720,30,'#5a1a8a','#20062e',23,2);terrain(g,800,{grass:['#ff9ad8','#a02a8a'],dirt:['#4a2050','#180820'],rock:['#9a7aa0','#3a2448']})},
   dawn(g){sky(g,['#1a2a6a','#5a4aa0','#ff7a4a','#ffd27a']);bloom(g,C,640,420,'#ffd27a',.9);rays(g,C,650,22,'#fff0c0',.28);
     cloud(g,190,250,1,'#ffd8c0','#a05a7a');cloud(g,800,210,.9,'#ffd8c0','#a05a7a');ridge(g,600,60,'#6a5a9a','#3a2a6a',3,4,120);haze(g,640,'#ffb07a',.5);ridge(g,690,30,'#3a7a3a','#1a4a1a',4,1.5);terrain(g,790)},
   medals(g){sky(g,['#3a1a4a','#c04a3a','#ff9a4a','#ffd8a0']);bloom(g,C,560,380,'#ffc070',.8);rays(g,C,560,16,'#ffffff',.2);ridge(g,610,70,'#a05a4a','#5a2a2a',5,3,160);haze(g,650,'#ffa070',.5);
@@ -188,7 +215,7 @@ async function draw(b,size){const cv=document.createElement('canvas');cv.width=c
   g.fillStyle=lin(g,0,ry-74,0,ry+22,[[0,T[0]],[.45,T[1]],[1,T[2]]]);g.fill();ol(g,8);g.save();g.clip();g.globalAlpha=.4;g.fillStyle='#fff';g.fillRect(C-rw,ry-70,2*rw,18);g.restore();
   const n=T[3];for(let i=0;i<n;i++){const x=C+(i-(n-1)/2)*70,y=ry-24;glowDot(g,x,y,40,'#fff6c0',.5);star5(g,x,y,27,'#ffffff','#ffd84a',5)}
   if(size===S)return cv;const o=document.createElement('canvas');o.width=o.height=size;const og=o.getContext('2d');og.imageSmoothingQuality='high';og.drawImage(cv,0,0,size,size);return o}
-window.render=async()=>{const out={};for(const b of BADGES){const big=await draw(b,S);document.body.appendChild(big);out[b.id]=big.toDataURL('image/png');out[b.id+'-256']=(await draw(b,256)).toDataURL('image/png');out['mini/'+b.id]=(await draw(b,128)).toDataURL('image/webp',.86)}return out};
+window.render=async(only)=>{const out={};for(const b of BADGES){if(only&&only.length&&!only.includes(b.id))continue;const big=await draw(b,S);document.body.appendChild(big);out[b.id]=big.toDataURL('image/png');out[b.id+'-256']=(await draw(b,256)).toDataURL('image/png');out['mini/'+b.id]=(await draw(b,128)).toDataURL('image/webp',.86)}return out};
 window.BADGES=BADGES;
 </script>
 </body></html>

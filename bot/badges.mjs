@@ -1,7 +1,8 @@
 // Bot de insignias de Wormstr (NIP-58). Corre en GitHub Actions cada 15 minutos:
 //  1. publica su perfil y la definición de cada insignia (kind 30009) si falta o cambió;
 //  2. lee los resultados firmados por el que perdió (los mismos del ranking) y los torneos;
-//  3. calcula quién ganó cada insignia y entrega las que faltan (kind 8).
+//  3. lee los recibos de zap (kind 9735) a los jugadores y verifica los hechos durante una partida;
+//  4. calcula quién ganó cada insignia y entrega las que faltan (kind 8).
 // No guarda estado: lo que ya entregó lo lee de sus propios eventos en los relays.
 // Variables: BADGE_NSEC (clave del bot, nsec o hex; secreto de GitHub), RELAYS (opcional, separados por coma),
 // SITE (dónde están las imágenes), DRY_RUN=1 (calcula y muestra, pero no publica).
@@ -9,7 +10,7 @@ import {SimplePool, useWebSocketImplementation} from 'nostr-tools/pool';
 import WebSocket from 'ws';
 import {finalizeEvent, getPublicKey} from 'nostr-tools/pure';
 import * as nip19 from 'nostr-tools/nip19';
-import {KIND, CLK, BADGES, results, tournaments, stats, earned} from './rules.mjs';
+import {KIND, CLK, BADGES, results, tournaments, stats, earned, lnUrl, zapList} from './rules.mjs';
 
 const RELAYS = (process.env.RELAYS || 'wss://relay.damus.io,wss://nos.lol,wss://relay.primal.net').split(',').map(s => s.trim()).filter(Boolean);
 const SITE = (process.env.SITE || 'https://wormstr.vercel.app').replace(/\/$/, '');
@@ -101,14 +102,31 @@ async function main() {
     for (const t of e.tags) if (t[0] === 'p' && /^[0-9a-f]{64}$/.test(t[1] || '')) given.get(id).add(t[1]);
   }
 
+  // perfiles de los jugadores (para saber quién tiene uno y la dirección Lightning de cada uno)
+  const players = [...new Set(res.flatMap(r => [r.W, r.L]))].filter(x => /^[0-9a-f]{64}$/.test(x));
+  const prof = new Map();
+  const loadProf = async list => { for (let i = 0; i < list.length; i += 200) for (const e of await query({kinds: [0], authors: list.slice(i, i + 200)})) { const o = prof.get(e.pubkey); if (!o || o.created_at < e.created_at) prof.set(e.pubkey, e) } };
+  await loadProf(players);
+
+  // zaps a jugadores: los recibos y la clave con la que firma el servicio Lightning de cada uno que recibió
+  const receipts = []; for (let i = 0; i < players.length; i += 150) receipts.push(...await queryAll({kinds: [9735], '#p': players.slice(i, i + 150)}));
+  const lnKeys = new Map(), to = [...new Set(receipts.map(r => tag(r, 'p')).filter(p => prof.has(p)))];
+  await Promise.all(to.map(async p => {
+    let meta = null; try { meta = JSON.parse(prof.get(p).content) } catch (e) { }
+    const u = lnUrl(meta); if (!u) return;
+    try { const j = await (await fetch(u, {signal: AbortSignal.timeout(6000)})).json(); if (j && j.allowsNostr && /^[0-9a-f]{64}$/.test(j.nostrPubkey || '')) lnKeys.set(p, j.nostrPubkey) } catch (e) { }
+  }));
+  const zl = zapList(receipts, res, p => lnKeys.get(p));
+  log(`Zaps: ${receipts.length} recibos · ${zl.length} válidos hechos durante una partida`);
+
   // quién ganó qué (solo jugadores con perfil de Nostr: las claves de invitado son descartables)
-  const ids = [...new Set([...res.flatMap(r => [r.W, r.L]), ...champs.keys()])].filter(x => /^[0-9a-f]{64}$/.test(x));
-  const withProfile = new Set();
-  for (let i = 0; i < ids.length; i += 200) for (const e of await query({kinds: [0], authors: ids.slice(i, i + 200)})) withProfile.add(e.pubkey);
+  const ids = [...new Set([...players, ...champs.keys(), ...zl.map(z => z.from)])].filter(x => /^[0-9a-f]{64}$/.test(x));
+  await loadProf(ids.filter(x => !prof.has(x)));
+  const withProfile = new Set(prof.keys());
   const todo = new Map(BADGES.map(b => [b[0], []]));
   for (const id of ids) {
     if (!withProfile.has(id) || id === PK) continue;
-    for (const b of earned(stats(id, res, champs))) if (!given.get(b).has(id)) todo.get(b).push(id);
+    for (const b of earned(stats(id, res, champs, zl))) if (!given.get(b).has(id)) todo.get(b).push(id);
   }
 
   let n = 0;

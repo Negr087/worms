@@ -311,7 +311,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <details><summary>Relays</summary><textarea id="relays" spellcheck="false"></textarea><button id="saveRelays" class="mini" data-i18n="saveRelays">Guardar y reconectar</button></details>
       <p id="netStatus" class="foot"></p>
     </div>
-    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.24</p>
+    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.25</p>
   </div>
 </div>
 
@@ -468,7 +468,7 @@ const LANGS={
     ach_first:['Primera victoria','Ganá una partida online.'],ach_vet:['Veterano','Jugá 10 partidas online.'],ach_w10:['Diez victorias','Ganá 10 partidas.'],ach_w50:['Leyenda','Ganá 50 partidas.'],
     ach_s3:['En racha','Ganá 3 partidas seguidas.'],ach_s5:['Imparable','Ganá 5 partidas seguidas.'],ach_riv:['Cazador','Ganale a 5 jugadores distintos.'],ach_rev:['Revancha','Ganale a alguien que te había ganado.'],
     ach_clean:['Impecable','Ganá sin perder ningún bicho (2 o más por equipo).'],ach_clutch:['Último en pie','Ganá con un solo bicho vivo (3 o más por equipo).'],ach_fast:['Relámpago','Ganá en 8 turnos o menos.'],
-    ach_banana:['Bananero','Terminá una partida con la banana.'],ach_maps:['Trotamundos','Ganá en 5 mapas distintos.'],ach_btc:['Bitcoiner','Ganá en el mapa Bitcoin.'],ach_nostr:['Nostrich','Ganá en el mapa Nostr.'],ach_champ:['Campeón','Ganá un torneo.'],
+    ach_banana:['Bananero','Terminá una partida con la banana.'],ach_maps:['Trotamundos','Ganá en 5 mapas distintos.'],ach_btc:['Bitcoiner','Ganá en el mapa Bitcoin.'],ach_nostr:['Nostrich','Ganá en el mapa Nostr.'],ach_champ:['Campeón','Ganá un torneo.'],ach_zap1:['Zapeador','Zapeá a un jugador durante una partida (21 sats o más).'],ach_zapd:['Zapeado','Recibí un zap durante una partida (21 sats o más).'],ach_zap5:['Generoso','Zapeá a 5 jugadores distintos durante partidas.'],ach_fans:['Ídolo del público','Recibí zaps de 5 personas distintas durante partidas.'],
     ranking:'Ranking',rankLoading:'Buscando resultados…',rankEmpty:'Todavía no hay partidas terminadas.',rankNote:'Cuenta las derrotas firmadas por el que perdió.',wl:(w,l)=>w+' G · '+l+' P',
     rmSent:'Revancha ofrecida, esperando respuesta…',rmOffer:n=>n+' quiere la revancha',rmAccept:'Aceptar revancha',rmJoining:'Uniéndote a la revancha…',rmNo:'El rival no respondió.',
     postBtn:'Publicar en Nostr',postTitle:'Publicar en Nostr',postGo:'Publicar',postSigning:'Firmando…',postRemote:'Aprobá la publicación en tu firmador…',postOk:'¡Publicado!',postSee:'Ver la nota',postFail:'No se pudo publicar.',postNeedLogin:'Para publicar, creá tu cuenta o entrá con una extensión o un firmador remoto (pestaña Online).',postReconnect:'Volvé a conectar el firmador remoto para poder publicar.',postNote:n=>'Se publica como nota pública en '+n+' relays.',
@@ -526,7 +526,7 @@ const LANGS={
     ach_first:['First win','Win an online game.'],ach_vet:['Veteran','Play 10 online games.'],ach_w10:['Ten wins','Win 10 games.'],ach_w50:['Legend','Win 50 games.'],
     ach_s3:['On a roll','Win 3 games in a row.'],ach_s5:['Unstoppable','Win 5 games in a row.'],ach_riv:['Hunter','Beat 5 different players.'],ach_rev:['Payback','Beat someone who had beaten you.'],
     ach_clean:['Flawless','Win without losing a bug (2 or more per team).'],ach_clutch:['Last one standing','Win with a single bug alive (3 or more per team).'],ach_fast:['Lightning','Win in 8 turns or fewer.'],
-    ach_banana:['Banana split','Finish a game with the banana bomb.'],ach_maps:['Globetrotter','Win on 5 different maps.'],ach_btc:['Bitcoiner','Win on the Bitcoin map.'],ach_nostr:['Nostrich','Win on the Nostr map.'],ach_champ:['Champion','Win a tournament.'],
+    ach_banana:['Banana split','Finish a game with the banana bomb.'],ach_maps:['Globetrotter','Win on 5 different maps.'],ach_btc:['Bitcoiner','Win on the Bitcoin map.'],ach_nostr:['Nostrich','Win on the Nostr map.'],ach_champ:['Champion','Win a tournament.'],ach_zap1:['Zapper','Zap a player during a game (21 sats or more).'],ach_zapd:['Zapped','Get zapped during a game (21 sats or more).'],ach_zap5:['Generous','Zap 5 different players during games.'],ach_fans:['Crowd favorite','Get zapped by 5 different people during games.'],
     ranking:'Leaderboard',rankLoading:'Looking for results…',rankEmpty:'No finished games yet.',rankNote:'Counts losses signed by the player who lost.',wl:(w,l)=>w+' W · '+l+' L',
     rmSent:'Rematch offered, waiting for an answer…',rmOffer:n=>n+' wants a rematch',rmAccept:'Accept rematch',rmJoining:'Joining the rematch…',rmNo:'The opponent did not answer.',
     postBtn:'Post on Nostr',postTitle:'Post on Nostr',postGo:'Post',postSigning:'Signing…',postRemote:'Approve the post in your signer…',postOk:'Posted!',postSee:'See the note',postFail:'Could not post.',postNeedLogin:'To post, create an account or log in with an extension or a remote signer (Online tab).',postReconnect:'Connect your remote signer again to be able to post.',postNote:n=>'It is posted as a public note on '+n+' relays.',
@@ -2556,8 +2556,9 @@ $('#rematch').addEventListener('click',offerRematch);
 const BADGE_PK=(qs.get('debug')&&qs.get('badgepk'))||'3f59eb6a7981adaac387de6ffe5add5f5691f9e39a829f41662cf9e009a537f0',BADGE_D='wormstr-',PAIR_DAY_MAX=3;
 const ACH=[['first','🥇',s=>[s.w,1]],['vet','🎮',s=>[s.n,10]],['w10','🏅',s=>[s.w,10]],['w50','👑',s=>[s.w,50]],['s3','🔥',s=>[s.best,3]],['s5','⚡',s=>[s.best,5]],
   ['riv','🎯',s=>[s.beat.size,5]],['rev','😤',s=>[s.rev,1]],['clean','✨',s=>[s.clean,1]],['clutch','💪',s=>[s.clutch,1]],['fast','⏱️',s=>[s.fast,1]],['banana','🍌',s=>[s.banana,1]],
-  ['maps','🗺️',s=>[s.maps.size,5]],['btc','🪙',s=>[s.maps.has('bitcoin')?1:0,1]],['nostr','🟣',s=>[s.maps.has('nostr')?1:0,1]],['champ','🏆',s=>[s.champ,1]]];
-function achStats(id){const s={n:0,w:0,cur:0,best:0,beat:new Set(),lostTo:new Set(),rev:0,clean:0,clutch:0,fast:0,banana:0,maps:new Set(),champ:0},pair=new Map();
+  ['maps','🗺️',s=>[s.maps.size,5]],['btc','🪙',s=>[s.maps.has('bitcoin')?1:0,1]],['nostr','🟣',s=>[s.maps.has('nostr')?1:0,1]],['champ','🏆',s=>[s.champ,1]],
+  ['zap1','💸',s=>[s.zOut.size,1]],['zapd','🎁',s=>[s.zIn.size,1]],['zap5','🫶',s=>[s.zOut.size,5]],['fans','🌟',s=>[s.zIn.size,5]]];
+function achStats(id){const s={zOut:new Set(ZAPL.filter(z=>z.from===id).map(z=>z.to)),zIn:new Set(ZAPL.filter(z=>z.to===id).map(z=>z.from)),n:0,w:0,cur:0,best:0,beat:new Set(),lostTo:new Set(),rev:0,clean:0,clutch:0,fast:0,banana:0,maps:new Set(),champ:0},pair=new Map();
   for(const{W,L,c,at}of rankData&&rankData.res||[]){if(W!==id&&L!==id)continue;
     if(L===id){s.n++;s.cur=0;s.lostTo.add(W);continue}
     // más de 3 victorias contra el mismo rival en un día (UTC) no cuentan para las insignias: frena el farmeo con cuentas propias
@@ -2568,6 +2569,25 @@ function achStats(id){const s={n:0,w:0,cur:0,best:0,beat:new Set(),lostTo:new Se
     if(!c.q&&c.lw==='banana')s.banana++;if(typeof c.map==='string'&&MAPS.some(m=>m.id===c.map))s.maps.add(c.map)}
   for(const T of TOURS.values())if(T.st!=='gone'&&bracket(T).champ===id)s.champ++;
   return s}
+// zaps hechos durante una partida (mismas reglas que bot/rules.mjs: zapList). Se calculan los tuyos, para ver el progreso;
+// los de los demás se ven cuando el bot entrega la insignia
+const ZAP_MIN=21;let ZAPL=[],zapLAt=0;
+function lnUrl(m){if(!m)return null;const a=typeof m.lud16==='string'?m.lud16.trim().toLowerCase():'',x=/^([a-z0-9._+-]+)@([a-z0-9.-]+\.[a-z]{2,})$/.exec(a);if(x)return'https://'+x[2]+'/.well-known/lnurlp/'+x[1];
+  if(typeof m.lud06==='string'){const s=m.lud06.trim().toLowerCase(),CH='qpzry9x8gf2tvdw0s3jn54khce6mua7l',i=s.lastIndexOf('1');if(i<1||s.length>2000)return null;let acc=0,bits=0;const out=[];
+    for(const c of s.slice(i+1,-6)){const k=CH.indexOf(c);if(k<0)return null;acc=(acc<<5)|k;bits+=5;if(bits>=8){bits-=8;out.push((acc>>bits)&255)}}try{const u=new TextDecoder().decode(new Uint8Array(out));return/^https:\/\//.test(u)?u:null}catch(e){}}return null}
+function zapList(receipts,res,lnKey){const pl=new Map();for(const{W,L,c}of res)if(typeof c.g==='string'){const p=pl.get(c.g)||new Set();p.add(W);p.add(L);pl.set(c.g,p)}
+  const seen=new Set(),out=[];for(const r of receipts){if(!r||r.kind!==9735)continue;const to=ctag(r,'p'),b11=ctag(r,'bolt11');if(!to||!b11||seen.has(b11))continue;
+    let zr;try{zr=JSON.parse(ctag(r,'description'))}catch(e){continue}if(!zr||zr.kind!==9734||!Array.isArray(zr.tags)||ctag(zr,'p')!==to||zr.pubkey===to)continue;
+    const g=ctag(zr,'g'),p=g&&pl.get(g);if(!p||!p.has(to))continue;const key=lnKey(to);if(!key||r.pubkey!==key)continue;
+    const sats=NT.nip57.getSatoshisAmountFromBolt11(b11),want=+ctag(zr,'amount');if(!(sats>=ZAP_MIN)||(want&&Math.round(want/1000)!==Math.round(sats)))continue;
+    try{if(!NT.verifyEvent(zr))continue}catch(e){continue}seen.add(b11);out.push({from:zr.pubkey,to,sats,g})}return out}
+async function loadMyZaps(me){if(!pool||!me||!rankData||now()-zapLAt<60)return;zapLAt=now();
+  try{const q=f=>pool.querySync(relays,f,{maxWait:5000}).catch(()=>[]),[a,b]=await Promise.all([q({kinds:[9735],'#p':[me],limit:500}),q({kinds:[9735],'#P':[me],limit:500})]);
+    const all=[...new Map([...a,...b].map(e=>[e.id,e])).values()],tos=[...new Set(all.map(r=>ctag(r,'p')).filter(p=>/^[0-9a-f]{64}$/.test(p||'')))].slice(0,60);if(!tos.length)return;
+    const meta=new Map();for(const e of await q({kinds:[0],authors:tos})){const o=meta.get(e.pubkey);if(!o||o.created_at<e.created_at)meta.set(e.pubkey,e)}
+    const keys=new Map();await Promise.all(tos.map(async p=>{const u=meta.has(p)&&lnUrl(parse(meta.get(p)));if(!u)return;
+      try{const j=await (await fetch(u,{signal:AbortSignal.timeout(6000)})).json();if(j&&j.allowsNostr&&/^[0-9a-f]{64}$/.test(j.nostrPubkey||''))keys.set(p,j.nostrPubkey)}catch(e){}}));
+    ZAPL=zapList(all,rankData.res,p=>keys.get(p))}catch(e){console.warn('zaps',e)}}
 // entregas del bot oficial (kind 8): jugador → insignia → id del evento de entrega
 const AWD=new Map();let awdAt=0,myPB=null;
 async function loadAwards(ids){if(!BADGE_PK||!pool||!ids.length)return;
@@ -2579,7 +2599,7 @@ async function loadAwards(ids){if(!BADGE_PK||!pool||!ids.length)return;
 async function loadMyPB(id){if(!BADGE_PK||!pool||!id)return;try{const evs=await pool.querySync(relays,{kinds:[30008],authors:[id],'#d':['profile_badges']},{maxWait:4000});
   myPB=evs.reduce((a,e)=>!a||e.created_at>a.created_at?e:a,null)||{tags:[],created_at:0,none:1}}catch(e){}}
 const achMemo=new Map();
-function achOf(id){if(!rankData)return[];const k=rankData.res.length+'|'+tourAt+'|'+awdAt;const m=achMemo.get(id);if(m&&m.k===k)return m.v;
+function achOf(id){if(!rankData)return[];const k=rankData.res.length+'|'+tourAt+'|'+awdAt+'|'+ZAPL.length;const m=achMemo.get(id);if(m&&m.k===k)return m.v;
   const s=achStats(id),aw=AWD.get(id),v=ACH.filter(a=>{const[x,n]=a[2](s);return x>=n||aw&&aw.has(a[0])}).map(a=>a[0]);achMemo.set(id,{k,v});return v}
 const achName=k=>tr('ach_'+k)[0],achImg=k=>'badges/mini/'+k+'.webp';
 function achRow(id){const got=achOf(id);return`<div class="rkAch">${got.length?ACH.filter(a=>got.includes(a[0])).map(a=>`<img src="${achImg(a[0])}" alt="" title="${esc(achName(a[0]))}" loading="lazy">`).join(''):''}<small>${esc(got.length?got.map(achName).join(' · '):tr('achNone'))}</small></div>`}
@@ -2620,7 +2640,7 @@ async function loadRank(){if(!pool||rankBusy)return;rankBusy=true;$('#rankList')
     for(const[id,o,k]of[[W,c.w,'w'],[L,c.l,'l']]){const r=st.get(id)||{w:0,l:0,name:'',animal:o.animal};r[k]++;if(o.name)r.name=String(o.name).slice(0,12);if(o.animal)r.animal=o.animal;st.set(id,r)}}
   const me=who&&who.id||myPk,list=[...st.entries()].sort((a,b)=>b[1].w-a[1].w||(b[1].w/(b[1].w+b[1].l))-(a[1].w/(a[1].w+a[1].l))).slice(0,25);
   rankData={list,me,games:gl,all:st,res};wantProf(list.map(([id])=>id));renderRank();rankBusy=false;loadClans();achCheck();
-  if(BADGE_PK){await Promise.all([loadAwards([...new Set([me,...list.map(([id])=>id)])]),myId()?loadMyPB(myId()):0]);renderRank();achCheck();if($('#achBox').open)renderAch()}}
+  await Promise.all([BADGE_PK?loadAwards([...new Set([me,...list.map(([id])=>id)])]):0,BADGE_PK&&myId()?loadMyPB(myId()):0,loadMyZaps(me)]);renderRank();achCheck();if($('#achBox').open)renderAch()}
 let rankData=null;
 /* ---------- torneos de eliminación directa (4 u 8 jugadores; la final puede ser al mejor de 3).
    El torneo lo publica el organizador (kind 30078, d=wormstr-tour:<id>): nombre, tamaño, configuración de partida, premio, estado, y al arrancar
