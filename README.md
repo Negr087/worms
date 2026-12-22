@@ -115,7 +115,7 @@ Q (or the weapon button) opens the menu. Every weapon shows its key: 1-9 and 0 p
 | Cluster acorn | Like the grenade, but splits into 5 fragments. |
 | Dynamite | Dropped at your feet; 4 s and a big blast. |
 | Slap | Melee hit that sends bugs flying. For 0.1 s the two bugs don't collide, so the attacker doesn't fly off too. |
-| Air strike | Pick a spot (arrow keys or tap the map) and 5 bombs fall. Not available in the Cave. |
+| Air strike | Pick a spot (arrow keys or tap the map) and 5 bombs fall. Not available on maps with a ceiling. |
 | Mine drop | One per game (more from crates). Pick a spot and a plane flies over dropping 5 mines. They bounce, and where they come to rest they become regular mines: if they end up near a bug they arm. Not available in the Cave. |
 | Teleport | Pick a free spot and appear there. |
 | Twig | Places a wooden beam where you aim. R (or ⟳) rotates it 15° before placing it; Shift+R turns it the other way. |
@@ -171,13 +171,17 @@ All audio is generated with Web Audio, except the soundboard phrases (see below)
 
 ## Maps
 
-Garden, Anthill (tunnels), Mountain, Cave (with a ceiling), Archipelago, Junkyard (cans and planks), Volcano (the water is lava), Moon (low gravity, no wind, and the void below), Pirate Cove (cliff with a pier, a stranded ship and a hidden cave), Kitchen (bread, cheese and cake to stand on, floating cutlery, and soup instead of water), Christmas (a snowy night with giant presents, floating candy canes, colored lights, little trees and snowmen, with Jingle Bells as its music), Bitcoin (giant ₿ coins, chained blocks and chart candles in the background), Nostr (floating notes, relay towers and ostriches, all purple) or random.
+Every map is a theme plus a seed. The theme sets the ground, the objects, the background and the water; the seed sets the terrain, so the same theme looks different every time.
+
+**Themes:** Garden (trees, ruins, a shooting stand, a log pile, ponds), Desert (many tunnels, cactus, ruins), Mountain (pines, cabin, frozen ponds), Cave (always with a ceiling; crystals and mine props), Archipelago, Junkyard (car wrecks, tires, drums, steel beams), Volcano (broken black basalt with glowing cracks, and the water is lava), Moon (low gravity, no wind, a lunar rover, and the void below), Pirate Cove (sandy beaches, lighthouse, stranded ship, cannon, a beached rowboat), Kitchen (cake ground with frosting, a giant coffee cup, mug, cupcakes, cheese, cutlery stuck in the cake, and soup instead of water), Christmas (decorated trees, presents, gingerbread house, candy canes, snowman, a sleigh, with Jingle Bells as its music), Bitcoin (₿ coins, gold bars, mining rigs, rocket, chained blocks, gold veins in the rock and a distant citadel), Nostr (relay towers, ostriches, lightning bolts, floating notes, all purple) or random. Each theme has three moods (for example day, dusk and night) that the seed picks.
+
+**Shapes:** island, twin islands, valley, peaks, floating islands, archipelago, continent, cavern, arch, cliff, pillars and stacked floors. The seed picks one, or you choose it in the menu. The seed is shown there too: type it to play the same map again.
 
 **Size:** Normal (2000×1000) or Large (3000×1300, more room for 3-4 teams or many bugs). It is chosen when setting up the game, online too. Image maps are always Normal.
 
 **My maps:** an image map can be saved with a name ("Save to My maps" in the map editor) and shows up as one more map in the list. It is always kept on the device; when logged in with Nostr it is also published to your relays as a NIP-78 event (kind 30078, `d=wormstr-map:<id>`, tag `t=wormstr-map`, the mask in `content`), so it appears on any phone or browser where you log in with the same identity. Deleting it publishes the same event with empty content. Up to 20 maps.
 
-Everything is drawn with code, with no image files: soft noise and wavy layers in the ground, light from the upper left that rounds the edges, shading under the grass, and embedded details for each map (lava veins, craters, coins, sprinkles…). Above the buttons there is a **preview** of the chosen map: it is exactly the terrain you will get (the game uses that same seed), and 🎲 makes another one. You can also upload an image, in local and online mode. A preview opens where you pick what is ground (dark, light or non-transparent areas) and move a slider to set the cut-off; brown is ground and light blue is air. "Adjust" lets you change it again later.
+Everything is drawn with code, with no image files: the ground is painted once per map by a shader (with a simpler canvas version as a fallback), objects and backgrounds are drawn on canvas, and the water is an animated shader that follows the wind. Above the buttons there is a **preview** of the chosen map: it is exactly the terrain you will get (the game uses that same seed), and 🎲 makes another one. You can also upload an image, in local and online mode. A preview opens where you pick what is ground (dark, light or non-transparent areas) and move a slider to set the cut-off; brown is ground and light blue is air. "Adjust" lets you change it again later.
 
 ## Performance
 
@@ -193,7 +197,7 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 
 | Kind | `t` | Who | What it carries |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 20), name, bug, bugs per team, health (`hp`), map, size (`sz`: 0 normal, 1 large), turn seconds (`tt`), sudden death turn (`sd`, 0 = never), players (`np`), joined so far (`k`, `pl`) |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 21), name, bug, bugs per team, health (`hp`), map, size (`sz`: 0 normal, 1 large), turn seconds (`tt`), sudden death turn (`sd`, 0 = never), players (`np`), joined so far (`k`, `pl`) |
 | 7171 + tag `t=wormstr-open` | `close` | host | removes the game from the lobby |
 | 7171 | `join` | guest | name, bug, `names` (their bug names), optional `proof` (also sent in `open`) |
 | 7171 | `start` | host | `cfg`: seed, map, players with pubkey, who goes first, `btc` (Bitcoin mode, 1 or 0); with an image map, `img` (the mask at half size, as air/ground runs in base64) |

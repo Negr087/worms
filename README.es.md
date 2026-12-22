@@ -115,7 +115,7 @@ Q (o el botón del arma) abre el menú. Cada arma muestra su tecla: 1-9 y 0 elig
 | Bellota racimo | Como la granada, pero se parte en 5 fragmentos. |
 | Dinamita | Se suelta a los pies; 4 s y explosión grande. |
 | Cachetazo | Golpe cuerpo a cuerpo que tira lejos. Durante 0,1 s los dos bichos no chocan, así el que pega no sale volando. |
-| Bombardeo | Elegís un punto (flechas o tocando el mapa) y caen 5 bombas. No anda en la Cueva. |
+| Bombardeo | Elegís un punto (flechas o tocando el mapa) y caen 5 bombas. No anda en los mapas con techo. |
 | Lluvia de minas | Una por partida (más en cajas). Elegís un punto y pasa un avión que suelta 5 minas. Rebotan, y donde quedan quietas pasan a ser minas comunes: si quedan cerca de un bicho se activan. No anda en la Cueva. |
 | Teletransporte | Elegís un lugar libre y aparecés ahí. |
 | Ramita | Pone una viga de madera donde apuntás. R (o ⟳) la gira 15° antes de ponerla; Shift+R para el otro lado. |
@@ -171,13 +171,17 @@ Todo el audio se genera con Web Audio, salvo las frases de la botonera (ver abaj
 
 ## Mapas
 
-Huerta, Hormiguero (túneles), Montaña, Cueva (con techo), Archipiélago, Basural (latas y tablones), Volcán (el agua es lava), Luna (poca gravedad, sin viento y abajo el vacío), Puerto pirata (acantilado con muelle, un barco encallado y una cueva escondida), Cocina (pan, queso y torta para pararse, cubiertos flotando y sopa en vez de agua), Navidad (noche nevada con regalos gigantes, bastones de caramelo flotando, luces de colores, arbolitos y muñecos de nieve, con Jingle Bells de música), Bitcoin (monedas gigantes con ₿, bloques encadenados y velas de gráfico de fondo), Nostr (notas flotantes, torres de relay y avestruces, todo violeta) o al azar.
+Cada mapa es un tema más una semilla. El tema define el suelo, los objetos, el fondo y el agua; la semilla define el terreno, así que el mismo tema sale distinto cada vez.
+
+**Temas:** Huerta (árboles, ruinas, puesto de tiro, pila de troncos, lagunas), Desierto (muchos túneles, cactus, ruinas), Montaña (pinos, cabaña, lagunas congeladas), Cueva (siempre con techo; cristales y cosas de mina), Archipiélago, Basural (autos, gomas, tambores, vigas de acero), Volcán (basalto negro roto con grietas encendidas, y el agua es lava), Luna (poca gravedad, sin viento, un vehículo lunar y abajo el vacío), Puerto pirata (playas de arena, faro, barco encallado, cañón, un bote varado), Cocina (suelo de torta con glaseado, una taza gigante de café, taza, cupcakes, queso, cubiertos clavados en la torta y sopa en vez de agua), Navidad (árboles decorados, regalos, casita de jengibre, bastones de caramelo, muñeco de nieve, un trineo, con Jingle Bells de música), Bitcoin (monedas con ₿, lingotes, equipos de minería, cohete, bloques encadenados, vetas de oro en la roca y una ciudadela a lo lejos), Nostr (torres de relay, avestruces, rayos, notas flotando, todo violeta) o al azar. Cada tema tiene tres climas (por ejemplo día, atardecer y noche) que elige la semilla.
+
+**Formas:** isla, islas gemelas, valle, picos, islas flotantes, archipiélago, continente, caverna, arco, acantilado, pilares y pisos. La elige la semilla, o la elegís vos en el menú. Ahí también se ve la semilla: escribila para volver a jugar el mismo mapa.
 
 **Tamaño:** Normal (2000×1000) o Grande (3000×1300, más lugar para 3-4 equipos o muchos bichos). Se elige al armar la partida, también online. Los mapas de imagen siempre son Normal.
 
 **Mis mapas:** un mapa de imagen se puede guardar con nombre ("Guardar en Mis mapas" en el editor) y aparece como un mapa más en la lista. Siempre queda en el dispositivo; si entraste con Nostr, también se publica en tus relays como evento NIP-78 (kind 30078, `d=wormstr-map:<id>`, tag `t=wormstr-map`, la máscara en `content`), así aparece en cualquier celu o navegador donde entres con la misma identidad. Borrarlo publica el mismo evento vacío. Hasta 20 mapas.
 
-Todo se dibuja con código, sin archivos de imagen: ruido suave y capas onduladas en la tierra, luz desde arriba a la izquierda que redondea los bordes, sombra bajo el pasto y detalles incrustados de cada mapa (vetas de lava, cráteres, monedas, granas…). Arriba de los botones hay una **vista previa** del mapa elegido: es exactamente el terreno que va a tocar (la partida usa esa misma semilla), y 🎲 genera otro. También podés subir una imagen, en el modo local y online. Se abre una vista previa donde elegís qué es tierra (lo oscuro, lo claro o lo no transparente) y movés una barra para decidir dónde corta; marrón es tierra y celeste es aire. Después se puede volver a ajustar con "Ajustar".
+Todo se dibuja con código, sin archivos de imagen: la tierra la pinta un shader una vez por mapa (con una versión más simple en canvas por si falla), los objetos y los fondos se dibujan en canvas, y el agua es un shader animado que sigue al viento. Arriba de los botones hay una **vista previa** del mapa elegido: es exactamente el terreno que va a tocar (la partida usa esa misma semilla), y 🎲 genera otro. También podés subir una imagen, en el modo local y online. Se abre una vista previa donde elegís qué es tierra (lo oscuro, lo claro o lo no transparente) y movés una barra para decidir dónde corta; marrón es tierra y celeste es aire. Después se puede volver a ajustar con "Ajustar".
 
 ## Rendimiento
 
@@ -193,7 +197,7 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 
 | Kind | `t` | Quién | Qué lleva |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 20), nombre, bicho, bichos por equipo, energía (`hp`), mapa, tamaño (`sz`: 0 normal, 1 grande), segundos de turno (`tt`), turno de muerte súbita (`sd`, 0 = nunca), jugadores (`np`), cuántos entraron (`k`, `pl`) |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 21), nombre, bicho, bichos por equipo, energía (`hp`), mapa, tamaño (`sz`: 0 normal, 1 grande), segundos de turno (`tt`), turno de muerte súbita (`sd`, 0 = nunca), jugadores (`np`), cuántos entraron (`k`, `pl`) |
 | 7171 + tag `t=wormstr-open` | `close` | host | saca la partida del lobby |
 | 7171 | `join` | invitado | nombre, bicho, `names` (nombres de sus bichos), `proof` opcional (también va en `open`) |
 | 7171 | `start` | host | `cfg`: seed, mapa, jugadores con pubkey, quién arranca, `btc` (modo Bitcoin, 1 o 0); con mapa de imagen, `img` (la máscara reducida a la mitad, en tramos aire/tierra y base64) |
