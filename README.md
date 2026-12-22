@@ -116,7 +116,7 @@ Q (or the weapon button) opens the menu. Every weapon shows its key: 1-9 and 0 p
 | Dynamite | Dropped at your feet; 4 s and a big blast. |
 | Slap | Melee hit that sends bugs flying. For 0.1 s the two bugs don't collide, so the attacker doesn't fly off too. |
 | Air strike | Pick a spot (arrow keys or tap the map) and 5 bombs fall. Not available on maps with a ceiling. |
-| Mine drop | One per game (more from crates). Pick a spot and a plane flies over dropping 5 mines. They bounce, and where they come to rest they become regular mines: if they end up near a bug they arm. Not available in the Cave. |
+| Mine drop | One per game (more from crates). Pick a spot and a plane flies over dropping 5 mines. They bounce, and where they come to rest they become regular mines: if they end up near a bug they arm. Not available on maps with a roof. |
 | Teleport | Pick a free spot and appear there. |
 | Twig | Places a wooden beam where you aim. R (or ⟳) rotates it 15° before placing it; Shift+R turns it the other way. |
 | Molotov | Charged and thrown; it breaks on impact (radius 20, up to 12 damage) and spills flames that fall, stay on the ground for about 5 s and take 4 health every half second from any bug standing on them (yours too). Each burn makes the bug hop away from the fire, so near an edge you can knock it into the water. You get 1 per game and it also comes in crates. |

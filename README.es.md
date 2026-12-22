@@ -116,7 +116,7 @@ Q (o el botón del arma) abre el menú. Cada arma muestra su tecla: 1-9 y 0 elig
 | Dinamita | Se suelta a los pies; 4 s y explosión grande. |
 | Cachetazo | Golpe cuerpo a cuerpo que tira lejos. Durante 0,1 s los dos bichos no chocan, así el que pega no sale volando. |
 | Bombardeo | Elegís un punto (flechas o tocando el mapa) y caen 5 bombas. No anda en los mapas con techo. |
-| Lluvia de minas | Una por partida (más en cajas). Elegís un punto y pasa un avión que suelta 5 minas. Rebotan, y donde quedan quietas pasan a ser minas comunes: si quedan cerca de un bicho se activan. No anda en la Cueva. |
+| Lluvia de minas | Una por partida (más en cajas). Elegís un punto y pasa un avión que suelta 5 minas. Rebotan, y donde quedan quietas pasan a ser minas comunes: si quedan cerca de un bicho se activan. No anda en los mapas con techo. |
 | Teletransporte | Elegís un lugar libre y aparecés ahí. |
 | Ramita | Pone una viga de madera donde apuntás. R (o ⟳) la gira 15° antes de ponerla; Shift+R para el otro lado. |
 | Molotov | Se carga y se tira; se rompe al tocar algo (radio 20, hasta 12 de daño) y desparrama llamas que caen, se quedan en el piso unos 5 s y le sacan 4 de energía cada medio segundo a cualquier bicho que esté encima (también al tuyo). Cada quemada hace saltar al bicho para el lado contrario al fuego, así que al borde lo podés tirar al agua. Hay 1 por partida y sale en cajas. |
