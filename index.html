@@ -312,7 +312,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <details><summary>Relays</summary><textarea id="relays" spellcheck="false"></textarea><button id="saveRelays" class="mini" data-i18n="saveRelays">Guardar y reconectar</button></details>
       <p id="netStatus" class="foot"></p>
     </div>
-    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.26</p>
+    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.27</p>
   </div>
 </div>
 
@@ -684,7 +684,7 @@ localize();
 let soft=/[?&]soft=1/.test(location.search);
 try{const c=document.createElement('canvas'),gl=c.getContext('webgl')||c.getContext('experimental-webgl');
   if(gl){const e=gl.getExtension('WEBGL_debug_renderer_info');const s=String(e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER));if(/swiftshader|llvmpipe|softpipe|software|basic render/i.test(s))soft=true;const l=gl.getExtension('WEBGL_lose_context');l&&l.loseContext()}}catch(e){}
-const DPR=devicePixelRatio||1,PRMAX=Math.min(DPR,soft?1:1.5),PRMIN=soft?.45:.6;
+const DPR=devicePixelRatio||1,PRMAX=Math.min(DPR,soft?1:1.3),PRMIN=soft?.45:.6;
 let pr=soft?Math.min(PRMAX,.75):PRMAX,ftAvg=1/60,adaptT=0,goodT=0;
 
 /* ---------- motor ---------- */
@@ -737,7 +737,7 @@ for(let i=0;i<9;i++){const g=new THREE.Mesh(new THREE.PlaneGeometry(330,142),new
 // La máscara y el canvas grande son la verdad; en pantalla se ve partido en tiles de 500×500
 // para que una explosión solo vuelva a subir a la GPU el pedazo que tocó.
 // QS: cuántos píxeles de dibujo por píxel de máscara
-const QS=soft?1:matchMedia('(pointer:coarse)').matches?1.5:2;
+const QS=soft?1:matchMedia('(pointer:coarse)').matches?1.25:1.6;
 const tc=document.createElement('canvas');tc.width=W*QS;tc.height=H*QS;const tx=tc.getContext('2d');tx.scale(QS,QS);
 const tmpC=document.createElement('canvas'),ponerImg=(g,im)=>{tmpC.width=im.width;tmpC.height=im.height;tmpC.getContext('2d').putImageData(im,0,0);g.drawImage(tmpC,0,0);tmpC.width=1};
 let mask=new Uint8Array(W*H);
@@ -1843,9 +1843,9 @@ const choice=['lombriz','hormiga','abeja','mantis'],aiOf=[0,0,1,1];let nTeams=2,
 function updAlly(){const n=[rival,...[2,3].filter(i=>i<nTeams).map(i=>aiOf[i])].filter(Boolean).length;$('#allyRow').hidden=n<2}
 const keys={l:0,r:0,u:0,d:0,f:0};const pan={x:0,y:0};let camX=W/2,camY=H/2;
 const arrow=new THREE.Mesh(new THREE.ConeGeometry(5,11,4),new THREE.MeshBasicMaterial({color:0xffffff}));arrow.rotation.x=Math.PI;scene.add(arrow);
-const ret=new THREE.Mesh(new THREE.RingGeometry(4,6.5,20),new THREE.MeshBasicMaterial({color:0xff3b30,depthTest:false}));ret.renderOrder=9;scene.add(ret);
-const ropeLine=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0xe8c27a,depthTest:false}));ropeLine.renderOrder=9;ropeLine.frustumCulled=false;ropeLine.visible=false;scene.add(ropeLine);
-const ropeMark=new THREE.Mesh(new THREE.RingGeometry(3.5,6,16),new THREE.MeshBasicMaterial({color:0x7dff7a,depthTest:false}));ropeMark.renderOrder=9;ropeMark.visible=false;scene.add(ropeMark);
+const ret=new THREE.Mesh(new THREE.RingGeometry(4,6.5,20),new THREE.MeshBasicMaterial({color:0xff3b30,depthTest:false,transparent:true}));ret.renderOrder=9;scene.add(ret);
+const ropeLine=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0xe8c27a,depthTest:false,transparent:true}));ropeLine.renderOrder=9;ropeLine.frustumCulled=false;ropeLine.visible=false;scene.add(ropeLine);
+const ropeMark=new THREE.Mesh(new THREE.RingGeometry(3.5,6,16),new THREE.MeshBasicMaterial({color:0x7dff7a,depthTest:false,transparent:true}));ropeMark.renderOrder=9;ropeMark.visible=false;scene.add(ropeMark);
 const aimDots=[];{const g=new THREE.CircleGeometry(1.9,10),m=new THREE.MeshBasicMaterial({color:0xffffff,depthTest:false,transparent:true,opacity:.85});for(let i=0;i<9;i++){const d=new THREE.Mesh(g,m);d.renderOrder=9;scene.add(d);aimDots.push(d)}}
 const trajDots=[];{const g=new THREE.CircleGeometry(1.7,8),m=new THREE.MeshBasicMaterial({color:0xffffff,depthTest:false,transparent:true,opacity:.7});for(let i=0;i<48;i++){const d=new THREE.Mesh(g,m);d.renderOrder=9;d.visible=false;scene.add(d);trajDots.push(d)}}
 const landMark=new THREE.Mesh(new THREE.RingGeometry(5,8,20),new THREE.MeshBasicMaterial({color:0xffd23f,depthTest:false,transparent:true,opacity:.9}));landMark.renderOrder=9;landMark.visible=false;scene.add(landMark);
@@ -1873,7 +1873,7 @@ function zapBolt(x,y){const top=screenToWorld(innerWidth/2,0).y-30,g=new THREE.G
   scene.add(g);bolts.push({g,t:0});const f=$('#flash');if(f){f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}shake=Math.max(shake,5)}
 function updBolts(dt){for(let i=bolts.length-1;i>=0;i--){const b=bolts[i];b.t+=dt;const on=b.t<.55&&Math.sin(b.t*60)>-.3,a=Math.max(0,1-b.t/.55);
     b.g.children.forEach((m,j)=>{m.visible=on;m.material.opacity=(j%2?1:.45)*a});if(b.t>.55){scene.remove(b.g);b.g.children.forEach(m=>m.material.dispose());bolts.splice(i,1)}}}
-const tmark=new THREE.Mesh(new THREE.RingGeometry(9,13,24),new THREE.MeshBasicMaterial({color:0x7dff7a,depthTest:false}));tmark.renderOrder=9;scene.add(tmark);
+const tmark=new THREE.Mesh(new THREE.RingGeometry(9,13,24),new THREE.MeshBasicMaterial({color:0x7dff7a,depthTest:false,transparent:true}));tmark.renderOrder=9;scene.add(tmark);
 const beamG=new THREE.Mesh(new THREE.PlaneGeometry(90,10),new THREE.MeshBasicMaterial({color:0xb07a42,transparent:true,opacity:.55,depthTest:false}));beamG.renderOrder=8;scene.add(beamG);
 const gunGeo=new THREE.CylinderGeometry(1.6,1.9,15,10),gunMat=LIT({color:0x3d4a52});
 let replaying=false;
