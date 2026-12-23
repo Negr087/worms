@@ -94,6 +94,13 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .wind{display:flex;align-items:center;gap:6px;background:rgba(36,21,13,.8);border-radius:10px;padding:4px 8px;font-size:12px}
 .wbar{position:relative;width:80px;height:8px;background:#0006;border-radius:4px}.wbar::after{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:#fff9}
 #wfill{position:absolute;top:0;bottom:0;background:#9fe0ff;border-radius:4px}
+#misHud{font:800 11px Nunito,sans-serif;background:rgba(36,21,13,.8);border-radius:8px;padding:2px 8px;color:#ffe066;margin-top:3px}
+.camp{background:var(--earth);border-radius:14px;padding:10px 12px;margin-bottom:10px}.camp.lock{opacity:.55}
+.camp h3{margin:0 0 2px;font:400 20px 'Lilita One',sans-serif;display:flex;align-items:center;gap:8px}.camp h3 small{margin-left:auto;font:800 12px Nunito,sans-serif;color:#ffd23f}
+.camp>p{margin:0 0 8px;font-size:13px;color:var(--muted)}.mlist{display:grid;gap:6px}
+.mis{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:2px 10px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.22);min-height:44px}
+.mis b{font:400 16px 'Lilita One',sans-serif}.mis small{grid-column:1;color:var(--muted);font-size:12px}.mis span{grid-row:1/3;grid-column:2;color:#ffd23f;font-size:15px;letter-spacing:1px}
+.mis:disabled{cursor:default}.mis:not(:disabled):hover{background:rgba(0,0,0,.35)}
 #btcT{font:800 11px Nunito,sans-serif;background:rgba(36,21,13,.8);border-radius:8px;padding:2px 8px;color:#ffd23f}#btcT .up{color:#7dff7a}#btcT .dn{color:#ff7a6a}
 #evFlash{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:9}#evFlash.on{animation:fl 1.1s ease-out}
 #water{font-size:11px;color:#9fe0ff;background:rgba(36,21,13,.8);border-radius:8px;padding:2px 8px}
@@ -141,8 +148,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 #hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(36,21,13,.75);padding:6px 14px;border-radius:10px;font-size:13px;line-height:1.45;text-align:center;width:max-content;max-width:min(760px,calc(100vw - 240px))}
 @media (pointer:coarse){#pad{display:flex}#hint{display:none}#powerWrap{bottom:calc(150px + env(safe-area-inset-bottom))}}
 @media (max-width:420px){#pad button{width:50px;height:50px;border-radius:15px}#pad .fire{width:70px;height:70px}.wind span{display:none}.wbar{width:60px}.right .row2{gap:4px}.right .row2 .pill.q{padding:5px 8px}}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--earth);padding:5px;border-radius:14px;margin-bottom:14px}
-.tabs button{padding:10px;border-radius:10px;background:none;font:400 18px 'Lilita One',sans-serif;color:var(--muted);min-height:44px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--earth);padding:5px;border-radius:14px;margin-bottom:14px}
+.tabs button{padding:10px 4px;border-radius:10px;background:none;font:400 clamp(14px,4vw,18px)/1.1 'Lilita One',sans-serif;color:var(--muted);min-height:44px}
 .tabs .on{background:var(--org);color:#2a1606}
 .pane[hidden]{display:none}
 .idbox{display:flex;align-items:center;gap:10px;background:var(--earth);border-radius:14px;padding:10px;margin-bottom:12px}
@@ -230,6 +237,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <div id="timer">45</div>
       <div class="wind"><span data-i18n="wind">Viento</span><div class="wbar"><i id="wfill"></i></div></div>
       <div id="btcT" hidden></div>
+      <div id="misHud" hidden></div>
       <div id="water" hidden data-i18n="water">Muerte súbita: sube el agua</div>
     </div>
     <div class="right">
@@ -258,7 +266,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
     <div class="head"><div class="brand"><img src="icons/logo-256.png" alt="" width="92" height="92"><h1>Wormstr</h1></div><div style="display:flex;gap:8px;align-items:center"><button id="setBtn2" class="mini" data-i18n-aria="setTitle" aria-label="Configuración" style="font-size:18px;padding:6px 10px">⚙️</button><div class="seg" id="lang" role="group" aria-label="Idioma / Language"><button data-lang="es">ES</button><button data-lang="en">EN</button></div></div></div>
     <p class="sub" data-i18n="sub">Artillería por turnos entre bichos. Jugá en el mismo celu, contra la compu o desafiá a alguien por Nostr.</p>
     <p id="gpuWarn" class="warn" hidden data-i18n="gpuWarn">Tu navegador está dibujando sin la placa de video, así que el juego puede ir lento. En Chrome: Configuración → Sistema → activá «Usar aceleración de gráficos cuando esté disponible» y reiniciá el navegador. Mientras tanto bajamos la calidad solos.</p>
-    <div class="tabs" role="tablist"><button id="tabL" class="on" role="tab" data-i18n="tabLocal">Mismo celu</button><button id="tabO" role="tab">Online · Nostr</button></div>
+    <div class="tabs" role="tablist"><button id="tabL" class="on" role="tab" data-i18n="tabLocal">Mismo celu</button><button id="tabO" role="tab">Online · Nostr</button><button id="tabC" role="tab" data-i18n="tabCamp">Campañas</button></div>
     <div id="paneL" class="pane">
       <div class="players">
         <section class="pl" style="--tc:#ff5a4e"><label><span data-i18n="p1">Jugador 1</span><input id="n0" value="" maxlength="12" data-i18n-ph="meName" placeholder="Yo"></label><div class="pick" id="pick0"></div><details class="bn" data-b="L0"><summary data-i18n="bugNames">Nombres de los bichos</summary><div class="bnl"></div></details></section>
@@ -312,7 +320,13 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <details><summary>Relays</summary><textarea id="relays" spellcheck="false"></textarea><button id="saveRelays" class="mini" data-i18n="saveRelays">Guardar y reconectar</button></details>
       <p id="netStatus" class="foot"></p>
     </div>
-    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.27</p>
+    <div id="paneC" class="pane" hidden>
+      <p class="sub" data-i18n="campSub">Misiones contra la compu, en orden. Jugás con el bicho y el nombre del Jugador 1 de «Mismo celu».</p>
+      <div id="campList"></div>
+      <div class="btns" style="margin-top:12px"><button id="campSave" class="mini" data-i18n="campSave">☁️ Guardar progreso en Nostr</button></div>
+      <small id="campStat" style="display:block;color:var(--muted);margin-top:6px"></small>
+    </div>
+    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.28</p>
   </div>
 </div>
 
@@ -428,6 +442,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
     <h2 id="winTxt"></h2>
     <p id="winSub" class="sub"></p>
     <button id="again" class="big" data-i18n="again">Revancha</button>
+    <button id="misNext" class="big" hidden data-i18n="misNext">Siguiente misión ▶</button>
     <button id="rematch" class="big" hidden data-i18n="again">Revancha</button>
     <p id="rematchTxt" class="sub" hidden></p>
     <button id="postRes" class="ghost" data-i18n="postBtn">Publicar en Nostr</button>
@@ -446,7 +461,15 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
 // dentro de la app Android (Capacitor) algunos avisos cambian: ahí no se recarga, se actualiza la app
 const IN_APP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const LANGS={
-  es:{wind:'Viento',water:'Muerte súbita: sube el agua',menu:'Menú',left:'Izquierda',right:'Derecha',aimUp:'Apuntar arriba',aimDown:'Apuntar abajo',jump:'Saltar',flip:'Mortal',fire:'Fuego',
+  es:{tabCamp:'Campañas',campSub:'Misiones contra la compu, en orden. Jugás con el bicho y el nombre del Jugador 1 de «Mismo celu».',campSave:'☁️ Guardar progreso en Nostr',
+    campSaved:'Progreso guardado en tus relays.',campLocal:'Entrá con Nostr (pestaña Online) para guardar el progreso en tus relays. Mientras tanto queda en este dispositivo.',campSaving:'Guardando…',campFail:'No se pudo guardar en los relays; el progreso sigue en este dispositivo.',
+    campLock:'Se desbloquea al terminar la campaña anterior',misNext:'Siguiente misión ▶',misRetry:'Reintentar',misBack:'Volver a las campañas',misWin:'¡Misión cumplida!',misLose:'Misión fallida',
+    misDummy:'Muñeco',misTargets:'Blancos',misFlagOk:'¡Bandera! 🚩',misOut:'Se terminaron los turnos',misDead:'Te quedaste sin bichos',misSurv:'¡Aguantaste!',
+    misTurns:(a,b)=>'Turnos: '+a+' (meta '+b+')',misNoLoss:'sin perder bichos',misStars:'Estrellas: ganar · llegar a la meta de turnos · no perder ningún bicho',
+    misO_bandera:n=>'Llevá un bicho a la bandera 🚩 en '+n+' turnos',misO_blanco:(k,n)=>'Rompé los '+k+' muñecos 🎯 en '+n+' turnos',misO_cajas:(k,n)=>'Juntá '+k+' cajas 📦 en '+n+' turnos',
+    misO_sobrevivir:n=>'Aguantá '+n+' turnos sin quedarte sin bichos',misO_kill:()=>'Vencé a todos los bichos de la compu',misO_jefe:b=>'Derrotá a '+b,
+    misH_bandera:(t,n)=>'🚩 Turno '+t+'/'+n,misH_blanco:(k,n,t,m)=>'🎯 '+k+'/'+n+' · turno '+t+'/'+m,misH_cajas:(k,n,t,m)=>'📦 '+k+'/'+n+' · turno '+t+'/'+m,misH_sobrevivir:(t,n)=>'⏳ '+t+'/'+n,
+    wind:'Viento',water:'Muerte súbita: sube el agua',menu:'Menú',left:'Izquierda',right:'Derecha',aimUp:'Apuntar arriba',aimDown:'Apuntar abajo',jump:'Saltar',flip:'Mortal',fire:'Fuego',
     hint:'← → / A D caminar · ↑ ↓ / W S apuntar · Espacio disparar · Enter saltar (2 veces: mortal) · Q armas (o su tecla) · Tab cambiar bicho · R girar ramita · Mouse: apuntá y clic (mantené para cargar) · clic derecho y arrastrá para mirar',
     sub:'Artillería por turnos entre bichos. Jugá en el mismo celu, contra la compu o desafiá a alguien por Nostr.',
     gpuWarn:'Tu navegador está dibujando sin la placa de video, así que el juego puede ir lento. En Chrome o Brave: Configuración → Sistema → activá «Usar aceleración de gráficos cuando esté disponible» y reiniciá el navegador. Si ya está activado, puede faltar el driver de video. Mientras tanto bajamos la calidad solos.',
@@ -504,7 +527,15 @@ const LANGS={
     names:{lombriz:['Lumbri','Fideo','Rosita','Gusi','Tallarín'],hormiga:['Hormi','Pica','Zara','Obrera','Migaja'],caracol:['Baboso','Turbo','Caraco','Tito','Babas'],escarabajo:['Tanque','Cuerno','Escara','Rino','Bicho'],avestruz:['Zapito','Plumas','Nostri','Patas','Relé'],vaquita:['Lunar','Mariquita','Puntos','Roja','Cata'],abeja:['Zumbi','Miel','Reina','Panal','Rayas'],mosca:['Mosco','Zum','Ojazos','Pegote','Molesta'],mosquito:['Pica','Zancudo','Chupi','Nocturno','Ronchas'],saltamontes:['Salti','Brinco','Resorte','Grillo','Pasto'],mantis:['Rezo','Guadaña','Mantita','Zen','Garfio'],arana:['Telita','Patas','Ocho','Tejedora','Peluda'],escorpion:['Cola','Pinza','Escorpi','Arena','Veneno'],oruga:['Gordi','Capullo','Hojita','Verdi','Lenta'],mariposa:['Alas','Monarca','Polen','Brisa','Vuela']},
     weap:{bazooka:'Bazuca',granada:'Granada',escopeta:'Escopeta',racimo:'Bellota racimo',dinamita:'Dinamita',cachetazo:'Cachetazo',bombardeo:'Bombardeo',tele:'Teletransporte',misil:'Cohete teledirigido',minas:'Lluvia de minas',kamikaze:'Kamikaze',ametralladora:'Ametralladora',paracaidas:'Paracaídas',congelar:'Congelar',cuerda:'Pasar (saltar la cuerda)',ramita:'Ramita',naranja:'Naranja',banana:'Banana',molotov:'Molotov',tejon:'Tejón volador',jetpack:'Jetpack',soga:'Soga',tunel:'Túnel',enjambre:'Enjambre',caparazon:'Caparazón',embestida:'Embestida',zap:'Zap',lunares:'Lunares',aguijon:'Aguijón',moscas:'Moscas',picadura:'Picadura',patada:'Patada',guadana:'Guadaña',telarana:'Telaraña',pinzas:'Pinzas',capullo:'Capullo',vuelo:'Vuelo'},
     maps:{huerta:'Huerta',desierto:'Desierto',nieve:'Montaña',cueva:'Cueva',islas:'Archipiélago',basural:'Basural',volcan:'Volcán',luna:'Luna',puerto:'Puerto pirata',cocina:'Cocina',navidad:'Navidad',bitcoin:'Bitcoin',nostr:'Nostr'}},
-  en:{wind:'Wind',water:'Sudden death: the water is rising',menu:'Menu',left:'Left',right:'Right',aimUp:'Aim up',aimDown:'Aim down',jump:'Jump',flip:'Flip',fire:'Fire',
+  en:{tabCamp:'Campaigns',campSub:'Missions against the computer, in order. You play with Player 1\'s bug and name from «Same device».',campSave:'☁️ Save progress to Nostr',
+    campSaved:'Progress saved to your relays.',campLocal:'Log in with Nostr (Online tab) to save your progress to your relays. Meanwhile it stays on this device.',campSaving:'Saving…',campFail:'Could not save to the relays; your progress is still on this device.',
+    campLock:'Unlocks when you finish the previous campaign',misNext:'Next mission ▶',misRetry:'Retry',misBack:'Back to campaigns',misWin:'Mission complete!',misLose:'Mission failed',
+    misDummy:'Dummy',misTargets:'Targets',misFlagOk:'Flag! 🚩',misOut:'Out of turns',misDead:'You ran out of bugs',misSurv:'You made it!',
+    misTurns:(a,b)=>'Turns: '+a+' (goal '+b+')',misNoLoss:'no bugs lost',misStars:'Stars: win · meet the turn goal · lose no bugs',
+    misO_bandera:n=>'Get a bug to the flag 🚩 within '+n+' turns',misO_blanco:(k,n)=>'Break all '+k+' dummies 🎯 within '+n+' turns',misO_cajas:(k,n)=>'Collect '+k+' crates 📦 within '+n+' turns',
+    misO_sobrevivir:n=>'Survive '+n+' turns without running out of bugs',misO_kill:()=>'Defeat every computer bug',misO_jefe:b=>'Defeat '+b,
+    misH_bandera:(t,n)=>'🚩 Turn '+t+'/'+n,misH_blanco:(k,n,t,m)=>'🎯 '+k+'/'+n+' · turn '+t+'/'+m,misH_cajas:(k,n,t,m)=>'📦 '+k+'/'+n+' · turn '+t+'/'+m,misH_sobrevivir:(t,n)=>'⏳ '+t+'/'+n,
+    wind:'Wind',water:'Sudden death: the water is rising',menu:'Menu',left:'Left',right:'Right',aimUp:'Aim up',aimDown:'Aim down',jump:'Jump',flip:'Flip',fire:'Fire',
     hint:'← → / A D walk · ↑ ↓ / W S aim · Space fire · Enter jump (twice: backflip) · Q weapons (or their key) · Tab switch bug · R rotate twig · Mouse: aim and click (hold to charge) · right-drag to look around',
     sub:'Turn-based artillery between bugs. Play on one device, against the computer, or challenge someone over Nostr.',
     gpuWarn:'Your browser is drawing without the graphics card, so the game may run slowly. In Chrome or Brave: Settings → System → turn on “Use graphics acceleration when available” and restart the browser. If it is already on, your video driver may be missing. Meanwhile we lower the quality automatically.',
@@ -2301,7 +2332,7 @@ function animUnit(u,dt){jetFx(u,dt);const ph=u.x*.07+u.team,b=u.bod,body=b.child
     if(Math.random()<dt*14)puff(u.x+rnd()*20,u.y-40,{c:pick([0xff4d6d,0xffd23f,0x7dff7a,0x4dc3ff]),s:2,l:1,vx:rnd()*120,vy:150+Math.random()*120,g:420,fade:false,z:36})}
   if(u.flipT>0){u.flipT=u.grounded&&u.flipT<.6?0:u.flipT-dt;const k=1-Math.max(0,u.flipT)/.75;const d=u.flipD||u.facing;face=d;rz=k*Math.PI*2*d;const hc=17;ox+=hc*Math.sin(rz);oy+=hc-hc*Math.cos(rz)}
   if(u===active&&state!=='aim'&&ST<skipEnd){const k=(ST-skipT0)*2.2,h=Math.abs(Math.sin(k*Math.PI));oy+=h*16;sy*=1+(h-.4)*.12;sx*=1-(h-.4)*.08;rz=0;const j=Math.floor(k);if(j!==u.skJ){u.skJ=j;if(!replaying)sfx('step')}}
-  u.obj.position.set(u.x+ox,H-u.y+oy,0);b.scale.set(face*1.3*sx,1.3*sy,1.3);b.rotation.set(0,0,rz);u.gun.visible=false}
+  u.obj.position.set(u.x+ox,H-u.y+oy,0);b.scale.set(face*1.3*sx*(u.big||1),1.3*sy*(u.big||1),1.3);b.rotation.set(0,0,rz);u.gun.visible=false}
 function cheer(u){u.cheerT=2;voice('yay',u);floatText(u.x,u.y-70,pick(tr('cheers')),'#ffe066');sfx('cheer');
   for(let i=0;i<40;i++)puff(u.x+rnd()*10,u.y-30,{c:pick([0xff4d6d,0xffd23f,0x7dff7a,0x4dc3ff,0xc77dff]),s:2+Math.random()*2,l:1.4+Math.random(),vx:rnd()*220,vy:220+Math.random()*260,g:420,fade:false,z:36})}
 function addProj(w,owner,x,y,vx,vy,delay=0){const p={w,owner,x,y,vx,vy,t:0,delay,dir:vx<0?-1:1,gr:false,jumps:0,tr:0,mesh:new THREE.Mesh(projGeo(w.geo||w.id),MATV)};p.mesh.visible=!delay;scene.add(p.mesh);projs.push(p);return p}
@@ -2485,7 +2516,7 @@ function spawnCrate(){let x=150+R()*(W-300);for(let k=0;k<24&&!crateGround(x);k+
   let y=-30;if(solid(x,0)){y=0;while(y<H&&solid(x,y))y++;y+=2}
   const m=new THREE.Group(),box=new THREE.Mesh(projGeo(hp?'crateHp':kind<0?'crateU':'crate'),MATV),ch=new THREE.Mesh(projGeo('chute'),MATV);m.add(box,ch);m.scale.setScalar(1.35);scene.add(m);
   crates.push({id:crateId++,x,y,kind,landed:false,m,box,ch,sw:0,cs:1});if(!replaying){floatText(clamp(x,60,W-60),Math.max(40,y+60),tr('crateIn'),'#ffe066');sfx('chute')}}
-function collect(u,c){c.gone=1;const t=teams[u.team];if(c.kind===-2){timer+=15;floatText(u.x,u.y-55,tr('crateTime'),'#7fd4ff')}else if(c.kind===-3){t.dbl=1;floatText(u.x,u.y-55,tr('crateDbl'),'#ff8c5a')}else if(c.kind<0){u.hp=Math.min(HPCAP,u.hp+30);floatText(u.x,u.y-55,'+30','#7dff7a');setLabel(u)}else{const t=teams[u.team];if(t.ammo[c.kind]>=0)t.ammo[c.kind]++;floatText(u.x,u.y-55,'+'+WEAP[c.kind].n,'#ffd23f')}sfx('pick');hud()}
+function collect(u,c){c.gone=1;const t=teams[u.team];if(MIS&&MIS.m.t==='cajas'&&u.team===0&&!MIS.done){MIS.got++;if(MIS.got>=MIS.m.k){MIS.done=1;floatText(u.x,u.y-80,tr('misWin'),'#7dff7a');if(state==='aim')toSettle()}}if(c.kind===-2){timer+=15;floatText(u.x,u.y-55,tr('crateTime'),'#7fd4ff')}else if(c.kind===-3){t.dbl=1;floatText(u.x,u.y-55,tr('crateDbl'),'#ff8c5a')}else if(c.kind<0){u.hp=Math.min(Math.max(HPCAP,u.mhp||0),u.hp+30);floatText(u.x,u.y-55,'+30','#7dff7a');setLabel(u)}else{const t=teams[u.team];if(t.ammo[c.kind]>=0)t.ammo[c.kind]++;floatText(u.x,u.y-55,'+'+WEAP[c.kind].n,'#ffd23f')}sfx('pick');hud()}
 function updateCrates(dt){for(const c of crates){if(c.gone)continue;
     if(!c.landed){c.y+=110*dt;if(solid(c.x,c.y+1)){c.landed=true;let k=0;while(solid(c.x,c.y)&&k<30){c.y--;k++}if(!replaying){for(let i=0;i<10;i++)puff(c.x+rnd()*12,c.y-2,{c:0xc9a27a,s:2.4,l:.5,vx:rnd()*90,vy:20+Math.random()*50,z:12});sfx('thud')}}}
     else if(!solid(c.x,c.y+1)&&!solid(c.x,c.y+2))c.landed=false;
@@ -2594,7 +2625,7 @@ function aiStep(u,dt){const A=ai;if(A&&A.phase==='walk'){aiWalkStep(u,dt);return
 let bannerT=0;
 function banner(t,s){const b=$('#banner');b.innerHTML=esc(t)+(s?'<small>'+esc(s)+'</small>':'');b.classList.add('show');clearTimeout(bannerT);bannerT=setTimeout(()=>b.classList.remove('show'),1600)}
 function hud(){
-  $('#teamsBox').innerHTML=teams.map((t,i)=>{const us=units.filter(u=>u.team===i),hp=us.reduce((a,u)=>a+u.hp,0),pct=us.length?Math.min(100,hp/(us.length*MAXHP)*100):0,out=us.length&&us.every(u=>u.dead);
+  $('#teamsBox').innerHTML=teams.map((t,i)=>{const us=units.filter(u=>u.team===i),hp=us.reduce((a,u)=>a+u.hp,0),pct=us.length?Math.min(100,hp/us.reduce((a,u)=>a+(u.mhp||MAXHP),0)*100):0,out=us.length&&us.every(u=>u.dead);
     return `<div class="tm${i===turnTeam?' on':''}${out?' out':''}" style="--tc:${t.color}"><span class="pic"><img src="${PREV[i][t.animal]||''}" alt="">${t.id?avImg(t.id):''}</span><div><b style="color:${t.color}">${t.id?clanImg(clanOf(t.id)):''}${esc(t.id?profName(t.id,t.name):t.name)}${teams.some((o,j)=>j!==i&&o.side===t.side)?' 🤝':''}</b><div class="barw"><div class="bar"><i style="width:${pct}%;background:${t.color}"></i></div>${out?`<span class="rip" title="${tr('teamOut')}">💀</span>`:''}</div></div></div>`}).join('');
   $('#wfill').style.cssText=wind>=0?`left:50%;width:${wind*50}%`:`right:50%;width:${-wind*50}%`;
   const t=teams[turnTeam],w=WEAP[wi],am=t?t.ammo[wi]:-1;$('#wbtn').innerHTML=wicoH(w)+' '+esc(w.n)+(am>=0?' ×'+am:'');
@@ -2602,6 +2633,7 @@ function hud(){
   $('#rotBtn').hidden=!(w&&w.sub==='beam'&&isMine()&&state==='aim');
   const sb=$('#selBtn'),mine=t&&isMine()&&state==='aim'&&units.filter(u=>u.team===turnTeam&&!u.dead).length>1;sb.hidden=!mine;if(mine){sb.textContent='⇄ '+(active!==selBase?'✓':t.sel);sb.disabled=!canSel();sb.title=tr('selBug')+' (Tab)'}
   if(menuOpen)renderWMenu();
+  if(MIS)misHudTxt();
 }
 // cada arma tiene su tecla: 1-9 y 0 siempre; las letras, con el panel abierto (Q y la letra)
 const WKEYS='1234567890ZXCVBNMGHJKLYUIOP';
@@ -2639,8 +2671,9 @@ function setActive(u){if(!u||u===active)return;active=u;const t=teams[u.team];t.
   tgt.x=clamp(u.x+u.facing*120,15,W-15);tgt.y=u.y-140;pan.x=pan.y=0;if(!replaying){floatText(u.x,u.y-60,u.name,t.color);sfx('pick')}}
 function nextTurn(){
   const alive=teams.map((t,i)=>units.some(u=>u.team===i&&!u.dead)),n=new Set(teams.filter((t,i)=>alive[i]).map(t=>t.side)).size;
-  if(n<=1){pendEv=null;gameOver(alive.indexOf(true));return}
-  do{turnTeam=(turnTeam+1)%teams.length}while(!alive[turnTeam]);
+  if(MIS&&misTurn(alive))return;
+  if(n<=1&&!(MIS&&MIS.solo)){pendEv=null;gameOver(alive.indexOf(true));return}
+  do{turnTeam=(turnTeam+1)%teams.length}while(!alive[turnTeam]||teams[turnTeam].pas);
   // una ronda termina cuando le vuelve a tocar a un equipo que ya jugó en ella
   const nr=played.has(turnTeam);if(nr)played.clear();played.add(turnTeam);startTurn(nr);
 }
@@ -2676,6 +2709,7 @@ function gameOver(i,why){$('#achNew').hidden=true;if(net&&!replaying)store.set('
   rmOffer=null;$('#rematch').hidden=!net||net.spect||!!(net.cfg&&net.cfg.tour);$('#rematch').disabled=false;$('#rematch').textContent=tr('again');$('#rematchTxt').hidden=true;
   if(rmEarly&&net&&!net.spect&&teams.some(t=>t.pk===rmEarly.pk)){rmOffer={g:rmEarly.g,pk:rmEarly.pk};$('#rematch').textContent=tr('rmAccept');$('#rematchTxt').textContent=tr('rmOffer',String(rmEarly.name||tr('rival')).slice(0,12));$('#rematchTxt').hidden=false}rmEarly=null;
   if(net&&!replaying&&!net.spect){clearInterval(net.live);sendLobby({t:'done',g:net.gid});const me=teams.findIndex(t=>t.pk===myPk);if(i>=0&&me>=0&&i!==me)publishResult(i,me,!!why);else if(i>=0&&me>=0)achSoon()}
+  $('#misNext').hidden=true;$('#again').textContent=tr('again');if(MIS)misOver(i,why);
   setTimeout(()=>$('#over').classList.add('on'),900)}
 function rivalGone(){if(state==='over'||!net)return;if(multi()){if(!net.gone.has(curPk()))netSurr(turnTeam,net.turn,true);return}if(net.spect){gameOver(-1,tr('inactive'));return}banner(tr('noResp'),tr('yours'));gameOver(teams.findIndex(t=>t.pk===myPk),tr('disc'))}
 function clearWorld(){for(const u of units)scene.remove(u.obj);for(const p of projs)scene.remove(p.mesh);for(const g of graves)scene.remove(g.g);for(const c of crates)scene.remove(c.m);for(const f of floats){scene.remove(f.s);f.s.material.map.dispose()}
@@ -2736,6 +2770,7 @@ function startGame(cfg){if(net&&!net.spect&&!replaying)notify(tr('nGo'),(cfg.pla
   const own=teams.map((t,i)=>cleanNames(cfg.players[i]&&cfg.players[i].names));
   xs.forEach(([x,y],i)=>{const k=Math.floor(i/T),l=nm[i%T];makeUnit(i%T,own[i%T][k]||l[k%l.length]+(k>=l.length?' '+(Math.floor(k/l.length)+1):''),x,y-1)});
   placeTraps(cfg.sz|0);
+  MIS=null;flagM.visible=false;$('#misHud').hidden=true;if(cfg.mis&&!net)misSetup(cfg);
   turnTeam=((cfg.first|0)%T+T-1)%T;acc=0;
   $('#setup').classList.remove('on');$('#over').classList.remove('on');$('#hud').classList.add('on');
   camX=W/2;camY=H/2;
@@ -2921,8 +2956,9 @@ for(const b of document.querySelectorAll('#allySeg button'))b.addEventListener('
 document.addEventListener('click',e=>{if(e.target.closest('#rivalSeg,#teamsSeg,.aiSeg'))setTimeout(updAlly)});
 for(const b of document.querySelectorAll('#teamsSeg button'))b.addEventListener('click',()=>{nTeams=+b.textContent;for(const o of document.querySelectorAll('#teamsSeg button'))o.classList.toggle('on',o===b);$('#pl2').hidden=nTeams<3;$('#pl3').hidden=nTeams<4});
 for(const sg of document.querySelectorAll('.aiSeg'))sg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+sg.dataset.p;aiOf[i]=+b.dataset.r;for(const o of sg.querySelectorAll('button'))o.classList.toggle('on',o===b);
-  const n=$('#n'+i),dflt=['Compu','CPU','',tr('player',i+1)].includes(n.value.trim());if(dflt)n.value=aiOf[i]?tr('cpu'):tr('player',i+1)});$('#again').addEventListener('click',()=>{if(!net)startLocal();else startGame(localCfg())});
-$('#back').addEventListener('click',()=>{if(net&&!net.spect&&state==='over'&&net.cfg)send({t:'bye'},true);rmEarly=null;leaveNet(false);$('#over').classList.remove('on');$('#hud').classList.remove('on');$('#setup').classList.add('on');state='setup';fgNet()});
+  const n=$('#n'+i),dflt=['Compu','CPU','',tr('player',i+1)].includes(n.value.trim());if(dflt)n.value=aiOf[i]?tr('cpu'):tr('player',i+1)});$('#again').addEventListener('click',()=>{if(!net){if(lastMis)startMission(...lastMis);else startLocal()}else startGame(localCfg())});
+$('#misNext').addEventListener('click',()=>{const n=lastMis&&misAfter(...lastMis);if(n)startMission(...n)});
+$('#back').addEventListener('click',()=>{if(net&&!net.spect&&state==='over'&&net.cfg)send({t:'bye'},true);rmEarly=null;leaveNet(false);$('#over').classList.remove('on');$('#hud').classList.remove('on');$('#setup').classList.add('on');state='setup';fgNet();renderCamp()});
 $('#gpuWarn').hidden=!soft;
 /* ---------- online (Nostr) ---------- */
 const NT=window.NostrTools,KIND=7171,EKIND=27171,DEF_RELAYS=['wss://relay.damus.io','wss://nos.lol','wss://relay.primal.net'];
@@ -2975,7 +3011,7 @@ async function acSave(){if(acBusy)return;const name=$('#acName').value.replace(/
     const prev=ACC();store.set('wormstr_acct',{saved:prev&&prev.saved?1:0,name,animal:acPic||prev&&prev.animal||null});who={local:false,acct:true,name};
     PROF.set(myPk,{pic:typeof pic==='string'&&/^https:\/\//.test(pic)?pic:null,nm:name,ln:!!(m.lud16||m.lud06)});if(pic)$('#avatar').src=pic;
     $('#onName').value=name.slice(0,12);if(acPic&&acPic!==oChoice){oChoice=acPic;renderPick()}
-    renderWho();renderOpens();if(!ed){loadMyMaps(myPk);loadClans(true)}$('#acctM').classList.remove('on');nstat(ed?'':tr('acctOk',name))}
+    renderWho();renderOpens();if(!ed){loadMyMaps(myPk);loadCamp(myPk);loadClans(true)}$('#acctM').classList.remove('on');nstat(ed?'':tr('acctOk',name))}
   catch(e){console.warn('cuenta',e);$('#acStat').textContent=tr('acctFail')}finally{acBusy=false;$('#acGo').disabled=false}}
 function acRestore(){const v=$('#acNsecIn').value.trim();let sk=null;
   try{if(/^nsec1/.test(v)){const d=NT.nip19.decode(v);if(d.type==='nsec')sk=NT.utils.bytesToHex(d.data)}else if(/^[0-9a-f]{64}$/i.test(v))sk=v.toLowerCase()}catch(e){}
@@ -3006,7 +3042,7 @@ function renderWho(){const on=!!who&&!who.local;renderMaps();
 setTimeout(renderWho,1500); // las extensiones a veces inyectan window.nostr tarde
 async function loadProfile(pk){if(!pool)return;try{
   const p=await pool.get(relays,{kinds:[0],authors:[pk]},{maxWait:3000});const m=p&&parse(p);if(!m||!who||(who.id||myPk)!==pk)return;
-  const nm=m.display_name||m.name;if(nm){who.name=String(nm);renderWho();if(!teamNames.onName)$('#onName').value=String(nm).slice(0,12)}if(typeof m.picture==='string'&&/^https:\/\//.test(m.picture))$('#avatar').src=m.picture}catch(e){}finally{if(who&&!who.local&&(who.id||myPk)===pk){loadMyMaps(pk);loadClans(true)}}}
+  const nm=m.display_name||m.name;if(nm){who.name=String(nm);renderWho();if(!teamNames.onName)$('#onName').value=String(nm).slice(0,12)}if(typeof m.picture==='string'&&/^https:\/\//.test(m.picture))$('#avatar').src=m.picture}catch(e){}finally{if(who&&!who.local&&(who.id||myPk)===pk){loadMyMaps(pk);loadCamp(pk);loadClans(true)}}}
 async function useExt(){
   if(!window.nostr){nstat(tr('noExt'));return false}
   try{myPk=await window.nostr.getPublicKey();signer=t=>window.nostr.signEvent(t);who={local:false,name:null};renderWho();nstat('');store.set('wormstr_ext',1);store.set('wormstr_remote',null);
@@ -3102,7 +3138,116 @@ function renderOpens(done){renderLives();
 let bgNet=null,bgLocal=false;
 function withNet(fn){if(net||!bgNet)return fn();net=bgNet;try{return fn()}finally{if(net&&net===bgNet&&!net.started)net=null;else{bgNet=null;bgLocal=false}}}
 function fgNet(){if(bgNet&&!net)net=bgNet;bgNet=null;bgLocal=false}
-function startLocal(){if(net&&!net.started&&!net.spect){bgNet=net;net=null}bgLocal=!!bgNet;startGame(localCfg())}
+/* ---------- campañas: misiones contra la compu, en orden ----------
+   Cada misión es un tema + una semilla (el mapa sale siempre igual), los equipos y un objetivo:
+   bandera (llegar con un bicho) · blanco (romper muñecos que no juegan) · cajas (juntar N) · sobrevivir (aguantar N turnos propios) · kill (vencer a la compu) · jefe (un bicho enorme).
+   Estrellas: ganar, llegar a la meta de turnos (par) y no perder ningún bicho. El progreso queda en el dispositivo y, si querés, en tus relays (NIP-78). */
+const BOSS={capitan:{n:['Cap. Pinzas','Cpt. Pincers'],a:'escorpion'},lava:{n:['Rey Lava','Lava King'],a:'escarabajo'},ballena:{n:['Gran Ballena','Great Whale'],a:'mantis'}};
+const L2=a=>a[LANG==='en'?1:0]||a[0];
+const CAMP=[
+  {id:'ent',ico:'🎓',map:'huerta',n:['Entrenamiento','Training'],d:['Moverse, apuntar, la soga y tu primer duelo.','Moving, aiming, the rope and your first duel.'],mis:[
+    {t:'bandera',seed:1101,dist:480,w:['soga','jetpack'],turns:6,par:3,tt:60,n:['Primeros pasos','First steps']},
+    {t:'blanco',seed:1102,k:3,w:['bazooka','granada'],turns:6,par:3,n:['Puntería','Aim']},
+    {t:'blanco',seed:1103,k:4,w:['granada','racimo','escopeta'],turns:7,par:4,n:['Rebotes','Bounces']},
+    {t:'bandera',seed:1104,dist:950,w:['soga','paracaidas','jetpack'],turns:8,par:4,tt:60,n:['Colgado de la soga','Rope swing']},
+    {t:'kill',seed:1105,per:2,hp:100,foes:[{ai:1,n:2,hp:100}],par:6,sd:30,n:['Primer duelo','First duel']}]},
+  {id:'isla',ico:'🏴‍☠️',map:'puerto',n:['La isla del tesoro','Treasure island'],d:['Agua, viento, barriles y un capitán con pinzas.','Water, wind, barrels and a captain with pincers.'],mis:[
+    {t:'kill',seed:1201,per:3,foes:[{ai:1,n:3}],par:7,sd:30,n:['Desembarco','Landing']},
+    {t:'cajas',seed:1202,k:3,w:['soga','jetpack','tele','paracaidas'],turns:10,par:6,tt:60,n:['El tesoro','The treasure']},
+    {t:'blanco',seed:1203,k:5,traps:1,w:['bazooka','escopeta','granada'],turns:7,par:5,n:['Barriles','Barrels']},
+    {t:'kill',seed:1204,per:3,foes:[{ai:2,n:2}],par:7,sd:30,n:['Viento en contra','Headwind']},
+    {t:'jefe',seed:1205,per:3,foes:[{ai:2,n:1,boss:'capitan',hp:350}],par:8,sd:30,n:['El capitán','The captain']}]},
+  {id:'cueva',ico:'⛏️',map:'cueva',n:['Bajo tierra','Underground'],d:['Túneles sin cielo y un volcán con su rey.','Tunnels with no sky and a volcano with its king.'],mis:[
+    {t:'kill',seed:1301,per:3,foes:[{ai:1,n:3}],par:7,sd:30,n:['Túneles','Tunnels']},
+    {t:'blanco',seed:1302,k:4,w:['granada','dinamita','tunel','racimo'],turns:8,par:5,n:['Sin cielo','No sky']},
+    {t:'sobrevivir',map:'volcan',seed:1303,per:2,foes:[{ai:2,n:3}],turns:6,par:6,sd:10,n:['Aguantar el calor','Stand the heat']},
+    {t:'bandera',map:'volcan',seed:1304,dist:900,w:['soga','jetpack','paracaidas'],turns:8,par:4,tt:60,n:['Sobre la lava','Over the lava']},
+    {t:'jefe',map:'volcan',seed:1305,per:3,foes:[{ai:2,n:1,boss:'lava',hp:400},{ai:1,n:2}],par:9,sd:30,n:['El Rey de la Lava','The Lava King']}]},
+  {id:'btc',ico:'₿',map:'bitcoin',n:['Bitcoin y Nostr','Bitcoin and Nostr'],d:['Minería, relays, spam y la ballena final.','Mining, relays, spam and the final whale.'],mis:[
+    {t:'cajas',seed:1401,k:4,w:['soga','jetpack','tele','paracaidas'],turns:10,par:7,tt:60,n:['Minería','Mining']},
+    {t:'kill',seed:1402,per:2,hp:100,foes:[{ai:2,n:2,hp:150}],par:7,sd:30,n:['Halving','Halving']},
+    {t:'blanco',map:'nostr',seed:1403,k:6,turns:8,par:6,n:['Relays caídos','Relays down']},
+    {t:'sobrevivir',map:'nostr',seed:1404,per:3,foes:[{ai:2,n:2},{ai:2,n:2}],turns:6,par:6,sd:20,n:['Ataque de spam','Spam attack']},
+    {t:'jefe',seed:1405,per:4,foes:[{ai:2,n:1,boss:'ballena',hp:500},{ai:2,n:2}],par:10,sd:30,n:['La Gran Ballena','The Great Whale']}]}];
+let MIS=null,lastMis=null,campFor=null;
+const campProg=()=>{const p=store.get('wormstr_camp');return p&&typeof p==='object'?p:{}};
+const misStars=(ci,mi)=>{const v=(campProg()[CAMP[ci].id]||[])[mi];return Number.isInteger(v)?clamp(v,0,3):0};
+const campDone=ci=>CAMP[ci].mis.every((m,i)=>misStars(ci,i)>0);
+const campOpen=ci=>ci===0||campDone(ci-1);
+const misOpen=(ci,mi)=>campOpen(ci)&&(mi===0||misStars(ci,mi-1)>0);
+function setStars(ci,mi,st){const p=campProg(),id=CAMP[ci].id,l=Array.isArray(p[id])?p[id].slice(0,CAMP[ci].mis.length):[];if((l[mi]|0)>=st)return false;l[mi]=st;for(let i=0;i<CAMP[ci].mis.length;i++)l[i]=l[i]|0;p[id]=l;p.at=now();store.set('wormstr_camp',p);return true}
+const misAfter=(ci,mi)=>mi+1<CAMP[ci].mis.length?(misOpen(ci,mi+1)?[ci,mi+1]:null):ci+1<CAMP.length&&campOpen(ci+1)?[ci+1,0]:null;
+const bossName=m=>{const f=(m.foes||[]).find(f=>f.boss);return f?L2(BOSS[f.boss].n):''};
+function misObj(m){const t=m.t;return t==='bandera'?tr('misO_bandera',m.turns):t==='blanco'?tr('misO_blanco',m.k,m.turns):t==='cajas'?tr('misO_cajas',m.k,m.turns):t==='sobrevivir'?tr('misO_sobrevivir',m.turns):t==='jefe'?tr('misO_jefe',bossName(m)):tr('misO_kill')}
+function renderCamp(){const box=$('#campList');if(!box)return;
+  box.innerHTML=CAMP.map((c,ci)=>{const op=campOpen(ci),st=c.mis.reduce((a,m,i)=>a+misStars(ci,i),0),all=c.mis.map((m,i)=>misStars(ci,i)),med=all.every(v=>v>=3)?'🥇':all.every(v=>v>=2)?'🥈':all.every(v=>v>=1)?'🥉':'';
+    return '<section class="camp'+(op?'':' lock')+'"><h3>'+c.ico+' '+esc(L2(c.n))+(med?' <span title="'+esc(tr('misStars'))+'">'+med+'</span>':'')+'<small>'+st+'/'+c.mis.length*3+' ★</small></h3><p>'+esc(op?L2(c.d):tr('campLock'))+'</p><div class="mlist">'+
+      c.mis.map((m,mi)=>{const o=misOpen(ci,mi),s=misStars(ci,mi);return '<button class="mis" data-c="'+ci+'" data-m="'+mi+'"'+(o?'':' disabled')+'><b>'+(mi+1)+'. '+esc(L2(m.n))+'</b><small>'+esc(misObj(m))+'</small><span>'+(o?'★'.repeat(s)+'☆'.repeat(3-s):'🔒')+'</span></button>'}).join('')+'</div></section>'}).join('')+
+    '<p class="foot" style="margin:4px 0 0">'+esc(tr('misStars'))+'</p>'}
+$('#campList').addEventListener('click',e=>{const b=e.target.closest('button.mis');if(b&&!b.disabled)startMission(+b.dataset.c,+b.dataset.m)});
+// la configuración de la partida de una misión (cnt: cuántos bichos quedan en cada equipo)
+function misCfg(ci,mi){const c=CAMP[ci],m=c.mis[mi],otros=ANIMALS.map(a=>a.id).filter(a=>a!==choice[0]);
+  const players=[{name:($('#n0').value.trim()||tr('meName')).slice(0,12),animal:choice[0],ai:0,names:cleanNames(bugNames.L0)}],cnt=[m.per||(m.t==='bandera'?1:m.t==='cajas'?2:3)];
+  if(m.t==='blanco'){players.push({name:tr('misTargets'),animal:'lombriz',ai:1,names:Array(m.k).fill(tr('misDummy'))});cnt.push(m.k)}
+  (m.foes||[]).forEach((fo,k)=>{const b=fo.boss&&BOSS[fo.boss];players.push({name:b?L2(b.n):tr('cpu')+(m.foes.filter(x=>!x.boss).length>1?' '+(k+1):''),animal:b?b.a:otros[(ci*5+mi*2+k)%otros.length],ai:fo.ai,names:b?[L2(b.n)]:undefined});cnt.push(fo.n)});
+  return{v:PROTO,seed:m.seed,per:Math.max(...cnt),hp:150,sz:0,tt:m.tt||45,sd:m.sd||0,btc:0,ally:0,map:m.map||c.map,first:0,players,mis:[ci,mi,cnt]}}
+// bandera y muñecos
+const flagM=(()=>{const g=new THREE.Group(),p=new THREE.Mesh(new THREE.BoxGeometry(2.6,50,2.6),new THREE.MeshBasicMaterial({color:0x5b3a1e})),fl=new THREE.Mesh(new THREE.PlaneGeometry(26,16),new THREE.MeshBasicMaterial({color:0xff3b30,side:THREE.DoubleSide}));
+  p.position.y=25;fl.position.set(13,41,0);g.add(p,fl);g.userData.fl=fl;g.visible=false;scene.add(g);return g})();
+function diana(){const g=new THREE.Group(),p=new THREE.Mesh(new THREE.BoxGeometry(3,16,2),new THREE.MeshBasicMaterial({color:0x6b4a2c}));p.position.y=8;g.add(p);
+  [[14,0xffffff],[11,0xe8322a],[7.5,0xffffff],[3.6,0xe8322a]].forEach(([r,c],i)=>{const d=new THREE.Mesh(new THREE.CircleGeometry(r,28),new THREE.MeshBasicMaterial({color:c}));d.position.set(0,28,1+i*.3);g.add(d)});return g}
+function misSetup(cfg){const[ci,mi,cnt]=cfg.mis,c=CAMP[ci],m=c&&c.mis[mi];if(!m)return;MIS={ci,mi,c,m,myT:0,got:0,done:0,solo:teams.length===1,flag:null};
+  // deja la cantidad de bichos de cada equipo
+  const k=teams.map(()=>0);units=units.filter(u=>{if(k[u.team]++<(cnt[u.team]|0))return true;scene.remove(u.obj);return false});
+  let fi=0;teams.forEach((t,i)=>{if(i===0)return;if(m.t==='blanco'&&i===1){t.pas=1;t.side=9;return}t.side=8;t.fo=(m.foes||[])[fi++]});
+  for(const u of units){const t=teams[u.team];let hp=u.team===0?m.hp||150:t.pas?40:t.fo&&t.fo.hp||100;
+    if(t.fo&&t.fo.boss){u.big=1.45;u.lab.position.y=52*1.45}
+    if(t.pas){u.bod.visible=false;u.obj.add(diana())}
+    u.hp=u.mhp=hp;setLabel(u)}
+  // armas: en las de entrenamiento solo las de la lista (y la cuerda, para pasar el turno)
+  if(m.w){const t=teams[0];t.ammo=WEAP.map((w,i)=>m.w.includes(w.id)||w.id==='cuerda'?(t.ammo[i]===0?2:t.ammo[i]):0);t.wi=Math.max(0,t.ammo.findIndex(v=>v!==0))}
+  if(m.traps)placeTraps(1);
+  if(m.t==='bandera'){const u=units.find(u=>u.team===0);let best=null;
+    for(let i=0;i<400;i++){const x=60+R()*(W-120)|0,f=pisos(x,40).filter(y=>y<WATER-60);if(!f.length)continue;const y=f[R()*f.length|0],d=Math.hypot(x-u.x,y-u.y),sc=-Math.abs(d-m.dist);if(!best||sc>best.sc)best={x,y,sc}}
+    if(best){MIS.flag={x:best.x,y:best.y};flagM.position.set(best.x,H-best.y,4);flagM.visible=true}}
+  if(m.t==='cajas')for(let i=0;i<Math.min(3,m.k);i++)spawnCrate();
+  setTimeout(()=>{if(MIS&&MIS.m===m&&state!=='over')banner(L2(m.n),misObj(m))},1700);misHudTxt()}
+function misHudTxt(){const e=$('#misHud');if(!MIS){e.hidden=true;return}const m=MIS.m,t=Math.min(MIS.myT+1,m.turns||99),left=units.filter(u=>teams[u.team].pas&&!u.dead).length;
+  e.textContent=m.t==='bandera'?tr('misH_bandera',t,m.turns):m.t==='blanco'?tr('misH_blanco',m.k-left,m.k,t,m.turns):m.t==='cajas'?tr('misH_cajas',MIS.got,m.k,t,m.turns):m.t==='sobrevivir'?tr('misH_sobrevivir',MIS.myT,m.turns):(m.t==='jefe'?'👑 ':'⚔️ ')+L2(m.n);e.hidden=false}
+// al terminar cada turno: decide si la misión se ganó o se perdió
+function misTurn(alive){const m=MIS.m;if(turnNo>0&&turnTeam===0)MIS.myT++;
+  if(m.t==='blanco'&&!units.some(u=>teams[u.team].pas&&!u.dead))MIS.done=1;
+  misHudTxt();
+  if(MIS.done){pendEv=null;gameOver(0);return true}
+  if(!alive[0]){pendEv=null;gameOver(alive.findIndex((a,i)=>a&&i>0&&!teams[i].pas),tr('misDead'));return true}
+  if(m.t==='sobrevivir'&&MIS.myT>=m.turns){pendEv=null;gameOver(0,tr('misSurv'));return true}
+  if(m.turns&&m.t!=='sobrevivir'&&MIS.myT>=m.turns){pendEv=null;gameOver(-1,tr('misOut'));return true}
+  if(m.t==='cajas'&&crates.filter(c=>!c.gone).length<Math.min(2,m.k-MIS.got))spawnCrate();
+  return false}
+function misStep(dt){const g=flagM.userData.fl;if(flagM.visible){g.rotation.y=Math.sin(ST*3.2)*.35;g.scale.x=.92+Math.sin(ST*5.1)*.08}
+  if(MIS.m.t!=='bandera'||MIS.done||!MIS.flag||state==='over')return;const F=MIS.flag;
+  for(const u of units)if(u.team===0&&!u.dead&&Math.abs(u.x-F.x)<22&&Math.abs(u.y-F.y)<36){MIS.done=1;floatText(F.x,F.y-70,tr('misFlagOk'),'#7dff7a');sfx('pick');if(u.rope){u.rope=null;u.ropeAir=true}if(state==='aim')toSettle();break}}
+function misOver(i,why){const m=MIS.m,win=i>=0&&!!teams[i]&&teams[i].side===teams[0].side,lost=units.some(u=>u.team===0&&u.dead),st=win?1+(MIS.myT<=m.par?1:0)+(lost?0:1):0;
+  if(win)setStars(MIS.ci,MIS.mi,st);
+  $('#winTxt').textContent=tr(win?'misWin':'misLose');
+  $('#winSub').textContent=win?'★'.repeat(st)+'☆'.repeat(3-st)+' · '+tr('misTurns',MIS.myT,m.par)+(lost?'':' · '+tr('misNoLoss')):why||tr('misDead');
+  $('#again').hidden=false;$('#again').textContent=tr('misRetry');$('#postRes').hidden=true;$('#acctNag').hidden=true;$('#back').textContent=tr('misBack');
+  const nx=win&&misAfter(MIS.ci,MIS.mi);$('#misNext').hidden=!nx;flagM.visible=false;$('#misHud').hidden=true}
+// progreso en Nostr: un evento reemplazable (kind 30078, d=wormstr-camp) con las estrellas de cada misión; se junta quedándose con lo mejor
+function mergeCamp(o){if(!o||typeof o!=='object')return false;const p=campProg();let ch=false;
+  for(const c of CAMP){const a=Array.isArray(o[c.id])?o[c.id]:[];const l=Array.isArray(p[c.id])?p[c.id]:[];for(let i=0;i<c.mis.length;i++){const v=clamp(a[i]|0,0,3);if(v>(l[i]|0)){l[i]=v;ch=true}else l[i]=l[i]|0}p[c.id]=l}
+  if(ch){p.at=now();store.set('wormstr_camp',p)}return ch}
+async function loadCamp(id){if(!id||!pool||campFor===id)return;campFor=id;
+  try{const rl=[...new Set([...relays,...await writeRelays(id)])],evs=await pool.querySync(rl,{kinds:[MAPK],authors:[id],'#d':['wormstr-camp']},{maxWait:5000});
+    for(const e of evs){if(e.pubkey!==id)continue;try{if(mergeCamp(JSON.parse(e.content)))renderCamp()}catch(_){}}}catch(e){console.warn('camp',e);campFor=null}}
+$('#campSave').addEventListener('click',async()=>{const st=$('#campStat');initOnline();if(!pool||!who||who.local||!canPost()){st.textContent=tr('campLocal');return}
+  $('#campSave').disabled=true;st.textContent=tr('campSaving');
+  try{const id=who.id||myPk,rl=await writeRelays(id);await loadCamp(id);const p=campProg(),o={};for(const c of CAMP)o[c.id]=(p[c.id]||[]).map(v=>v|0);
+    const ev=await signReal({kind:MAPK,created_at:now(),tags:[['d','wormstr-camp'],['t','wormstr-camp'],['alt','Wormstr campaign progress']],content:JSON.stringify(o)});
+    if(ev.pubkey!==id)throw new Error('pubkey');await Promise.any(pool.publish(rl,ev));st.textContent=tr('campSaved')}
+  catch(e){console.warn('camp',e);st.textContent=tr(e&&e.message==='reconnect'?'postReconnect':'campFail')}finally{$('#campSave').disabled=false}});
+function startLocal(){if(net&&!net.started&&!net.spect){bgNet=net;net=null}bgLocal=!!bgNet;lastMis=null;startGame(localCfg())}
+function startMission(ci,mi){if(net&&!net.started&&!net.spect){bgNet=net;net=null}bgLocal=!!bgNet;lastMis=[ci,mi];startGame(misCfg(ci,mi))}
 function subGame(gid){if(gameSub)gameSub.close();
   gameSub=pool.subscribe(relays,{kinds:[KIND,EKIND],'#g':[gid],since:now()-60},{onevent:ev=>withNet(()=>onGame(ev))})}
 // si se corta la conexión con los relays (celu en segundo plano, wifi que se cae) se pueden perder tiros y finales de turno:
@@ -3526,14 +3671,17 @@ let postCtx=null;
 const canPost=()=>!!who&&!who.local;
 async function writeRelays(pk){const out=new Set(relays);try{const ev=await pool.get(relays,{kinds:[10002],authors:[pk]},{maxWait:2000});
   if(ev)for(const t of ev.tags)if(t[0]==='r'&&/^wss:\/\//.test(t[1]||'')&&(!t[2]||t[2]==='write'))out.add(t[1])}catch(e){}return[...out].slice(0,10)}
-// devuelve la identidad del rival para mencionarlo solo si tiene perfil (las claves de invitado no tienen)
-async function rivalMention(){const P=net&&net.cfg&&net.cfg.players||[],rv=P.find(p=>p.pk!==myPk);if(!rv)return null;
-  const id=proofId(rv.proof,rv.pk)||rv.pk;return{id,npub:NT.nip19.npubEncode(id)}}
+// todos los demás jugadores de la partida online, para arrobarlos en la nota
+function rivalMentions(){const P=net&&net.cfg&&net.cfg.players||[],out=[];
+  for(const p of P){if(!p.pk||p.pk===myPk)continue;const id=proofId(p.proof,p.pk)||p.pk;if(!out.some(m=>m.id===id))out.push({id,npub:NT.nip19.npubEncode(id)})}return out}
+// "A", "A y B", "A, B y C"
+const listaY=a=>a.length<2?a[0]||'':a.slice(0,-1).join(', ')+(LANG==='en'?' and ':' y ')+a[a.length-1];
 async function openPost(kind){initOnline();if(!pool)return;postCtx={kind,tags:[['t','wormstr']]};$('#mentIn').value='';$('#mentList').innerHTML='';if(canPost())loadFollows();
   $('#postCancel').textContent=tr('cancel');$('#postStat').textContent=canPost()?'':tr('postNeedLogin');$('#postGo').disabled=!canPost();$('#postGo').hidden=false;
   if(kind==='inv')$('#postTxt').value=tr('postInvite',$('#link').textContent);
   else{const me=teams.findIndex(t=>t.pk===myPk||(!net&&!t.ai)),won=$('#winTxt').dataset.w|0,myT=net?me:0,t=teams[myT]||teams[0];
-    let rv=net?(teams.find(t=>t.pk!==myPk)||{}).name:tr('cpu');const m=net&&await rivalMention();if(m){rv='nostr:'+m.npub;postCtx.tags.push(['p',m.id])}
+    const ms=net?rivalMentions():[];let rv=net?listaY(teams.filter(t=>t.pk!==myPk).map(t=>t.name).filter(Boolean)):tr('cpu');
+    if(ms.length){rv=listaY(ms.map(m=>'nostr:'+m.npub));for(const m of ms)postCtx.tags.push(['p',m.id])}
     $('#postTxt').value=tr(won===myT?'postWin':'postLose',rv||tr('rival'),PLUR[t.animal]||'',turnNo)}
   $('#post').classList.add('on')}
 async function signReal(ev){if(!ev.tags.some(t=>t[0]==='client'))ev={...ev,tags:[...ev.tags,['client','Wormstr']]};if(who&&who.acct)return signer(ev);
@@ -3652,8 +3800,8 @@ $('#postInv').addEventListener('click',()=>openPost('inv'));
 $('#postRes').addEventListener('click',()=>openPost('res'));
 $('#postGo').addEventListener('click',doPost);
 $('#postCancel').addEventListener('click',()=>$('#post').classList.remove('on'));
-function tab(o){store.set('wormstr_tab',o?'o':null);$('#tabL').classList.toggle('on',!o);$('#tabO').classList.toggle('on',o);$('#paneL').hidden=o;$('#paneO').hidden=!o;if(o)initOnline()}
-$('#tabL').addEventListener('click',()=>tab(false));$('#tabO').addEventListener('click',()=>tab(true));
+function tab(o){const k=o===true?'o':o==='c'?'c':'l';store.set('wormstr_tab',k==='o'?'o':null);for(const[b,p,v]of[['#tabL','#paneL','l'],['#tabO','#paneO','o'],['#tabC','#paneC','c']]){$(b).classList.toggle('on',k===v);$(p).hidden=k!==v}if(k==='o')initOnline();if(k==='c')renderCamp()}
+$('#tabL').addEventListener('click',()=>tab(false));$('#tabC').addEventListener('click',()=>tab('c'));$('#tabO').addEventListener('click',()=>tab(true));
 // cerrar sesión: vuelve a la clave de invitado (también desde ⚙️ Ajustes, que en el celu queda más a mano)
 function logout(){if(!pool||!who||who.local)return true;if(net){nstat(tr('outInGame'));return false}
   if(who.acct){const a=ACC();if(!(a&&a.saved)&&!confirm(tr('outLose')))return true;store.set('wormstr_acct',null);try{localStorage.removeItem('wormstr_sk')}catch(e){}}store.set('wormstr_ext',null);store.set('wormstr_remote',null);guestKey();renderOpens();checkResume();loadClans(true);return true}
@@ -3700,7 +3848,7 @@ setInterval(()=>{if(pool&&!$('#paneO').hidden)renderOpens()},30000);
   if(rp&&now()-rp.at<600)remoteStart();
   if(!(rm&&useRemote(rm))&&store.get('wormstr_ext')){for(let i=0;i<30&&!window.nostr;i++)await new Promise(r=>setTimeout(r,100));await useExt()}
   renderOpens();checkResume()})();
-function setLang(l){if(l===LANG||!LANGS[l])return;LANG=l;try{localStorage.setItem('wormstr_lang',l)}catch(e){}applyStatic();localize();renderPick();renderMaps();renderWho();renderBN();renderSnd();if($('#sbBar').classList.contains('on'))renderSb();if(pool)renderOpens();
+function setLang(l){if(l===LANG||!LANGS[l])return;LANG=l;try{localStorage.setItem('wormstr_lang',l)}catch(e){}applyStatic();localize();renderCamp();renderPick();renderMaps();renderWho();renderBN();renderSnd();if($('#sbBar').classList.contains('on'))renderSb();if(pool)renderOpens();
   const n=$('#n1');if(rival&&['Compu','CPU'].includes(n.value))n.value=tr('cpu');for(const i of[2,3]){const m=$('#n'+i);if(aiOf[i]&&['Compu','CPU'].includes(m.value))m.value=tr('cpu')}if(customMask&&mapSel.L==='imagen')imgNote('L');if(teams.length)hud()}
 $('#lang').addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(b)setLang(b.dataset.lang)});
 renderWho();renderBN();renderSnd();for(const i of[2,3])if(!teamNames['n'+i])$('#n'+i).value=tr('cpu');
@@ -3759,6 +3907,7 @@ function step(dt){ST+=dt;
   if(state==='flying'&&!evPh&&active&&!active.dead&&ST>=skipEnd){const c=ctrl();if(c==='me'&&!turnLost&&!projs.some(q=>q.w.kind==='guided'))retreat(active,dt);else if(c==='remote'&&net&&!replaying)followRet(active,dt)}
   for(const u of units)updateUnit(u,dt);
   for(const p of projs)updateProj(p,dt);
+  if(MIS)misStep(dt);
   stepFires(dt);stepTraps(dt);
   projs=projs.filter(p=>{if(p.done)scene.remove(p.mesh);return!p.done});
   updateCrates(dt);
