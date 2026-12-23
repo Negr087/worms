@@ -33,7 +33,8 @@ All sound effects in `sounds/sfx/` are derived from **CC0 1.0 Universal (Public 
 
 | File | Original Title | Maps / Usage | Source & License |
 |---|---|---|---|
-| `chill.mp3` | *Cartoon artillery game loop* | Menu, `huerta`, `islas`, `navidad` | Generated with [Suno](https://suno.com) (AI instrumental; normalized to -16 LUFS, 96 kbps stereo MP3). Note: Suno Terms of Service apply (Pro/Premier plan grants commercial ownership; Free plan is non-commercial with attribution to Suno). |
+| `chill.mp3` | *Cartoon artillery game loop* | Menu, `huerta`, `islas` | Generated with [Suno](https://suno.com) (AI instrumental; normalized to -16 LUFS, 96 kbps stereo MP3). Note: Suno Terms of Service apply (Pro/Premier plan grants commercial ownership; Free plan is non-commercial with attribution to Suno). |
+| `christmas.mp3` | *Snowball Sleigh Bells* | `navidad` | Generated with [Suno](https://suno.com) (AI instrumental; normalized to -16 LUFS, 96 kbps stereo MP3). Same Suno Terms of Service apply. |
 | `battle.mp3` | *Tactical Cartoon Battle* | `puerto`, `nieve` | Generated with [Suno](https://suno.com) (AI instrumental; normalized to -16 LUFS, 96 kbps stereo MP3). Same Suno Terms of Service apply. |
 | `rock.mp3` | *Arcade artillery* | `basural`, `desierto`, `volcan` | Generated with [Suno](https://suno.com) (AI instrumental; normalized to -16 LUFS, 96 kbps stereo MP3). Same Suno Terms of Service apply. |
 | `chiptune.mp3` | *Pixel Tactics* | `bitcoin`, `nostr`, `cocina` | Generated with [Suno](https://suno.com) (AI instrumental; normalized to -16 LUFS, 96 kbps stereo MP3). Same Suno Terms of Service apply. |
