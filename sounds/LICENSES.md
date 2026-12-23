@@ -11,20 +11,20 @@ All sound effects in `sounds/sfx/` are derived from **CC0 1.0 Universal (Public 
 | `jet.mp3`, `fuse.mp3` | `thrusterFire_000.ogg` | Kenney — *Sci-Fi Sounds* (kenney.nl) | CC0 1.0 Universal |
 | `tele.mp3` | `forceField_000.ogg` | Kenney — *Sci-Fi Sounds* (kenney.nl) | CC0 1.0 Universal |
 | `zap.mp3` | `laserLarge_000.ogg` | Kenney — *Sci-Fi Sounds* (kenney.nl) | CC0 1.0 Universal |
-| `splash.mp3`, `plop.mp3`, `start.mp3` | Generated water entry / splash foley & upbeat match-start fanfare | ElevenLabs Sound Effects (`sound-generation`) | ElevenLabs ToS |
+| `splash.mp3`, `plop.mp3`, `start.mp3` | Generated water entry / splash foley & boxing ring bell match start | ElevenLabs Sound Effects (`sound-generation`) | ElevenLabs ToS |
 | `glass.mp3` | `impactGlass_heavy_000.ogg` | Kenney — *Impact Sounds* (kenney.nl) | CC0 1.0 Universal |
 | `hit.mp3` | `impactPunch_heavy_000.ogg` | Kenney — *Impact Sounds* (kenney.nl) | CC0 1.0 Universal |
 | `dig.mp3` | `impactMining_000.ogg` | Kenney — *Impact Sounds* (kenney.nl) | CC0 1.0 Universal |
 | `thud.mp3`, `tok.mp3` | `impactWood_heavy_000.ogg`, `impactWood_medium_000.ogg` | Kenney — *Impact Sounds* (kenney.nl) | CC0 1.0 Universal |
 | `land.mp3`, `step.mp3` | `impactSoft_heavy_000.ogg`, `footstep_grass_000.ogg` | Kenney — *Impact Sounds* (kenney.nl) | CC0 1.0 Universal |
-| `click.mp3`, `tick.mp3`, `pop.mp3`, `turn.mp3` | `click_005.ogg`, `tick_001.ogg`, `select_005.ogg`, `maximize_005.ogg` | Kenney — *Interface Sounds* (kenney.nl) | CC0 1.0 Universal |
+| `click.mp3`, `tick.mp3`, `pop.mp3` | `click_005.ogg`, `tick_001.ogg`, `select_005.ogg` | Kenney — *Interface Sounds* (kenney.nl) | CC0 1.0 Universal |
 | `shotgun.mp3` | `Black Powder.wav` | LarkPay (*Gunshots*, OpenGameArt) | CC0 1.0 Universal |
 | `shoot.mp3` | `cannon_05.ogg` | Snabisch (*25 CC0 bang / firework SFX*, OpenGameArt) | CC0 1.0 Universal |
 | `mg.mp3` | `22 Magnum.wav` | LarkPay (*Gunshots*, OpenGameArt) | CC0 1.0 Universal |
 | `rope.mp3`, `throw.mp3`, `flip.mp3` | `Bow.wav`, `swish_2.wav`, `swish_3.wav` | OpenGameArt — *Battle Sound Effects* | CC0 1.0 Universal |
 | `jump.mp3`, `chute.mp3`, `pick.mp3`, `clink.mp3` | `swing.wav`, `cloth-heavy.wav`, `coin.wav`, `metal-small2.wav` | Artisticdude — *RPG Sound Pack* (OpenGameArt) | CC0 1.0 Universal |
 | `siren.mp3`, `win.mp3`, `lose.mp3`, `cheer.mp3` | `Alarm.wav`, `Upper01.wav`, `Downer01.wav`, `Rise02.wav` | OpenGameArt — *Level Up / Power Up SFX* | CC0 1.0 Universal |
-| `beep.mp3` | Original electronic mine beep (1950 Hz + harmonic) | Generated with `ffmpeg` | CC0 1.0 Universal |
+| `beep.mp3`, `turn.mp3` | Original electronic mine beep & C-major marimba turn chime | Generated with Python + `ffmpeg` | CC0 1.0 Universal |
 
 ---
 
