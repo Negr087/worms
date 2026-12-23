@@ -11,7 +11,7 @@ All sound effects in `sounds/sfx/` are derived from **CC0 1.0 Universal (Public 
 | `jet.mp3`, `fuse.mp3` | `thrusterFire_000.ogg` | Kenney — *Sci-Fi Sounds* (kenney.nl) | CC0 1.0 Universal |
 | `tele.mp3` | `forceField_000.ogg` | Kenney — *Sci-Fi Sounds* (kenney.nl) | CC0 1.0 Universal |
 | `zap.mp3` | `laserLarge_000.ogg` | Kenney — *Sci-Fi Sounds* (kenney.nl) | CC0 1.0 Universal |
-| `splash.mp3`, `plop.mp3` | Generated water entry / splash foley | ElevenLabs Sound Effects (`sound-generation`) | ElevenLabs ToS |
+| `splash.mp3`, `plop.mp3`, `start.mp3` | Generated water entry / splash foley & upbeat match-start fanfare | ElevenLabs Sound Effects (`sound-generation`) | ElevenLabs ToS |
 | `glass.mp3` | `impactGlass_heavy_000.ogg` | Kenney — *Impact Sounds* (kenney.nl) | CC0 1.0 Universal |
 | `hit.mp3` | `impactPunch_heavy_000.ogg` | Kenney — *Impact Sounds* (kenney.nl) | CC0 1.0 Universal |
 | `dig.mp3` | `impactMining_000.ogg` | Kenney — *Impact Sounds* (kenney.nl) | CC0 1.0 Universal |
@@ -24,7 +24,6 @@ All sound effects in `sounds/sfx/` are derived from **CC0 1.0 Universal (Public 
 | `rope.mp3`, `throw.mp3`, `flip.mp3` | `Bow.wav`, `swish_2.wav`, `swish_3.wav` | OpenGameArt — *Battle Sound Effects* | CC0 1.0 Universal |
 | `jump.mp3`, `chute.mp3`, `pick.mp3`, `clink.mp3` | `swing.wav`, `cloth-heavy.wav`, `coin.wav`, `metal-small2.wav` | Artisticdude — *RPG Sound Pack* (OpenGameArt) | CC0 1.0 Universal |
 | `siren.mp3`, `win.mp3`, `lose.mp3`, `cheer.mp3` | `Alarm.wav`, `Upper01.wav`, `Downer01.wav`, `Rise02.wav` | OpenGameArt — *Level Up / Power Up SFX* | CC0 1.0 Universal |
-| `start.mp3` | `jingles_PIZZI07.ogg` | Kenney — *Music Jingles* (kenney.nl) | CC0 1.0 Universal |
 | `beep.mp3` | Original electronic mine beep (1950 Hz + harmonic) | Generated with `ffmpeg` | CC0 1.0 Universal |
 
 ---
