@@ -326,7 +326,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <div class="btns" style="margin-top:12px"><button id="campSave" class="mini" data-i18n="campSave">☁️ Guardar progreso en Nostr</button></div>
       <small id="campStat" style="display:block;color:var(--muted);margin-top:6px"></small>
     </div>
-    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.28</p>
+    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.29</p>
   </div>
 </div>
 
@@ -3147,29 +3147,29 @@ const L2=a=>a[LANG==='en'?1:0]||a[0];
 const CAMP=[
   {id:'ent',ico:'🎓',map:'huerta',n:['Entrenamiento','Training'],d:['Moverse, apuntar, la soga y tu primer duelo.','Moving, aiming, the rope and your first duel.'],mis:[
     {t:'bandera',seed:1101,dist:480,w:['soga','jetpack'],turns:6,par:3,tt:60,n:['Primeros pasos','First steps']},
-    {t:'blanco',seed:1102,k:3,w:['bazooka','granada'],turns:6,par:3,n:['Puntería','Aim']},
-    {t:'blanco',seed:1103,k:4,w:['granada','racimo','escopeta'],turns:7,par:4,n:['Rebotes','Bounces']},
+    {t:'blanco',seed:1102,k:3,w:['bazooka','granada'],turns:8,par:4,n:['Puntería','Aim']},
+    {t:'blanco',seed:1103,k:4,w:['granada','racimo','escopeta'],turns:9,par:5,n:['Rebotes','Bounces']},
     {t:'bandera',seed:1104,dist:950,w:['soga','paracaidas','jetpack'],turns:8,par:4,tt:60,n:['Colgado de la soga','Rope swing']},
     {t:'kill',seed:1105,per:2,hp:100,foes:[{ai:1,n:2,hp:100}],par:6,sd:30,n:['Primer duelo','First duel']}]},
   {id:'isla',ico:'🏴‍☠️',map:'puerto',n:['La isla del tesoro','Treasure island'],d:['Agua, viento, barriles y un capitán con pinzas.','Water, wind, barrels and a captain with pincers.'],mis:[
     {t:'kill',seed:1201,per:3,foes:[{ai:1,n:3}],par:7,sd:30,n:['Desembarco','Landing']},
     {t:'cajas',seed:1202,k:3,w:['soga','jetpack','tele','paracaidas'],turns:10,par:6,tt:60,n:['El tesoro','The treasure']},
-    {t:'blanco',seed:1203,k:5,traps:1,w:['bazooka','escopeta','granada'],turns:7,par:5,n:['Barriles','Barrels']},
+    {t:'blanco',seed:1203,k:5,traps:1,w:['bazooka','escopeta','granada'],turns:9,par:6,n:['Barriles','Barrels']},
     {t:'kill',seed:1204,per:3,foes:[{ai:2,n:2}],par:7,sd:30,n:['Viento en contra','Headwind']},
     {t:'jefe',seed:1205,per:3,foes:[{ai:2,n:1,boss:'capitan',hp:350}],par:8,sd:30,n:['El capitán','The captain']}]},
   {id:'cueva',ico:'⛏️',map:'cueva',n:['Bajo tierra','Underground'],d:['Túneles sin cielo y un volcán con su rey.','Tunnels with no sky and a volcano with its king.'],mis:[
     {t:'kill',seed:1301,per:3,foes:[{ai:1,n:3}],par:7,sd:30,n:['Túneles','Tunnels']},
-    {t:'blanco',seed:1302,k:4,w:['granada','dinamita','tunel','racimo'],turns:8,par:5,n:['Sin cielo','No sky']},
+    {t:'blanco',seed:1302,k:4,w:['granada','dinamita','tunel','racimo'],turns:9,par:6,n:['Sin cielo','No sky']},
     {t:'sobrevivir',map:'volcan',seed:1303,per:2,foes:[{ai:2,n:3}],turns:6,par:6,sd:10,n:['Aguantar el calor','Stand the heat']},
     {t:'bandera',map:'volcan',seed:1304,dist:900,w:['soga','jetpack','paracaidas'],turns:8,par:4,tt:60,n:['Sobre la lava','Over the lava']},
     {t:'jefe',map:'volcan',seed:1305,per:3,foes:[{ai:2,n:1,boss:'lava',hp:400},{ai:1,n:2}],par:9,sd:30,n:['El Rey de la Lava','The Lava King']}]},
   {id:'btc',ico:'₿',map:'bitcoin',n:['Bitcoin y Nostr','Bitcoin and Nostr'],d:['Minería, relays, spam y la ballena final.','Mining, relays, spam and the final whale.'],mis:[
     {t:'cajas',seed:1401,k:4,w:['soga','jetpack','tele','paracaidas'],turns:10,par:7,tt:60,n:['Minería','Mining']},
     {t:'kill',seed:1402,per:2,hp:100,foes:[{ai:2,n:2,hp:150}],par:7,sd:30,n:['Halving','Halving']},
-    {t:'blanco',map:'nostr',seed:1403,k:6,turns:8,par:6,n:['Relays caídos','Relays down']},
+    {t:'blanco',map:'nostr',seed:1403,k:6,turns:10,par:7,n:['Relays caídos','Relays down']},
     {t:'sobrevivir',map:'nostr',seed:1404,per:3,foes:[{ai:2,n:2},{ai:2,n:2}],turns:6,par:6,sd:20,n:['Ataque de spam','Spam attack']},
     {t:'jefe',seed:1405,per:4,foes:[{ai:2,n:1,boss:'ballena',hp:500},{ai:2,n:2}],par:10,sd:30,n:['La Gran Ballena','The Great Whale']}]}];
-let MIS=null,lastMis=null,campFor=null;
+let MIS=null,lastMis=null,campFor=null;const MIS_MOVE=['soga','jetpack','paracaidas'];
 const campProg=()=>{const p=store.get('wormstr_camp');return p&&typeof p==='object'?p:{}};
 const misStars=(ci,mi)=>{const v=(campProg()[CAMP[ci].id]||[])[mi];return Number.isInteger(v)?clamp(v,0,3):0};
 const campDone=ci=>CAMP[ci].mis.every((m,i)=>misStars(ci,i)>0);
@@ -3204,8 +3204,8 @@ function misSetup(cfg){const[ci,mi,cnt]=cfg.mis,c=CAMP[ci],m=c&&c.mis[mi];if(!m)
     if(t.fo&&t.fo.boss){u.big=1.45;u.lab.position.y=52*1.45}
     if(t.pas){u.bod.visible=false;u.obj.add(diana())}
     u.hp=u.mhp=hp;setLabel(u)}
-  // armas: en las de entrenamiento solo las de la lista (y la cuerda, para pasar el turno)
-  if(m.w){const t=teams[0];t.ammo=WEAP.map((w,i)=>m.w.includes(w.id)||w.id==='cuerda'?(t.ammo[i]===0?2:t.ammo[i]):0);t.wi=Math.max(0,t.ammo.findIndex(v=>v!==0))}
+  // armas: en las de entrenamiento solo las de la lista, más las de moverse (soga, jetpack y paracaídas: sin ellas a veces no se llega) y la cuerda para pasar el turno
+  if(m.w){const t=teams[0],ok=[...m.w,...MIS_MOVE,'cuerda'];t.ammo=WEAP.map((w,i)=>ok.includes(w.id)?(w.id==='jetpack'?3:t.ammo[i]===0?2:t.ammo[i]):0);t.wi=Math.max(0,t.ammo.findIndex(v=>v!==0))}
   if(m.traps)placeTraps(1);
   if(m.t==='bandera'){const u=units.find(u=>u.team===0);let best=null;
     for(let i=0;i<400;i++){const x=60+R()*(W-120)|0,f=pisos(x,40).filter(y=>y<WATER-60);if(!f.length)continue;const y=f[R()*f.length|0],d=Math.hypot(x-u.x,y-u.y),sc=-Math.abs(d-m.dist);if(!best||sc>best.sc)best={x,y,sc}}
