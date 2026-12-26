@@ -1,8 +1,8 @@
 # Audio Asset Licenses (`sounds/`)
 
-## 1. Gameplay & Combat SFX (`sounds/sfx/`)
+## 1. Gameplay effects, map ambience and soundboard effects
 
-The effects in this directory were created for this game using OpenAI Sound, original synthesis and custom editing. They are distributed under the repository's [MIT license](../LICENSE).
+The effects in `sounds/sfx/`, `sounds/ambience/` and `sounds/soundboard/` were created for this game using OpenAI Sound, original synthesis and custom editing. They are distributed under the repository's [MIT license](../LICENSE).
 
 ## 2. Background Music (`sounds/music/`)
 
