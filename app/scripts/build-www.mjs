@@ -17,6 +17,7 @@ rep('</body>','<script src="app.js"></script>\n</body>');
 // el número de versión del pie del menú tiene que ser el de la app
 const VER=JSON.parse(fs.readFileSync(path.join(APP,'package.json'),'utf8')).version;if(!html.includes(`>Wormstr v${VER}</p>`))throw new Error(`El pie del menú no dice Wormstr v${VER}: actualizalo en index.html`);
 fs.writeFileSync(path.join(WWW,'index.html'),html);
+fs.copyFileSync(path.join(ROOT,'animal-sprites.js'),path.join(WWW,'animal-sprites.js'));
 
 const nm=p=>path.join(APP,'node_modules',p);
 fs.copyFileSync(nm('three/build/three.min.js'),path.join(WWW,'vendor/three.min.js'));

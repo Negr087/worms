@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wormstr · Animations</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#93f7cc;--line:#354556;--muted:#a6b8ca}
+body{margin:0;background:#10161f;color:#f6f7ed;font:15px system-ui,sans-serif}
+main{width:min(1120px,96%);margin:12px auto}
+header,nav,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{margin-bottom:16px}
+h1{font-size:clamp(23px,3vw,34px);letter-spacing:-1px;margin:0 auto 0 0}
+small,output,.tag{font: bold 13px ui-monospace,monospace;color:var(--mint)}
+small{letter-spacing:2px;display:block;margin-bottom:3px}
+button,select{font:inherit;font-weight:650;cursor:pointer;background:#202d3b;color:inherit;padding:9px 13px;border:1px solid var(--line);border-radius:8px}
+button:hover,select:hover{border-color:var(--mint)}
+#play{background:var(--mint);color:#11251f;min-width:105px}
+#stage{position:relative;background:#192636;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:12px 0}
+canvas,#tiles{width:100%;height:100%;position:absolute;inset:0}
+#tiles{display:grid}
+#tiles button{position:relative;background:transparent;border-radius:0;border:1px solid #ffffff0b}
+#tiles button:hover{background:#ffffff08;border-color:var(--mint)}
+#tiles span{position:absolute;bottom:4%;left:0;right:0;font:600 13px system-ui;color:#c5d5e5}
+#tiles button:before{content:"";position:absolute;left:25%;right:25%;bottom:21%;border-bottom:1px dashed #647a8a}
+#tiles button:hover span{color:var(--mint)}
+#segments{display:flex;gap:3px}
+#segments button{min-width:0;overflow:hidden;white-space:nowrap;border:0;border-radius:4px;padding:7px 0;color:#d4dfeb;font-size:12px}
+#segments .current{background:#ffcb77;color:#342313}
+#seek{width:100%;accent-color:var(--mint);margin:6px 0 12px;cursor:pointer}
+output{margin-left:auto}
+footer{color:var(--muted);font-size:13px;margin:12px 0}
+#status{color:#ffcb77}
+@media(max-width:680px){header,nav,.row{gap:6px}header{margin-bottom:8px}h1{font-size:20px}small{font-size:10px}#stage{margin:8px 0}button,select{padding:7px;font-size:14px}#tiles span{font-size:11px}#segments button{font-size:10px}output{margin:0}}
+</style>
+<main>
+<header><h1><small>WORMSTR / SPRITES</small>Animations</h1>
+<select id="animal" aria-label="Animal"><option value="">All 15 animals</option></select>
+<label><input id="hats" type="checkbox" checked> Santa hats</label>
+<button id="mirror">Facing right →</button></header>
+<nav><select id="scene" aria-label="Test sequence"></select><strong id="status"></strong>
+<output id="time"></output></nav>
+<div id="stage"><div id="tiles"></div></div>
+<div id="segments"></div>
+<input type="range" id="seek" min="0" step="1" value="0" aria-label="Timeline">
+<div class="row"><button id="play">Ⅱ Pause</button>
+<button id="reset">↺ Restart</button><button id="back" aria-label="Previous frame">−1 frame</button>
+<button id="next" aria-label="Next frame">+1 frame</button>
+<select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+<label><input type="checkbox" checked id="loop"> Loop</label></div>
+<footer>Click an animal to zoom in or out · Space to play or pause · ← / → to step one frame at a time (60 fps)</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="animal-sprites.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+if(!window.THREE)$('stage').textContent='Could not load Three.js. Check your internet connection.';
+if(location.protocol==='file:')$('status').textContent='Open this page through a local web server.';
+const {SPR,spriteBody,animate}=AnimalSprites;
+const names={lombriz:'Worm',hormiga:'Ant',caracol:'Snail',escarabajo:'Beetle',avestruz:'Ostrich',vaquita:'Ladybug',abeja:'Bee',mosca:'Fly',mosquito:'Mosquito',saltamontes:'Grasshopper',mantis:'Praying mantis',arana:'Spider',escorpion:'Scorpion',oruga:'Caterpillar',mariposa:'Butterfly'};
+const sequences={
+ 'Compare idle gestures':[['Idle',36],['Gesture',60],['Idle',36]],
+ 'In-game idle':[['Waiting',1200]],
+ 'Charge and fire':[['Idle',30],['Charge',78],['Recoil',15],['Idle',48]],
+ 'Near miss':[['Idle',36],['Flyby',48],['Idle',42]],
+ 'Below 30% health':[['Idle',48],['Hit',24],['Exhausted',96],['Walk',96]],
+ 'Movement and combat':[['Idle',48],['Walk',96],['Hit',24],['Walk',72],['Celebrate',120],['Idle',36],['Death',72]],
+ 'Hit while walking':[['Walk',84],['Hit',24],['Walk',84]],
+ 'Jump and land':[['Walk',60],['Crouch',14],['Jump',48],['Land',24],['Walk',60]],
+ 'Change direction':[['Walk',72],['Turn',72],['Idle',36]],
+ 'Celebrate after walking':[['Walk',60],['Celebrate',120],['Idle',48]],
+ 'Fatal hit':[['Idle',48],['Hit',24],['Death',72]]
+};
+for(const [action,n] of [['Walk',144],['Hit',24],['Celebrate',120],['Death',72],['Idle',144]])sequences[action]=[[action,n]];
+for(const label in sequences)$('scene').add(new Option(label,label));
+const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
+renderer.setPixelRatio(Math.min(2,devicePixelRatio));
+$('stage').prepend(renderer.domElement);
+const world=new THREE.Scene(),camera=new THREE.OrthographicCamera(0,1,1,0,.1,500);
+camera.position.z=100;
+const sun=new THREE.DirectionalLight(0xfff1d6,.9);
+sun.position.set(-300,600,500);
+world.add(sun,new THREE.HemisphereLight(0xffffff,0x6b4a2b,.85));
+const units=Object.keys(SPR).map(id=>{
+  $('animal').add(new Option(names[id],id));
+  const bod=spriteBody(id,'#ffa45e'),root=new THREE.Group();
+  const hat=AnimalSprites.santaHat(id);bod.add(hat);
+  const tracer=new THREE.Mesh(new THREE.PlaneGeometry(13,1.8),new THREE.MeshBasicMaterial({color:0xffdd85}));
+  tracer.visible=false;root.add(bod,tracer);world.add(root);
+  return {id,bod,root,hat,tracer,seed:Math.random()};
+});
+$('hats').onchange=()=>{for(const u of units)u.hat.visible=$('hats').checked;render()};
+let tick=0,total=0,steps=[],playing=true,face=1,carry=0;
+function layout(){
+  const solo=$('animal').value,list=units.filter(u=>!solo||u.id===solo);
+  const cols=solo?1:innerWidth<680?3:5,rows=Math.ceil(list.length/cols);
+  const w=$('stage').clientWidth,h=solo?Math.min(460,w*1.1):rows*Math.min(163,w/cols*.98,Math.max(92,(innerHeight-280)/rows));
+  $('stage').style.height=h+'px';renderer.setSize(w,h,false);
+  const cellH=solo?106:99,cellW=cellH*w*rows/(h*cols);
+  camera.right=cellW*cols;camera.top=cellH*rows;camera.updateProjectionMatrix();
+  $('tiles').replaceChildren();$('tiles').style.gridTemplateColumns='repeat('+cols+',1fr)';
+  for(const u of units)u.root.visible=false;
+  list.forEach((u,i)=>{
+    u.root.visible=true;u.root.position.set((i%cols+.5)*cellW,(rows-1-Math.floor(i/cols)+.21)*cellH,0);
+    const btn=document.createElement('button'),label=document.createElement('span');
+    label.textContent=names[u.id];btn.append(label);btn.title=solo?'Show all':'Zoom in';
+    btn.onclick=()=>{$('animal').value=solo?'':u.id;layout()};$('tiles').append(btn);
+  });
+  for(const s of steps)s.btn.textContent=s.btn.clientWidth<s.name.length*7+4?s.name.slice(0,1):s.name;
+  render();
+}
+function render(){renderer.render(world,camera)}
+// Replay from the start when seeking backward to restore hit and landing timers.
+function advance(i){
+  const step=steps.find(s=>i<s.end),a=step.name,j=i-step.start;
+  for(const u of units){
+    if(!i)Object.assign(u,{x:0,px:0,wp:0,team:0,wasAir:false,land:0,hitT:0,cheerT:0,vx:0,aim:0,kickT:0,duckT:0,idleWait:null,tired:false});
+    u.facing=a==='Turn'?-face:face;
+    if(a==='Walk'||a==='Turn')u.x+=u.facing*62/60;
+    if(!j&&a==='Hit')u.hitT=.4;
+    if(!j&&a==='Celebrate')u.cheerT=2;
+    if(!j&&a==='Recoil'){u.kickT=.2;u.kick=1}
+    if(a==='Exhausted')u.tired=true;
+    u.tracer.visible=a==='Flyby'&&j<19;
+    if(u.tracer.visible){
+      u.tracer.position.set(face*(j-9)*5,40,4);
+      if(j===9)u.duckT=.48;
+    }
+    u.doom=a==='Death';u.grounded=a!=='Jump';
+    const p=j/step.length;
+    u.vy=u.grounded?0:700*(p-.5);
+    animate(u,1/60,{TT:i/60,WALK:62,tired:u.tired,
+      idleFrame:a==='Gesture'?Math.floor(8*p):a==='Waiting'?undefined:-1,
+      random:()=>u.seed,charge:a==='Charge'?p:0,crouch:a==='Crouch'?p:0,
+      death:u.doom?1.2-j/60:null});
+    if(!u.grounded)u.bod.position.y+=96*p*(1-p);
+  }
+  return step;
+}
+function seek(n){
+  n=Math.max(0,Math.min(total-1,n));
+  let step;
+  for(let i=n<=tick?0:tick+1;i<=n;i++)step=advance(i);
+  tick=n;$('seek').value=n;
+  $('time').textContent=(n/60).toFixed(2)+' / '+(total/60).toFixed(2)+' s';
+  $('status').textContent=step.name;
+  for(const s of steps)s.btn.classList.toggle('current',s===step);
+  render();
+}
+function change(){
+  $('segments').replaceChildren();total=0;
+  steps=sequences[$('scene').value].map(([name,length])=>{
+    const start=total,btn=document.createElement('button');total+=length;
+    btn.textContent=name;btn.title=name;btn.setAttribute('aria-label',name);btn.style.flex=length;btn.onclick=()=>{pause(true);seek(start)};
+    $('segments').append(btn);return {start,end:total,name,length,btn};
+  });
+  $('seek').max=total-1;layout();seek(0);
+}
+function pause(stop){playing=!stop;carry=0;$('play').textContent=playing?'Ⅱ Pause':'▶ Play'}
+$('play').onclick=()=>{if(!playing&&tick===total-1)seek(0);pause(playing)};
+$('reset').onclick=()=>seek(0);
+$('back').onclick=()=>{pause(true);seek(tick-1)};
+$('next').onclick=()=>{pause(true);seek(tick+1)};
+$('seek').oninput=e=>{pause(true);seek(+e.target.value)};
+$('mirror').onclick=()=>{face=-face;$('mirror').textContent=face===1?'Facing right →':'← Facing left';seek(tick)};
+$('scene').onchange=change;$('animal').onchange=layout;
+window.onresize=layout;
+window.onkeydown=e=>{
+  if(e.target.matches('select,input')||e.altKey||e.metaKey||e.ctrlKey)return;
+  const id={Space:'play',ArrowLeft:'back',ArrowRight:'next'}[e.code];
+  if(id){e.preventDefault();$(id).click()}
+};
+let last=performance.now();
+function loop(now){
+  if(playing){
+    carry+=Math.min(100,now-last)*.06*Number($('speed').value);
+    const delta=Math.floor(carry);carry-=delta;
+    if(delta){
+      if(tick+delta>=total&&!$('loop').checked){pause(true);seek(total-1)}
+      else seek((tick+delta)%total);
+    }
+  }
+  last=now;requestAnimationFrame(loop);
+}
+THREE.DefaultLoadingManager.onLoad=render;
+change();requestAnimationFrame(loop);
+</script>
+</html>
