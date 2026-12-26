@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wormstr · Sounds</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#93f7cc;--line:#354556;--muted:#a6b8ca}
+body{margin:0;background:#10161f;color:#f6f7ed;font:15px system-ui,sans-serif}
+main{width:min(1120px,96%);margin:12px auto}
+header,nav,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{margin-bottom:16px}
+h1{font-size:clamp(23px,3vw,34px);letter-spacing:-1px;margin:0 auto 0 0}
+small,output,.tag{font: bold 13px ui-monospace,monospace;color:var(--mint)}
+small{letter-spacing:2px;display:block;margin-bottom:3px}
+button,select{font:inherit;font-weight:650;cursor:pointer;background:#202d3b;color:inherit;padding:9px 13px;border:1px solid var(--line);border-radius:8px}
+button:hover,select:hover{border-color:var(--mint)}
+#play{background:var(--mint);color:#11251f;min-width:105px}
+#stage{position:relative;background:#192636;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:12px 0}
+#tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+#tiles.solo{grid-template-columns:1fr}
+#tiles button{position:relative;display:grid;justify-items:center;align-content:space-between;gap:8px;
+  min-height:128px;padding:12px;background:transparent;border-radius:0;border:1px solid #ffffff0b}
+#tiles.solo button{height:min(45vh,420px);padding:24px}
+#tiles button:hover{background:#ffffff08;border-color:var(--mint)}
+#tiles .current{background:#93f7cc09;border-color:#93f7cc77}
+#tiles .current canvas,#tiles button:hover canvas{opacity:1}
+#tiles span{font:600 13px system-ui;color:#c5d5e5}
+#tiles .current span,#tiles button:hover span{color:var(--mint)}
+#tiles .meta{width:100%;display:flex;justify-content:space-between;color:var(--muted);font:12px ui-monospace,monospace}
+canvas{display:block;width:100%;height:clamp(54px,9vh,100px);opacity:.66}
+.solo canvas{height:min(29vh,300px)}
+#segments{display:flex;gap:3px}
+#segments button{min-width:30px;overflow:hidden;white-space:nowrap;border:0;border-radius:4px;padding:7px 0;color:#d4dfeb;font-size:12px}
+#segments .current{background:#ffcb77;color:#342313}
+input{accent-color:var(--mint);cursor:pointer}
+#seek{width:100%;margin:6px 0 12px}
+output{margin-left:auto}
+footer{color:var(--muted);font-size:13px;margin:12px 0}
+#status{color:#ffcb77}
+label{display:flex;align-items:center;gap:5px}
+#volume{width:96px}
+#level{min-width:4ch;text-align:right}
+button:disabled,input:disabled{opacity:.5;cursor:default}
+@media(max-width:850px){#tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:680px){
+ header,nav,.row{gap:6px}header{margin-bottom:8px}h1{font-size:20px}small{font-size:10px}
+ #stage{margin:8px 0}button,select{padding:7px;font-size:14px;max-width:100%}
+ #tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #tiles button{min-height:96px;padding:7px 5px;gap:4px}
+ #tiles span,#tiles .meta{font-size:11px}
+ canvas{height:44px}#segments{flex-wrap:wrap}#segments button{font-size:11px;flex:1 0 11% !important}output{margin:0}
+}
+</style>
+<main>
+<header><h1><small>WORMSTR / AUDIO</small>Sounds</h1>
+<select id="clip" aria-label="Isolate sound"></select>
+<label>Volume <input type="range" id="volume" value="60" aria-label="Volume"><span class="tag" id="level">60%</span></label>
+<select id="pan" aria-label="Stereo position">
+<option value="0">Original stereo</option><option value="-1">Left</option><option value="1">Right</option>
+<option value="lr">Left → right</option><option value="rl">Right → left</option></select></header>
+<nav><select id="scene" aria-label="Test sequence"></select><strong id="status" role="status"></strong>
+<output id="time" aria-live="off"></output></nav>
+<div id="stage"><div id="tiles"></div></div>
+<div id="segments"></div>
+<input type="range" id="seek" min="0" step="0.001" value="0" aria-label="Timeline">
+<div class="row"><button id="play">▶ Play</button>
+<button id="reset">↺ Restart</button><button id="back">← Previous</button>
+<button id="next">Next →</button>
+<select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+<label><input type="checkbox" id="loop"> Loop</label></div>
+<footer>Click a waveform to play it alone or return to the sequence · Space to play or pause · ← / → to change sounds</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const groups=[];
+function group(section,name,folder,entries){
+  const clips=Object.entries(entries).flatMap(([key,label])=>{
+    const [id,count]=key.split(':');
+    return Array.from({length:Number(count)||1},(_,i)=>{
+      const suffix=count?i+1:'';
+      const file=id+(i>0||folder==='voice/'?suffix:'');
+      return {name:label+(count?' '+suffix:''),url:'sounds/'+folder+file+'.mp3'};
+    });
+  });
+  groups.push({section,name,clips});
+}
+const effects=(name,entries)=>group('Gameplay',name,'sfx/',entries);
+effects('Weapons and explosions',{
+  shoot:'Bazooka',jet:'Rocket motor',boom:'Rocket impact',ignition:'Ignition',boom2:'Missile impact',
+  shotgun:'Shotgun','mg:2':'Machine gun',debris:'Bullet impact',grenade:'Grenade',
+  cluster:'Cluster bomb',mine:'Land mine',tnt:'Dynamite',glass:'Molotov',plane:'Flyover'
+});
+effects('Movement and landings',{'step:4':'Footstep','jump:3':'Jump',flip:'Backflip',land:'Landing',rope:'Ninja rope',chute:'Parachute','splash:2':'Splash','plop:2':'Water drop'});
+effects('Hits and deaths',{'hit:3':'Hit',kick:'Kick',slash:'Slash','die:3':'Death'});
+effects('Throws and special effects',{throw:'Throw','clink:3':'Bounce',tok:'Tap',thud:'Thud',fuse:'Fuse',beep:'Mine alert',whistle:'Whistle',dig:'Tunnel',ice:'Freeze',tele:'Teleport',zap:'Zap',flutter:'Flutter'});
+effects('Turns and pickups',{start:'Match start',turn:'New turn',tick:'Timer',click:'Button',pop:'Message',chute:'Parachute','crate-land':'Crate landing',rack:'Upgrade',pick:'Pickup',cheer:'Celebrate',win:'Victory',lose:'Defeat'});
+effects('Weather and events',{'gust:2':'Wind gust','rise:2':'Rising water',quake:'Earthquake',siren:'Siren'});
+effects('Bazooka flight',{shoot:'Launch',jet:'Flight',boom:'Explosion'});
+effects('Crate drop',{chute:'Parachute','crate-land':'Landing',rack:'Upgrade'});
+effects('Grenade throw',{throw:'Throw','clink:3':'Bounce',grenade:'Explosion'});
+group('Environment','Map ambience','ambience/',{huerta:'Garden',islas:'Islands',desierto:'Desert',nieve:'Snow',cueva:'Cave',puerto:'Harbor',basural:'Scrapyard',volcan:'Volcano',luna:'Moon',bitcoin:'Bitcoin',nostr:'Nostr',navidad:'Christmas',cocina:'Kitchen'});
+const voices=(name,entries)=>group('Worm voices',name,'voice/',entries);
+voices('Damage and falling',{'ouch:5':'Ouch','big:5':'Heavy hit','fall:2':'Fall','burn:3':'Burn'});
+voices('Reactions',{'yay:3':'Celebrate','bye:3':'Goodbye','hup:2':'Jump','hey:5':'Hey','uff:2':'Effort'});
+voices('Fire and near misses',{'fire:5':'Fire','miss:6':'Missed me'});
+voices('Warnings and pickups',{'hurry:3':'Hurry','mine:3':'Mine','loot:3':'Loot','heal:3':'Heal'});
+voices('Weapon calls',{'w_air:2':'Air strike','w_dyn:2':'Dynamite','w_ban:2':'Banana','w_kami:2':'Kamikaze','w_mol:2':'Molotov','w_ice:2':'Freeze','w_tele:1':'Teleport','w_badger:1':'Badger','w_slap:1':'Slap','w_skip:1':'Skip'});
+group('Soundboard','Audience and effects','soundboard/',{laugh:'Laugh',clap:'Applause',horn:'Air horn',crickets:'Crickets',rimshot:'Rimshot',sad:'Sad trombone',ooh:'Ooooh'});
+group('Soundboard','Bitcoin phrases','',{moon:'To the moon!',dip:'Buy the dip!',stack:'Stack sats!',hodl:'HODL!',ngu:'Number go up!',few:'Few understand','21m':'21 million',lambo:'Wen lambo?',poor:'Have fun staying poor!',fixes:'Bitcoin fixes this',rekt:'Rekt!',tick:'Tick tock',keys:'Not your keys',wagmi:'WAGMI!'});
+// Keep only one full-length music track decoded at a time.
+for(const id of ['battle','chill','chiptune','christmas','dark','rock']){
+  const name=id[0].toUpperCase()+id.slice(1);
+  group('Music',name,'music/',{[id]:name});
+}
+let section;
+groups.forEach(({section:name,name:title},i)=>{
+  if(section?.label!==name){
+    section=document.createElement('optgroup');section.label=name;$('scene').append(section);
+  }
+  section.append(new Option(title,i));
+});
+const context=new AudioContext(),gain=context.createGain();
+gain.connect(context.destination);
+function volume(){
+  gain.gain.setTargetAtTime($('volume').value/100,context.currentTime,.01);
+  $('level').textContent=$('volume').value+'%';
+}
+$('volume').oninput=volume;
+volume();
+let request,clips=[],steps=[],total=0,cursor=0,playing=false,origin=0,rate=1,nodes=[],frame;
+function position(){
+  if(!playing)return cursor;
+  const elapsed=(context.currentTime-origin)*rate;
+  return nodes[0]?.loop?elapsed%total:Math.min(total,elapsed);
+}
+function stop(){
+  cursor=position();playing=false;cancelAnimationFrame(frame);
+  for(const node of nodes)node.stop();
+  nodes=[];$('play').textContent='▶ Play';
+}
+function play(){
+  if(!steps.length)return;
+  context.resume();
+  stop();
+  if(cursor>=total)cursor=0;
+  rate=Number($('speed').value);
+  const now=context.currentTime;
+  origin=now-cursor/rate;
+  // Schedule against the audio clock so even very short effects stay in sync.
+  for(const step of steps){
+    if(step.end<=cursor)continue;
+    const source=context.createBufferSource(),pan=context.createStereoPanner();
+    source.buffer=step.buffer;source.playbackRate.value=rate;
+    const offset=Math.max(0,cursor-step.start),when=now+Math.max(0,step.start-cursor)/rate;
+    const direction=$('pan').value;
+    if(direction==='lr'||direction==='rl'){
+      const sign=direction==='lr'?1:-1;
+      pan.pan.setValueAtTime(sign*(2*offset/step.buffer.duration-1),when);
+      pan.pan.linearRampToValueAtTime(sign,when+(step.buffer.duration-offset)/rate);
+    }else{
+      pan.pan.value=Number(direction);
+      // A single clip can loop seamlessly on the audio thread.
+      source.loop=steps.length===1&&$('loop').checked;
+    }
+    source.connect(pan).connect(gain);source.start(when,offset);nodes.push(source);
+  }
+  playing=true;$('play').textContent='Ⅱ Pause';render();
+}
+function seek(time,resume=playing){
+  stop();cursor=Math.min(total,Math.max(0,time));
+  if(resume)play();else render();
+}
+function current(t){return steps.find(s=>t<s.end)||steps.at(-1)}
+function render(){
+  if(!steps.length)return;
+  const t=position(),active=current(t);
+  $('time').textContent=t.toFixed(2)+' / '+total.toFixed(2)+' s';
+  $('seek').value=t;
+  if($('status').textContent!==active.name)$('status').textContent=active.name;
+  for(const s of steps){
+    s.tile.classList.toggle('current',s===active);
+    s.segment.classList.toggle('current',s===active);
+  }
+  if(!playing)return;
+  if(t>=total){
+    stop();
+    if($('loop').checked)play();
+  }else frame=requestAnimationFrame(render);
+}
+function draw(){
+  for(const [index,{canvas,buffer,segment,name}] of steps.entries()){
+    const w=canvas.width=canvas.clientWidth*2,h=canvas.height=canvas.clientHeight*2;
+    const g=canvas.getContext('2d');
+    const bars=Math.max(1,Math.floor(w/7)),peaks=new Float32Array(bars);
+    let max=.001;
+    for(let channel=0;channel<buffer.numberOfChannels;channel++){
+      const samples=buffer.getChannelData(channel);
+      for(let i=0;i<samples.length;i++){
+        const n=Math.floor(i*bars/samples.length),v=Math.abs(samples[i]);
+        if(v>peaks[n])peaks[n]=v;
+        if(v>max)max=v;
+      }
+    }
+    g.fillStyle='#93f7cc';
+    peaks.forEach((v,i)=>{
+      const height=Math.max(2,Math.sqrt(v/max)*h*.94);
+      g.fillRect(i*w/bars,(h-height)/2,4,height);
+    });
+    segment.textContent=segment.clientWidth<name.length*7+6?String(index+1):name;
+  }
+}
+function layout(){
+  stop();cursor=total=0;
+  $('tiles').replaceChildren();$('segments').replaceChildren();
+  const solo=$('clip').value;
+  $('tiles').classList.toggle('solo',!!solo||clips.length===1);
+  steps=clips.filter(c=>!solo||c.url===solo).map(c=>{
+    const start=total;total+=c.buffer.duration;
+    const tile=document.createElement('button'),segment=document.createElement('button');
+    const canvas=document.createElement('canvas'),meta=document.createElement('span'),label=document.createElement('span');
+    meta.className='meta';
+    meta.append(String(clips.indexOf(c)+1).padStart(2,'0'),document.createElement('span'));
+    meta.lastChild.textContent=c.buffer.duration.toFixed(2)+'s';
+    label.textContent=c.name;tile.append(meta,canvas,label);tile.title=c.url;
+    tile.setAttribute('aria-label',solo?'Show all sounds':'Play '+c.name);
+    tile.onclick=()=>{
+      if(clips.length===1){seek(0,true);return}
+      $('clip').value=solo?'':c.url;layout();if(!solo)play();
+    };
+    segment.title=c.name;segment.setAttribute('aria-label',c.name);
+    segment.style.flex=c.buffer.duration;segment.onclick=()=>seek(start,true);
+    $('tiles').append(tile);$('segments').append(segment);
+    return {...c,tile,canvas,segment,start,end:total};
+  });
+  $('seek').max=total;draw();render();
+}
+async function change(){
+  stop();steps=[];clips=[];cursor=total=0;
+  request?.abort();request=new AbortController();
+  const {signal}=request,group=groups[$('scene').value];
+  $('status').textContent='Loading…';$('time').textContent='';
+  $('tiles').replaceChildren();$('segments').replaceChildren();
+  $('clip').replaceChildren(new Option('All '+group.clips.length+' sounds',''));
+  $('seek').value=0;
+  const controls=['clip','play','reset','back','next','seek'];
+  for(const id of controls)$(id).disabled=true;
+  try{
+    const loaded=await Promise.all(group.clips.map(async clip=>{
+      const response=await fetch(clip.url,{signal});
+      if(!response.ok)throw Error('Could not load '+clip.url);
+      const buffer=await context.decodeAudioData(await response.arrayBuffer());
+      return {...clip,buffer};
+    }));
+    if(signal.aborted)return;
+    clips=loaded;
+    for(const c of clips)$('clip').add(new Option(c.name,c.url));
+    for(const id of controls)$(id).disabled=false;
+    if(clips.length===1){$('clip').value=clips[0].url;$('clip').disabled=true}
+    layout();
+  }catch(error){
+    if(!signal.aborted)$('status').textContent=location.protocol==='file:'?'Open this page through a local web server.':error.message;
+  }
+}
+function move(delta){
+  if(!steps.length)return;
+  const active=current(position());
+  const index=(clips.findIndex(c=>c.url===active.url)+delta+clips.length)%clips.length;
+  if($('clip').value){$('clip').value=clips[index].url;layout();play()}
+  else seek(steps[index].start,true);
+}
+$('scene').onchange=change;
+$('clip').onchange=()=>{layout();if($('clip').value)play()};
+$('play').onclick=()=>{if(playing){stop();render()}else play()};
+$('reset').onclick=()=>seek(0);
+$('back').onclick=()=>move(-1);
+$('next').onclick=()=>move(1);
+$('seek').oninput=e=>seek(Number(e.target.value));
+$('loop').onchange=$('speed').onchange=$('pan').onchange=()=>{if(playing)play()};
+window.onresize=draw;
+window.onkeydown=e=>{
+  if(e.target.matches('select,input')||e.altKey||e.metaKey||e.ctrlKey)return;
+  const id={Space:'play',ArrowLeft:'back',ArrowRight:'next'}[e.code];
+  if(id){e.preventDefault();$(id).click()}
+};
+change();
+</script>
+</html>
