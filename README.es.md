@@ -87,7 +87,7 @@ Identidad (la elección queda guardada al recargar):
 
 ### Campañas
 
-Tercera pestaña del menú. Son 4 campañas de 5 misiones: **Entrenamiento** (Huerta), **La isla del tesoro** (Puerto), **Bajo tierra** (Cueva y Volcán) y **Bitcoin y Nostr**. Cada misión usa siempre el mismo mapa (tema + semilla fija) y se juega con el bicho y el nombre del Jugador 1 de "Mismo celu". Las misiones se desbloquean en orden, y cada campaña al terminar la anterior.
+Tercera pestaña del menú. Son 8 campañas de 5 misiones, cada una más difícil que la anterior: **Entrenamiento** (Huerta), **La isla del tesoro** (Puerto), **Bajo tierra** (Cueva y Volcán), **Bitcoin y Nostr**, **Chatarrería** (Basural y Desierto), **Frío extremo** (Montaña y Navidad), **Misión Luna** (Luna y Archipiélago) y **La cocina del caos** (Cocina). Desde la quinta la compu juega siempre en difícil, con más bichos y más energía; la última termina con dos jefes a la vez. Cada misión usa siempre el mismo mapa (tema + semilla fija) y se juega con el bicho y el nombre del Jugador 1 de "Mismo celu". Las misiones se desbloquean en orden, y cada campaña al terminar la anterior.
 
 | Tipo | Objetivo |
 |---|---|
@@ -96,7 +96,7 @@ Tercera pestaña del menú. Son 4 campañas de 5 misiones: **Entrenamiento** (Hu
 | Cajas 📦 | Juntar N cajas; si quedan pocas en el mapa, caen más. |
 | Sobrevivir ⏳ | Aguantar N turnos propios sin quedarse sin bichos. |
 | Combate ⚔️ | Vencer a todos los bichos de la compu (a veces con menos energía o en difícil). |
-| Jefe 👑 | Un bicho enorme con mucha energía (350 a 500), a veces con ayudantes. |
+| Jefe 👑 | Un bicho enorme con mucha energía (350 a 700), a veces con ayudantes o con otro jefe. |
 
 En todas se puede usar la cuerda para pasar el turno, y las que limitan las armas siempre traen soga, jetpack (3) y paracaídas, para poder llegar a cualquier lado. **Estrellas:** una por ganar, otra por terminar dentro de la meta de turnos y otra por no perder ningún bicho. Cada campaña da una medalla: 🥉 terminada, 🥈 con 2 estrellas en todas y 🥇 con 3. El progreso queda en el dispositivo; con "☁️ Guardar progreso en Nostr" se publica en tus relays (kind 30078, `d=wormstr-camp`, con las estrellas de cada misión en `content`) y al entrar con Nostr en otro lado se junta quedándose con lo mejor. Las medallas son del juego: no son insignias NIP-58, porque una partida contra la compu no se puede verificar.
 

@@ -87,7 +87,7 @@ Identity (the choice is remembered on reload):
 
 ### Campaigns
 
-Third tab of the menu. There are 4 campaigns of 5 missions: **Training** (Garden), **Treasure island** (Pirate port), **Underground** (Cave and Volcano) and **Bitcoin and Nostr**. Each mission always uses the same map (theme + fixed seed) and is played with Player 1's bug and name from "Same device". Missions unlock in order, and each campaign once the previous one is done.
+Third tab of the menu. There are 8 campaigns of 5 missions, each harder than the last: **Training** (Garden), **Treasure island** (Pirate port), **Underground** (Cave and Volcano), **Bitcoin and Nostr**, **Scrapyard** (Junkyard and Desert), **Deep freeze** (Mountain and Christmas), **Moon mission** (Moon and Archipelago) and **Kitchen chaos** (Kitchen). From the fifth on the computer always plays on hard, with more bugs and more health; the last one ends with two bosses at once. Each mission always uses the same map (theme + fixed seed) and is played with Player 1's bug and name from "Same device". Missions unlock in order, and each campaign once the previous one is done.
 
 | Type | Goal |
 |---|---|
@@ -96,7 +96,7 @@ Third tab of the menu. There are 4 campaigns of 5 missions: **Training** (Garden
 | Crates 📦 | Collect N crates; if few are left on the map, more fall. |
 | Survive ⏳ | Last N of your turns without running out of bugs. |
 | Battle ⚔️ | Defeat every computer bug (sometimes with less health or on hard). |
-| Boss 👑 | A huge bug with lots of health (350 to 500), sometimes with helpers. |
+| Boss 👑 | A huge bug with lots of health (350 to 700), sometimes with helpers or a second boss. |
 
 The skip rope is always available to pass the turn, and missions that limit your weapons always include the ninja rope, the jetpack (3) and the parachute, so you can reach any spot. **Stars:** one for winning, one for finishing within the turn goal and one for not losing any bug. Each campaign gives a medal: 🥉 finished, 🥈 2 stars in every mission and 🥇 3 stars. Progress stays on the device; "☁️ Save progress to Nostr" publishes it to your relays (kind 30078, `d=wormstr-camp`, with each mission's stars in `content`), and logging in with Nostr elsewhere merges it keeping the best. Medals are in-game only: they are not NIP-58 badges, because a game against the computer cannot be verified.
 

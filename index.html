@@ -326,7 +326,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <div class="btns" style="margin-top:12px"><button id="campSave" class="mini" data-i18n="campSave">☁️ Guardar progreso en Nostr</button></div>
       <small id="campStat" style="display:block;color:var(--muted);margin-top:6px"></small>
     </div>
-    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.0.30</p>
+    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.1.0</p>
   </div>
 </div>
 
@@ -3361,7 +3361,9 @@ function fgNet(){if(bgNet&&!net)net=bgNet;bgNet=null;bgLocal=false}
    Cada misión es un tema + una semilla (el mapa sale siempre igual), los equipos y un objetivo:
    bandera (llegar con un bicho) · blanco (romper muñecos que no juegan) · cajas (juntar N) · sobrevivir (aguantar N turnos propios) · kill (vencer a la compu) · jefe (un bicho enorme).
    Estrellas: ganar, llegar a la meta de turnos (par) y no perder ningún bicho. El progreso queda en el dispositivo y, si querés, en tus relays (NIP-78). */
-const BOSS={capitan:{n:['Cap. Pinzas','Cpt. Pincers'],a:'escorpion'},lava:{n:['Rey Lava','Lava King'],a:'escarabajo'},ballena:{n:['Gran Ballena','Great Whale'],a:'mantis'}};
+const BOSS={capitan:{n:['Cap. Pinzas','Cpt. Pincers'],a:'escorpion'},lava:{n:['Rey Lava','Lava King'],a:'escarabajo'},ballena:{n:['Gran Ballena','Great Whale'],a:'mantis'},
+  chatarra:{n:['Rey Chatarra','Scrap King'],a:'arana'},krampus:{n:['Krampus','Krampus'],a:'avestruz'},reina:{n:['Reina Lunar','Moon Queen'],a:'mariposa'},
+  chef:{n:['Gran Chef','Head Chef'],a:'oruga'},sous:{n:['Sous-chef','Sous-chef'],a:'saltamontes'}};
 const L2=a=>a[LANG==='en'?1:0]||a[0];
 const CAMP=[
   {id:'ent',ico:'🎓',map:'huerta',n:['Entrenamiento','Training'],d:['Moverse, apuntar, la soga y tu primer duelo.','Moving, aiming, the rope and your first duel.'],mis:[
@@ -3387,7 +3389,32 @@ const CAMP=[
     {t:'kill',seed:1402,per:2,hp:100,foes:[{ai:2,n:2,hp:150}],par:7,sd:30,n:['Halving','Halving']},
     {t:'blanco',map:'nostr',seed:1403,k:6,turns:10,par:7,n:['Relays caídos','Relays down']},
     {t:'sobrevivir',map:'nostr',seed:1404,per:3,foes:[{ai:2,n:2},{ai:2,n:2}],turns:6,par:6,sd:20,n:['Ataque de spam','Spam attack']},
-    {t:'jefe',seed:1405,per:4,foes:[{ai:2,n:1,boss:'ballena',hp:500},{ai:2,n:2}],par:10,sd:30,n:['La Gran Ballena','The Great Whale']}]}];
+    {t:'jefe',seed:1405,per:4,foes:[{ai:2,n:1,boss:'ballena',hp:500},{ai:2,n:2}],par:10,sd:30,n:['La Gran Ballena','The Great Whale']}]},
+  // de acá en adelante la compu juega siempre en difícil, con más bichos, más energía y muerte súbita antes
+  {id:'chatarra',ico:'🔧',map:'basural',n:['Chatarrería','Scrapyard'],d:['Arena, chatarra y un rey de lata. La compu ya juega siempre en difícil.','Sand, scrap and a tin king. The computer always plays on hard now.'],mis:[
+    {t:'kill',seed:1501,per:3,foes:[{ai:2,n:3}],par:7,sd:20,n:['Desarmadero','Chop shop']},
+    {t:'blanco',map:'desierto',seed:1502,k:6,traps:1,w:['granada','racimo','escopeta','dinamita'],turns:9,par:6,n:['Tormenta de arena','Sandstorm']},
+    {t:'sobrevivir',seed:1503,per:2,foes:[{ai:2,n:2},{ai:2,n:2}],turns:7,par:7,sd:10,n:['Prensa hidráulica','Hydraulic press']},
+    {t:'cajas',map:'desierto',seed:1504,k:5,w:['soga','jetpack','tele','paracaidas'],turns:10,par:7,tt:60,n:['Oasis','Oasis']},
+    {t:'jefe',seed:1505,per:3,foes:[{ai:2,n:1,boss:'chatarra',hp:550},{ai:2,n:2}],par:10,sd:20,n:['El Rey Chatarra','The Scrap King']}]},
+  {id:'frio',ico:'❄️',map:'nieve',n:['Frío extremo','Deep freeze'],d:['Hielo, avalanchas y una navidad que no es tan feliz.','Ice, avalanches and a not-so-merry Christmas.'],mis:[
+    {t:'kill',seed:1601,per:2,hp:100,foes:[{ai:2,n:3,hp:120}],par:8,sd:20,n:['Avalancha','Avalanche']},
+    {t:'bandera',seed:1602,dist:1300,w:['soga','jetpack','paracaidas'],turns:7,par:4,tt:60,n:['La cumbre','The summit']},
+    {t:'blanco',map:'navidad',seed:1603,k:6,w:['bazooka','misil','granada'],turns:8,par:5,n:['Regalos sospechosos','Suspicious presents']},
+    {t:'sobrevivir',map:'navidad',seed:1604,per:2,foes:[{ai:2,n:3},{ai:2,n:2}],turns:7,par:7,sd:10,n:['Noche de paz','Silent night']},
+    {t:'jefe',map:'navidad',seed:1605,per:3,foes:[{ai:2,n:1,boss:'krampus',hp:600},{ai:2,n:3}],par:11,sd:20,n:['Krampus','Krampus']}]},
+  {id:'luna',ico:'🌙',map:'luna',n:['Misión Luna','Moon mission'],d:['Poca gravedad, el vacío abajo y una reina que no quiere visitas.','Low gravity, the void below and a queen who wants no visitors.'],mis:[
+    {t:'kill',seed:1701,per:3,foes:[{ai:2,n:4}],par:8,sd:20,n:['Alunizaje','Moon landing']},
+    {t:'bandera',seed:1702,dist:1400,w:['soga','jetpack','paracaidas'],turns:7,par:4,tt:60,n:['Saltos largos','Long jumps']},
+    {t:'cajas',seed:1703,k:6,w:['soga','jetpack','tele','paracaidas'],turns:10,par:7,tt:60,n:['Polvo de estrellas','Stardust']},
+    {t:'kill',map:'islas',seed:1704,per:2,hp:100,foes:[{ai:2,n:2,hp:150},{ai:2,n:2,hp:150}],par:9,sd:20,n:['Archipiélago hostil','Hostile archipelago']},
+    {t:'jefe',seed:1705,per:3,foes:[{ai:2,n:1,boss:'reina',hp:650},{ai:2,n:2,hp:150}],par:11,sd:20,n:['La Reina Lunar','The Moon Queen']}]},
+  {id:'cocina',ico:'👨‍🍳',map:'cocina',n:['La cocina del caos','Kitchen chaos'],d:['La campaña final: todo hierve y el Gran Chef no cocina solo.','The final campaign: everything boils over and the Head Chef does not cook alone.'],mis:[
+    {t:'kill',seed:1801,per:2,foes:[{ai:2,n:4}],par:9,sd:20,n:['Mise en place','Mise en place']},
+    {t:'blanco',seed:1802,k:6,w:['granada','racimo','banana','molotov'],turns:7,par:5,n:['Picar fino','Finely chopped']},
+    {t:'sobrevivir',seed:1803,per:2,hp:100,foes:[{ai:2,n:2},{ai:2,n:2}],turns:8,par:8,sd:10,n:['Hora pico','Rush hour']},
+    {t:'kill',seed:1804,per:3,foes:[{ai:2,n:3,hp:150},{ai:2,n:3,hp:150}],par:10,sd:20,n:['Servicio completo','Full service']},
+    {t:'jefe',seed:1805,per:4,foes:[{ai:2,n:1,boss:'chef',hp:700},{ai:2,n:1,boss:'sous',hp:400},{ai:2,n:2,hp:150}],par:12,sd:20,n:['El Gran Chef','The Head Chef']}]}];
 let MIS=null,lastMis=null,campFor=null;const MIS_MOVE=['soga','jetpack','paracaidas'];
 const campProg=()=>{const p=store.get('wormstr_camp');return p&&typeof p==='object'?p:{}};
 const misStars=(ci,mi)=>{const v=(campProg()[CAMP[ci].id]||[])[mi];return Number.isInteger(v)?clamp(v,0,3):0};
@@ -3396,7 +3423,7 @@ const campOpen=ci=>ci===0||campDone(ci-1);
 const misOpen=(ci,mi)=>campOpen(ci)&&(mi===0||misStars(ci,mi-1)>0);
 function setStars(ci,mi,st){const p=campProg(),id=CAMP[ci].id,l=Array.isArray(p[id])?p[id].slice(0,CAMP[ci].mis.length):[];if((l[mi]|0)>=st)return false;l[mi]=st;for(let i=0;i<CAMP[ci].mis.length;i++)l[i]=l[i]|0;p[id]=l;p.at=now();store.set('wormstr_camp',p);return true}
 const misAfter=(ci,mi)=>mi+1<CAMP[ci].mis.length?(misOpen(ci,mi+1)?[ci,mi+1]:null):ci+1<CAMP.length&&campOpen(ci+1)?[ci+1,0]:null;
-const bossName=m=>{const f=(m.foes||[]).find(f=>f.boss);return f?L2(BOSS[f.boss].n):''};
+const bossName=m=>listaY((m.foes||[]).filter(f=>f.boss).map(f=>L2(BOSS[f.boss].n)));
 function misObj(m){const t=m.t;return t==='bandera'?tr('misO_bandera',m.turns):t==='blanco'?tr('misO_blanco',m.k,m.turns):t==='cajas'?tr('misO_cajas',m.k,m.turns):t==='sobrevivir'?tr('misO_sobrevivir',m.turns):t==='jefe'?tr('misO_jefe',bossName(m)):tr('misO_kill')}
 function renderCamp(){const box=$('#campList');if(!box)return;
   box.innerHTML=CAMP.map((c,ci)=>{const op=campOpen(ci),st=c.mis.reduce((a,m,i)=>a+misStars(ci,i),0),all=c.mis.map((m,i)=>misStars(ci,i)),med=all.every(v=>v>=3)?'🥇':all.every(v=>v>=2)?'🥈':all.every(v=>v>=1)?'🥉':'';
