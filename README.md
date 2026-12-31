@@ -87,7 +87,7 @@ Identity (the choice is remembered on reload):
 
 ### Campaigns
 
-Third tab of the menu. There are 8 campaigns of 5 missions, each harder than the last: **Training** (Garden), **Treasure island** (Pirate port), **Underground** (Cave and Volcano), **Bitcoin and Nostr**, **Scrapyard** (Junkyard and Desert), **Deep freeze** (Mountain and Christmas), **Moon mission** (Moon and Archipelago) and **Kitchen chaos** (Kitchen). From the fifth on the computer always plays on hard, with more bugs and more health; the last one ends with two bosses at once. Each mission always uses the same map (theme + fixed seed) and is played with Player 1's bug and name from "Same device". Missions unlock in order, and each campaign once the previous one is done.
+Third tab of the menu. There are 11 campaigns of 5 missions, each harder than the last: **Training** (Garden), **Treasure island** (Pirate port), **Underground** (Cave and Volcano), **Bitcoin and Nostr**, **Scrapyard** (Junkyard and Desert), **Deep freeze** (Mountain and Christmas), **Moon mission** (Moon and Archipelago), **Kitchen chaos** (Kitchen), **Operation Rescue** (Archipelago, Pirate port and Cave), **One weapon** (a single weapon per mission, with unlimited ammo) and **The siege** (waves, 20 s turns and an emperor with an army). From the fifth on the computer always plays on hard, with more bugs and more health; Kitchen chaos ends with two bosses at once. Each mission always uses the same map (theme + fixed seed) and is played with Player 1's bug and name from "Same device". Missions unlock in order, and each campaign once the previous one is done.
 
 | Type | Goal |
 |---|---|
@@ -96,7 +96,13 @@ Third tab of the menu. There are 8 campaigns of 5 missions, each harder than the
 | Crates 📦 | Collect N crates; if few are left on the map, more fall. |
 | Survive ⏳ | Last N of your turns without running out of bugs. |
 | Battle ⚔️ | Defeat every computer bug (sometimes with less health or on hard). |
-| Boss 👑 | A huge bug with lots of health (350 to 700), sometimes with helpers or a second boss. |
+| Boss 👑 | A huge bug with lots of health (350 to 800), sometimes with helpers or a second boss. |
+| Rescue 🆘 | Touch the trapped bugs with yours (they never play and the computer doesn't shoot them) before you run out of turns. If one dies, you lose. |
+| Escort 👑 | Defeat the computer without losing your first bug, the king. |
+| Hunt 🎯 | Take out the computer's wanted bug (bigger, with more health) before you run out of turns. |
+| Waves 🪂 | Last N of your turns; enemy reinforcements parachute in every few turns, and if you wipe them all out another batch drops. |
+
+Some missions add an **allied** computer team that plays on your side 🤝, and the last boss also gets reinforcements.
 
 The skip rope is always available to pass the turn, and missions that limit your weapons always include the ninja rope, the jetpack (3) and the parachute, so you can reach any spot. **Stars:** one for winning, one for finishing within the turn goal and one for not losing any bug. Each campaign gives a medal: 🥉 finished, 🥈 2 stars in every mission and 🥇 3 stars. Progress stays on the device; "☁️ Save progress to Nostr" publishes it to your relays (kind 30078, `d=wormstr-camp`, with each mission's stars in `content`), and logging in with Nostr elsewhere merges it keeping the best. Medals are in-game only: they are not NIP-58 badges, because a game against the computer cannot be verified.
 
@@ -141,6 +147,8 @@ Q (or the weapon button) opens the menu. Every weapon shows its key: 1-9 and 0 p
 | Jetpack | Only from crates. Fire turns it on: ↑ or holding Fire (on the phone, ▲ or Fire) thrusts up, ← → sideways. Fuel (5 s) is only used while thrusting and is shown on the weapon button; when it runs out you fall, and a hard landing hurts and ends the turn. It does not use up your turn: you can fly, land and then shoot. |
 | Ninja rope | Fire shoots it and it hooks on; ← → swing (push the way you're going to build momentum), ↑ ↓ shorten or lengthen it. It works like a pendulum: shortening it makes you spin faster, so by pumping and shortening as you pass the bottom you can go over the anchor and do full loops. Letting go keeps the speed you had. Fire again lets go, and in the air you can shoot it again. A green ring shows where it would hook. It does not use up your turn: once down you can pick another weapon. **While hanging** you can pick a grenade, dynamite or any other droppable weapon and Fire drops it with the swing's speed; you keep hanging. |
 | Flying honey badger | One per game (more from crates). Launched like the bazooka, but flies on its own for 7 s: ← → steer it and Fire again blows it up in the air (radius 62, up to 60 damage). If it runs out of fuel it falls and explodes on impact. |
+| Bouncing cow | Crates only. It hops on its own the way you face (it clears walls up to about 100 high and bounces off taller ones); ← → change its direction and Fire again makes it explode (radius 72, up to 66 damage). Otherwise it goes off by itself after 9 s. |
+| Giant donkey | Crates only (not on maps without a sky). Pick the spot with the crosshair and a huge donkey falls from the sky; every time it touches ground or a bug it explodes and keeps sinking: 7 blasts (radius 56, up to 34 damage each; the last one bigger) that dig a deep shaft. |
 | Homing missile | One per game (more from crates). Pick the point with the crosshair and Fire launches it upwards; after 0.35 s it turns towards the point on its own and flies straight, unaffected by gravity or wind (radius 50, up to 52 damage). |
 | Parachute | Two per game. Fire in the air opens it at once; on the ground it arms it and it opens by itself when you start falling fast, so you can jump from high up without getting hurt. It does not use up your turn. |
 | Freeze | One per game. Use the crosshair to pick one of your bugs (it starts on the one playing); it stays in a block of ice until your next turn: it takes no damage and is not knocked back (a melee hit takes 1 health). Ends the turn. |
@@ -213,7 +221,7 @@ Every event carries JSON `content` and the tag `["g", <gameId>]`.
 
 | Kind | `t` | Who | What it carries |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 21), name, bug, bugs per team, health (`hp`), map, size (`sz`: 0 normal, 1 large), turn seconds (`tt`), sudden death turn (`sd`, 0 = never), players (`np`), joined so far (`k`, `pl`) |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (protocol version, currently 22), name, bug, bugs per team, health (`hp`), map, size (`sz`: 0 normal, 1 large), turn seconds (`tt`), sudden death turn (`sd`, 0 = never), players (`np`), joined so far (`k`, `pl`) |
 | 7171 + tag `t=wormstr-open` | `close` | host | removes the game from the lobby |
 | 7171 | `join` | guest | name, bug, `names` (their bug names), optional `proof` (also sent in `open`) |
 | 7171 | `start` | host | `cfg`: seed, map, players with pubkey, who goes first, `btc` (Bitcoin mode, 1 or 0); with an image map, `img` (the mask at half size, as air/ground runs in base64) |

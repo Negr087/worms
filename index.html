@@ -326,7 +326,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <div class="btns" style="margin-top:12px"><button id="campSave" class="mini" data-i18n="campSave">☁️ Guardar progreso en Nostr</button></div>
       <small id="campStat" style="display:block;color:var(--muted);margin-top:6px"></small>
     </div>
-    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.1.0</p>
+    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.2.0</p>
   </div>
 </div>
 
@@ -470,6 +470,9 @@ const LANGS={
     misO_bandera:n=>'Llevá un bicho a la bandera 🚩 en '+n+' turnos',misO_blanco:(k,n)=>'Rompé los '+k+' muñecos 🎯 en '+n+' turnos',misO_cajas:(k,n)=>'Juntá '+k+' cajas 📦 en '+n+' turnos',
     misO_sobrevivir:n=>'Aguantá '+n+' turnos sin quedarte sin bichos',misO_kill:()=>'Vencé a todos los bichos de la compu',misO_jefe:b=>'Derrotá a '+b,
     misH_bandera:(t,n)=>'🚩 Turno '+t+'/'+n,misH_blanco:(k,n,t,m)=>'🎯 '+k+'/'+n+' · turno '+t+'/'+m,misH_cajas:(k,n,t,m)=>'📦 '+k+'/'+n+' · turno '+t+'/'+m,misH_sobrevivir:(t,n)=>'⏳ '+t+'/'+n,
+    misO_rescate:(k,n)=>'Rescatá a los '+k+' bichos atrapados 🆘 (tocalos) en '+n+' turnos',misO_vip:()=>'Vencé a la compu sin que caiga tu rey 👑',misO_caza:n=>'Eliminá al buscado 🎯 en '+n+' turnos',misO_oleadas:n=>'Aguantá '+n+' turnos: caen refuerzos enemigos 🪂',
+    misO_ally:'con un equipo aliado 🤝',misO_only:a=>'solo con '+a,misH_rescate:(k,n,t,m)=>'🆘 '+k+'/'+n+' · turno '+t+'/'+m,misH_caza:(t,n)=>'🎯 Turno '+t+'/'+n,misH_oleadas:(t,n)=>'🪂 '+t+'/'+n,
+    misHostages:'Atrapados',misHostage:'¡Auxilio!',misSaved:'¡Rescatado! 🙌',misHostDead:'Se perdió un bicho atrapado',misVipDead:'Cayó tu rey',misAlly:'Aliados',misWanted:'Buscado',
     wind:'Viento',water:'Muerte súbita: sube el agua',menu:'Menú',left:'Izquierda',right:'Derecha',aimUp:'Apuntar arriba',aimDown:'Apuntar abajo',jump:'Saltar',flip:'Mortal',fire:'Fuego',
     hint:'← → / A D caminar · ↑ ↓ / W S apuntar · Espacio disparar · Enter saltar (2 veces: mortal) · Q armas (o su tecla) · Tab cambiar bicho · R girar ramita · Mouse: apuntá y clic (mantené para cargar) · clic derecho y arrastrá para mirar',
     sub:'Artillería por turnos entre bichos. Jugá en el mismo celu, contra la compu o desafiá a alguien por Nostr.',
@@ -526,7 +529,7 @@ const LANGS={
     animals:{lombriz:'Lombriz',hormiga:'Hormiga',caracol:'Caracol',escarabajo:'Escarabajo',avestruz:'Avestruz',vaquita:'Vaquita',abeja:'Abeja',mosca:'Mosca',mosquito:'Mosquito',saltamontes:'Saltamontes',mantis:'Mantis',arana:'Araña',escorpion:'Escorpión',oruga:'Oruga',mariposa:'Mariposa'},
     plur:{lombriz:'lombrices',hormiga:'hormigas',caracol:'caracoles',escarabajo:'escarabajos',avestruz:'avestruces',vaquita:'vaquitas',abeja:'abejas',mosca:'moscas',mosquito:'mosquitos',saltamontes:'saltamontes',mantis:'mantis',arana:'arañas',escorpion:'escorpiones',oruga:'orugas',mariposa:'mariposas'},
     names:{lombriz:['Lumbri','Fideo','Rosita','Gusi','Tallarín'],hormiga:['Hormi','Pica','Zara','Obrera','Migaja'],caracol:['Baboso','Turbo','Caraco','Tito','Babas'],escarabajo:['Tanque','Cuerno','Escara','Rino','Bicho'],avestruz:['Zapito','Plumas','Nostri','Patas','Relé'],vaquita:['Lunar','Mariquita','Puntos','Roja','Cata'],abeja:['Zumbi','Miel','Reina','Panal','Rayas'],mosca:['Mosco','Zum','Ojazos','Pegote','Molesta'],mosquito:['Pica','Zancudo','Chupi','Nocturno','Ronchas'],saltamontes:['Salti','Brinco','Resorte','Grillo','Pasto'],mantis:['Rezo','Guadaña','Mantita','Zen','Garfio'],arana:['Telita','Patas','Ocho','Tejedora','Peluda'],escorpion:['Cola','Pinza','Escorpi','Arena','Veneno'],oruga:['Gordi','Capullo','Hojita','Verdi','Lenta'],mariposa:['Alas','Monarca','Polen','Brisa','Vuela']},
-    weap:{bazooka:'Bazuca',granada:'Granada',escopeta:'Escopeta',racimo:'Bellota racimo',dinamita:'Dinamita',cachetazo:'Cachetazo',bombardeo:'Bombardeo',tele:'Teletransporte',misil:'Cohete teledirigido',minas:'Lluvia de minas',kamikaze:'Kamikaze',ametralladora:'Ametralladora',paracaidas:'Paracaídas',congelar:'Congelar',cuerda:'Pasar (saltar la cuerda)',ramita:'Ramita',naranja:'Naranja',banana:'Banana',molotov:'Molotov',tejon:'Tejón volador',jetpack:'Jetpack',soga:'Soga',tunel:'Túnel',enjambre:'Enjambre',caparazon:'Caparazón',embestida:'Embestida',zap:'Zap',lunares:'Lunares',aguijon:'Aguijón',moscas:'Moscas',picadura:'Picadura',patada:'Patada',guadana:'Guadaña',telarana:'Telaraña',pinzas:'Pinzas',capullo:'Capullo',vuelo:'Vuelo'},
+    weap:{bazooka:'Bazuca',granada:'Granada',escopeta:'Escopeta',racimo:'Bellota racimo',dinamita:'Dinamita',cachetazo:'Cachetazo',bombardeo:'Bombardeo',tele:'Teletransporte',misil:'Cohete teledirigido',minas:'Lluvia de minas',kamikaze:'Kamikaze',ametralladora:'Ametralladora',paracaidas:'Paracaídas',congelar:'Congelar',cuerda:'Pasar (saltar la cuerda)',ramita:'Ramita',naranja:'Naranja',banana:'Banana',molotov:'Molotov',tejon:'Tejón volador',vaca:'Vaca saltarina',burro:'Burro gigante',jetpack:'Jetpack',soga:'Soga',tunel:'Túnel',enjambre:'Enjambre',caparazon:'Caparazón',embestida:'Embestida',zap:'Zap',lunares:'Lunares',aguijon:'Aguijón',moscas:'Moscas',picadura:'Picadura',patada:'Patada',guadana:'Guadaña',telarana:'Telaraña',pinzas:'Pinzas',capullo:'Capullo',vuelo:'Vuelo'},
     maps:{huerta:'Huerta',desierto:'Desierto',nieve:'Montaña',cueva:'Cueva',islas:'Archipiélago',basural:'Basural',volcan:'Volcán',luna:'Luna',puerto:'Puerto pirata',cocina:'Cocina',navidad:'Navidad',bitcoin:'Bitcoin',nostr:'Nostr'}},
   en:{tabCamp:'Campaigns',campSub:'Missions against the computer, in order. You play with Player 1\'s bug and name from «Same device».',campSave:'☁️ Save progress to Nostr',
     campSaved:'Progress saved to your relays.',campLocal:'Log in with Nostr (Online tab) to save your progress to your relays. Meanwhile it stays on this device.',campSaving:'Saving…',campFail:'Could not save to the relays; your progress is still on this device.',
@@ -536,6 +539,9 @@ const LANGS={
     misO_bandera:n=>'Get a bug to the flag 🚩 within '+n+' turns',misO_blanco:(k,n)=>'Break all '+k+' dummies 🎯 within '+n+' turns',misO_cajas:(k,n)=>'Collect '+k+' crates 📦 within '+n+' turns',
     misO_sobrevivir:n=>'Survive '+n+' turns without running out of bugs',misO_kill:()=>'Defeat every computer bug',misO_jefe:b=>'Defeat '+b,
     misH_bandera:(t,n)=>'🚩 Turn '+t+'/'+n,misH_blanco:(k,n,t,m)=>'🎯 '+k+'/'+n+' · turn '+t+'/'+m,misH_cajas:(k,n,t,m)=>'📦 '+k+'/'+n+' · turn '+t+'/'+m,misH_sobrevivir:(t,n)=>'⏳ '+t+'/'+n,
+    misO_rescate:(k,n)=>'Rescue the '+k+' trapped bugs 🆘 (touch them) within '+n+' turns',misO_vip:()=>'Defeat the computer without losing your king 👑',misO_caza:n=>'Take out the wanted bug 🎯 within '+n+' turns',misO_oleadas:n=>'Survive '+n+' turns: enemy reinforcements drop in 🪂',
+    misO_ally:'with an allied team 🤝',misO_only:a=>'only with '+a,misH_rescate:(k,n,t,m)=>'🆘 '+k+'/'+n+' · turn '+t+'/'+m,misH_caza:(t,n)=>'🎯 Turn '+t+'/'+n,misH_oleadas:(t,n)=>'🪂 '+t+'/'+n,
+    misHostages:'Trapped',misHostage:'Help!',misSaved:'Rescued! 🙌',misHostDead:'A trapped bug was lost',misVipDead:'Your king fell',misAlly:'Allies',misWanted:'Wanted',
     wind:'Wind',water:'Sudden death: the water is rising',menu:'Menu',left:'Left',right:'Right',aimUp:'Aim up',aimDown:'Aim down',jump:'Jump',flip:'Flip',fire:'Fire',
     hint:'← → / A D walk · ↑ ↓ / W S aim · Space fire · Enter jump (twice: backflip) · Q weapons (or their key) · Tab switch bug · R rotate twig · Mouse: aim and click (hold to charge) · right-drag to look around',
     sub:'Turn-based artillery between bugs. Play on one device, against the computer, or challenge someone over Nostr.',
@@ -592,7 +598,7 @@ const LANGS={
     animals:{lombriz:'Worm',hormiga:'Ant',caracol:'Snail',escarabajo:'Beetle',avestruz:'Ostrich',vaquita:'Ladybug',abeja:'Bee',mosca:'Fly',mosquito:'Mosquito',saltamontes:'Grasshopper',mantis:'Mantis',arana:'Spider',escorpion:'Scorpion',oruga:'Caterpillar',mariposa:'Butterfly'},
     plur:{lombriz:'worms',hormiga:'ants',caracol:'snails',escarabajo:'beetles',avestruz:'ostriches',vaquita:'ladybugs',abeja:'bees',mosca:'flies',mosquito:'mosquitoes',saltamontes:'grasshoppers',mantis:'mantises',arana:'spiders',escorpion:'scorpions',oruga:'caterpillars',mariposa:'butterflies'},
     names:{lombriz:['Wiggles','Noodle','Rosie','Squirm','Spaghetti'],hormiga:['Antsy','Pinch','Zara','Worker','Crumb'],caracol:['Slimy','Turbo','Shelly','Tito','Drool'],escarabajo:['Tank','Horn','Scarab','Rhino','Buggy'],avestruz:['Zappy','Feathers','Nostri','Legs','Relay'],vaquita:['Dotty','Lady','Spots','Ruby','Pip'],abeja:['Buzzy','Honey','Queenie','Comb','Stripes'],mosca:['Buzz','Zoom','Big Eyes','Sticky','Pesky'],mosquito:['Bitey','Skeeter','Sucker','Nighty','Itchy'],saltamontes:['Hoppy','Bounce','Spring','Cricket','Grassy'],mantis:['Prayer','Scythe','Manny','Zen','Hook'],arana:['Webby','Legs','Eight','Weaver','Fuzzy'],escorpion:['Tail','Pincer','Scorp','Sandy','Venom'],oruga:['Chubby','Cocoon','Leafy','Greenie','Slowpoke'],mariposa:['Wings','Monarch','Pollen','Breeze','Flutter']},
-    weap:{bazooka:'Bazooka',granada:'Grenade',escopeta:'Shotgun',racimo:'Cluster acorn',dinamita:'Dynamite',cachetazo:'Slap',bombardeo:'Air strike',tele:'Teleport',misil:'Homing missile',minas:'Mine drop',kamikaze:'Kamikaze',ametralladora:'Machine gun',paracaidas:'Parachute',congelar:'Freeze',cuerda:'Skip (jump rope)',ramita:'Twig',naranja:'Orange',banana:'Banana bomb',molotov:'Molotov',tejon:'Honey badger',jetpack:'Jetpack',soga:'Ninja rope',tunel:'Tunnel',enjambre:'Swarm',caparazon:'Shell',embestida:'Charge',zap:'Zap',lunares:'Spots',aguijon:'Stinger',moscas:'Flies',picadura:'Bite',patada:'Kick',guadana:'Scythe',telarana:'Web',pinzas:'Pincers',capullo:'Cocoon',vuelo:'Flight'},
+    weap:{bazooka:'Bazooka',granada:'Grenade',escopeta:'Shotgun',racimo:'Cluster acorn',dinamita:'Dynamite',cachetazo:'Slap',bombardeo:'Air strike',tele:'Teleport',misil:'Homing missile',minas:'Mine drop',kamikaze:'Kamikaze',ametralladora:'Machine gun',paracaidas:'Parachute',congelar:'Freeze',cuerda:'Skip (jump rope)',ramita:'Twig',naranja:'Orange',banana:'Banana bomb',molotov:'Molotov',tejon:'Honey badger',vaca:'Bouncing cow',burro:'Giant donkey',jetpack:'Jetpack',soga:'Ninja rope',tunel:'Tunnel',enjambre:'Swarm',caparazon:'Shell',embestida:'Charge',zap:'Zap',lunares:'Spots',aguijon:'Stinger',moscas:'Flies',picadura:'Bite',patada:'Kick',guadana:'Scythe',telarana:'Web',pinzas:'Pincers',capullo:'Cocoon',vuelo:'Flight'},
     maps:{huerta:'Garden',desierto:'Desert',nieve:'Mountain',cueva:'Cave',islas:'Archipelago',basural:'Junkyard',volcan:'Volcano',luna:'Moon',puerto:'Pirate Cove',cocina:'Kitchen',navidad:'Christmas',bitcoin:'Bitcoin',nostr:'Nostr'}}};
 let LANG=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='es'||q==='en')return q;try{const s=localStorage.getItem('wormstr_lang');if(s==='es'||s==='en')return s}catch(e){}return /^es\b/i.test(navigator.language||'')?'es':'en'})();
 const tr=(k,...a)=>{const v=LANGS[LANG][k]??LANGS.es[k]??k;return typeof v==='function'?v(...a):v};
@@ -607,7 +613,7 @@ const TURNS=[30,45,60,90],SDS=[10,20,30,0],ttOf=c=>TURNS.includes(+c.tt)?+c.tt:4
 // dirección pública del juego para los posts: en la app (https://localhost) o probando en local se usa la web
 const SITE=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname)?location.origin:'https://wormstr.vercel.app';
 const RETREAT=3;let retreatEnd=0,ST=0; // ST: reloj de la simulación (avanza también al volver a simular una partida)
-const WALK=62,TS=500,PROTO=21,JETF=5,SELMAX=2,WRISE=36;
+const WALK=62,TS=500,PROTO=22,JETF=5,SELMAX=2,WRISE=36;
 let MAXHP=100,HPCAP=150;
 const hpOf=c=>[100,150,200].includes(+c.hp)?+c.hp:100;
 let WATER=H-30;
@@ -647,6 +653,10 @@ const WEAP=[
   {id:'jetpack',kind:'jet',ammo:0},
   // tejón volador: sale volando derecho, ← → lo giran, Fuego de nuevo explota; sin combustible cae
   {id:'tejon',kind:'guided',speed:250,R:62,dmg:60,fuel:7,ammo:1},
+  // vaca saltarina (solo cajas): sale saltando para adelante y salta las paredes que puede; ← → le cambian el sentido, Fuego de nuevo explota (o sola a los 9 s)
+  {id:'vaca',kind:'guided',hop:1,speed:150,R:72,dmg:66,fuse:9,ammo:0},
+  // burro gigante (solo cajas): cae del cielo donde marcás y se hunde explotando una y otra vez, llevándose todo lo de abajo
+  {id:'burro',kind:'target',sub:'burro',sky:1,R:56,dmg:34,hits:7,ammo:0},
   // cohete teledirigido: marcás el blanco, sale para arriba y a los 0,35 s dobla solo hacia la marca (4 s de motor; después cae)
   {id:'misil',kind:'target',sub:'homing',impact:1,trail:1,speed:560,R:50,dmg:52,ammo:1},
   // paracaídas: abierto en el aire cae despacio y sin lastimarse; si lo usás parado, se abre solo al caer. No gasta el turno
@@ -679,10 +689,12 @@ const FRAG={id:'frag',kind:'proj',impact:1,R:22,dmg:20},GAJO={id:'gajo',kind:'pr
 function localize(){for(const a of ANIMALS)a.n=tr('animals')[a.id];Object.assign(NAMES,tr('names'));Object.assign(PLUR,tr('plur'));for(const w of WEAP)w.n=tr('weap')[w.id];for(const m of MAPS)m.n=tr('maps')[m.id]}
 const WI=id=>WEAP.findIndex(w=>w.id===id);
 // ícono de cada arma (emoji) para el panel y el botón del arma elegida
-const WICO={bazooka:'🚀',granada:'💣',escopeta:'🔫',ametralladora:'🔫',minas:'🛩️',kamikaze:'💥',racimo:'🌰',dinamita:'🧨',cachetazo:'👋',bombardeo:'✈️',tele:'🌀',misil:'🎯',paracaidas:'🪂',congelar:'🧊',cuerda:'🪢',ramita:'🌿',naranja:'🍊',banana:'🍌',molotov:'🔥',jetpack:'🎒',tejon:'🦡',soga:'➰',tunel:'🕳️',enjambre:'🐜',caparazon:'🐌',embestida:'🐞',zap:'⚡',lunares:'🐄',aguijon:'🐝',moscas:'🪰',picadura:'🦟',patada:'🦗',guadana:'🗡️',telarana:'🕸️',pinzas:'🦂',capullo:'🐛',vuelo:'🦋'};
+const WICO={bazooka:'🚀',granada:'💣',escopeta:'🔫',ametralladora:'🔫',minas:'🛩️',kamikaze:'💥',racimo:'🌰',dinamita:'🧨',cachetazo:'👋',bombardeo:'✈️',tele:'🌀',misil:'🎯',paracaidas:'🪂',congelar:'🧊',cuerda:'🪢',ramita:'🌿',naranja:'🍊',banana:'🍌',molotov:'🔥',jetpack:'🎒',tejon:'🦡',vaca:'🐮',burro:'🐴',soga:'➰',tunel:'🕳️',enjambre:'🐜',caparazon:'🐌',embestida:'🐞',zap:'⚡',lunares:'🐄',aguijon:'🐝',moscas:'🪰',picadura:'🦟',patada:'🦗',guadana:'🗡️',telarana:'🕸️',pinzas:'🦂',capullo:'🐛',vuelo:'🦋'};
 const wico=w=>WICO[w.id]||'🎯';
 const WSVG={escopeta:'<svg viewBox="0 0 40 16" width="2em" height=".8em"><rect x="2" y="3" width="25" height="2.4" rx="1" fill="#9aa4ab"/><rect x="2" y="5.6" width="25" height="2.4" rx="1" fill="#6f7a82"/><rect x="13" y="8" width="7" height="2.6" rx="1.2" fill="#a0612f"/><path d="M26 3h5l7 3v6.5l-3 1-6-4.5h-3z" fill="#8a4f24"/><path d="M28 9.5l-2 4h2.6l1.6-3z" fill="#3a3f44"/></svg>',
   ametralladora:'<svg viewBox="0 0 40 16" width="2em" height=".8em"><rect x="1" y="5" width="9" height="2" fill="#6f7a82"/><rect x="9" y="3.6" width="13" height="4.6" rx="1" fill="#4a5359"/><g fill="#2a2f33"><circle cx="12" cy="5.9" r=".7"/><circle cx="15" cy="5.9" r=".7"/><circle cx="18" cy="5.9" r=".7"/></g><rect x="21" y="3" width="10" height="6" rx="1" fill="#3a3f44"/><path d="M22 9h4l-1 6h-3.2z" fill="#c9a227"/><path d="M30 4h6l2 2v4h-3l-5-2z" fill="#3a3f44"/><path d="M27 9l-1 3h2l1.4-3z" fill="#2a2f33"/><path d="M4 7l-2 7M4 7l2.5 7" stroke="#2a2f33" stroke-width="1"/></svg>'};
+WSVG.vaca='<svg viewBox="0 0 40 20" width="2em" height="1em"><g stroke="#222" stroke-width=".8"><rect x="9" y="12" width="2.4" height="6.5" fill="#fff"/><rect x="21" y="12" width="2.4" height="6.5" fill="#fff"/><ellipse cx="16.5" cy="10" rx="11" ry="6" fill="#fff"/><ellipse cx="31" cy="8" rx="5" ry="4.2" fill="#fff"/><ellipse cx="34.6" cy="10.2" rx="3" ry="2.2" fill="#f5a3b5"/></g><path d="M11 5.5c3 0 4 3 2 5s-5 0-5-2 1-3 3-3zM19.5 11c2-1 5 0 4 3s-5 1-4-3z" fill="#222"/><circle cx="31" cy="7" r=".9" fill="#222"/><path d="M28.3 4.4l-1.6-3M33.4 4.4l1.6-3" stroke="#d9c79a" stroke-width="1.4"/></svg>';
+WSVG.burro='<svg viewBox="0 0 40 20" width="2em" height="1em"><g fill="#8d8a86" stroke="#333" stroke-width=".7"><rect x="8" y="12" width="2.4" height="7"/><rect x="20" y="12" width="2.4" height="7"/><ellipse cx="15.5" cy="10" rx="10" ry="5.5"/><path d="M23 9l5-6 7 4-2 3.4-5-1z"/><path d="M28.6 3.6l-2-3.4 2 .1 1.6 3.4zM30.6 4.4l1.2-3.6 1.9.6-1.2 3.6z"/></g><ellipse cx="34" cy="8.4" rx="2.4" ry="2" fill="#cfc8bd"/><circle cx="30.4" cy="5.8" r=".8" fill="#222"/><path d="M23.6 8l4.6-5" stroke="#3a3330" stroke-width="1.6"/><path d="M5.6 9c-2 1-3 3-2.4 5" stroke="#333" stroke-width="1" fill="none"/></svg>';
 const wicoH=w=>WSVG[w.id]||wico(w);
 const MAPS=[
   {id:'huerta',deco:'huerta',cielos:[ {s:['#4f93c2','#a5cfdd','#f5e8c6'],r:[[158,190,204],[128,168,150],[98,140,92]],n:[208,224,218],sol:[.68,1330,80,'255,244,205']}, {s:['#54689c','#dd9c86','#ffdf9f'],r:[[178,146,160],[142,120,122],[88,100,78]],n:[247,200,160],sol:[.34,1010,115,'255,222,150'],t:[1,.94,.87],nub:[1,.86,.78]}, {s:['#5f7b8c','#a3b5b7','#dfdfcd'],r:[[150,168,172],[114,138,130],[80,108,86]],n:[196,206,200],t:[.93,.965,.97],nub:[.84,.87,.9],gris:1}],gen:'paisaje',land:{tun:[0,2],lago:.6,obj:['arbol','arbol','arbol','arbolote','arbolote','pila','tiro','atalaya','roca','tronco','ruina']},sky:['#6fa9c9','#b9d7dc','#f0e3c2'],water:[0x3f7fa6,0x28566f],top:[104,142,66],edge:[74,98,46],dirt:[128,94,66],band:[24,19,14],sun:1},
@@ -1797,6 +1809,8 @@ function projGeo(id){if(PGEO[id])return PGEO[id];const L=[],a=p=>L.push(p);
   else if(id==='meteoro'){a(S(9,M(0xff8a2a),0,0));a(S(7,M(0x6a3a26),2,2,4));a(S(3,M(0x3a2418),-2,4,7))}
   else if(id==='naranja'){const o=M(0xff8a1e),d=M(0xe0700f),g=M(0x3f9e3a);a(S(5.2,o,0,0));for(let i=0;i<14;i++){const t=i*2.4,h=(i%5-2)*1.8;a(S(.5,d,Math.cos(t)*4.9,h,Math.sin(t)*4.9))}a(C(.5,.6,2,M(0x6b4a2b),0,5.6,0));a(S(2.2,g,1.8,6.4,0,1.6,.45,.9))}
   else if(id==='tejon'){const k=M(0x2a2624),wh=M(0xe9e6df),rd=M(0xe0332b);a(S(6,k,0,0,0,1.5,.8,.8));a(S(4.2,wh,-1,3,0,1.7,.35,.7));a(S(3.6,k,8,1,0,1,.85,.85));a(S(2.6,wh,8.4,3.2,0,1,.4,.8));a(S(1,M(0x111111),11.6,.6,0));a(S(1.1,M(0xffd23f),9.6,2.4,2.4));a(S(1.1,M(0xffd23f),9.6,2.4,-2.4));for(const z of[-3,3])for(const x of[-5,4])a(C(.9,.7,3.4,k,x,-4.6,z));a(B(9,.6,7,rd,-7,2,0,0,0,.35));a(C(.6,1.6,5,k,-10,1,0,0,0,1.2))}
+  else if(id==='vaca'){const wh=M(0xf7f5f0),k=M(0x1d1b1a),pk=M(0xf4a3b4),hn=M(0xe2d4a8);a(S(7,wh,0,0,0,1.5,1,.9));for(const[x,y,z,r]of[[-4,2,5.4,2.8],[4,-1,5.6,2.3],[-1,3,-5.6,2.6],[6,3,-5.2,2]])a(S(r,k,x,y,z,1,1,.35));a(S(4.3,wh,10.5,3.5,0,1.1,1,.95));a(S(2.7,pk,14,2,0,1,.8,1.1));a(S(.6,k,15.6,2.6,1.2));a(S(.6,k,15.6,2.6,-1.2));a(S(.9,k,12.6,5.4,2.7));a(S(.9,k,12.6,5.4,-2.7));for(const z of[-2.4,2.4]){a(C(.4,.9,3.6,hn,9.6,8.6,z,z*.12,0,.25));a(S(1.4,wh,8.2,6.2,z*1.55,1.3,.6,.6))}a(S(2.2,pk,-1,-6,0,1,.8,1));for(const z of[-3.4,3.4])for(const x of[-6.5,6]){a(C(1.3,1.2,6,wh,x,-7.4,z));a(C(1.35,1.35,1.6,k,x,-10.6,z))}a(C(.45,.45,7,wh,-11.5,1,0,0,0,.9));a(S(1.1,k,-14.2,-1.4,0))}
+  else if(id==='burro'){const g=M(0x8f8b86),l=M(0xcdc6bb),d=M(0x3d3632),k=M(0x141210);a(S(8,g,0,0,0,1.55,1,.9));a(S(6,l,0,-3,0,1.3,.55,.8));a(C(3.4,4.4,9,g,9.5,5,0,0,0,-.75));a(S(4.6,g,14.5,9.5,0,1.45,.85,.85));a(S(3.1,l,19.5,8,0,1,.9,.95));a(S(.6,k,21.6,8.6,1.4));a(S(.6,k,21.6,8.6,-1.4));a(S(1,k,15.2,11.6,3.3));a(S(1,k,15.2,11.6,-3.3));a(B(10,2.4,1.6,d,9,9.2,0,0,0,-.75));for(const z of[-1.8,1.8]){a(C(.7,1.7,9,g,12,16.5,z,z*.12,0,.35));a(C(.3,.9,6,d,12.2,16.6,z*1.25,z*.12,0,.35))}for(const z of[-3.8,3.8])for(const x of[-7.5,7]){a(C(1.7,1.4,9,g,x,-9,z));a(C(1.8,1.8,2,d,x,-14,z))}a(C(.5,.5,8,g,-13,0,0,0,0,.7));a(S(1.6,d,-15.8,-3.4,0,.8,1.4,.8))}
   else if(id==='gajo'){a(part(new THREE.SphereGeometry(3,8,6,0,Math.PI),M(0xffa53a),0,0,0,0,0,Math.PI/2,1,1,.7));a(B(.6,5.6,2,M(0xfff0d0),0,0,0))}
   else if(id==='banana'||id==='bananita'){const k=id==='banana'?1:.55,y=M(0xf7d232),y2=M(0xe8b81c),br=M(0x5a3a1a);for(let i=0;i<=8;i++){const t=(i/8-.5)*2.1,r=9*k;a(S((2.6-Math.abs(i/8-.5)*2.2)*k+.9*k,i%2?y:y2,Math.sin(t)*r,(1-Math.cos(t))*r*.55-2*k,0,1,1,.9))}
     a(C(.6*k,.9*k,3*k,br,-Math.sin(1.05)*9*k-1.2*k,(1-Math.cos(1.05))*9*k*.55-.6*k,0,0,0,.9));a(S(.8*k,br,Math.sin(1.05)*9*k+.6*k,(1-Math.cos(1.05))*9*k*.55-1.4*k,0))}
@@ -1980,7 +1994,7 @@ const impacts={
   racimo:['cluster',1,.84],lunares:['cluster',1.42,.7],frag:['cluster',1.27,.46],
   naranja:['grenade',.79,1],gajo:['mine',1.32,.56],banana:['tnt',.84,1],bananita:['grenade',1.26,.56],
   bomba:['boom2',1.22,.64],mina:['mine',1,1],barril:['boom2',.83,.9],meteoro:['tnt',1.26,.8],
-  kamikaze:['tnt',1.14,1],tejon:['boom',.8,1],capullo:['cluster',.68,1],
+  kamikaze:['tnt',1.14,1],tejon:['boom',.8,1],vaca:['tnt',.92,1],burro:['tnt',.7,.9],capullo:['cluster',.68,1],
   enjambre:['mine',1.55,.5],moscas:['cluster',1.7,.5],caparazon:['mine',.75,.95],
   bala:['debris',1.32,.55],escopeta:['debris',.86,.8],aguijon:['debris',1.7,1],zapb:['zap',.56,1]
 };
@@ -2545,6 +2559,7 @@ function gEnd(p,water){if(net&&!p.puppet){p.x=+p.x.toFixed(1);p.y=+p.y.toFixed(1
 function updGuided(p,dt){
   if(p.puppet){const g=gxOf(p);if(g){p.x=g.x;p.y=g.y;if(g.w){splash(p.x);p.done=1}else explode(p);return}
     if(p.tg){const k=Math.min(1,dt*12);p.x+=(p.tg.x-p.x)*k;p.y+=(p.tg.y-p.y)*k;p.h=p.tg.h}if(p.t>45||net&&net.gone.has(curPk()))p.done=1;return}
+  if(p.w.hop){updHop(p,dt);return}
   if(p.fuel>0){p.fuel-=dt;if(keys.l)p.h-=2.8*dt;if(keys.r)p.h+=2.8*dt;p.vx=Math.cos(p.h)*p.w.speed;p.vy=Math.sin(p.h)*p.w.speed;
     if(Math.random()<dt*40)puff(p.x-Math.cos(p.h)*12,p.y-Math.sin(p.h)*12,{c:pick([0xffd23f,0xff8a2a]),s:1.6,l:.3,vx:rnd()*20,vy:rnd()*20,z:3})}
   else{p.vy+=G*dt;p.h=Math.atan2(p.vy,p.vx)}
@@ -2553,6 +2568,25 @@ function updGuided(p,dt){
   for(let i=0;i<n;i++){const nx=p.x+p.vx*dt/n,ny=p.y+p.vy*dt/n;if(solid(nx,ny)||hitUnit(p,nx,ny)){p.x=nx;p.y=ny;gEnd(p);return}p.x=nx;p.y=ny}
   if(p.y>WATER+6){gEnd(p,true);return}if(p.x<-300||p.x>W+300||p.y<-1500){gEnd(p,true);return}
   if(net){p.st=(p.st||0)-dt;if(p.st<=0){p.st=.08;send({t:'gm',n:net.turn,k:p.k,x:+p.x.toFixed(1),y:+p.y.toFixed(1),h:+p.h.toFixed(2)},true)}}}
+// vaca saltarina: salta sola para adelante; lo de las teclas solo lo ve el que la tiró (los demás la siguen con 'gm' y explota donde avisa 'gx')
+function updHop(p,dt){const w=p.w;if(keys.l)p.dir=-1;if(keys.r)p.dir=1;
+  if(p.boom||p.t>=w.fuse){gEnd(p);return}
+  if(p.gr){if(!solid(p.x,p.y+1)&&!solid(p.x,p.y+2))p.gr=false;else{p.hopT-=dt;if(p.hopT<=0){p.gr=false;p.vx=p.dir*w.speed;p.vy=-370;p.y-=1}}}
+  if(!p.gr){p.vy=Math.min(p.vy+G*dt,800);const n=Math.ceil(Math.max(Math.abs(p.vx),Math.abs(p.vy))*dt/2)+1,h=dt/n;
+    for(let i=0;i<n;i++){const nx=p.x+p.vx*h;if(solid(nx,p.y-6)||solid(nx,p.y-16)){p.vx=-p.vx*.4;p.dir=-p.dir}else p.x=nx;
+      const ny=p.y+p.vy*h;if(p.vy>0&&solid(p.x,ny)){p.gr=true;p.vy=0;p.vx=0;p.hopT=.12;if(!replaying)sfx('thud',.5,p.x,1.4,.4);break}
+      if(p.vy<0&&solid(p.x,ny-18))p.vy=0;else p.y=ny}}
+  const a=Math.atan2(p.vy,900)*.8;p.h=p.dir>0?a:Math.PI-a;
+  if(p.y>WATER+6||p.x<-300||p.x>W+300){gEnd(p,true);return}
+  if(net){p.st=(p.st||0)-dt;if(p.st<=0){p.st=.08;send({t:'gm',n:net.turn,k:p.k,x:+p.x.toFixed(1),y:+p.y.toFixed(1),h:+p.h.toFixed(2)},true)}}}
+// burro gigante: cae derecho y cada vez que toca tierra o un bicho explota y sigue hundiéndose (sin azar: sale igual en todos lados)
+function updBurro(p,dt){const w=p.w;p.cd-=dt;p.vy=Math.min(p.vy+G*dt,620);const n=Math.ceil(p.vy*dt/2)+1,h=dt/n;
+  for(let i=0;i<n;i++){const ny=p.y+p.vy*h;
+    if(p.cd<=0&&(solid(p.x,ny+30)||solid(p.x-24,ny+26)||solid(p.x+24,ny+26)||units.some(o=>!o.dead&&Math.abs(o.x-p.x)<34&&o.y>ny-20&&o.y-24<ny+34))){p.y=ny;
+      p.hits++;p.cd=.18;const last=p.hits>=w.hits;blast(p.x,p.y+18,last?w.R*1.3:w.R,last?w.dmg*1.4:w.dmg,w.kn,'burro');shake=Math.max(shake,last?14:9);p.vy=Math.min(p.vy,150);if(last){p.done=1;return}break}
+    p.y=ny}
+  if(p.y>WATER+20){splash(p.x,14);p.done=1;return}
+  if(!replaying&&(p.tr=(p.tr||0)+1)%3===0)puff(p.x+rnd()*20,p.y-20,{c:0xcfc8bd,a:.5,s:3,l:.5,grow:1.5,vy:20,z:2})}
 function updWalker(p,dt){
   const w=p.w;if(p.t-p.delay>=w.fuse){explode(p);return}
   if(units.some(o=>!o.dead&&o.team!==p.owner.team&&Math.hypot(o.x-p.x,o.y-12-(p.y-4))<15)){explode(p);return}
@@ -2577,6 +2611,7 @@ function duckUnder(owner,x,y,x1,y1){
 function updateProj(p,dt){
   p.t+=dt;if(p.t<p.delay)return;
   if(p.w.kind==='walk'){updWalker(p,dt);return}
+  if(p.w.sub==='burro'){updBurro(p,dt);return}
   // A 120 Hz incluso las balas avanzan menos de 15 unidades por paso.
   if(p.w.impact||p.w.kind==='guided')checkPass(p.x,p.y);
   if(p.w.kind==='guided'){updGuided(p,dt);return}
@@ -2598,7 +2633,7 @@ function updateProj(p,dt){
 }
 // el bicho propio más cerca de la mira (para congelar)
 function iceTarget(team){let b=null,md=46;for(const o of units){if(o.dead||o.team!==team)continue;const d=Math.hypot(o.x-tgt.x,o.y-14-tgt.y);if(d<md){md=d;b=o}}return b}
-function targetOk(w){if(w.sub==='air'||w.sub==='homing')return true;if(w.sub==='freeze')return!!iceTarget(turnTeam);const x=tgt.x,y=tgt.y;if(x<15||x>W-15||y<30||y>WATER-20)return false;
+function targetOk(w){if(w.sub==='air'||w.sub==='homing')return true;if(w.sub==='burro')return tgt.x>30&&tgt.x<W-30;if(w.sub==='freeze')return!!iceTarget(turnTeam);const x=tgt.x,y=tgt.y;if(x<15||x>W-15||y<30||y>WATER-20)return false;
   if(w.sub==='tele')return!solid(x,y)&&!solid(x,y-12)&&!solid(x,y-24)&&!solid(x-6,y-12)&&!solid(x+6,y-12);
   if(w.sub==='beam'){const[c,s]=rotCS(beamRot);return!units.some(u=>{if(u.dead)return false;const dx=u.x-x,dy=u.y-12-y;return Math.abs(dx*c+dy*s)<52&&Math.abs(-dx*s+dy*c)<22})}
   return true}
@@ -2621,6 +2656,7 @@ function doWeapon(u,w,rp){
     }}
   else if(w.kind==='drop'){const m=muzzle(u,f,0,12,12);addProj(w,u,m.x,m.y,f*60,-100);sfx(w.id==='dinamita'?'thud':'flutter',1,u.x,1.26,.66)}
   else if(w.kind==='walk'){const m=muzzle(u,f,0,12,6);for(let i=0;i<w.count;i++)addProj(w,u,m.x,m.y,f*w.speed,0,i*.3);sfx(w.id==='caparazon'?'thud':'flutter',1,u.x,w.id==='moscas'?1.45:.83)}
+  else if(w.kind==='guided'&&w.hop){const m=muzzle(u,f,0,14,10),p=addProj(w,u,m.x,m.y,0,0);p.dir=f;p.h=f>0?0:Math.PI;p.hopT=.15;p.k=shotK-1;p.puppet=!!net&&ctrl()==='remote';sfx('jump',1,u.x,.6)}
   else if(w.kind==='guided'){const m=muzzle(u,dx,dy,20),p=addProj(w,u,m.x,m.y,dx*w.speed,dy*w.speed);p.h=Math.atan2(dy,dx);p.fuel=w.fuel;p.k=shotK-1;p.puppet=!!net&&ctrl()==='remote';sfx('flutter',1,u.x,.68)}
   else if(w.kind==='melee')melee(u,w);
   else if(w.pel){sfx('shotgun',1,u.x);for(let i=0;i<w.pel;i++){const b=(i-(w.pel-1)/2)*w.sp,c=Math.cos(b),s_=Math.sin(b),ex=dx*c-dy*s_,ey=dx*s_+dy*c,h=rayHit(u,ex,ey,w.range,true),len=h?Math.hypot(h.x-u.x,h.y-(u.y-14)):w.range;
@@ -2639,6 +2675,7 @@ function doWeapon(u,w,rp){
     for(let i=0;i<n;i++){const k=i-(n-1)/2;addProj(MINEP,null,tgt.x+k*34*d,y0,d*45,40,1.2+k*34/V).mesh.scale.setScalar(1.7)}if(!replaying)flyPlane(tgt.x,y0-22,d,V)}else if(w.bomb==='zap'){addProj(ZAPB,null,tgt.x,-60,0,1100);sfx('zap',1,tgt.x)}else for(let i=0;i<n;i++)addProj(BOMB,null,tgt.x+(i-(n-1)/2)*30,-60-i*30,0,60);if(!w.bomb)sfx('siren',1,tgt.x,1.44,.55)}
   else if(w.sub==='tele'){for(let i=0;i<12;i++)puff(u.x,u.y-12,{c:0xc9a4ff,s:3,l:.5,vx:rnd()*90,vy:rnd()*90,z:20});u.x=tgt.x;u.y=tgt.y;u.vx=u.vy=0;u.grounded=false;for(let i=0;i<12;i++)puff(u.x,u.y-12,{c:0xc9a4ff,s:3,l:.5,vx:rnd()*90,vy:rnd()*90,z:20});sfx(w.id==='vuelo'?'flutter':'tele',1,u.x)}
   else if(w.sub==='beam'){addBeam(tgt.x,tgt.y,beamRot);sfx('thud',1,tgt.x,.85)}
+  else if(w.sub==='burro'){const p=addProj(w,u,clamp(tgt.x,30,W-30),-110,0,260);p.hits=0;p.cd=0;p.mesh.scale.setScalar(2.4);sfx('siren',1,tgt.x,.62,.5)}
   else if(w.sub==='homing'){const m=muzzle(u,f*.35,-1,18),p=addProj(w,u,m.x,m.y,f*150,-360);p.hx=tgt.x;p.hy=tgt.y;sfx('ignition',1,u.x)}
   else if(w.sub==='freeze'){retreatEnd=0;const o=iceTarget(u.team)||u;freezeU(o,1);floatText(o.x,o.y-70,tr('iceOn'),'#bfe9ff');sfx('ice',1,o.x)}
   else if(w.kind==='skip'){retreatEnd=0;skipEnd=ST+3;skipT0=ST;sfx('rope',1,u.x,1.28);floatText(u.x,u.y-70,tr('skipTxt'),'#ffe066')}
@@ -2703,7 +2740,7 @@ function fire(){const u=active,w=WEAP[wi],t=teams[u.team];if(w.kind==='rope'||w.
 let crateLost=0;
 function crateGround(x){for(let y=WATER-24;y>0;y--)if(solid(x,y)&&!solid(x,y-1))return true;return false}
 // cajas: vida (-1), herramientas (-2 tiempo extra, -3 doble daño) o un arma
-function spawnCrate(){let x=150+R()*(W-300);for(let k=0;k<24&&!crateGround(x);k++)x=150+R()*(W-300);const r=R(),list=['racimo','dinamita','bombardeo','tele','ramita','naranja','naranja','jetpack','jetpack','tejon','molotov','molotov','banana','misil','misil','paracaidas','congelar','minas','kamikaze','ametralladora','ametralladora'].filter(id=>!((id==='bombardeo'||id==='minas')&&theme.noAir)).map(WI),kind=r<.36?-1:r<.52?(R()<.5?-2:-3):list[(R()*list.length)|0],hp=kind===-1;
+function spawnCrate(){let x=150+R()*(W-300);for(let k=0;k<24&&!crateGround(x);k++)x=150+R()*(W-300);const r=R(),list=['racimo','dinamita','bombardeo','tele','ramita','naranja','naranja','jetpack','jetpack','tejon','molotov','molotov','banana','misil','misil','paracaidas','congelar','minas','kamikaze','ametralladora','ametralladora','vaca','vaca','burro'].filter(id=>!((id==='bombardeo'||id==='minas'||id==='burro')&&theme.noAir)).map(WI),kind=r<.36?-1:r<.52?(R()<.5?-2:-3):list[(R()*list.length)|0],hp=kind===-1;
   let y=-30;if(solid(x,0)){y=0;while(y<H&&solid(x,y))y++;y+=2}
   const m=new THREE.Group(),box=new THREE.Mesh(projGeo(hp?'crateHp':kind<0?'crateU':'crate'),MATV),ch=new THREE.Mesh(projGeo('chute'),MATV);m.add(box,ch);m.scale.setScalar(1.35);scene.add(m);
   crates.push({id:crateId++,x,y,kind,landed:false,m,box,ch,sw:0,cs:1});if(!replaying){floatText(clamp(x,60,W-60),Math.max(40,y+60),tr('crateIn'),'#ffe066');sfx('chute',1,x,1,.32)}}
@@ -2740,14 +2777,16 @@ function runEv(e){btcLast=turnNo;btc.ref=e.p;btcHud();evE=e;evPh=1;evT=0;evHit=0
   banner(tr(up?'btcUp':'btcDown',fmtPct(Math.abs(e.c)),fmtUsd(e.p)),tr('ev_'+e.k));
   if(!replaying){evFlash(up?'rgba(60,255,120,.45)':'rgba(255,50,40,.5)');if(up)sfx('win');else sfx('siren');const sb=SB.findIndex(x=>x.id===(up?'moon':'dip'));if(sb>=0&&VOL.sb)setTimeout(()=>sbPlay(sb),900)}
   if(e.k==='meteor'){const n=6+(evRng()*3|0);for(let i=0;i<n;i++){const x=90+evRng()*(W-180),dir=evRng()<.5?-1:1,d=.9+i*.38+evRng()*.2;addProj(METEOR,null,x-dir*260,-120,dir*230,560,d)}}
-  else if(e.k==='para'){teams.forEach((t,i)=>{if(!aliveT(i)||(t.reinf|0)>=2)return;t.reinf=(t.reinf|0)+1;let x=0;
-      for(let k=0;k<40;k++){const c=120+evRng()*(W-240);if(crateGround(c)&&units.every(u=>u.dead||Math.abs(u.x-c)>50)){x=c;break}}if(!x)x=120+evRng()*(W-240);
-      let y=0;if(solid(x,0)){while(y<H&&solid(x,y))y++;y+=30}const gy=surfAt(x);if(gy>0)y=Math.max(y,gy-300);
-      const used=new Set(units.filter(u=>u.team===i).map(u=>u.name)),nm=NAMES[t.animal].find(n=>!used.has(n))||NAMES[t.animal][0]+' '+(used.size+1);
-      makeUnit(i,nm,x,y);const u=units[units.length-1];u.hp=Math.min(60,MAXHP);setLabel(u);u.facing=x<W/2?1:-1;
-      const ch=new THREE.Mesh(projGeo('chute'),MATV);ch.position.y=8;ch.scale.setScalar(1.25);u.obj.add(ch);u.chute=ch;
-      if(!replaying)floatText(x,y-40,'🪂 '+nm,t.color)});if(!replaying)sfx('chute');hud()}
+  else if(e.k==='para'){teams.forEach((t,i)=>{if(!aliveT(i)||(t.reinf|0)>=2)return;t.reinf=(t.reinf|0)+1;paraUnit(i,evRng)});if(!replaying)sfx('chute');hud()}
   else if(e.k==='quake'&&!replaying)sfx('quake')}
+// un bicho nuevo que cae en paracaídas en un lugar libre (rng: el azar que corresponda, así sale igual en todos lados)
+function paraUnit(i,rng){const t=teams[i];let x=0;
+  for(let k=0;k<40;k++){const c=120+rng()*(W-240);if(crateGround(c)&&units.every(u=>u.dead||Math.abs(u.x-c)>50)){x=c;break}}if(!x)x=120+rng()*(W-240);
+  let y=0;if(solid(x,0)){while(y<H&&solid(x,y))y++;y+=30}const gy=surfAt(x);if(gy>0)y=Math.max(y,gy-300);
+  const used=new Set(units.filter(u=>u.team===i).map(u=>u.name)),nm=NAMES[t.animal].find(n=>!used.has(n))||NAMES[t.animal][0]+' '+(used.size+1);
+  makeUnit(i,nm,x,y);const u=units[units.length-1];u.hp=Math.min(60,MAXHP);setLabel(u);u.facing=x<W/2?1:-1;
+  const ch=new THREE.Mesh(projGeo('chute'),MATV);ch.position.y=8;ch.scale.setScalar(1.25);u.obj.add(ch);u.chute=ch;
+  if(!replaying)floatText(x,y-40,'🪂 '+nm,t.color);return u}
 // terremoto: tres sacudones con empujones a todos y la tierra que se desmorona en algunos puntos
 function evStep(dt){evT+=dt;if(!evE||evE.k!=='quake')return;if(evT<3.2)shake=Math.max(shake,8);
   const hits=[.25,1.25,2.25];while(evHit<hits.length&&evT>=hits[evHit]){evHit++;
@@ -2817,7 +2856,7 @@ let bannerT=0;
 function banner(t,s){const b=$('#banner');b.innerHTML=esc(t)+(s?'<small>'+esc(s)+'</small>':'');b.classList.add('show');clearTimeout(bannerT);bannerT=setTimeout(()=>b.classList.remove('show'),1600)}
 function hud(){
   $('#teamsBox').innerHTML=teams.map((t,i)=>{const us=units.filter(u=>u.team===i),hp=us.reduce((a,u)=>a+u.hp,0),pct=us.length?Math.min(100,hp/us.reduce((a,u)=>a+(u.mhp||MAXHP),0)*100):0,out=us.length&&us.every(u=>u.dead);
-    return `<div class="tm${i===turnTeam?' on':''}${out?' out':''}" style="--tc:${t.color}"><span class="pic"><img src="${PREV[i][t.animal]||''}" alt="">${t.id?avImg(t.id):''}</span><div><b style="color:${t.color}">${t.id?clanImg(clanOf(t.id)):''}${esc(t.id?profName(t.id,t.name):t.name)}${teams.some((o,j)=>j!==i&&o.side===t.side)?' 🤝':''}</b><div class="barw"><div class="bar"><i style="width:${pct}%;background:${t.color}"></i></div>${out?`<span class="rip" title="${tr('teamOut')}">💀</span>`:''}</div></div></div>`}).join('');
+    return `<div class="tm${i===turnTeam?' on':''}${out?' out':''}" style="--tc:${t.color}"><span class="pic"><img src="${PREV[i][t.animal]||''}" alt="">${t.id?avImg(t.id):''}</span><div><b style="color:${t.color}">${t.id?clanImg(clanOf(t.id)):''}${esc(t.id?profName(t.id,t.name):t.name)}${!t.res&&teams.some((o,j)=>j!==i&&o.side===t.side&&!o.res)?' 🤝':''}</b><div class="barw"><div class="bar"><i style="width:${pct}%;background:${t.color}"></i></div>${out?`<span class="rip" title="${tr('teamOut')}">💀</span>`:''}</div></div></div>`}).join('');
   $('#wfill').style.cssText=wind>=0?`left:50%;width:${wind*50}%`:`right:50%;width:${-wind*50}%`;
   const t=teams[turnTeam],w=WEAP[wi],am=t?t.ammo[wi]:-1;$('#wbtn').innerHTML=wicoH(w)+' '+esc(w.n)+(am>=0?' ×'+am:'');
   $('#water').hidden=turnNo<=SUDDEN;
@@ -2888,8 +2927,9 @@ function acted(u){if(u!==active||state!=='aim')return;turnMv=1;if(u!==selBase&&(
 function setActive(u){if(!u||u===active)return;active=u;const t=teams[u.team];t.idx=units.filter(o=>o.team===u.team).indexOf(u);
   tgt.x=clamp(u.x+u.facing*120,15,W-15);tgt.y=u.y-140;pan.x=pan.y=0;if(!replaying){floatText(u.x,u.y-60,u.name,t.color);sfx('pick')}}
 function nextTurn(){
-  const alive=teams.map((t,i)=>units.some(u=>u.team===i&&!u.dead)),n=new Set(teams.filter((t,i)=>alive[i]).map(t=>t.side)).size;
-  if(MIS&&misTurn(alive))return;
+  let alive=teams.map((t,i)=>units.some(u=>u.team===i&&!u.dead));
+  if(MIS){if(misTurn(alive))return;alive=teams.map((t,i)=>units.some(u=>u.team===i&&!u.dead))}
+  const n=new Set(teams.filter((t,i)=>alive[i]).map(t=>t.side)).size;
   if(n<=1&&!(MIS&&MIS.solo)){pendEv=null;gameOver(alive.indexOf(true));return}
   do{turnTeam=(turnTeam+1)%teams.length}while(!alive[turnTeam]||teams[turnTeam].pas);
   // una ronda termina cuando le vuelve a tocar a un equipo que ya jugó en ella
@@ -2983,7 +3023,7 @@ function startGame(cfg){if(net&&!net.spect&&!replaying)notify(tr('nGo'),(cfg.pla
   const T=teams.length,per=clamp(cfg.per|0,1,6),n=per*T;MAXHP=hpOf(cfg);HPCAP=MAXHP+50;
   buildWorld(Th);let xs=spawnSpots(n);
   if(xs.length<n){$('#mapNote').textContent=tr('imgNoRoom');clearWorld();buildWorld(MAPS[0]);xs=spawnSpots(n)}
-  for(const t of teams)t.ammo=WEAP.map(w=>w.animal&&w.animal!==t.animal?0:w.sub==='air'&&theme.noAir?0:w.ammo);
+  for(const t of teams)t.ammo=WEAP.map(w=>w.animal&&w.animal!==t.animal?0:(w.sub==='air'||w.sky)&&theme.noAir?0:w.ammo);
   shuf(xs);
   const nm=teams.map(t=>shuf([...NAMES[t.animal]]));
   const own=teams.map((t,i)=>cleanNames(cfg.players[i]&&cfg.players[i].names));
@@ -3363,7 +3403,7 @@ function fgNet(){if(bgNet&&!net)net=bgNet;bgNet=null;bgLocal=false}
    Estrellas: ganar, llegar a la meta de turnos (par) y no perder ningún bicho. El progreso queda en el dispositivo y, si querés, en tus relays (NIP-78). */
 const BOSS={capitan:{n:['Cap. Pinzas','Cpt. Pincers'],a:'escorpion'},lava:{n:['Rey Lava','Lava King'],a:'escarabajo'},ballena:{n:['Gran Ballena','Great Whale'],a:'mantis'},
   chatarra:{n:['Rey Chatarra','Scrap King'],a:'arana'},krampus:{n:['Krampus','Krampus'],a:'avestruz'},reina:{n:['Reina Lunar','Moon Queen'],a:'mariposa'},
-  chef:{n:['Gran Chef','Head Chef'],a:'oruga'},sous:{n:['Sous-chef','Sous-chef'],a:'saltamontes'}};
+  chef:{n:['Gran Chef','Head Chef'],a:'oruga'},almirante:{n:['Almirante','Admiral'],a:'caracol'},rey:{n:['Rey Huerta','Garden King'],a:'abeja'},emperador:{n:['Emperador','Emperor'],a:'mosquito'},sous:{n:['Sous-chef','Sous-chef'],a:'saltamontes'}};
 const L2=a=>a[LANG==='en'?1:0]||a[0];
 const CAMP=[
   {id:'ent',ico:'🎓',map:'huerta',n:['Entrenamiento','Training'],d:['Moverse, apuntar, la soga y tu primer duelo.','Moving, aiming, the rope and your first duel.'],mis:[
@@ -3414,7 +3454,26 @@ const CAMP=[
     {t:'blanco',seed:1802,k:6,w:['granada','racimo','banana','molotov'],turns:7,par:5,n:['Picar fino','Finely chopped']},
     {t:'sobrevivir',seed:1803,per:2,hp:100,foes:[{ai:2,n:2},{ai:2,n:2}],turns:8,par:8,sd:10,n:['Hora pico','Rush hour']},
     {t:'kill',seed:1804,per:3,foes:[{ai:2,n:3,hp:150},{ai:2,n:3,hp:150}],par:10,sd:20,n:['Servicio completo','Full service']},
-    {t:'jefe',seed:1805,per:4,foes:[{ai:2,n:1,boss:'chef',hp:700},{ai:2,n:1,boss:'sous',hp:400},{ai:2,n:2,hp:150}],par:12,sd:20,n:['El Gran Chef','The Head Chef']}]}];
+    {t:'jefe',seed:1805,per:4,foes:[{ai:2,n:1,boss:'chef',hp:700},{ai:2,n:1,boss:'sous',hp:400},{ai:2,n:2,hp:150}],par:12,sd:20,n:['El Gran Chef','The Head Chef']}]},
+  // misiones de otro tipo: rescatar, escoltar a un rey, aliados, cazar a uno marcado, una sola arma y oleadas en paracaídas
+  {id:'rescate',ico:'🚁',map:'islas',n:['Operación Rescate','Operation Rescue'],d:['Bichos atrapados, un rey que escoltar y aliados que dan una mano.','Trapped bugs, a king to escort and allies lending a hand.'],mis:[
+    {t:'rescate',seed:1901,k:3,per:2,foes:[{ai:2,n:2}],turns:8,par:6,tt:60,n:['Náufragos','Castaways']},
+    {t:'vip',map:'puerto',seed:1902,per:3,foes:[{ai:2,n:3}],par:8,sd:20,n:['Escolta','Escort']},
+    {t:'kill',map:'huerta',seed:1903,per:2,foes:[{ai:2,n:2,ally:1},{ai:2,n:3,hp:150},{ai:2,n:3,hp:150}],par:9,sd:20,n:['Refuerzos amigos','Friendly backup']},
+    {t:'rescate',map:'cueva',seed:1904,k:4,per:2,foes:[{ai:2,n:3}],turns:9,par:7,tt:60,n:['Mineros atrapados','Trapped miners']},
+    {t:'vip',map:'puerto',seed:1905,per:3,foes:[{ai:2,n:1,boss:'almirante',hp:650},{ai:2,n:2,hp:150}],par:11,sd:20,n:['El Almirante','The Admiral']}]},
+  {id:'arsenal',ico:'🎯',map:'desierto',n:['Arsenal único','One weapon'],d:['Cada misión con una sola arma (y balas de sobra). Sin excusas.','One weapon per mission (and plenty of ammo). No excuses.'],mis:[
+    {t:'kill',seed:2001,per:3,foes:[{ai:2,n:3}],w:['escopeta'],inf:1,par:8,sd:20,n:['Solo escopeta','Shotgun only']},
+    {t:'caza',map:'nieve',seed:2002,per:3,foes:[{ai:2,n:4}],w:['granada'],inf:1,thp:150,turns:7,par:5,n:['Cazarrecompensas','Bounty hunter']},
+    {t:'kill',map:'basural',seed:2003,per:3,foes:[{ai:2,n:3}],w:['cachetazo','dinamita'],inf:1,par:9,sd:20,n:['A las piñas','Brawl']},
+    {t:'oleadas',map:'volcan',seed:2004,per:3,foes:[{ai:2,n:2}],w:['bazooka'],inf:1,wave:2,every:2,turns:7,par:7,n:['Lluvia de enemigos','Raining enemies']},
+    {t:'jefe',map:'huerta',seed:2005,per:3,foes:[{ai:2,n:1,boss:'rey',hp:700},{ai:2,n:2,hp:150}],w:['banana','naranja'],inf:1,par:10,sd:20,n:['El Rey de la Huerta','The Garden King']}]},
+  {id:'asedio',ico:'🏰',map:'puerto',n:['El asedio','The siege'],d:['La más difícil: oleadas, turnos cortos y un emperador con ejército.','The hardest: waves, short turns and an emperor with an army.'],mis:[
+    {t:'oleadas',seed:2101,per:3,foes:[{ai:2,n:3}],wave:2,every:2,turns:8,par:8,n:['Primera ola','First wave']},
+    {t:'kill',map:'islas',seed:2102,per:3,foes:[{ai:2,n:4,hp:150}],tt:20,par:9,sd:20,n:['Contrarreloj','Against the clock']},
+    {t:'vip',map:'nieve',seed:2103,per:4,foes:[{ai:2,n:3,hp:150},{ai:2,n:3}],par:10,sd:20,n:['Proteger al rey','Protect the king']},
+    {t:'rescate',map:'volcan',seed:2104,k:4,per:3,foes:[{ai:2,n:3,hp:150},{ai:2,n:2}],turns:9,par:7,n:['Evacuación','Evacuation']},
+    {t:'jefe',map:'desierto',seed:2105,per:3,foes:[{ai:2,n:2,ally:1,hp:150},{ai:2,n:1,boss:'emperador',hp:800},{ai:2,n:3,hp:150}],wave:2,every:3,par:12,sd:20,n:['El Emperador','The Emperor']}]}];
 let MIS=null,lastMis=null,campFor=null;const MIS_MOVE=['soga','jetpack','paracaidas'];
 const campProg=()=>{const p=store.get('wormstr_camp');return p&&typeof p==='object'?p:{}};
 const misStars=(ci,mi)=>{const v=(campProg()[CAMP[ci].id]||[])[mi];return Number.isInteger(v)?clamp(v,0,3):0};
@@ -3424,7 +3483,9 @@ const misOpen=(ci,mi)=>campOpen(ci)&&(mi===0||misStars(ci,mi-1)>0);
 function setStars(ci,mi,st){const p=campProg(),id=CAMP[ci].id,l=Array.isArray(p[id])?p[id].slice(0,CAMP[ci].mis.length):[];if((l[mi]|0)>=st)return false;l[mi]=st;for(let i=0;i<CAMP[ci].mis.length;i++)l[i]=l[i]|0;p[id]=l;p.at=now();store.set('wormstr_camp',p);return true}
 const misAfter=(ci,mi)=>mi+1<CAMP[ci].mis.length?(misOpen(ci,mi+1)?[ci,mi+1]:null):ci+1<CAMP.length&&campOpen(ci+1)?[ci+1,0]:null;
 const bossName=m=>listaY((m.foes||[]).filter(f=>f.boss).map(f=>L2(BOSS[f.boss].n)));
-function misObj(m){const t=m.t;return t==='bandera'?tr('misO_bandera',m.turns):t==='blanco'?tr('misO_blanco',m.k,m.turns):t==='cajas'?tr('misO_cajas',m.k,m.turns):t==='sobrevivir'?tr('misO_sobrevivir',m.turns):t==='jefe'?tr('misO_jefe',bossName(m)):tr('misO_kill')}
+function misObj(m){const t=m.t,o=t==='bandera'?tr('misO_bandera',m.turns):t==='blanco'?tr('misO_blanco',m.k,m.turns):t==='cajas'?tr('misO_cajas',m.k,m.turns):t==='sobrevivir'?tr('misO_sobrevivir',m.turns):t==='jefe'?tr('misO_jefe',bossName(m)):
+  t==='rescate'?tr('misO_rescate',m.k,m.turns):t==='vip'?tr('misO_vip'):t==='caza'?tr('misO_caza',m.turns):t==='oleadas'?tr('misO_oleadas',m.turns):tr('misO_kill');
+  return o+((m.foes||[]).some(f=>f.ally)?' · '+tr('misO_ally'):'')+(m.inf?' · '+tr('misO_only',listaY(m.w.map(id=>tr('weap')[id]))):'')}
 function renderCamp(){const box=$('#campList');if(!box)return;
   box.innerHTML=CAMP.map((c,ci)=>{const op=campOpen(ci),st=c.mis.reduce((a,m,i)=>a+misStars(ci,i),0),all=c.mis.map((m,i)=>misStars(ci,i)),med=all.every(v=>v>=3)?'🥇':all.every(v=>v>=2)?'🥈':all.every(v=>v>=1)?'🥉':'';
     return '<section class="camp'+(op?'':' lock')+'"><h3>'+c.ico+' '+esc(L2(c.n))+(med?' <span title="'+esc(tr('misStars'))+'">'+med+'</span>':'')+'<small>'+st+'/'+c.mis.length*3+' ★</small></h3><p>'+esc(op?L2(c.d):tr('campLock'))+'</p><div class="mlist">'+
@@ -3435,7 +3496,8 @@ $('#campList').addEventListener('click',e=>{const b=e.target.closest('button.mis
 function misCfg(ci,mi){const c=CAMP[ci],m=c.mis[mi],otros=ANIMALS.map(a=>a.id).filter(a=>a!==choice[0]);
   const players=[{name:($('#n0').value.trim()||tr('meName')).slice(0,12),animal:choice[0],ai:0,names:cleanNames(bugNames.L0)}],cnt=[m.per||(m.t==='bandera'?1:m.t==='cajas'?2:3)];
   if(m.t==='blanco'){players.push({name:tr('misTargets'),animal:'lombriz',ai:1,names:Array(m.k).fill(tr('misDummy'))});cnt.push(m.k)}
-  (m.foes||[]).forEach((fo,k)=>{const b=fo.boss&&BOSS[fo.boss];players.push({name:b?L2(b.n):tr('cpu')+(m.foes.filter(x=>!x.boss).length>1?' '+(k+1):''),animal:b?b.a:otros[(ci*5+mi*2+k)%otros.length],ai:fo.ai,names:b?[L2(b.n)]:undefined});cnt.push(fo.n)});
+  if(m.t==='rescate'){players.push({name:tr('misHostages'),animal:otros[(ci+mi*3+7)%otros.length],ai:1,names:Array(m.k).fill(tr('misHostage'))});cnt.push(m.k)}
+  (m.foes||[]).forEach((fo,k)=>{const b=fo.boss&&BOSS[fo.boss];players.push({name:b?L2(b.n):fo.ally?tr('misAlly'):tr('cpu')+(m.foes.filter(x=>!x.boss&&!x.ally).length>1?' '+(k+1):''),animal:b?b.a:otros[(ci*5+mi*2+k)%otros.length],ai:fo.ai,names:b?[L2(b.n)]:undefined});cnt.push(fo.n)});
   return{v:PROTO,seed:m.seed,per:Math.max(...cnt),hp:150,sz:0,tt:m.tt||45,sd:m.sd||0,btc:0,ally:0,map:m.map||c.map,first:0,players,mis:[ci,mi,cnt]}}
 // bandera y muñecos
 const flagM=(()=>{const g=new THREE.Group(),p=new THREE.Mesh(new THREE.BoxGeometry(2.6,50,2.6),new THREE.MeshBasicMaterial({color:0x5b3a1e})),fl=new THREE.Mesh(new THREE.PlaneGeometry(26,16),new THREE.MeshBasicMaterial({color:0xff3b30,side:THREE.DoubleSide}));
@@ -3445,32 +3507,51 @@ function diana(){const g=new THREE.Group(),p=new THREE.Mesh(new THREE.BoxGeometr
 function misSetup(cfg){const[ci,mi,cnt]=cfg.mis,c=CAMP[ci],m=c&&c.mis[mi];if(!m)return;MIS={ci,mi,c,m,myT:0,got:0,done:0,solo:teams.length===1,flag:null};
   // deja la cantidad de bichos de cada equipo
   const k=teams.map(()=>0);units=units.filter(u=>{if(k[u.team]++<(cnt[u.team]|0))return true;scene.remove(u.obj);return false});
-  let fi=0;teams.forEach((t,i)=>{if(i===0)return;if(m.t==='blanco'&&i===1){t.pas=1;t.side=9;return}t.side=8;t.fo=(m.foes||[])[fi++]});
-  for(const u of units){const t=teams[u.team];let hp=u.team===0?m.hp||150:t.pas?40:t.fo&&t.fo.hp||100;
+  // los atrapados de un rescate están del lado de la compu (así no les tira) pero no juegan
+  let fi=0;teams.forEach((t,i)=>{if(i===0)return;if(m.t==='blanco'&&i===1){t.pas=1;t.side=9;return}if(m.t==='rescate'&&i===1){t.pas=1;t.res=1;t.side=8;return}t.fo=(m.foes||[])[fi++];t.side=t.fo&&t.fo.ally?teams[0].side:8});
+  for(const u of units){const t=teams[u.team];let hp=u.team===0?m.hp||150:t.res?60:t.pas?40:t.fo&&t.fo.hp||100;
     if(t.fo&&t.fo.boss){u.big=1.45;u.lab.position.y*=1.45}
-    if(t.pas){u.bod.visible=false;u.obj.add(diana())}
+    if(t.pas&&!t.res){u.bod.visible=false;u.obj.add(diana())}
     u.hp=u.mhp=hp;setLabel(u)}
   // armas: en las de entrenamiento solo las de la lista, más las de moverse (soga, jetpack y paracaídas: sin ellas a veces no se llega) y la cuerda para pasar el turno
-  if(m.w){const t=teams[0],ok=[...m.w,...MIS_MOVE,'cuerda'];t.ammo=WEAP.map((w,i)=>ok.includes(w.id)?(w.id==='jetpack'?3:t.ammo[i]===0?2:t.ammo[i]):0);t.wi=Math.max(0,t.ammo.findIndex(v=>v!==0))}
+  if(m.w){const t=teams[0],ok=[...m.w,...MIS_MOVE,'cuerda'];t.ammo=WEAP.map((w,i)=>ok.includes(w.id)?(m.inf&&m.w.includes(w.id)?-1:w.id==='jetpack'?3:t.ammo[i]===0?2:t.ammo[i]):0);t.wi=Math.max(0,t.ammo.findIndex(v=>v!==0))}
   if(m.traps)placeTraps(1);
+  // escolta: tu primer bicho es el rey; cacería: el primero de la compu es el buscado
+  if(m.t==='vip'){const v=units.find(u=>u.team===0);if(v){v.vip=1;v.name='👑'+v.name.slice(0,10);MIS.vip=v;setLabel(v)}}
+  if(m.t==='caza'){const ti=teams.findIndex(t=>t.fo&&!t.fo.ally),v=units.find(u=>u.team===ti);if(v){v.name='🎯'+tr('misWanted');v.hp=v.mhp=m.thp||v.hp;v.big=1.15;v.lab.position.y*=1.15;MIS.mark=v;setLabel(v)}}
   if(m.t==='bandera'){const u=units.find(u=>u.team===0);let best=null;
     for(let i=0;i<400;i++){const x=60+R()*(W-120)|0,f=pisos(x,40).filter(y=>y<WATER-60);if(!f.length)continue;const y=f[R()*f.length|0],d=Math.hypot(x-u.x,y-u.y),sc=-Math.abs(d-m.dist);if(!best||sc>best.sc)best={x,y,sc}}
     if(best){MIS.flag={x:best.x,y:best.y};flagM.position.set(best.x,H-best.y,4);flagM.visible=true}}
   if(m.t==='cajas')for(let i=0;i<Math.min(3,m.k);i++)spawnCrate();
   setTimeout(()=>{if(MIS&&MIS.m===m&&state!=='over')banner(L2(m.n),misObj(m))},1700);misHudTxt()}
 function misHudTxt(){const e=$('#misHud');if(!MIS){e.hidden=true;return}const m=MIS.m,t=Math.min(MIS.myT+1,m.turns||99),left=units.filter(u=>teams[u.team].pas&&!u.dead).length;
-  e.textContent=m.t==='bandera'?tr('misH_bandera',t,m.turns):m.t==='blanco'?tr('misH_blanco',m.k-left,m.k,t,m.turns):m.t==='cajas'?tr('misH_cajas',MIS.got,m.k,t,m.turns):m.t==='sobrevivir'?tr('misH_sobrevivir',MIS.myT,m.turns):(m.t==='jefe'?'👑 ':'⚔️ ')+L2(m.n);e.hidden=false}
+  e.textContent=m.t==='bandera'?tr('misH_bandera',t,m.turns):m.t==='blanco'?tr('misH_blanco',m.k-left,m.k,t,m.turns):m.t==='cajas'?tr('misH_cajas',MIS.got,m.k,t,m.turns):m.t==='sobrevivir'?tr('misH_sobrevivir',MIS.myT,m.turns):m.t==='rescate'?tr('misH_rescate',MIS.got,m.k,t,m.turns):m.t==='caza'?tr('misH_caza',t,m.turns):m.t==='oleadas'?tr('misH_oleadas',MIS.myT,m.turns):(m.t==='jefe'||m.t==='vip'?'👑 ':'⚔️ ')+L2(m.n);e.hidden=false}
+// oleadas: refuerzos en paracaídas para el primer equipo de la compu (hasta 6 vivos)
+function misWave(){const ti=teams.findIndex(t=>t.fo&&!t.fo.ally&&!t.fo.boss);if(ti<0)return;const t=teams[ti];let n=0;
+  for(let k=0;k<(MIS.m.wave||2)&&units.filter(u=>u.team===ti&&!u.dead).length<6;k++){const u=paraUnit(ti,R);u.hp=u.mhp=t.fo.hp||100;setLabel(u);n++}
+  if(n){sfx('chute');hud()}}
 // al terminar cada turno: decide si la misión se ganó o se perdió
-function misTurn(alive){const m=MIS.m;if(turnNo>0&&turnTeam===0)MIS.myT++;
+function misTurn(alive){const m=MIS.m;if(turnNo>0&&turnTeam===0){MIS.myT++;if(m.wave&&MIS.myT%(m.every||2)===0&&MIS.myT<(m.turns||99))misWave()}
   if(m.t==='blanco'&&!units.some(u=>teams[u.team].pas&&!u.dead))MIS.done=1;
+  if(m.t==='caza'&&MIS.mark&&MIS.mark.dead)MIS.done=1;
+  if(m.t==='rescate'&&MIS.got>=m.k)MIS.done=1;
   misHudTxt();
   if(MIS.done){pendEv=null;gameOver(0);return true}
   if(!alive[0]){pendEv=null;gameOver(alive.findIndex((a,i)=>a&&i>0&&!teams[i].pas),tr('misDead'));return true}
-  if(m.t==='sobrevivir'&&MIS.myT>=m.turns){pendEv=null;gameOver(0,tr('misSurv'));return true}
-  if(m.turns&&m.t!=='sobrevivir'&&MIS.myT>=m.turns){pendEv=null;gameOver(-1,tr('misOut'));return true}
+  const foeWin=()=>alive.findIndex((a,i)=>a&&i>0&&!teams[i].pas&&teams[i].side!==teams[0].side);
+  if(m.t==='vip'&&MIS.vip&&MIS.vip.dead){pendEv=null;gameOver(foeWin(),tr('misVipDead'));return true}
+  if(m.t==='rescate'&&units.some(u=>teams[u.team].res&&u.dead&&!u.saved)){pendEv=null;gameOver(-1,tr('misHostDead'));return true}
+  if((m.t==='sobrevivir'||m.t==='oleadas')&&MIS.myT>=m.turns){pendEv=null;gameOver(0,tr('misSurv'));return true}
+  // en las oleadas, si limpiaste todo antes de tiempo cae otra tanda
+  if(m.t==='oleadas'&&!units.some(u=>!u.dead&&teams[u.team].fo&&!teams[u.team].fo.ally))misWave();
+  if(m.turns&&m.t!=='sobrevivir'&&m.t!=='oleadas'&&MIS.myT>=m.turns){pendEv=null;gameOver(-1,tr('misOut'));return true}
   if(m.t==='cajas'&&crates.filter(c=>!c.gone).length<Math.min(2,m.k-MIS.got))spawnCrate();
   return false}
 function misStep(dt){const g=flagM.userData.fl;if(flagM.visible){g.rotation.y=Math.sin(ST*3.2)*.35;g.scale.x=.92+Math.sin(ST*5.1)*.08}
+  if(MIS.m.t==='rescate'&&!MIS.done&&state!=='over')for(const h of units){if(h.dead||!teams[h.team].res)continue;
+    if(units.some(u=>u.team===0&&!u.dead&&Math.abs(u.x-h.x)<26&&Math.abs(u.y-h.y)<36)){h.dead=true;h.saved=1;h.obj.visible=false;MIS.got++;floatText(h.x,h.y-60,tr('misSaved'),'#7dff7a');sfx('pick');
+      for(let i=0;i<14;i++)puff(h.x,h.y-14,{c:pick([0x7dff7a,0xffe066,0xffffff]),s:2.4,l:.7,vx:rnd()*120,vy:60+Math.random()*120,g:300,z:30});misHudTxt();
+      if(MIS.got>=MIS.m.k){MIS.done=1;if(state==='aim')toSettle()}}}
   if(MIS.m.t!=='bandera'||MIS.done||!MIS.flag||state==='over')return;const F=MIS.flag;
   for(const u of units)if(u.team===0&&!u.dead&&Math.abs(u.x-F.x)<22&&Math.abs(u.y-F.y)<36){MIS.done=1;floatText(F.x,F.y-70,tr('misFlagOk'),'#7dff7a');sfx('pick');if(u.rope){u.rope=null;u.ropeAir=true}if(state==='aim')toSettle();break}}
 function misOver(i,why){const m=MIS.m,win=i>=0&&!!teams[i]&&teams[i].side===teams[0].side,lost=units.some(u=>u.team===0&&u.dead),st=win?1+(MIS.myT<=m.par?1:0)+(lost?0:1):0;
@@ -4209,7 +4290,7 @@ function loop(now){requestAnimationFrame(loop);
   if(showT){const ok=!isMine()||targetOk(w);tmark.material.color.set(ok?0x7dff7a:0xff3b30);tmark.position.set(tgt.x,H-tgt.y,12);tmark.rotation.z+=dt*2;beamG.position.set(tgt.x,H-tgt.y,11);beamG.rotation.z=-beamRot}
   for(const p of projs){if(p.t<p.delay){p.mesh.visible=false;continue}p.mesh.visible=true;p.mesh.position.set(p.x,H-p.y,4);
     if(p.w.kind==='walk'){p.mesh.scale.x=p.dir;p.mesh.position.y+=Math.abs(Math.sin(TT*18+p.x))*1.5}
-    else if(p.w.kind==='guided'){p.mesh.rotation.z=-p.h;p.mesh.scale.y=Math.cos(p.h)<0?-1:1}
+    else if(p.w.kind==='guided'){const k=p.w.hop?1.5:1;p.mesh.rotation.z=-p.h;p.mesh.scale.set(k,Math.cos(p.h)<0?-k:k,k)}
     else if(p.w.impact&&!p.w.flames)p.mesh.rotation.z=Math.atan2(-p.vy,p.vx);else p.mesh.rotation.z-=p.vx*dt*.03}
   drawTraps();drawSkip();drawPlanes(dt);
   for(const c of crates){c.m.position.set(c.x,H-c.y,0);if(!c.landed){c.cs=1;c.sw+=dt;c.m.rotation.z=Math.sin(c.sw*2.4)*.16;c.ch.visible=true;c.ch.scale.set(1,1,1)}else{c.m.rotation.z*=.85;c.cs=Math.max(0,c.cs-dt*2.5);c.ch.visible=c.cs>0;c.ch.scale.set(1+(1-c.cs)*.6,c.cs,1);c.ch.position.y=-(1-c.cs)*30}}

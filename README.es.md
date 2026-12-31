@@ -87,7 +87,7 @@ Identidad (la elección queda guardada al recargar):
 
 ### Campañas
 
-Tercera pestaña del menú. Son 8 campañas de 5 misiones, cada una más difícil que la anterior: **Entrenamiento** (Huerta), **La isla del tesoro** (Puerto), **Bajo tierra** (Cueva y Volcán), **Bitcoin y Nostr**, **Chatarrería** (Basural y Desierto), **Frío extremo** (Montaña y Navidad), **Misión Luna** (Luna y Archipiélago) y **La cocina del caos** (Cocina). Desde la quinta la compu juega siempre en difícil, con más bichos y más energía; la última termina con dos jefes a la vez. Cada misión usa siempre el mismo mapa (tema + semilla fija) y se juega con el bicho y el nombre del Jugador 1 de "Mismo celu". Las misiones se desbloquean en orden, y cada campaña al terminar la anterior.
+Tercera pestaña del menú. Son 11 campañas de 5 misiones, cada una más difícil que la anterior: **Entrenamiento** (Huerta), **La isla del tesoro** (Puerto), **Bajo tierra** (Cueva y Volcán), **Bitcoin y Nostr**, **Chatarrería** (Basural y Desierto), **Frío extremo** (Montaña y Navidad), **Misión Luna** (Luna y Archipiélago), **La cocina del caos** (Cocina), **Operación Rescate** (Archipiélago, Puerto y Cueva), **Arsenal único** (cada misión con una sola arma, con munición infinita) y **El asedio** (oleadas, turnos de 20 s y un emperador con ejército). Desde la quinta la compu juega siempre en difícil, con más bichos y más energía; La cocina del caos termina con dos jefes a la vez. Cada misión usa siempre el mismo mapa (tema + semilla fija) y se juega con el bicho y el nombre del Jugador 1 de "Mismo celu". Las misiones se desbloquean en orden, y cada campaña al terminar la anterior.
 
 | Tipo | Objetivo |
 |---|---|
@@ -96,7 +96,13 @@ Tercera pestaña del menú. Son 8 campañas de 5 misiones, cada una más difíci
 | Cajas 📦 | Juntar N cajas; si quedan pocas en el mapa, caen más. |
 | Sobrevivir ⏳ | Aguantar N turnos propios sin quedarse sin bichos. |
 | Combate ⚔️ | Vencer a todos los bichos de la compu (a veces con menos energía o en difícil). |
-| Jefe 👑 | Un bicho enorme con mucha energía (350 a 700), a veces con ayudantes o con otro jefe. |
+| Jefe 👑 | Un bicho enorme con mucha energía (350 a 800), a veces con ayudantes o con otro jefe. |
+| Rescate 🆘 | Tocar con tus bichos a los atrapados (no juegan, la compu no les tira) antes de que se acaben los turnos. Si muere uno, se pierde. |
+| Escolta 👑 | Vencer a la compu sin que muera tu primer bicho, el rey. |
+| Cacería 🎯 | Eliminar al bicho buscado de la compu (más grande y con más energía) antes de que se acaben los turnos. |
+| Oleadas 🪂 | Aguantar N turnos propios; cada tanto caen refuerzos enemigos en paracaídas, y si los limpiás a todos cae otra tanda. |
+
+Algunas misiones suman un **equipo aliado** de la compu que juega de tu lado 🤝, y el último jefe también recibe refuerzos.
 
 En todas se puede usar la cuerda para pasar el turno, y las que limitan las armas siempre traen soga, jetpack (3) y paracaídas, para poder llegar a cualquier lado. **Estrellas:** una por ganar, otra por terminar dentro de la meta de turnos y otra por no perder ningún bicho. Cada campaña da una medalla: 🥉 terminada, 🥈 con 2 estrellas en todas y 🥇 con 3. El progreso queda en el dispositivo; con "☁️ Guardar progreso en Nostr" se publica en tus relays (kind 30078, `d=wormstr-camp`, con las estrellas de cada misión en `content`) y al entrar con Nostr en otro lado se junta quedándose con lo mejor. Las medallas son del juego: no son insignias NIP-58, porque una partida contra la compu no se puede verificar.
 
@@ -141,6 +147,8 @@ Q (o el botón del arma) abre el menú. Cada arma muestra su tecla: 1-9 y 0 elig
 | Jetpack | Solo de cajas. Fuego lo prende: ↑ o mantener Fuego (en el celu, ▲ o Fuego) empuja hacia arriba, ← → de costado. El combustible (5 s) solo se gasta mientras empujás y se ve en el botón del arma; si se acaba, caés, y un golpe fuerte saca vida y termina el turno. No gasta el turno: podés volar, aterrizar y después disparar. |
 | Soga | Fuego la tira y se engancha; ← → te balancean (empujá hacia donde vas para tomar impulso), ↑ ↓ la acortan o alargan. Funciona como un péndulo: al acortarla girás más rápido, así que bombeando y acortando al pasar por abajo podés pasar por encima del enganche y dar vueltas completas. Al soltarla salís con la velocidad que llevabas. Fuego de nuevo la suelta, y en el aire la podés volver a tirar. Un anillo verde muestra dónde se engancharía. No gasta el turno: al bajar podés elegir otra arma. **Colgado** podés elegir granada, dinamita u otra arma que se suelte, y Fuego la deja caer con la velocidad del balanceo; seguís colgado. |
 | Tejón volador | Uno por partida (más en cajas). Sale como la bazuca, pero vuela solo durante 7 s: ← → lo dirigen y Fuego de nuevo lo hace explotar en el aire (radio 62, hasta 60 de daño). Si se queda sin combustible cae y explota al chocar. |
+| Vaca saltarina | Solo de cajas. Sale saltando sola hacia donde mirás (salta paredes de hasta unos 100 de alto y rebota en las más altas); ← → le cambian el sentido y Fuego de nuevo la hace explotar (radio 72, hasta 66 de daño). Si no, explota sola a los 9 s. |
+| Burro gigante | Solo de cajas (no en mapas sin cielo). Elegís el punto con la mira y cae del cielo un burro enorme que, cada vez que toca tierra o un bicho, explota y sigue hundiéndose: 7 explosiones (radio 56, hasta 34 de daño cada una; la última más grande) que abren un pozo profundo. |
 | Cohete teledirigido | Uno por partida (más en cajas). Elegís el punto con la mira y Fuego lo lanza hacia arriba; a los 0,35 s se orienta solo hacia el punto y va derecho, sin que lo afecten la gravedad ni el viento (radio 50, hasta 52 de daño). |
 | Paracaídas | Dos por partida. Fuego en el aire lo abre en el acto; en el piso lo deja armado y se abre solo cuando empezás a caer rápido, así podés tirarte de lo alto sin lastimarte. No gasta el turno. |
 | Congelar | Uno por partida. Con la mira elegís uno de tus bichos (arranca sobre el que está jugando) y queda en un bloque de hielo hasta tu próximo turno: no recibe daño ni sale despedido (un golpe cuerpo a cuerpo le saca 1 de vida). Termina el turno. |
@@ -213,7 +221,7 @@ Todos los eventos llevan `content` en JSON y el tag `["g", <gameId>]`.
 
 | Kind | `t` | Quién | Qué lleva |
 |---|---|---|---|
-| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 21), nombre, bicho, bichos por equipo, energía (`hp`), mapa, tamaño (`sz`: 0 normal, 1 grande), segundos de turno (`tt`), turno de muerte súbita (`sd`, 0 = nunca), jugadores (`np`), cuántos entraron (`k`, `pl`) |
+| 7171 + tag `t=wormstr-open` | `open` | host | `v` (versión del protocolo, hoy 22), nombre, bicho, bichos por equipo, energía (`hp`), mapa, tamaño (`sz`: 0 normal, 1 grande), segundos de turno (`tt`), turno de muerte súbita (`sd`, 0 = nunca), jugadores (`np`), cuántos entraron (`k`, `pl`) |
 | 7171 + tag `t=wormstr-open` | `close` | host | saca la partida del lobby |
 | 7171 | `join` | invitado | nombre, bicho, `names` (nombres de sus bichos), `proof` opcional (también va en `open`) |
 | 7171 | `start` | host | `cfg`: seed, mapa, jugadores con pubkey, quién arranca, `btc` (modo Bitcoin, 1 o 0); con mapa de imagen, `img` (la máscara reducida a la mitad, en tramos aire/tierra y base64) |
