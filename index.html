@@ -3101,7 +3101,9 @@ function mouseAim(e){const u=active;if(paused||state!=='aim'||!isMine()||!u||u.d
   const dx=p.x-u.x,dy=(u.y-14)-p.y;if(Math.abs(dx)>3&&!u.rope)u.facing=dx>0?1:-1;u.aim=clamp(Math.atan2(dy,Math.abs(dx)),-1.5,1.5)}
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('pointerdown',e=>{
-  if(e.pointerType==='mouse'&&e.button===0&&state!=='setup'){if(menuOpen){openWMenu(false);return}if(state==='aim'&&isMine()&&!paused){mouseAim(e);mouseFire=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}press('f')}return}
+  if(e.pointerType==='mouse'&&e.button===0&&state!=='setup'){if(menuOpen){openWMenu(false);return}if(state==='aim'&&isMine()&&!paused){mouseAim(e);mouseFire=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}press('f')}
+    // con la vaca o el tejón en vuelo, el clic los hace explotar (igual que Fuego)
+    else if(state==='flying'&&isMine()&&!paused){const g=projs.find(q=>q.w.kind==='guided'&&!q.puppet&&!q.done);if(g)g.boom=1}return}
   drag={x:e.clientX,y:e.clientY,px:pan.x,py:pan.y,moved:0};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!drag)mouseAim(e);if(!drag)return;drag.moved=Math.max(drag.moved,Math.hypot(e.clientX-drag.x,e.clientY-drag.y));const wpp=curVH/innerHeight;pan.x=clamp(drag.px-(e.clientX-drag.x)*wpp,-W,W);pan.y=clamp(drag.py-(e.clientY-drag.y)*wpp,-H,H)});
 cv.addEventListener('pointerup',e=>{if(mouseFire){mouseFire=false;release('f');return}if(drag&&drag.moved<6&&state==='aim'&&isMine()&&WEAP[wi].kind==='target'){const p=screenToWorld(e.clientX,e.clientY);tgt.x=clamp(p.x,15,W-15);tgt.y=clamp(p.y,-200,WATER-10);pan.x=drag.px;pan.y=drag.py}openWMenu(false);drag=null});
