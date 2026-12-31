@@ -326,7 +326,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;border-radius:10px;border:2px
       <div class="btns" style="margin-top:12px"><button id="campSave" class="mini" data-i18n="campSave">☁️ Guardar progreso en Nostr</button></div>
       <small id="campStat" style="display:block;color:var(--muted);margin-top:6px"></small>
     </div>
-    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.2.0</p>
+    <p id="ver" class="foot" style="opacity:.55;margin-top:18px">Wormstr v1.2.1</p>
   </div>
 </div>
 
@@ -3464,7 +3464,7 @@ const CAMP=[
     {t:'vip',map:'puerto',seed:1905,per:3,foes:[{ai:2,n:1,boss:'almirante',hp:650},{ai:2,n:2,hp:150}],par:11,sd:20,n:['El Almirante','The Admiral']}]},
   {id:'arsenal',ico:'🎯',map:'desierto',n:['Arsenal único','One weapon'],d:['Cada misión con una sola arma (y balas de sobra). Sin excusas.','One weapon per mission (and plenty of ammo). No excuses.'],mis:[
     {t:'kill',seed:2001,per:3,foes:[{ai:2,n:3}],w:['escopeta'],inf:1,par:8,sd:20,n:['Solo escopeta','Shotgun only']},
-    {t:'caza',map:'nieve',seed:2002,per:3,foes:[{ai:2,n:4}],w:['granada'],inf:1,thp:150,turns:7,par:5,n:['Cazarrecompensas','Bounty hunter']},
+    {t:'caza',map:'nieve',seed:2002,per:3,foes:[{ai:2,n:4}],w:['granada'],inf:1,thp:120,turns:8,par:6,n:['Cazarrecompensas','Bounty hunter']},
     {t:'kill',map:'basural',seed:2003,per:3,foes:[{ai:2,n:3}],w:['cachetazo','dinamita'],inf:1,par:9,sd:20,n:['A las piñas','Brawl']},
     {t:'oleadas',map:'volcan',seed:2004,per:3,foes:[{ai:2,n:2}],w:['bazooka'],inf:1,wave:2,every:2,turns:7,par:7,n:['Lluvia de enemigos','Raining enemies']},
     {t:'jefe',map:'huerta',seed:2005,per:3,foes:[{ai:2,n:1,boss:'rey',hp:700},{ai:2,n:2,hp:150}],w:['banana','naranja'],inf:1,par:10,sd:20,n:['El Rey de la Huerta','The Garden King']}]},
